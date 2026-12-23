@@ -1,0 +1,84 @@
+/* Roller Technic — illustrated edition */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+:root{--paper:#fbf8ef;--ink:#13294b;--blue:#0b2275;--red:#bf332b;--line:#152b4b26;--serif:'Playfair Display',Georgia,serif;--art:url('/images/precision.webp');--wash:#faecd4}
+body[data-edition]{background:var(--paper)!important;color:var(--ink);font-family:Inter,Arial,sans-serif}
+body[data-edition] :is(h1,h2,h3){font-family:var(--serif)!important;font-weight:500!important;text-transform:none!important;letter-spacing:-.028em!important;line-height:1.13!important;text-wrap:balance}
+body[data-edition] h1{font-size:clamp(36px,4vw,68px)!important}
+body[data-edition] h2:not(.h6-heading-3){font-size:clamp(30px,3.25vw,56px)!important}
+body[data-edition] :is(.cleanup-card,.content-link-card,.rt-layer-button,.faq-tab-link:not(.w--current)){box-shadow:none!important;border:1px solid var(--line)!important;background-color:#fffdf7!important}
+body[data-edition] .content-link-card:hover{border-color:var(--blue)!important}
+body[data-edition] .rt-layer-button.is-active{background:var(--blue)!important}
+body[data-edition] .navbar{background:transparent!important;box-shadow:none!important;z-index:1000}
+body[data-edition] .nav-button{box-shadow:none!important;background:var(--blue)!important;color:white!important;padding:8px 15px!important;font-size:15px!important}
+body[data-edition] .nav-button:hover,.folio-actions a:first-child:hover{background:#ad3028!important;color:white!important}
+body[data-edition] :is(.site-breadcrumb,.navbar){border-bottom:0}
+body[data-edition] .site-breadcrumb{font-size:13px;padding-block:14px}
+body[data-edition] :is(.cleanup-section,.products-section-main,.products-section-homepage,.section_gallery8,.industries-section-homepage,.section_contact11,.uvex-product-section,.section_legal1-header,.section_legal1-content){background:var(--paper)!important}
+body[data-edition] :is(.cleanup-section:nth-of-type(even),.rt-explorer,.section_gallery8,.cleanup-uvex){background:#f1eddf!important}
+body[data-edition] :is(.footer-section,body>div.uui-page-padding,.uui-footer04_component){background:#f0ecdf!important;border-top:1px solid var(--line)}
+body[data-edition] .cta-section-bottom-page{background:#ecf1f7!important}
+body[data-edition] :is(.cleanup-section,.section_gallery8,.products-section-homepage,.industries-section-homepage,.rt-explorer){border-top:1px solid var(--line);padding-block:clamp(48px,6vw,110px)!important}
+body[data-edition] :is(.nav-logo-5,.uui-footer04_logo-link) img:first-child{object-fit:contain}
+body[data-edition] .uui-logo_logotype{width:220px!important;height:auto!important}
+body[data-edition] :focus-visible{outline:3px solid #de782d;outline-offset:4px}
+/* The workshop */
+body[data-edition=home] .navbar{position:absolute!important;inset:0 0 auto;width:100%;padding-top:10px}
+body[data-edition=home] .navbar .nav-button{background:var(--paper)!important;color:var(--blue)!important}
+body[data-edition=home] .nav-logo-5 img{filter:drop-shadow(0 0 1px #fff9)}
+@media(min-width:992px){
+ body[data-edition=home] .navbar :is(.nav-link-4,.nav-dropdown-toggle-5,.nav-dropdown-toggle-5 *){color:white!important}
+ body[data-edition=home] .nav-menu-5{background:none!important}
+}
+.folio{position:relative;isolation:isolate;padding:clamp(112px,9vw,200px) 5vw 90px;min-height:62.5vw;background:#202e70 url('/images/istria.webp') center bottom/cover no-repeat;color:#fffdf5}
+.folio:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 53% 61% at 10% 28%,#0b185988,transparent),linear-gradient(#0e20584d,transparent 20%)}
+body[data-edition] .folio h1{margin:0!important;color:inherit!important;font-size:clamp(46px,4.7vw,110px)!important;line-height:1.08!important}
+.folio em,.folio-title em{position:relative;display:inline-block;font-weight:500}
+.folio em:after,.folio-title em:after{content:'';position:absolute;inset:auto 1% -.19em 0;height:.12em;border-top:.047em solid #ffd383;border-radius:50%;transform:rotate(-1deg)}
+.folio p{font:400 clamp(16px,1.32vw,25px)/1.52 Inter,Arial,sans-serif!important;color:inherit!important;margin:2.6vw 0 2vw;max-width:26em;text-wrap:pretty}
+.folio-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;font:500 clamp(14px,1.08vw,21px)/1.4 Inter,Arial,sans-serif}
+.folio-actions a{color:inherit;text-decoration:none}
+.folio-actions a:first-child{padding:8px 16px;border-radius:9px;background:#ffdb95;color:#10265a;font-weight:700;transition:background .2s}
+.folio-actions a:last-child:hover{text-decoration:underline}
+.folio-actions span{margin-left:5px}
+/* Interior pages */
+body[data-edition=press]{--art:url('/images/press.webp');--wash:#c9e3f4}
+body[data-edition] .products-section-main{padding-top:12px!important}
+body[data-edition] :is(.folio-title,.header-section-s){background:var(--wash) var(--art) right center/auto 100% no-repeat!important;position:relative;isolation:isolate;overflow:hidden}
+body[data-edition] .folio-title{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:39vw;padding:5vw!important;margin:0 auto 44px;border-radius:18px;width:100%;max-width:none;text-align:left}
+body[data-edition] .folio-title em{color:var(--red)}
+.folio-title em:after{border-color:currentColor}
+body[data-edition] .folio-title h1{margin:0!important;color:var(--ink)!important;text-align:left!important;max-width:12em}
+.folio-title p{margin:2em 0 0;font-size:clamp(16px,1.35vw,24px);line-height:1.55;max-width:41%;color:var(--ink)}
+body[data-edition] :is(.folio-title,.header-section-s):before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--wash) 0%,var(--wash) 39%,transparent 66%)}
+body[data-edition] .header-section-s{padding:5vw!important;min-height:32vw;display:flex;align-items:center}
+body[data-edition] .header-section-s :is(.container-large-6,.header-wrapper-small,.wrap-v-regular){width:100%;max-width:none;margin:0;align-items:flex-start;text-align:left}
+body[data-edition] .header-section-s .header-wrapper-small{width:50%}
+body[data-edition] .header-section-s :is(h1,p){opacity:1!important;text-align:left!important;color:var(--ink)!important;margin-left:0;padding-left:0}
+body[data-edition] .header-section-s p{font:400 clamp(16px,1.3vw,22px)/1.55 Inter,Arial,sans-serif!important}
+body[data-edition] .header-section-s .uui-button{background:var(--blue)!important;color:white!important}
+body[data-edition] .header-section-s .uui-button *{color:inherit!important}
+body[data-edition] .section_contact11 .padding-section-large-3{padding-top:44px}
+body[data-edition] .section_contact11 .max-width-large{max-width:100%;border-left:4px solid var(--red);padding-left:24px}
+body[data-edition] .section_contact11 .max-width-large p{max-width:630px}
+body[data-edition] .section_legal1-header{border-bottom:1px solid var(--line)}
+body[data-edition] .section_legal1-content p{line-height:1.7}
+@media(max-width:991px){
+ body[data-edition=home] .menu-button-5{background:var(--paper)!important;color:var(--blue)!important;border-radius:9px}
+ .folio{min-height:78vw;background-position:65% bottom;padding-top:104px}
+ .folio p{max-width:42vw;margin:26px 0}
+ .folio:before{background:linear-gradient(115deg,#0d205ba6 25%,transparent 65%)}
+ body[data-edition] .folio-title{min-height:51vw}
+}
+@media(max-width:720px){
+ .folio{background-size:100% 100%,auto max(108vw,425px);background-image:linear-gradient(#152865 0%,#152865 24%,transparent 67%),url('/images/istria.webp');background-position:center,78% bottom;min-height:0;padding:105px 5.5vw max(72vw,267px)}
+ .folio:before{background:linear-gradient(#12256744,#152865a8 42%,transparent 65%)}
+ body[data-edition] .folio h1{font-size:clamp(33px,9.5vw,56px)!important}
+ .folio p{max-width:26em;margin:25px 0 20px;font-size:16px!important}
+ .folio-actions{gap:14px;font-size:14px}
+ .folio-actions a:first-child{padding:8px 12px}
+ body[data-edition] :is(.folio-title,.header-section-s){display:block;padding:33px 6vw 54vw!important;background-size:100% auto!important;background-position:center bottom!important}
+ body[data-edition] :is(.folio-title,.header-section-s):before{background:linear-gradient(to top,transparent 0%,transparent 38vw,var(--wash) 58vw)}
+ body[data-edition] .header-section-s .header-wrapper-small,.folio-title p{width:100%;max-width:100%}
+ body[data-edition] .folio-title h1{font-size:clamp(32px,8vw,46px)!important}
+ body[data-edition] .nav-logo-5 img{max-width:56vw!important}
+}
