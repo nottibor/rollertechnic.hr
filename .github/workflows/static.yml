@@ -228,6 +228,12 @@ jobs:
           .rt-explode-toggle { padding-block: 7px !important; min-height: 36px !important; }
           .rt-layer-button { padding-block: 11px !important; min-height: 54px !important; }
           #rt-consent button { padding-block: 6px !important; }
+          /* Scale the wordmark from its responsive size without moving surrounding controls. */
+          img[src*="logo-new-colors.svg"] {
+            scale: 1.1;
+            transform-origin: center;
+            max-width: min(100%, 89vw) !important;
+          }
           ''')
 
           for page in Path(".").rglob("*.html"):
@@ -236,7 +242,7 @@ jobs:
               for asset in ("logo-new-colors.svg", "favicon.png", "webclip.png"):
                   source = source.replace("images/" + asset, "images/" + asset + "?v=2027")
               source = source.replace('type="image/x-icon"', 'type="image/png"')
-              source = source.replace("roller-technic.webflow.css?v=20261112-cleanup", "roller-technic.webflow.css?v=2027-compact")
+              source = source.replace("roller-technic.webflow.css?v=20261112-cleanup", "roller-technic.webflow.css?v=2027-logo110")
               source = source.replace('logo-new-colors.svg?v=2027" loading="eager" width="170"', 'logo-new-colors.svg?v=2027" loading="eager" width="220" style="width:220px;max-width:100%;height:auto"')
               if "</body>" not in source.lower():
                   continue
