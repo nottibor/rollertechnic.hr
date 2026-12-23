@@ -230,8 +230,44 @@ jobs:
           #rt-consent button { padding-block: 6px !important; }
           ''')
 
+          # Materialise the watercolours as cacheable WebP assets.
+          bundle = Path("roller-artwork.txt")
+          artwork = bundle.read_text().strip().split("\n\n")
+          assert len(artwork) == 3
+          for name, encoded in zip(("istria", "precision", "press"), artwork):
+              image = b64decode("".join(encoded.split()), validate=True)
+              assert image[8:12] == b"WEBP" and int.from_bytes(image[4:8], "little") + 8 == len(image)
+              Path("images", name + ".webp").write_bytes(image)
+          bundle.unlink()  # Keep the encoded source out of the Pages artifact.
+          assert Path("atelier.css").is_file()
+          workshop = """<section class="folio">
+            <h1>Industrial rollers,<br><em>made to measure.</em></h1>
+            <p>Rubber coverings, sleeves and core repairs for European production lines since 2006.</p>
+            <div class="folio-actions">
+              <a href="/contact-and-quote.html">Request a Quote</a>
+              <a href="/services/services.html">Explore products <span aria-hidden="true">→</span></a>
+            </div>
+          </section>"""
+          introductions = {
+              "services/services.html": ("Precision in<br><em>every layer.</em>", "From the steel core to the working surface, we match each roller to your machine, materials and operating conditions."),
+              "industries/industries.html": ("Industries<br><em>we support.</em>", "Explore how rollers carry paper, film, metal and food through each stage of production.")
+          }
           for page in Path(".").rglob("*.html"):
               source = page.read_text()
+              path = page.as_posix()
+              edition = "home" if path == "index.html" else "press" if path.startswith("industries/") else "paper"
+              source = re.sub(r"<body\b", '<body data-edition="' + edition + '"', source, count=1, flags=re.I)
+              source = source.replace("</head>", '<link rel="stylesheet" href="/atelier.css?v=1"></head>', 1)
+              if edition == "home":
+                  source, count = re.subn(r'<section\b[^>]*class="header-section-s"[^>]*>.*?</section>', lambda _: workshop, source, count=1, flags=re.S)
+                  assert count == 1 and "<h1>" in source
+              elif path in introductions:
+                  title, text = introductions[path]
+                  intro = '<div class="folio-title"><h1>' + title + '</h1><p>' + text + '</p></div>'
+                  source, count = re.subn(r'<div class="heading-wrap-l">\s*<div>\s*<h1[^>]*>.*?</h1>\s*</div>\s*</div>', lambda _: intro, source, count=1, flags=re.S)
+                  assert count == 1, path
+              if path == "industries/flexible-packaging.html":
+                  source = source.replace("Rollers for flexible packaging</h1>", "Rollers for <em>flexible packaging.</em></h1>")
               # Refresh cached branding in navigation, footer and structured data.
               for asset in ("logo-new-colors.svg", "favicon.png", "webclip.png"):
                   source = source.replace("images/" + asset, "images/" + asset + "?v=2027")
