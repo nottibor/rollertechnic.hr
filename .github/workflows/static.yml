@@ -234,6 +234,71 @@ jobs:
             transform-origin: center;
             max-width: min(100%, 89vw) !important;
           }
+          /* Shared brand details */
+          :root{--rt-ink:#0b2275;--rt-accent:#da3932;--rt-edge:0 1px 2px #101c4314}
+          ::selection{background:#dbe3ff;color:#0b2275}
+          body :is(h1,h2){text-wrap:balance}
+          body :is(.header-section-s,.products-section-main,.section_contact11,.industries-section-homepage,.uvex-product-section,.section_legal1-header) :is(h1,.h2-heading-3)::after{
+           content:"";display:block;width:46px;height:4px;margin:20px auto 0;transform:skewX(-23deg);
+           background:linear-gradient(90deg,var(--rt-ink) 0 62%,transparent 62% 69%,var(--rt-accent) 69%);
+          }
+          body .site-breadcrumb a:hover{color:var(--rt-ink);text-decoration-color:var(--rt-accent);text-underline-offset:4px}
+          body :is(.nav-button,.uui-button,.button-small,.rt-spec-link,.nav-link-4,.content-link-card,.gallery8_lightbox-link):focus-visible{outline:3px solid #4767c8;outline-offset:4px}
+          body .navbar .nav-link-4{background-image:linear-gradient(var(--rt-accent),var(--rt-accent));background-repeat:no-repeat;background-position:50% 92%;background-size:0 2px}
+          body .navbar .nav-link-4:is(:hover,:focus-visible,.w--current){background-size:55% 2px}
+          @media(hover:hover) and (prefers-reduced-motion:no-preference){
+           .navbar .nav-link-4{transition:background-size .2s ease,color .2s}
+           body :is(.button-small,.nav-button,.uui-button,.rt-spec-link,.course-card,.cleanup-card){transition:translate .2s ease,box-shadow .2s ease,background-color .2s ease}
+           body :is(.button-small,.nav-button,.uui-button,.rt-spec-link):hover{translate:0 -2px;box-shadow:0 4px 12px #0b227521}
+           body :is(.course-card,.cleanup-card):has(a):hover{translate:0 -3px;box-shadow:0 8px 24px #0b227511}
+           .button-small .icon-x-small,.rt-spec-link span{transition:translate .2s ease}
+           .button-small:hover .icon-x-small{translate:2px -2px}
+           .rt-spec-link:hover span{translate:3px 0}
+          }
+          /* Product photography */
+          body .section_gallery8{width:calc(100% - 128px);max-width:1200px;margin:0 auto;padding:0 0 90px}
+          .section_gallery8 :is(.padding-global-9,.container-large-8,.padding-section-large-7){width:100%;max-width:none;padding:0}
+          .section_gallery8 .rt-photo-intro{text-align:center;margin:0 auto 38px}
+          .rt-photo-intro .h2-heading{font:700 52px/1.1 Inter,Arial,sans-serif;letter-spacing:-.8px;color:var(--rt-ink);margin:23px 0 18px}
+          .rt-photo-intro p{font:400 19px/1.55 Inter,Arial,sans-serif;color:#333741;margin:0 auto;text-wrap:balance}
+          .rt-photo-intro>span{display:inline-flex;gap:10px;align-items:center;color:#bc342e;font:500 16px/1.4 Inter,Arial,sans-serif}
+          .rt-photo-intro>span:before{content:"";width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#ff443d 0 22%,white 24% 30%,#ffe9e4 34%);box-shadow:0 0 8px #e1433524}
+          .section_gallery8 .gallery8_component{display:grid!important;columns:auto!important;grid-template-columns:1.36fr 1fr 1fr;grid-template-rows:1fr 1.1fr;gap:16px;counter-reset:plate}
+          .section_gallery8 a.gallery8_lightbox-link{position:relative;display:flex!important;flex-direction:column;gap:0;min-width:0;width:100%;height:auto;margin:0!important;padding:0!important;overflow:hidden;box-shadow:var(--rt-edge);background:white;border:0;border-radius:13px;text-decoration:none!important;counter-increment:plate;cursor:zoom-in}
+          .section_gallery8 a.gallery8_lightbox-link:first-child{grid-area:1/1/3/2}
+          .section_gallery8 a.gallery8_lightbox-link:last-child{grid-area:2/2/3/4}
+          .section_gallery8 a.gallery8_lightbox-link>div{position:relative;overflow:hidden;flex:1 1 auto;width:100%;height:auto;min-height:0;padding:0!important;margin:0;border:0;border-radius:0;background:white}
+          .section_gallery8 .gallery8_lightbox-link:nth-child(2)>div,.section_gallery8 .gallery8_lightbox-link:nth-child(3)>div{aspect-ratio:1.45}
+          .section_gallery8 .gallery8_lightbox-link img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border-radius:0}
+          .section_gallery8 .gallery8_lightbox-link:last-child img{object-position:center 53%}
+          .section_gallery8 .gallery-caption{display:flex;align-items:center;gap:12px;flex:none;position:static;background:white;text-align:left;color:#161f3b;font:600 16px/1.3 Inter,Arial,sans-serif;padding:15px 18px;min-height:60px;margin:0;text-decoration:none}
+          .section_gallery8 .gallery-caption:before{content:counter(plate,decimal-leading-zero);font:500 12px/1.1 Inter,sans-serif;color:#72798c;font-variant-numeric:tabular-nums;border-right:2px solid var(--rt-accent);padding-right:9px;transform:skewX(-10deg)}
+          .section_gallery8 .gallery-caption:after{content:"+";display:grid;place-items:center;flex:none;width:27px;height:27px;margin-left:auto;background:#eff2fa;color:var(--rt-ink);font:400 21px/1 Arial;border-radius:8px}
+          .section_gallery8 .gallery8_lightbox-link:is(:hover,:focus-visible) .gallery-caption:after{background:var(--rt-ink);color:white}
+          @media(hover:hover) and (prefers-reduced-motion:no-preference){
+           .section_gallery8 .gallery8_lightbox-link img{transition:scale .55s cubic-bezier(.2,.7,.2,1)}
+           .section_gallery8 .gallery8_lightbox-link:hover img{scale:1.045}
+           .section_gallery8 .gallery-caption:after{transition:background-color .2s,color .2s}
+          }
+          @media(max-width:991px){
+           body .section_gallery8{width:92%}
+           .rt-photo-intro .h2-heading{font-size:42px}
+           .section_gallery8 .gallery-caption{font-size:14px;padding:12px;gap:8px}
+           .section_gallery8 .gallery8_component{gap:12px}
+          }
+          @media(max-width:767px){
+           body .section_gallery8{padding-bottom:56px}
+           .rt-photo-intro .h2-heading{font-size:clamp(29px,7.7vw,38px);margin:16px 0}
+           .rt-photo-intro p{font-size:16px}
+           .section_gallery8 .rt-photo-intro{margin-bottom:24px}
+           .section_gallery8 .gallery8_component{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto}
+           .section_gallery8 a.gallery8_lightbox-link:first-child,.section_gallery8 a.gallery8_lightbox-link:last-child{grid-area:auto/1/auto/3}
+           .section_gallery8 a.gallery8_lightbox-link>div{aspect-ratio:1.6}
+           .section_gallery8 a.gallery8_lightbox-link:is(:nth-child(2),:nth-child(3))>div{aspect-ratio:1.3}
+           .section_gallery8 .gallery-caption{min-height:47px;padding:10px;gap:6px}
+           .section_gallery8 .gallery-caption:before{display:none}
+           .section_gallery8 .gallery-caption:after{width:22px;height:22px;font-size:18px}
+          }
           ''')
 
           for page in Path(".").rglob("*.html"):
@@ -242,7 +307,7 @@ jobs:
               for asset in ("logo-new-colors.svg", "favicon.png", "webclip.png"):
                   source = source.replace("images/" + asset, "images/" + asset + "?v=2027")
               source = source.replace('type="image/x-icon"', 'type="image/png"')
-              source = source.replace("roller-technic.webflow.css?v=20261112-cleanup", "roller-technic.webflow.css?v=2027-logo110")
+              source = source.replace("roller-technic.webflow.css?v=20261112-cleanup", "roller-technic.webflow.css?v=2027-gallery1")
               source = source.replace('logo-new-colors.svg?v=2027" loading="eager" width="170"', 'logo-new-colors.svg?v=2027" loading="eager" width="220" style="width:220px;max-width:100%;height:auto"')
               if "</body>" not in source.lower():
                   continue
