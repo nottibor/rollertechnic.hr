@@ -301,8 +301,83 @@ jobs:
           }
           ''')
 
+          # Shared editorial style for interior pages. Preserve original photos and markup.
+          Path("css/rt-inside.css").write_text("""
+          /* Inner pages share the photograph-led homepage's type and spacing. */
+          body[data-rt-inner]{--ink:#0b2275;--edge:#e1e4eb;--paper:#fff;--face:Inter,Arial,sans-serif}
+          .site-breadcrumb.cleanup-container{max-width:1240px;width:92%;margin:16px auto 0;font:500 14px/1.6 var(--face);color:#535d73;overflow-wrap:anywhere}
+          .site-breadcrumb a{color:var(--ink)}
+          body :is(.header-section-s,.products-section-main,.products-section,.section_header49,.uvex-product-section,.section_contact11,.cleanup-section,.page-wrapper){font-family:var(--face);color:#343b49}
+          body[data-rt-inner] h1{font:750 clamp(34px,4.8vw,68px)/1.1 var(--face)!important;letter-spacing:-.048em!important;text-align:center;color:var(--ink)!important;text-transform:none;margin:0 auto 24px;padding:0;max-width:20ch;text-wrap:balance;overflow-wrap:anywhere}
+          body[data-rt-inner] h1::after{display:none!important}
+          h1 .rt-mark{display:inline-block;max-width:100%;position:relative;font:inherit;font-style:italic}
+          h1 .rt-mark svg{position:absolute;left:1%;bottom:-.07em;width:98%;height:.13em;fill:#da3932}
+          body .header-section-s,body .products-section-main,body .products-section{height:auto;padding:clamp(40px,5vw,78px) 4%}
+          body .header-section-s .container-large-6,body .products-section-main .container-large-5{max-width:1240px;margin:auto}
+          body .header-section-s .header-wrapper-small,body .header-section-s .wrap-v-regular.align-center,body .products-section-main .heading-wrap-l{width:100%;max-width:1100px;margin:0 auto;gap:0;align-items:center;justify-content:center;text-align:center}
+          body .products-section-main .heading-wrap-l{margin-bottom:28px}
+          body .header-section-s .header-button-group{margin:28px auto 0;justify-content:center}
+          body .header-section-s .paragraph-large-2,body .cleanup-lead,body .header49_component .paragraph-large-2{font:400 clamp(16px,1.45vw,20px)/1.55 var(--face);color:#414650;padding:0;margin:0 auto;max-width:63ch}
+          body .header-section-s .paragraph-large-2,body .cleanup-lead{text-align:center}
+          body .products-section-main .grid-two-column,body .uvex-product-section .uui-layout78_list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;counter-reset:card}
+          body .products-section-main .feature-outline-s,body .uvex-product-section .uui-layout78_item,body .quote-brief,body .contact11_content-right,.legal1-content_component,body .spec-table-wrap,body[data-rt-inner="uvex-store---rijeka-croatia"] .cleanup-section .cleanup-container{background:var(--paper);border:1px solid var(--edge);border-radius:16px;box-shadow:0 2px 5px #101c4308;min-width:0}
+          body .products-section-main .feature-outline-s{display:flex;flex-direction:column;gap:20px;align-items:stretch;height:auto;padding:clamp(22px,2.5vw,34px);position:relative;text-align:left;counter-increment:card;margin:0}
+          body .products-section-main .feature-outline-s:before{content:counter(card,decimal-leading-zero);display:block;width:32px;border-right:2px solid #da3932;transform:skew(-12deg);font:600 14px/1.15 var(--face);color:#586681}
+          body .products-section-main .wrap-v-between{display:flex;flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px;width:100%}
+          body .feature-outline-s .paragraph-regular,body .uvex-product-section .uui-text-size-medium-5{font:400 16px/1.55 var(--face);color:#444d61}
+          body .feature-outline-s .button-link{display:flex;align-items:center;justify-content:space-between;width:100%;border-top:1px solid #e5e8ef;padding:16px 0 0;margin:0;color:var(--ink);font:650 15px/1.4 var(--face);text-decoration:none}
+          .feature-outline-s .icon-small-10{background:#eff2fa;border-radius:8px;padding:6px;width:30px;height:30px}
+          .feature-outline-s .button-link:is(:hover,:focus-visible) .icon-small-10{background:var(--ink);color:white}
+          body .feature-outline-s h2,body .uui-layout78_item h2,body .quote-brief h2,body .contact11_content-right h3{font:700 clamp(21px,2vw,27px)/1.18 var(--face);color:var(--ink);letter-spacing:-.035em;margin:0 0 10px}
+          body .cleanup-section h2,body .header49_component h2,body .faq-heading-wrapper h2,body .legal1-content_component h2{font:700 clamp(25px,2.7vw,38px)/1.15 var(--face);color:var(--ink);letter-spacing:-.04em}
+          body .header49_component h2:before,body .cleanup-section h2:before,body .quote-brief h2:before{content:"";display:block;width:44px;height:4px;margin:0 0 16px 2px;transform:skewX(-23deg);background:linear-gradient(90deg,var(--ink) 62%,transparent 62% 68%,#da3932 68%)}
+          body .section_header49 .padding-section-large-6,body .uvex-product-section .uui-padding-vertical-xhuge-5,body .section_contact11 .padding-section-large-3{padding-block:clamp(36px,5vw,70px)}
+          body .spec-table-wrap{overflow:auto}
+          body .spec-table thead th{background:var(--ink);color:white;padding:16px}
+          body .spec-table tbody tr:nth-child(even)>*{background:#f5f7fc}
+          body .spec-table tbody th{color:var(--ink)}
+          body .tabs-menu-2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+          body .tabs-menu-2 .faq-tab-link{background:white;border-radius:10px;border:1px solid #dce1ef;color:var(--ink);padding:10px 16px;margin:0;white-space:normal}
+          body .tabs-menu-2 .faq-tab-link.w--current{background:var(--ink);color:white}
+          body .faq-tabs .faq-item{border:1px solid var(--edge);background:white;margin-bottom:10px;border-radius:13px}
+          body .faq-tabs .faq-title{font:650 clamp(16px,1.5vw,20px)/1.4 var(--face);color:var(--ink);white-space:normal}
+          body .uvex-product-section .uui-max-width-large-3{text-align:center;margin:0 auto 42px;max-width:950px}
+          body .uvex-product-section .uui-layout78_item,body .quote-brief,body .contact11_content-right,body[data-rt-inner="uvex-store---rijeka-croatia"] .cleanup-section .cleanup-container,.legal1-content_component{padding:clamp(20px,3vw,42px);overflow-wrap:anywhere}
+          body .uui-layout78_item-content img{width:100%;height:clamp(140px,18vw,245px);object-fit:contain}
+          body .video-header-section{width:92%;max-width:1240px;margin:24px auto 0;border-radius:16px;overflow:hidden}
+          body .video-header-section,body .video-header-section .background-video{height:clamp(170px,23vw,330px);min-height:0}
+          body .section_contact11 .max-width-large{margin:auto;text-align:center}
+          body .section_contact11 .contact11_component>.margin-bottom{margin-bottom:36px!important}
+          body .contact11_content{align-items:start;gap:26px}
+          body .legal1-content_component,body[data-rt-inner="uvex-store---rijeka-croatia"] .cleanup-section .cleanup-container{max-width:860px;margin:0 auto 48px;font-size:17px;line-height:1.7}
+          body .legal1-content_component p,body .quote-brief p{line-height:1.65;color:#414650}
+          body .legal1-content_component h2{font-size:25px;margin-top:1.4em}
+          body .legal1-content_component a,body .quote-brief a{color:var(--ink);text-decoration:underline}
+          @media(hover:hover) and (prefers-reduced-motion:no-preference){
+          body .products-section-main .feature-outline-s{transition:transform .22s,box-shadow .22s}
+          body .products-section-main .feature-outline-s:hover{transform:translateY(-4px);box-shadow:0 10px 25px #101c4310}}
+          @media(max-width:760px){
+          body .products-section-main .grid-two-column,body .uvex-product-section .uui-layout78_list,body .contact11_content,body .contact11_content-right,body .header49_component{grid-template-columns:minmax(0,1fr);gap:16px}
+          body[data-rt-inner] h1{font-size:clamp(30px,8.4vw,43px)!important}
+          body .products-section-main .heading-wrap-l{margin-bottom:16px}
+          body .contact11_content>*{min-width:0;max-width:100%}
+          body .site-breadcrumb.cleanup-container{font-size:13px}
+          }
+          """)
+          brush = '<svg aria-hidden="true" viewBox="0 0 440 14" preserveAspectRatio="none"><path d="M1 8Q52 3 112 4L100 3Q177 1 236 4C305 5 371 1 431 6L422 7L440 9L421 9L428 11C276 5 140 10 14 11L21 10L0 11Z"/><path d="M12 13Q120 8 212 10L112 11Z" opacity=".7"/></svg>'
+          def accent_heading(match):
+              start, text = match.groups()
+              return start + re.sub(r'(\S+)(\s*)$', lambda word: '<em class="rt-mark">'+word[1]+brush+'</em>'+word[2],text) + '</h1>'
+          def style_inner(page, source):
+              source = source.replace('</head>', '<link rel="stylesheet" href="/css/rt-inside.css?v=1">\n</head>',1)
+              source = re.sub(r'<body\b', '<body data-rt-inner="'+page.stem+'"',source,count=1)
+              if page.stem != "privacy-policy":
+                  source = re.sub(r'(<h1\b[^>]*>)([^<]+)</h1>',accent_heading,source,count=1)
+              return source
           for page in Path(".").rglob("*.html"):
               source = page.read_text()
+              if page.as_posix() != "index.html":
+                  source = style_inner(page, source)
               # Refresh cached branding in navigation, footer and structured data.
               for asset in ("logo-new-colors.svg", "favicon.png", "webclip.png"):
                   source = source.replace("images/" + asset, "images/" + asset + "?v=2027")
