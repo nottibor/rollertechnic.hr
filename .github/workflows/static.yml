@@ -212,6 +212,7 @@ jobs:
               for asset in ("logo-new-colors.svg", "favicon.png", "webclip.png"):
                   source = source.replace("images/" + asset, "images/" + asset + "?v=2027")
               source = source.replace('type="image/x-icon"', 'type="image/png"')
+              source = source.replace('logo-new-colors.svg?v=2027" loading="eager" width="170"', 'logo-new-colors.svg?v=2027" loading="eager" width="220"')
               if "</body>" not in source.lower():
                   continue
               source = re.sub(r'<script\b[^>]*\bsrc=["\'][^"\']*pirsch\.io/[^"\']*["\'][^>]*>.*?</script>', '', source, flags=re.I | re.S)
