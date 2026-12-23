@@ -10836,3 +10836,96 @@
   .header-logo-block:has(.customer-logo-omial) { padding: 12px; }
   .uui-footer04_bottom-wrapper { gap: 16px; }
 }
+
+/* Keep the wordmark clear of the phone edges, independent of desktop scaling. */
+@media (max-width: 767px) {
+  .footer-section .uui-footer04_top-wrapper .uui-footer04_logo-link {
+    width: 100% !important;
+    max-width: 352px !important;
+    justify-self: center;
+    margin-inline: auto;
+    padding-inline: 24px !important;
+    box-sizing: border-box;
+  }
+  .footer-section .uui-footer04_logo-link .uui-logo_component {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-inline: auto;
+  }
+  .footer-section .uui-footer04_logo-link .uui-logo_component img.uui-logo_logotype {
+    display: block;
+    scale: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-inline: auto;
+  }
+}
+
+/* Shared analytics preferences. Visibility and consent stay with the original script. */
+body #rt-settings {
+  background: white !important;
+  color: #0b2275 !important;
+  border: 1px solid #dce1ef !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px #101c4314;
+}
+body #rt-consent {
+  box-sizing: border-box;
+  background: white !important;
+  color: #0b2275 !important;
+  font: 400 15px/1.5 Inter,Arial,sans-serif !important;
+  border: 1px solid #e0e4ed !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 36px #101c431c,0 2px 5px #101c4308 !important;
+  padding: clamp(16px,5vw,24px) !important;
+  width: min(420px,100vw - 32px) !important;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+body #rt-consent:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+body #rt-consent strong, body #rt-consent p { grid-column: 1/-1; }
+body #rt-consent strong {
+  font: 700 20px/1.2 Inter,Arial,sans-serif;
+  letter-spacing: -.55px;
+  color: #0b2275;
+}
+body #rt-consent strong::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin: 0 0 14px 1px;
+  transform: skewX(-23deg);
+  background: linear-gradient(90deg,#0b2275 62%,transparent 62% 68%,#da3932 68%);
+}
+body #rt-consent p { margin: 0 0 8px; font: inherit; color: #414650; }
+body #rt-consent a { color: #0b2275; font-weight: 600; text-underline-offset: 3px; }
+body #rt-consent button[value] {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px !important;
+  margin: 0 !important;
+  font: 600 14px/1.25 Inter,Arial,sans-serif !important;
+  border-radius: 10px !important;
+  border: 1px solid #cbd4eb !important;
+  background: #f3f6fc !important;
+  color: #0b2275 !important;
+}
+body #rt-consent button[value]:is(:hover,:focus-visible), body #rt-settings:is(:hover,:focus-visible) {
+  background: #0b2275 !important;
+  color: white !important;
+  border-color: #0b2275 !important;
+}
+body #rt-consent :focus-visible, body #rt-settings:focus-visible {
+  outline: 2px solid #0b2275;
+  outline-offset: 2px;
+}
+@media (max-width: 389px) {
+  body #rt-consent:not([hidden]) { grid-template-columns: 1fr; }
+}
