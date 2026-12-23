@@ -21,7 +21,37 @@
 .products-section-homepage .content-link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media screen and (max-width: 767px) { .products-section-homepage .content-link-grid { grid-template-columns: 1fr; } }
 </style>
-<link rel="stylesheet" href="css/roller-interactive.css?v=3bf9ce7"><script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rt-headline-prep');window.rtHeadlineFallback=setTimeout(()=>document.documentElement.classList.remove('rt-headline-prep'),1800);}})();</script></head>
+<link rel="stylesheet" href="css/roller-interactive.css?v=3bf9ce7"><script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rt-headline-prep');window.rtHeadlineFallback=setTimeout(()=>document.documentElement.classList.remove('rt-headline-prep'),1800);}})();</script><style id="industry-showcase">
+#industries{width:calc(100% - 128px);max-width:1200px;margin:0 auto 96px;scroll-margin-top:36px;text-align:center;font-family:Inter,Arial,sans-serif}
+#industries .rt-photo-intro{margin:0 auto 38px;max-width:740px}
+#industries .rt-photo-intro p{max-width:615px}
+.rt-sectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:left}
+.rt-sector{display:flex;flex-direction:column;min-width:0;position:relative;isolation:isolate;background:#fff;color:#0b2275;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #101c4314;text-decoration:none}
+.rt-sector:focus-visible,.rt-directory:focus-visible{outline:3px solid #4767c8;outline-offset:4px}
+.rt-sector-photo{display:block;aspect-ratio:1.75;overflow:hidden;background:#f5f6fa}
+.rt-sector-photo img{display:block;object-fit:cover;width:100%;height:100%}
+.rt-sector-copy{padding:0 clamp(18px,1.85vw,28px) 22px;display:flex;flex:1;flex-direction:column;position:relative}
+.rt-sector-icon{display:grid;place-items:center;background:white;width:54px;height:54px;border-radius:13px;margin:-27px 0 19px;box-shadow:0 1px 4px #12225322,0 5px 18px #14205a0a}
+.rt-sector-icon svg{width:31px;height:31px;fill:none;stroke:#0b2275;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.rt-sector h3{color:#0b2275;font:700 clamp(20px,1.75vw,25px)/1.18 Inter,Arial,sans-serif;letter-spacing:-.6px;margin:0 0 10px}
+.rt-sector p{font:400 15px/1.55 Inter,Arial,sans-serif;margin:0 0 22px;color:#414650}
+.rt-sector-end{margin-top:auto;padding-top:15px;display:flex;align-items:center;gap:10px;border-top:1px solid #e7e8ed;font-size:14px;font-weight:600;color:#0b2275}
+.rt-sector-end i{color:#747b8c;font-size:12px;font-weight:500;line-height:1;padding-right:10px;border-right:2px solid #da3932;transform:skewX(-12deg)}
+.rt-sector-end b{margin-left:auto;background:#eff2fa;display:grid;place-items:center;width:29px;height:29px;border-radius:8px;font-size:19px;font-weight:500}
+.rt-sector:is(:hover,:focus-visible) .rt-sector-end b{background:#0b2275;color:#fff}
+.rt-directory{display:inline-flex;align-items:center;gap:14px;margin-top:30px;border-radius:9px;padding:8px 16px;color:white;background:#0b2275;font:600 15px/20px Inter,Arial,sans-serif;text-decoration:none}
+.rt-directory:hover{background:#20398b;color:white}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .rt-sector,.rt-sector-end b{transition:transform .24s ease,box-shadow .24s ease,background-color .2s,color .2s}
+ .rt-sector-photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+ .rt-sector:hover{transform:translateY(-4px);box-shadow:0 9px 24px #101c4312}
+ .rt-sector:hover img{transform:scale(1.05)}
+}
+@media(max-width:991px){#industries{width:92%}.rt-sectors{gap:12px}.rt-sector p{font-size:14px}}
+@media(max-width:790px) and (min-width:581px){.rt-sectors{grid-template-columns:1fr}.rt-sector{display:grid;grid-template-columns:36% 1fr}.rt-sector-photo{aspect-ratio:auto;position:relative}.rt-sector-photo img{position:absolute;inset:0}.rt-sector-copy{padding:24px 20px 18px 36px}.rt-sector-icon{position:absolute;left:-23px;top:17px;margin:0;width:46px;height:46px}}
+@media(max-width:580px){#industries{margin-bottom:60px}#industries .rt-photo-intro{margin-bottom:24px}.rt-sectors{grid-template-columns:1fr;gap:16px}.rt-sector-photo{aspect-ratio:2.05}.rt-sector-icon{width:46px;height:46px;margin:-23px 0 14px}.rt-sector-copy{padding:0 20px 16px}.rt-sector h3{font-size:22px}.rt-sector p{font-size:15px;margin-bottom:16px}.rt-directory{margin-top:22px}}
+</style>
+</head>
 <body class="body">
   <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav">
     <div class="container-large-4">
@@ -301,78 +331,41 @@
       </div>
     </div>
   </section>
-  <section class="industries-section-homepage">
-    <div class="container-regular">
-      <div class="title-center-x-large">
-        <h2 class="h2-heading-3">Industries we cover</h2>
-        <p class="paragraph-x-large">Rollers and coverings for printing, flexible packaging, metal packaging, cardboard, food processing and steel production. Explore the requirements of each industry.</p>
+  <section id="industries" aria-labelledby="industries-title">
+  <div class="rt-photo-intro"><span>Applications</span><h2 class="h2-heading" id="industries-title">Industries we cover</h2>
+    <p>See how rollers handle everything from thin packaging film to coated metal sheets and fresh produce.</p>
+  </div>
+  <div class="rt-sectors">
+    <a class="rt-sector" href="industries/flexible-packaging.html" aria-labelledby="industry-0" aria-describedby="application-0">
+      <div class="rt-sector-photo"><img sizes="(max-width:580px) 92vw, (max-width:790px) 34vw, (max-width:1328px) 30vw, 390px" srcset="images/PackTech-flexible-packaging.avif 500w, images/PackTechflexiblepackaging.avif 900w" alt="a selection of stock flexible packages" src="images/PackTechflexiblepackaging.avif" loading="lazy" ></div>
+      <div class="rt-sector-copy">
+        <span class="rt-sector-icon" aria-hidden="true"><svg viewBox="0 0 30 30"><path d='M8 4h14l-1 5 2 17H7L9 9zM9 9h12M8 22h14'/><path stroke='#da3932' d='M13 14h5m-6 3h6'/></svg></span>
+        <h3 id="industry-0">Flexible packaging</h3>
+        <p id="application-0">Rollers and sleeves guide film through printing, coating and lamination.</p>
+        <span class="rt-sector-end" aria-hidden="true"><i>01</i>Explore applications<b>↗</b></span>
       </div>
-      <div class="w-layout-grid grid-three-column">
-        <div id="w-node-_23d1aa0c-e265-a9c3-02aa-9d97ae760cbe-5b619218" class="course-card"><img sizes="(max-width: 900px) 100vw, 900px" srcset="images/PackTech-flexible-packaging.avif 500w, images/PackTechflexiblepackaging.avif 900w" alt="a selection of stock flexible packages" src="images/PackTechflexiblepackaging.avif" loading="lazy" class="course-image">
-          <div class="course-description">
-            <div class="course-text-wrapper">
-              <div class="label-large text-weight-semibold">Flexible Packaging</div>
-              <p class="paragraph-small-6 text-color-gray-800">Rollers and sleeves for film handling, printing, coating and lamination.</p>
-            </div>
-            <div class="course-info">
-              <div class="course-info-left">
-                <a href="industries/flexible-packaging.html" class="button-small icon-right w-inline-block">
-                  <div>Read more</div>
-                  <div class="icon-x-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none">
-                      <path d="M10.6691 6.27614L4.93133 12.0139L3.98853 11.0711L9.72625 5.33333H4.66907V4H12.0024V11.3333H10.6691V6.27614Z" fill="#ffffff"></path>
-                    </svg></div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="course-card"><img sizes="(max-width: 1400px) 100vw, 1400px" srcset="images/Bureau-DIPSTER3.avif 500w, images/Bureau-DIPSTER3.avif 800w, images/packaging-aluminium.avif 1400w" alt="metal packaging" src="images/packaging-aluminium.avif" loading="lazy" class="course-image">
-          <div class="course-description">
-            <div class="course-text-wrapper">
-              <div class="label-large text-weight-semibold">Metal Packaging</div>
-              <p class="paragraph-small-6 text-color-gray-800">An extensive catalogue of products for the metal packaging industry.</p>
-            </div>
-            <div class="course-info">
-              <div class="course-info-left">
-                <a href="industries/metal-packaging.html" class="button-small icon-right w-inline-block">
-                  <div>Read more</div>
-                  <div class="icon-x-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none">
-                      <path d="M10.6691 6.27614L4.93133 12.0139L3.98853 11.0711L9.72625 5.33333H4.66907V4H12.0024V11.3333H10.6691V6.27614Z" fill="#ffffff"></path>
-                    </svg></div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="course-card"><img sizes="(max-width: 570px) 100vw, 570px" srcset="images/Food-Industry-DevTools.avif 500w, images/food-indstry.avif 570w" alt="a variety of food demonstrating food industry products" src="images/food-indstry.avif" loading="lazy" class="course-image">
-          <div class="course-description">
-            <div class="course-text-wrapper">
-              <div class="label-large text-weight-semibold">Food Industry</div>
-              <p class="paragraph-small-6 text-color-gray-800">Learn how our rollers and sleeves can help your machines stay productive.</p>
-            </div>
-            <div class="course-info">
-              <div class="course-info-left">
-                <a href="industries/food-industry.html" class="button-small icon-right w-inline-block">
-                  <div>Read more</div>
-                  <div class="icon-x-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 16 16" fill="none">
-                      <path d="M10.6691 6.27614L4.93133 12.0139L3.98853 11.0711L9.72625 5.33333H4.66907V4H12.0024V11.3333H10.6691V6.27614Z" fill="#ffffff"></path>
-                    </svg></div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+    </a>
+    <a class="rt-sector" href="industries/metal-packaging.html" aria-labelledby="industry-1" aria-describedby="application-1">
+      <div class="rt-sector-photo"><img sizes="(max-width:580px) 92vw, (max-width:790px) 34vw, (max-width:1328px) 30vw, 390px" srcset="images/Bureau-DIPSTER3.avif 500w, images/Bureau-DIPSTER3.avif 800w, images/packaging-aluminium.avif 1400w" alt="metal packaging" src="images/packaging-aluminium.avif" loading="lazy" ></div>
+      <div class="rt-sector-copy">
+        <span class="rt-sector-icon" aria-hidden="true"><svg viewBox="0 0 30 30"><ellipse cx='15' cy='6' rx='8' ry='3'/><path d='M7 6v17c0 4 16 4 16 0V6M7 20c0 4 16 4 16 0'/><path stroke='#da3932' d='M10 12v5m3-4v3'/></svg></span>
+        <h3 id="industry-1">Metal packaging</h3>
+        <p id="application-1">Rubber and polyurethane coverings apply ink, varnish and coatings to metal sheets.</p>
+        <span class="rt-sector-end" aria-hidden="true"><i>02</i>Explore applications<b>↗</b></span>
       </div>
-      <div class="uui-button-row is-reverse-mobile-landscape centered">
-        <a href="industries/industries.html" class="nav-side-link w-inline-block">
-          <div>Browse all industries we cover</div>
-          <div class="icon-small-6 w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 16 16" fill="none">
-              <path d="M10.6691 6.27614L4.93133 12.0139L3.98853 11.0711L9.72625 5.33333H4.66907V4H12.0024V11.3333H10.6691V6.27614Z" fill="#da3932"></path>
-            </svg></div>
-        </a>
+    </a>
+    <a class="rt-sector" href="industries/food-industry.html" aria-labelledby="industry-2" aria-describedby="application-2">
+      <div class="rt-sector-photo"><img sizes="(max-width:580px) 92vw, (max-width:790px) 34vw, (max-width:1328px) 30vw, 390px" srcset="images/Food-Industry-DevTools.avif 500w, images/food-indstry.avif 570w" alt="a variety of food demonstrating food industry products" src="images/food-indstry.avif" loading="lazy" ></div>
+      <div class="rt-sector-copy">
+        <span class="rt-sector-icon" aria-hidden="true"><svg viewBox="0 0 30 30"><path d='M15 11C4 5 3 20 11 26q2 1 4-1 2 2 4 1c8-6 7-21-4-15Zm0 0-3-6'/><path d='M16 8q1-6 8-5-1 6-8 5Z' stroke='#da3932'/></svg></span>
+        <h3 id="industry-2">Food processing</h3>
+        <p id="application-2">From fruit handling to bakery lines, coverings are selected for the food and cleaning process.</p>
+        <span class="rt-sector-end" aria-hidden="true"><i>03</i>Explore applications<b>↗</b></span>
       </div>
-    </div>
-  </section>
+    </a>
+  </div>
+  <a class="rt-directory" href="industries/industries.html">Browse all industries <span aria-hidden="true">→</span></a>
+</section>
   <section class="cleanup-section cleanup-uvex"><div class="cleanup-container"><h2>uvex safety &amp; sports eyewear</h2><p>Alongside our roller business, we supply uvex safety glasses, sports eyewear and ski goggles. Discuss the model, fit and lens options you need.</p><a class="nav-button cleanup-cta" href="uvex-safety-equipment/uvex.html">Explore uvex eyewear</a></div></section><div class="cta-section-bottom-page overflow-none">
     <div class="fn-container">
       <div class="fn-cta-banner">
