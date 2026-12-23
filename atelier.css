@@ -43,16 +43,23 @@ body[data-edition] .folio h1{margin:0!important;color:inherit!important;font-siz
 /* Interior pages */
 body[data-edition=press]{--art:url('/images/press.webp');--wash:#c9e3f4}
 body[data-edition] .products-section-main{padding-top:12px!important}
-body[data-edition] :is(.folio-title,.header-section-s){background:var(--wash) var(--art) right center/auto 100% no-repeat!important;position:relative;isolation:isolate;overflow:hidden}
+body[data-edition] :is(.folio-title,.header-section-s>.container-large-6){background:var(--wash) var(--art) right center/auto 100% no-repeat!important;position:relative;isolation:isolate;overflow:hidden}
 body[data-edition] .folio-title{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:39vw;padding:5vw!important;margin:0 auto 44px;border-radius:18px;width:100%;max-width:none;text-align:left}
 body[data-edition] .folio-title em{color:var(--red)}
 .folio-title em:after{border-color:currentColor}
 body[data-edition] .folio-title h1{margin:0!important;color:var(--ink)!important;text-align:left!important;max-width:12em}
 .folio-title p{margin:2em 0 0;font-size:clamp(16px,1.35vw,24px);line-height:1.55;max-width:41%;color:var(--ink)}
-body[data-edition] :is(.folio-title,.header-section-s):before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--wash) 0%,var(--wash) 39%,transparent 66%)}
-body[data-edition] .header-section-s{padding:5vw!important;min-height:32vw;display:flex;align-items:center}
+body[data-edition] :is(.folio-title,.header-section-s>.container-large-6):before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--wash) 0%,var(--wash) 39%,transparent 66%)}
+body[data-edition] .header-section-s{display:block!important;padding:0!important;background:var(--paper)!important}
+body[data-edition] .header-section-s>.container-large-6{box-sizing:border-box;padding:5vw!important;min-height:32vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+body[data-edition] .header-section-s .header-detail-wrap{margin:0 auto!important;padding:42px 5vw;width:100%;max-width:1350px}
+body[data-edition] .header-section-s .header-button-group{margin:26px 0 0}
+body[data-edition] .header-section-s .header-bloom{display:none}
+body[data-edition] .header-section-s .header-wrapper-small{align-self:flex-start!important;max-width:660px!important}
+body[data-edition] .header-section-s .header-wrapper-small p{padding-bottom:0!important}
+body[data-edition] .header-section-s .header-wrapper-small h1{font-size:clamp(34px,3.55vw,64px)!important}
 body[data-edition] .header-section-s :is(.container-large-6,.header-wrapper-small,.wrap-v-regular){width:100%;max-width:none;margin:0;align-items:flex-start;text-align:left}
-body[data-edition] .header-section-s .header-wrapper-small{width:50%}
+body[data-edition] .header-section-s .header-wrapper-small{width:46%}
 body[data-edition] .header-section-s :is(h1,p){opacity:1!important;text-align:left!important;color:var(--ink)!important;margin-left:0;padding-left:0}
 body[data-edition] .header-section-s p{font:400 clamp(16px,1.3vw,22px)/1.55 Inter,Arial,sans-serif!important}
 body[data-edition] .header-section-s .uui-button{background:var(--blue)!important;color:white!important}
@@ -70,14 +77,14 @@ body[data-edition] .section_legal1-content p{line-height:1.7}
  body[data-edition] .folio-title{min-height:51vw}
 }
 @media(max-width:720px){
- .folio{background-size:100% 100%,auto max(108vw,425px);background-image:linear-gradient(#152865 0%,#152865 24%,transparent 67%),url('/images/istria.webp');background-position:center,78% bottom;min-height:0;padding:105px 5.5vw max(72vw,267px)}
+ .folio{background-size:100% 100%,auto max(108vw,425px);background-image:linear-gradient(#152865 0%,#152865 24%,transparent 67%),url('/images/istria.webp');background-position:center,88% bottom;min-height:0;padding:105px 5.5vw max(78vw,290px)}
  .folio:before{background:linear-gradient(#12256744,#152865a8 42%,transparent 65%)}
  body[data-edition] .folio h1{font-size:clamp(33px,9.5vw,56px)!important}
  .folio p{max-width:26em;margin:25px 0 20px;font-size:16px!important}
  .folio-actions{gap:14px;font-size:14px}
  .folio-actions a:first-child{padding:8px 12px}
- body[data-edition] :is(.folio-title,.header-section-s){display:block;padding:33px 6vw 54vw!important;background-size:100% auto!important;background-position:center bottom!important}
- body[data-edition] :is(.folio-title,.header-section-s):before{background:linear-gradient(to top,transparent 0%,transparent 38vw,var(--wash) 58vw)}
+ body[data-edition] :is(.folio-title,.header-section-s>.container-large-6){display:block;padding:33px 6vw 54vw!important;background-size:100% auto!important;background-position:center bottom!important}
+ body[data-edition] :is(.folio-title,.header-section-s>.container-large-6):before{background:linear-gradient(to top,transparent 0%,transparent 38vw,var(--wash) 58vw)}
  body[data-edition] .header-section-s .header-wrapper-small,.folio-title p{width:100%;max-width:100%}
  body[data-edition] .folio-title h1{font-size:clamp(32px,8vw,46px)!important}
  body[data-edition] .nav-logo-5 img{max-width:56vw!important}
