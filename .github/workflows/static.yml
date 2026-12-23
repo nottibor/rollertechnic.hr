@@ -320,7 +320,7 @@ jobs:
           webps = re.findall(r'<img\b[^>]*?\bsrc="data:image/webp;base64,([^"]+)"', homepage, re.I)
           for slug, data in zip(['rubber-polyurethane-coverings','flexible-packaging','metal-packaging','food-industry'],webps):
               paintings[slug] = data
-          sheet = Path('css/rt-subpages-v1.css')
+          sheet = Path('css/rt-subpages-v2.css')
           styles = """
           .site-breadcrumb.cleanup-container{width:92%;max-width:1240px;margin:16px auto 0;font:500 14px/1.6 Inter,Arial,sans-serif;color:#535d73;overflow-wrap:anywhere}
           .site-breadcrumb a{color:#0b2275}
@@ -384,6 +384,17 @@ jobs:
           body .contact11_content>*{min-width:0;max-width:100%}
           body .products-section-main .feature-outline-s:before{width:96%}
           }
+
+          body[data-rt-page] h1.rt-title::after{content:none!important;display:none!important}
+          body .section_contact11 .contact11_component h1.rt-title{text-align:center}
+          body .section_contact11 .contact11_component>.margin-bottom{margin-bottom:36px!important}
+          body .products-section-main .grid-two-column{align-items:stretch}
+          body .products-section-main .feature-outline-s{margin:0}
+          body .video-header-section{width:92%;max-width:1240px;margin:24px auto 0;border-radius:16px;overflow:hidden}
+          body .video-header-section,body .video-header-section .background-video{height:clamp(170px,23vw,330px);min-height:0}
+          body .legal1-content_component{margin-bottom:48px}
+          body .contact11_content-right a{overflow-wrap:anywhere}
+          @media(max-width:760px){body .contact11_content-right{grid-template-columns:1fr}body .site-breadcrumb.cleanup-container{font-size:13px}}
           """
           for slug, data in paintings.items():
               asset = 'rt-art-' + slug + '.webp'
@@ -399,7 +410,7 @@ jobs:
                   tag = tag[:-1] + ' class="rt-title">'
               return tag + re.sub(r'(\S+)(\s*)$',lambda m: '<em>'+m[1]+brush+'</em>'+m[2],text) + '</h1>'
           def style_subpage(page, source):
-              source = source.replace('</head>', '<link rel="stylesheet" href="/css/rt-subpages-v1.css">\n</head>',1)
+              source = source.replace('</head>', '<link rel="stylesheet" href="/css/rt-subpages-v2.css">\n</head>',1)
               source = re.sub(r'<body\b', '<body data-rt-page="'+page.stem+'"',source,count=1)
               source = re.sub(r'(<h1\b[^>]*>)([^<]+)</h1>',title_accent,source,count=1)
               if page.stem == 'uvex-store---rijeka-croatia':
