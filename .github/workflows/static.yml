@@ -231,6 +231,8 @@ jobs:
           ''')
 
           # Materialise the watercolours as cacheable WebP assets.
+          import os
+          revision = os.environ["GITHUB_SHA"][:12]
           bundle = Path("roller-artwork.txt")
           artwork = bundle.read_text().strip().split("\n\n")
           assert len(artwork) == 3
@@ -257,7 +259,7 @@ jobs:
               path = page.as_posix()
               edition = "home" if path == "index.html" else "press" if path.startswith("industries/") else "paper"
               source = re.sub(r"<body\b", '<body data-edition="' + edition + '"', source, count=1, flags=re.I)
-              source = source.replace("</head>", '<link rel="stylesheet" href="/atelier.css?v=1"></head>', 1)
+              source = source.replace("</head>", '<link rel="stylesheet" href="/atelier.css?v=' + revision + '"></head>', 1)
               if edition == "home":
                   source, count = re.subn(r'<section\b[^>]*class="header-section-s"[^>]*>.*?</section>', lambda _: workshop, source, count=1, flags=re.S)
                   assert count == 1 and "<h1>" in source
