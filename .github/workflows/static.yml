@@ -208,21 +208,15 @@ jobs:
 
           with Path('css/roller-technic.webflow.css').open('a') as css:
               css.write('''
-          /* Echo the wordmark slash while retaining native outlines and shadows. */
+          /* Match the four rounded corners of the outer wordmark. */
           :is(.w-button, .nav-button, .navigation-icon-button, .button-small,
               .uui-button, .faq-tab-link, button, input[type=submit], input[type=button],
               #rt-settings svg) {
-            border-radius: 3px 10px 3px 10px !important;
+            border-radius: var(--rt-button-radius, 9px) !important;
           }
-          
-          @supports (corner-shape: bevel) {
-            :is(.w-button, .nav-button, .navigation-icon-button, .button-small,
-                .uui-button, .faq-tab-link, button, input[type=submit], input[type=button],
-                #rt-settings svg) {
-              border-radius: 7px 10px 7px 10px / 15px 10px 15px 10px !important;
-              corner-shape: bevel round bevel round;
-            }
-          }
+          .nav-button, .navigation-icon-button, #rt-settings { --rt-button-radius: 7px; }
+          .uui-button, .nav-button.cleanup-cta { --rt-button-radius: 10px; }
+          .faq-tab-link, .rt-layer-button { --rt-button-radius: 12px; }
           ''')
 
           for page in Path(".").rglob("*.html"):
@@ -231,7 +225,7 @@ jobs:
               for asset in ("logo-new-colors.svg", "favicon.png", "webclip.png"):
                   source = source.replace("images/" + asset, "images/" + asset + "?v=2027")
               source = source.replace('type="image/x-icon"', 'type="image/png"')
-              source = source.replace("roller-technic.webflow.css?v=20261112-cleanup", "roller-technic.webflow.css?v=2027-buttons")
+              source = source.replace("roller-technic.webflow.css?v=20261112-cleanup", "roller-technic.webflow.css?v=2027-rounded")
               source = source.replace('logo-new-colors.svg?v=2027" loading="eager" width="170"', 'logo-new-colors.svg?v=2027" loading="eager" width="220" style="width:220px;max-width:100%;height:auto"')
               if "</body>" not in source.lower():
                   continue
