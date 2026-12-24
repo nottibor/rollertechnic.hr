@@ -1,0 +1,395 @@
+"""Generate localized Webflow exports after the main Pages preparation step.
+Edit the gettext catalogs in .github/i18n with any PO editor. English text is
+the lookup key. Keep the original HTML paths and shared media in the site root.
+"""
+
+import re, json
+from bs4 import BeautifulSoup, Comment, Doctype
+from pathlib import Path
+
+
+def norm(s):
+    return " ".join(s.split())
+
+
+def texts(d):
+    for e in d.find_all(string=True):
+        if (
+            isinstance(e, (Comment, Doctype))
+            or e.parent.name in ("style", "script")
+            or e.find_parent("h1")
+        ):
+            continue
+        yield e, None, str(e)
+    for t in d.find_all(True):
+        for attr in ("alt", "aria-label", "title", "placeholder"):
+            if t.has_attr(attr):
+                yield t, attr, t[attr]
+        if t.name == "meta" and t.get("property", t.get("name")) in [
+            "description",
+            "og:title",
+            "twitter:title",
+            "og:description",
+            "twitter:description",
+        ]:
+            yield t, "content", t["content"]
+
+
+def load(source):
+    return BeautifulSoup(source, "html5lib")
+
+
+import gettext, io, polib, shutil
+from urllib.parse import urljoin, urlsplit, quote
+from html import escape
+
+base = Path(__file__).parent
+host = "https://rollertechnic.hr"
+names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch"}
+prefix = {k: ("" if k == "en" else "/" + k) for k in names}
+pages = {
+    p.as_posix(): p
+    for p in Path(".").rglob("*.html")
+    if p.parts[0] not in names and not p.parts[0].startswith(".")
+}
+
+
+def path(lang, file):
+    return prefix[lang] + "/" + ("" if file == "index.html" else file)
+
+
+def local(lang, file, url):
+    if not url or url.startswith(("#", "data:", "tel:", "mailto:", "javascript:")):
+        return url
+    resolved = urljoin(host + "/" + file, url)
+    if not resolved.startswith(host + "/"):
+        return url
+    u = urlsplit(resolved)
+    p = u.path.lstrip("/") or "index.html"
+    dest = path(lang, p) if p in pages else u.path
+    return (
+        dest
+        + ("?" + u.query if u.query else "")
+        + ("#" + u.fragment if u.fragment else "")
+    )
+
+
+def catalog(lang):
+    if lang == "en":
+        return lambda s: s
+    po = polib.pofile(str(base / (lang + ".po")), check_for_duplicates=True)
+    if po.untranslated_entries() or po.fuzzy_entries():
+        raise ValueError("Incomplete catalog " + lang)
+    return gettext.GNUTranslations(io.BytesIO(po.to_binary())).gettext
+
+
+def translate(d, T):
+    for e, attr, s in list(texts(d)):
+        key = norm(s)
+        if not key or T(key) == key:
+            continue
+        value = s[: len(s) - len(s.lstrip())] + T(key) + s[len(s.rstrip()) :]
+        if attr:
+            e[attr] = value
+        else:
+            e.replace_with(value)
+    # Rebuild the words and underline after translation, allowing different word counts.
+    for h in d.select("h1:not(.rt-hero-headline),.rt-headline-line"):
+        title = T(norm(h.get_text()))
+        hero = "rt-headline-line" in h.get("class", [])
+        mark = h.select_one(".rt-accent,.rt-mark")
+        if mark:
+            svg = mark.svg.extract()
+            mark.clear()
+            mark.extract()
+        h.clear()
+        if not hero:
+            if not mark:
+                h.append(title)
+            else:
+                first, _, last = title.rpartition(" ")
+                if first:
+                    h.append(first + " ")
+                mark.append(last)
+                mark.append(svg)
+                h.append(mark)
+            continue
+        words = title.split()
+        start = max(1, len(words) - 2)
+        for i, word in enumerate(words):
+            if i:
+                h.append(" ") if not mark or i <= start else mark.append(" ")
+            if mark and i == start:
+                h.append(mark)
+            outer = d.new_tag("span", attrs={"class": "rt-hover-word"})
+            inner = d.new_tag("span", attrs={"class": "rt-hover-word-inner"})
+            inner.string = word
+            outer.append(inner)
+            (mark if mark and i >= start else h).append(outer)
+        if mark:
+            mark.append(svg)
+
+
+def links(d, lang, file, T):
+    for tag in d.find_all(True):
+        for a in ["href", "src", "poster"]:
+            if tag.has_attr(a):
+                tag[a] = local(lang, file, tag[a])
+        if tag.has_attr("srcset") and "data:" not in tag["srcset"]:
+            tag["srcset"] = re.sub(
+                r"(^|,\s*)([^\s,]+)",
+                lambda m: m[1] + local(lang, file, m[2]),
+                tag["srcset"],
+            )
+        if (
+            tag.name == "a"
+            and tag.get("href", "").startswith("mailto:info@rollertechnic.hr?")
+            and lang != "en"
+        ):
+            tag["href"] = "mailto:info@rollertechnic.hr?subject=" + quote(
+                T("Request a quote")
+            )
+    for sc in d.select("script.w-json"):
+        info = json.loads(sc.string)
+        for item in info["items"]:
+            if "url" in item:
+                item["url"] = local(lang, file, item["url"])
+            if "caption" in item:
+                item["caption"] = T(item["caption"])
+        sc.string = json.dumps(info, ensure_ascii=False)
+    for tag in d.select('script[src*="roller-interactive.js"]'):
+        tag["src"] = prefix[lang] + "/js/roller-interactive.js?v=locale1"
+
+
+def metadata(d, lang, file, T):
+    url = host + path(lang, file)
+    d.html["lang"] = lang
+    d.select_one('link[rel="canonical"]')["href"] = url
+    d.select_one('meta[property="og:url"]')["content"] = url
+    for k in [*names, "x-default"]:
+        d.head.append(
+            d.new_tag(
+                "link",
+                rel="alternate",
+                hreflang=k,
+                href=host + path("en" if k == "x-default" else k, file),
+            )
+        )
+    d.head.append(
+        d.new_tag(
+            "meta",
+            property="og:locale",
+            content={"en": "en_GB", "hr": "hr_HR", "it": "it_IT", "de": "de_DE"}[lang],
+        )
+    )
+    for sc in d.select('script[type="application/ld+json"]'):
+        obj = json.loads(sc.string)
+        for el in obj.get("@graph", []):
+            if el["@type"] == "WebPage":
+                el.update(
+                    url=url,
+                    name=d.title.get_text(),
+                    description=d.select_one('meta[name="description"]')["content"],
+                    inLanguage=lang,
+                )
+                el["@id"] = url + "#webpage"
+            elif el["@type"] == "BreadcrumbList":
+                for entry in el["itemListElement"]:
+                    entry["item"] = host + local(lang, file, entry["item"])
+                    entry["name"] = T(entry["name"])
+        sc.string = json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+
+# Run before Webflow and before paint. An explicit URL wins over browser detection.
+early = """(()=>{
+ const root=document.documentElement, get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+ const mode=get('rt-theme');
+ if(mode==='light'||mode==='dark')root.dataset.theme=mode;
+ root.toggleAttribute('data-night',mode==='dark'||(mode!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));
+ if(location.pathname!=='/' || new URLSearchParams(location.search).get('lang')==='en')return;
+ const choices=[get('rt-lang'),...(navigator.languages||[]),navigator.language];
+ const chosen=choices.filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).find(x=>['en','hr','it','de'].includes(x));
+ if(chosen&&chosen!=='en')location.replace('/'+chosen+'/'+location.search+location.hash);
+})();"""
+icons = {
+    "language": '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    "light": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+    "dark": '<path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>',
+    "system": '<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>',
+}
+
+
+def icon(key):
+    return f'<svg class="pref-{key}" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true">{icons[key]}</svg>'
+
+
+def preferences(d, lang, file, T):
+    label = escape(T("Language"))
+    theme = escape(T("Theme"))
+    langs = "".join(
+        f'<a href="{path(k,file)}" lang="{k}" hreflang="{k}" aria-current="{str(k==lang).lower()}"><span>{k.upper()}</span>{name}</a>'
+        for k, name in names.items()
+    )
+    modes = ["system", "light", "dark"]
+    buttons = "".join(
+        f'<button type="button" data-mode="{m}">{icon(m)}{escape(T(m.title()))}</button>'
+        for m in modes
+    )
+    widget = f"""<div class="rt-prefs">
+ <details class="rt-languages"><summary title="{label}" aria-label="{label} · {names[lang]}">{icon('language')}{lang.upper()}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
+ <div class="rt-pop"><strong>{label}</strong>{langs}</div></details>
+ <details class="rt-theme"><summary title="{theme}" aria-label="{theme}">{''.join(icon(m) for m in modes)}</summary>
+ <div class="rt-pop"><strong>{theme}</strong>{buttons}</div></details></div>"""
+    gallery = d.select_one(".gallery8_component")
+    if gallery:
+        gallery["data-labels"] = json.dumps(
+            [
+                T(x)
+                for x in [
+                    "Previous image",
+                    "Next image",
+                    "Close gallery",
+                    "Image",
+                    "of",
+                ]
+            ],
+            ensure_ascii=False,
+        )
+    d.select_one(".w-nav-button")["aria-label"] = {
+        "en": "Menu",
+        "hr": "Izbornik",
+        "it": "Menu",
+        "de": "Menü",
+    }[lang]
+    d.select_one(".w-nav-brand")["aria-label"] = T("Roller Technic home")
+    d.select_one(".nav-button-wrapper-4").insert(
+        0, BeautifulSoup(widget, "html.parser").div
+    )
+    script = d.new_tag("script", attrs={"data-cfasync": "false"})
+    script.string = early
+    d.head.meta.insert_after(script)
+    d.head.append(
+        d.new_tag("link", rel="stylesheet", href="/css/site-preferences.css?v=1")
+    )
+    d.head.append(
+        d.new_tag(
+            "script",
+            src="/js/preferences.js?v=1",
+            attrs={"defer": "", "data-cfasync": "false"},
+        )
+    )
+    frame = d.select_one("iframe[data-tally-src]")
+    if frame:
+        frame["lang"] = "en"
+        if lang != "en":
+            p = d.new_tag("div", attrs={"class": "rt-form-note"})
+            p.string = T("Enquiry form in English")
+            a = d.new_tag(
+                "a",
+                href="mailto:info@rollertechnic.hr?subject="
+                + quote(T("Request a quote")),
+            )
+            a.string = T("Send an email") + " ↗"
+            p.append(a)
+            frame.insert_before(p)
+
+
+def explorer(source, lang, T):
+    if lang == "en":
+        return
+
+    # Translate only human-readable strings. Leave SVG IDs, selectors and data keys intact.
+    def repl(m):
+        s = m[1]
+        if not re.match("[A-Z]", s) or s == "Enter":
+            return m[0]
+        return json.dumps(
+            T(s.strip()) + (" " if s.endswith(" ") else ""), ensure_ascii=False
+        )
+
+    source = re.sub(r"'([^'\n]+)'", repl, source)
+    source = source.replace(
+        "`Assemble ${product} `",
+        "(product==='roller'?"
+        + json.dumps(T("Assemble roller") + " ")
+        + ":"
+        + json.dumps(T("Assemble sleeve") + " ")
+        + ")",
+    )
+    source = source.replace("label.toLowerCase()", "label")
+    if lang == "de":
+        source = source.replace('"Auswahl "+label', 'label+" auswählen"')
+    out = Path(lang) / "js/roller-interactive.js"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(source)
+
+
+def build():
+    shutil.copyfile(base / "theme.css", "css/site-preferences.css")
+    shutil.copyfile(base / "preferences.js", "js/preferences.js")
+    original = Path("js/roller-interactive.js").read_text()
+    catalogs = {lang: catalog(lang) for lang in names}
+    for lang, T in catalogs.items():
+        explorer(original, lang, T)
+    urls = []
+    for file, page in sorted(pages.items()):
+        source = page.read_text()
+        if page.stem == "sleeve-coverings":
+            source = source.replace(
+                "<strong>Colour</strong>Black<strong>Rubber-coated roller",
+                "<strong>Colour: </strong>Black<br><br><strong>Rubber-coated roller",
+            )
+            source = source.replace(
+                "sleeve assembly</strong>Max 6", "sleeve assembly </strong>Max 6"
+            )
+        for lang, T in catalogs.items():
+            d = load(source)
+            if lang != "en":
+                translate(d, T)
+            # The exported first uvex card in each range repeats an unrelated model in its body.
+            if lang == "en" and page.parent.name == "uvex-safety-equipment":
+                for text in d.find_all(
+                    string=re.compile(
+                        r"^uvex .*?\. Contact us to confirm the available version"
+                    )
+                ):
+                    text.replace_with(text.split(". ", 1)[1])
+            if lang in ("de", "it") and page.stem == "food-industry":
+                for tag in d.find_all(string=T("- Resistan")):
+                    tag.replace_with(str(tag) + " ")
+            if page.stem == "privacy-policy":
+                note = d.new_tag("p")
+                note.string = {
+                    "en": "When you choose a language or theme, your browser stores that preference locally (rt-lang and rt-theme). You can change it in the header or clear it in your browser’s site data.",
+                    "hr": "Kada odaberete jezik ili temu, preglednik lokalno sprema vaš odabir (rt-lang i rt-theme). Odabir možete promijeniti u zaglavlju ili izbrisati u postavkama podataka web-mjesta u pregledniku.",
+                    "de": "Wenn Sie eine Sprache oder ein Erscheinungsbild wählen, speichert Ihr Browser diese Einstellung lokal (rt-lang und rt-theme). Sie können sie in der Kopfzeile ändern oder über die Websitedaten Ihres Browsers löschen.",
+                    "it": "Quando scegli la lingua o il tema, il browser salva la preferenza in locale (rt-lang e rt-theme). Puoi modificarla in alto nella pagina o cancellare i dati del sito nel browser.",
+                }[lang]
+                d.find(
+                    string=lambda x: x
+                    and "rt_analytics_v1" in x
+                    and x.parent.name == "p"
+                ).parent.insert_after(note)
+            links(d, lang, file, T)
+            metadata(d, lang, file, T)
+            preferences(d, lang, file, T)
+            dest = page if lang == "en" else Path(lang) / page
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            assert (
+                len(d.select("html")) == 1
+                and len(d.select(".rt-prefs")) == 1
+                and len(d.select("link[hreflang]")) == 5
+            ), file
+            assert d.html["lang"] == lang and d.title.string and d.h1, file
+            dest.write_text(str(d))
+            urls.append(host + path(lang, file))
+    Path("sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join("<url><loc>" + u + "</loc></url>\n" for u in urls)
+        + "</urlset>\n"
+    )
+    print("Generated", len(urls), "localized pages")
+
+
+if __name__ == "__main__":
+    build()
