@@ -154,3 +154,32 @@ html[data-night] .rt-hero-headline .rt-hover-word-inner:hover {color:var(--link)
 @media (max-width:991px) {
  .navbar .nav-button-group-3 .nav-button {width:auto!important;max-width:none!important}
 }
+
+/* Webflow template variants and longer translations */
+html[data-night] body :is(.paragraph-regular,.uui-text-size-large-3) {color:var(--body)!important}
+html[data-night] body .nav-footer.product-info {background:var(--panel);border:1px solid var(--line)}
+html[data-night] body .nav-footer-link {color:var(--link)!important}
+html[data-night] body .navbar .nav-dropdown-toggle-5:is(:hover,.w--open,:focus-visible) {background:var(--pref-on)!important}
+html[data-night] body .navbar .products-menu-link {box-shadow:none!important}
+html[data-night] body .navbar .nav-dropdown-list-regular.w--open {border:1px solid var(--line)}
+html[data-night] body .content-link-grid {border-color:var(--line)}
+html[data-night] body .content-link-card.raised {border-color:var(--line)}
+html[data-night] body .content-link-card.raised:hover {border-color:#668bdc}
+html[data-night] body .spec-table thead {background:var(--panel)}
+body .spec-table :is(th,td) {overflow-wrap:anywhere;hyphens:auto}
+body .nav-button.product-page {display:inline-flex;width:fit-content;max-width:100%;height:auto;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere}
+body .nav-button.product-page,body .nav-button.cleanup-cta {line-height:1.35}
+@media (max-width:991px) {
+ body .navbar .nav-grid-3 {column-gap:14px}
+ body .navbar .nav-logo-5 img {scale:none!important}
+ body .uui-footer04_top-wrapper .uui-footer04_logo-link {width:100%!important;max-width:352px!important;justify-self:center;margin-inline:auto;padding-inline:24px!important;box-sizing:border-box}
+ body .uui-footer04_logo-link .uui-logo_component,body .uui-footer04_logo-link .uui-logo_component img.uui-logo_logotype {display:block;scale:none!important;width:100%!important;max-width:100%!important;height:auto!important;margin-inline:auto}
+ body .contact11_content .contact11_contact-list {grid-template-columns:minmax(0,1fr);grid-auto-flow:row;gap:28px}
+ body .contact11_content .contact11_item {grid-column:1!important;grid-row:auto!important}
+}
+@media (max-width:767px) {
+ body .uui-footer04_bottom-wrapper {padding-bottom:60px}
+ body .nav-footer-link {white-space:normal}
+ body .products-section-homepage .h2-heading {font-size:clamp(30px,7.8vw,42px);line-height:1.12}
+ body .products-section-homepage .paragraph-x-large {font-size:16px;line-height:1.55}
+}
