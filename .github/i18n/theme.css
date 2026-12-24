@@ -88,8 +88,7 @@ body #rt-consent button[value] {height:auto;white-space:normal;overflow-wrap:any
  body .rt-product-switch button {flex:1}
 }
 body .spec-table :is(th,td) {overflow-wrap:anywhere;hyphens:auto}
-body .nav-button.product-page {display:inline-flex;width:fit-content;max-width:100%;height:auto;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere}
-body .nav-button.product-page,body .nav-button.cleanup-cta {line-height:1.35}
+body .nav-button.product-page,body .nav-button.cleanup-cta {display:inline-flex;box-sizing:border-box;width:fit-content;max-width:100%;height:auto;align-items:center;justify-content:center;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 @media (max-width:991px) {
  body .navbar .nav-grid-3 {column-gap:14px}
  body .navbar .nav-logo-5 img {scale:none!important}
