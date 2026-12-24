@@ -32,6 +32,20 @@
       close();
     });
   }
+  const auto = prefs.querySelector('.rt-auto');
+  if (auto) {
+    auto.style.removeProperty('display');
+    auto.addEventListener('click', () => {
+      try { localStorage.removeItem('rt-lang'); } catch {}
+      const choices = [...(navigator.languages || []), navigator.language];
+      const lang = choices.filter(Boolean).map(s=>s.toLowerCase().split('-')[0])
+        .find(s=>['en','hr','it','de'].includes(s)) || 'en';
+      const dest = new URL(prefs.querySelector('a[hreflang="'+lang+'"]').href);
+      dest.searchParams.delete('lang');
+      close();
+      location.assign(dest.href);
+    });
+  }
   const modes = [...prefs.querySelectorAll('button[data-mode]')];
   const summary = prefs.querySelector('.rt-theme summary');
   const label = summary.title;
