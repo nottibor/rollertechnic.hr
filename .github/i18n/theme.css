@@ -194,8 +194,8 @@ html[data-night] body:not([data-rt-inner]) {isolation:isolate}
 html[data-night] body:not([data-rt-inner]) > .header-section-s::before {
  content:"";position:absolute;inset:-55% 0;z-index:-1;pointer-events:none;
  background:
-  radial-gradient(ellipse min(47%,530px) 35% at 63% 57%,#ff989710,transparent 100%),
-  radial-gradient(ellipse min(75%,910px) 49% at 50% 50%,#798fff42 0%,#6678db29 43%,#6678db00 100%);
+  radial-gradient(ellipse 40% 35% at 63% 57%,#ff989710,transparent 100%),
+  radial-gradient(ellipse 67% 49% at 50% 50%,#798fff42 0%,#6678db29 43%,#6678db00 100%);
 }
 html[data-night] .rt-hero-headline .rt-hover-word-inner {color:inherit!important}
 html[data-night] .rt-hero-headline .rt-hover-word:hover {color:var(--link)}
