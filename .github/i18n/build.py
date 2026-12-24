@@ -4,7 +4,7 @@ the lookup key. Keep the original HTML paths and shared media in the site root.
 """
 
 import re, json
-import quotes, enquiry
+import quotes as enquiry
 from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
 from pathlib import Path
@@ -324,8 +324,8 @@ def explorer(source, lang, T):
 
 
 def build():
-    quotes.publish_logo()
-    for asset in ("enquiry.css", "enquiry.js", "quotes.css", "quotes.js"):
+    enquiry.publish_logo()
+    for asset in ("quotes.css", "quotes.js"):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + asset)
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
@@ -384,11 +384,6 @@ def build():
             ), file
             assert d.html["lang"] == lang and d.title.string and d.h1, file
             if page.stem == "contact-and-quote":
-                staged = load(str(d))
-                quotes.render(staged, lang, host + path(lang, file),
-                              path(lang, "privacy-and-terms/privacy-policy.html"), version)
-                staged.head.append(staged.new_tag("meta", attrs={"name":"robots","content":"noindex,nofollow"}))
-                dest.with_name("rt-quote-check-602d.html").write_text(str(staged).replace("</body>", "<script>\ndocument.addEventListener('DOMContentLoaded', () => {\n const send = document.querySelector('#rt-enquiry');\n if (!send) return;\n const sample=document.createElement('button');\n sample.textContent='Load 10 MiB test files';\n sample.type='button';\n sample.onclick=()=>{\n   const data=new DataTransfer();\n   for (let i=1;i<=2;i++) data.items.add(new File(['Roller Technic attachment test '+i+'\\n','R'.repeat(5242880-33)],'attachment-test-'+i+'.txt',{type:'text/plain'}));\n   const files=document.querySelector('#rt-files');\n   files.files=data.files;\n   files.dispatchEvent(new Event('change',{bubbles:true}));\n   sample.remove();\n };\n send.prepend(sample);\n});\n</script>" + "</body>"))
                 enquiry.render(d, lang, host + path(lang, file),
                                path(lang, "privacy-and-terms/privacy-policy.html"), version)
             if page.stem == "privacy-policy":
