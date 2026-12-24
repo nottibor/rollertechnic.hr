@@ -1,0 +1,2972 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Roller Technic\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "INDUSTRIAL ROLLERS."
+msgstr "INDUSTRIEWALZEN."
+
+msgid "PRECISION IN EVERY LAYER."
+msgstr "PRÄZISION IN JEDER SCHICHT."
+
+msgid "Industrial Rollers & Rubber Coverings | Roller Technic"
+msgstr "Industriewalzen & Gummibezüge | Roller Technic"
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "All products & services"
+msgstr "Alle Produkte & Leistungen"
+
+msgid "Rubber & polyurethane"
+msgstr "Gummi & Polyurethan"
+
+msgid "Sleeve coverings"
+msgstr "Sleeve-Bezüge"
+
+msgid "Rubber seals"
+msgstr "Gummidichtungen"
+
+msgid "New cores & service"
+msgstr "Neue Kerne & Service"
+
+msgid "Industries"
+msgstr "Branchen"
+
+msgid "uvex"
+msgstr "uvex"
+
+msgid "Request a Quote"
+msgstr "Angebot anfordern"
+
+msgid "Rubber and polyurethane roller coverings, sleeves and custom components, tailored to your machinery and production requirements."
+msgstr "Walzenbezüge aus Gummi und Polyurethan, Sleeves und Sonderteile, abgestimmt auf Ihre Maschinen und Fertigungsprozesse."
+
+msgid "Supporting European industry since 2006"
+msgstr "Seit 2006 für die europäische Industrie im Einsatz"
+
+msgid "Coverings, components & servicing"
+msgstr "Bezüge, Bauteile & Service"
+
+msgid "Our Products"
+msgstr "Unsere Produkte"
+
+msgid "Explore roller coverings, printing sleeves, industrial seals and core servicing. Each enquiry starts with your machinery, application and required specification."
+msgstr "Entdecken Sie Walzenbezüge, Drucksleeves, Industriedichtungen und unseren Service für Walzenkerne. Ausgangspunkt jeder Anfrage sind Ihre Maschine, der Einsatzzweck und Ihre technischen Anforderungen."
+
+msgid "Sleeve Coverings"
+msgstr "Sleeve-Bezüge"
+
+msgid "Rubber Seals"
+msgstr "Gummidichtungen"
+
+msgid "New cores & roller service"
+msgstr "Neue Kerne & Walzenservice"
+
+msgid "A CLOSER LOOK"
+msgstr "IM DETAIL"
+
+msgid "Precision,"
+msgstr "Präzision,"
+
+msgid "layer by layer."
+msgstr "Schicht für Schicht."
+
+msgid "Choose a roller or sleeve, then select a layer to explore its construction."
+msgstr "Wählen Sie eine Walze oder einen Sleeve und anschließend eine Schicht, um den Aufbau zu erkunden."
+
+msgid "Covered roller"
+msgstr "Bezogene Walze"
+
+msgid "Covered sleeve"
+msgstr "Bezogener Sleeve"
+
+msgid "ROLLER CROSS-SECTION"
+msgstr "WALZENQUERSCHNITT"
+
+msgid "LAYER 03"
+msgstr "SCHICHT 03"
+
+msgid "Explore the construction"
+msgstr "Aufbau erkunden"
+
+msgid "Separate layers"
+msgstr "Schichten trennen"
+
+msgid "Layers of a covered roller"
+msgstr "Schichtaufbau einer bezogenen Walze"
+
+msgid "Illustrative steel core, bonding layer and outer covering. Use the numbered buttons below or select a layer in the drawing."
+msgstr "Schematische Darstellung von Stahlkern, Haftschicht und Außenbezug. Verwenden Sie die nummerierten Schaltflächen unten oder wählen Sie eine Schicht in der Zeichnung aus."
+
+msgid "Illustrative construction, not to scale. Bonding is shown thicker for clarity; materials and dimensions depend on the application."
+msgstr "Schematische Darstellung, nicht maßstabsgetreu. Die Haftschicht ist zur besseren Erkennbarkeit dicker dargestellt. Werkstoffe und Abmessungen richten sich nach dem Einsatz."
+
+msgid "Outer covering"
+msgstr "Außenbezug"
+
+msgid "Bonding layer"
+msgstr "Haftschicht"
+
+msgid "Steel core"
+msgstr "Stahlkern"
+
+msgid "THE WORKING SURFACE"
+msgstr "DIE ARBEITSFLÄCHE"
+
+msgid "The layer that meets your material. Rubber or polyurethane is selected around the application, operating conditions and required surface characteristics."
+msgstr "Diese Schicht berührt Ihr Material direkt. Die Wahl zwischen Gummi und Polyurethan richtet sich nach Anwendung, Betriebsbedingungen und gewünschten Oberflächeneigenschaften."
+
+msgid "Explore roller coverings"
+msgstr "Zu den Walzenbezügen"
+
+msgid "Product gallery"
+msgstr "Produktgalerie"
+
+msgid "Rollers & coverings in detail"
+msgstr "Walzen & Bezüge im Detail"
+
+msgid "Select a 3D illustration to see the surface finish and construction up close."
+msgstr "Wählen Sie eine 3D-Abbildung, um Oberfläche und Aufbau aus der Nähe zu betrachten."
+
+msgid "Finished rollers"
+msgstr "Fertige Walzen"
+
+msgid "Grooved rollers"
+msgstr "Genutete Walzen"
+
+msgid "Sleeves"
+msgstr "Sleeves"
+
+msgid "Silicone covering"
+msgstr "Silikonbezug"
+
+msgid "Applications"
+msgstr "Anwendungen"
+
+msgid "Industries we cover"
+msgstr "Unsere Branchen"
+
+msgid "See how rollers handle everything from thin packaging film to coated metal sheets and fresh produce."
+msgstr "Erfahren Sie, wie Walzen dünne Verpackungsfolien, beschichtete Bleche und frische Lebensmittel verarbeiten."
+
+msgid "Flexible packaging"
+msgstr "Flexible Verpackungen"
+
+msgid "Rollers and sleeves guide film through printing, coating and lamination."
+msgstr "Walzen und Sleeves führen die Folie durch Druck-, Beschichtungs- und Kaschieranlagen."
+
+msgid "Explore applications"
+msgstr "Zu den Anwendungen"
+
+msgid "Metal packaging"
+msgstr "Metallverpackungen"
+
+msgid "Rubber and polyurethane coverings apply ink, varnish and coatings to metal sheets."
+msgstr "Bezüge aus Gummi und Polyurethan tragen Druckfarben, Lacke und Beschichtungen auf Bleche auf."
+
+msgid "Food processing"
+msgstr "Lebensmittelverarbeitung"
+
+msgid "From fruit handling to bakery lines, coverings are selected for the food and cleaning process."
+msgstr "Von der Obstverarbeitung bis zur Backstraße stimmen wir den Bezug auf das Lebensmittel und das Reinigungsverfahren ab."
+
+msgid "Browse all industries"
+msgstr "Alle Branchen"
+
+msgid "uvex safety & sports eyewear"
+msgstr "Schutz- & Sportbrillen von uvex"
+
+msgid "Alongside our roller business, we supply uvex safety glasses, sports eyewear and ski goggles. Discuss the model, fit and lens options you need."
+msgstr "Neben Walzen liefern wir Schutz-, Sport- und Skibrillen von uvex. Wir beraten Sie bei der Wahl des Modells, der Passform und der Gläser."
+
+msgid "Explore uvex eyewear"
+msgstr "Zu den uvex Brillen"
+
+msgid "Discuss your next roller requirement"
+msgstr "Welche Walze benötigen Sie?"
+
+msgid "Send dimensions, a drawing or details of the application. We will review your enquiry and discuss the available options."
+msgstr "Senden Sie uns Maße, eine Zeichnung oder Angaben zum Einsatz. Wir prüfen Ihre Anfrage und besprechen die Möglichkeiten mit Ihnen."
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "© Roller Technic d.o.o. · Established 2006"
+msgstr "© Roller Technic d.o.o. · Gegründet 2006"
+
+msgid "Privacy Policy & Terms of Use"
+msgstr "Datenschutz & Nutzungsbedingungen"
+
+msgid "Help us improve this website"
+msgstr "Helfen Sie uns, die Website zu verbessern"
+
+msgid "May we count the pages you visit with PostHog? You can change your choice anytime."
+msgstr "Dürfen wir Ihre Seitenaufrufe mit PostHog zählen? Sie können Ihre Entscheidung jederzeit ändern."
+
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+msgid "Decline analytics"
+msgstr "Analyse ablehnen"
+
+msgid "Accept analytics"
+msgstr "Analyse erlauben"
+
+msgid "Rubber and polyurethane roller coverings, printing sleeves, industrial seals and roller repairs. Based in Croatia, supporting European industry since 2006."
+msgstr "Walzenbezüge aus Gummi und Polyurethan, Drucksleeves, Industriedichtungen und Walzenreparaturen. Seit 2006 in Kroatien ansässig und für die europäische Industrie tätig."
+
+msgid "Contact Roller Technic"
+msgstr "Roller Technic kontaktieren"
+
+msgid "Company logo: Aluflexpack"
+msgstr "Logo von Aluflexpack"
+
+msgid "Company logo: PLIVA / Teva"
+msgstr "Logo von PLIVA / Teva"
+
+msgid "Company logo: BAT Adria"
+msgstr "Logo von BAT Adria"
+
+msgid "Company logo: Omial Novi"
+msgstr "Logo von Omial Novi"
+
+msgid "Choose roller or sleeve"
+msgstr "Walze oder Sleeve wählen"
+
+msgid "Interactive illustration of a covered industrial roller"
+msgstr "Interaktive Darstellung einer bezogenen Industriewalze"
+
+msgid "Select outer covering"
+msgstr "Außenbezug auswählen"
+
+msgid "Select bonding layer"
+msgstr "Haftschicht auswählen"
+
+msgid "Select steel core"
+msgstr "Stahlkern auswählen"
+
+msgid "Select sleeve covering"
+msgstr "Sleeve-Bezug auswählen"
+
+msgid "Select sleeve body"
+msgstr "Sleeve-Körper auswählen"
+
+msgid "Explore roller layers"
+msgstr "Schichtaufbau der Walze erkunden"
+
+msgid "Enlarge illustration: Three finished rollers with smooth blue, graphite and turquoise coverings"
+msgstr "Abbildung vergrößern – drei fertige Walzen mit glatten Bezügen in Blau, Graphit und Türkis"
+
+msgid "Three finished rollers with smooth blue, graphite and turquoise coverings"
+msgstr "Drei fertige Walzen mit glatten Bezügen in Blau, Graphit und Türkis"
+
+msgid "Enlarge illustration: Black roller with evenly spaced circumferential grooves"
+msgstr "Abbildung vergrößern – schwarze Walze mit gleichmäßig verteilten Umfangsnuten"
+
+msgid "Black roller with evenly spaced circumferential grooves"
+msgstr "Schwarze Walze mit gleichmäßig verteilten Umfangsnuten"
+
+msgid "Enlarge illustration: Three hollow sleeves showing the open bores and outer coverings"
+msgstr "Abbildung vergrößern – drei hohle Sleeves mit sichtbaren Innenbohrungen und Außenbezügen"
+
+msgid "Three hollow sleeves showing the open bores and outer coverings"
+msgstr "Drei hohle Sleeves mit sichtbaren Innenbohrungen und Außenbezügen"
+
+msgid "Enlarge illustration: Smooth red silicone covering on a roller with stepped steel journals"
+msgstr "Abbildung vergrößern – Walze mit glattem rotem Silikonbezug und abgestuften Stahlzapfen"
+
+msgid "Smooth red silicone covering on a roller with stepped steel journals"
+msgstr "Walze mit glattem rotem Silikonbezug und abgestuften Stahlzapfen"
+
+msgid "a selection of stock flexible packages"
+msgstr "Auswahl gängiger flexibler Verpackungen"
+
+msgid "metal packaging"
+msgstr "Metallverpackungen"
+
+msgid "a variety of food demonstrating food industry products"
+msgstr "Verschiedene Erzeugnisse der Lebensmittelindustrie"
+
+msgid "Roller Technic home"
+msgstr "Roller Technic – Startseite"
+
+msgid "Call Roller Technic"
+msgstr "Roller Technic anrufen"
+
+msgid "Cookie settings"
+msgstr "Cookie-Einstellungen"
+
+msgid "Analytics preferences"
+msgstr "Analyseeinstellungen"
+
+msgid "Circumferential grooves"
+msgstr "Umfangsnuten"
+
+msgid "Hollow sleeves"
+msgstr "Hohle Sleeves"
+
+msgid "Request a quote"
+msgstr "Angebot anfordern"
+
+msgid "Request a Roller Quote | Roller Technic Croatia"
+msgstr "Angebot für Walzen anfordern | Roller Technic Kroatien"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Tell us about your roller, sleeve or sealing application. Include dimensions, material requirements and the quantity you need."
+msgstr "Beschreiben Sie den Einsatz Ihrer Walze, Ihres Sleeves oder Ihrer Dichtung. Nennen Sie uns Maße, Materialanforderungen und Stückzahl."
+
+msgid "Help us prepare your quote"
+msgstr "Angaben für Ihr Angebot"
+
+msgid "Include your company, product or roller application, dimensions and quantity in the message. Add the machine model, operating conditions and requested delivery date if known."
+msgstr "Geben Sie Ihr Unternehmen, das Produkt oder den Einsatzzweck der Walze sowie Maße und Stückzahl an. Ergänzen Sie nach Möglichkeit Maschinenmodell, Betriebsbedingungen und gewünschten Liefertermin."
+
+msgid "Have a drawing or photos?"
+msgstr "Haben Sie Zeichnungen oder Fotos?"
+
+msgid "Email your attachments to info@rollertechnic.hr"
+msgstr "Senden Sie Ihre Anhänge an info@rollertechnic.hr"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Reach out directly by email."
+msgstr "Schreiben Sie uns direkt per E-Mail."
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Reach out to us by phone."
+msgstr "Rufen Sie uns an."
+
+msgid "Croatia:"
+msgstr "Kroatien"
+
+msgid "Australia:"
+msgstr "Australien"
+
+msgid "You can find us at"
+msgstr "Hier finden Sie uns"
+
+msgid "Headquarters:"
+msgstr "Firmensitz"
+
+msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
+msgstr "Motovunska 9a, 52440 Poreč, Istrien, Kroatien"
+
+msgid "Contact Roller Technic for roller coverings, sleeves, seals and core repairs. Send dimensions, application details or drawings for a tailored quotation."
+msgstr "Fragen Sie bei Roller Technic Walzenbezüge, Sleeves, Dichtungen und Kernreparaturen an. Mit Maßen, Einsatzdaten oder Zeichnungen erstellen wir Ihnen ein passendes Angebot."
+
+msgid "Breadcrumb"
+msgstr "Navigationspfad"
+
+msgid "Roller Technic enquiry form"
+msgstr "Anfrageformular von Roller Technic"
+
+msgid "Rollers for cardboard & corrugated packaging"
+msgstr "Walzen für Karton- & Wellpappenverpackungen"
+
+msgid "Cardboard & Corrugated Packaging Rollers | Roller Technic"
+msgstr "Walzen für Karton- und Wellpappenverpackungen | Roller Technic"
+
+msgid "Rollers and coverings for cardboard feeding, gluing, coating and printing."
+msgstr "Walzen und Bezüge für den Einzug, die Verleimung, die Beschichtung und den Druck auf Karton."
+
+msgid "Rollers for board handling & printing"
+msgstr "Walzen für Kartonverarbeitung & Druck"
+
+msgid "Cardboard and corrugated packaging lines use rollers for feeding, forming, gluing, waxing and printing. The covering needs to suit the contact material and the production stage."
+msgstr "Bei der Herstellung von Karton- und Wellpappenverpackungen übernehmen Walzen den Einzug, das Formen, Verleimen, Wachsen und Bedrucken. Der Bezug muss zum Kontaktmaterial und zum jeweiligen Prozessschritt passen."
+
+msgid "Discuss your feeder, gluing or flexo inking roller, or a no-crush wheel requirement. Include dimensions, adhesive or coating details and the required hardness."
+msgstr "Fragen Sie uns nach Einzugs-, Leim- oder Flexodruckfarbwalzen sowie No-Crush-Rädern. Geben Sie Maße, Klebstoff oder Beschichtungsmittel und die gewünschte Härte an."
+
+msgid "Cardboard"
+msgstr "Karton"
+
+msgid "Rollers we offer"
+msgstr "Unsere Walzen"
+
+msgid "1. SAK S30 - 90 SHA:"
+msgstr "1. SAK S30 - 90 SHA"
+
+msgid "FEEDER – CORRUGATED FORMATION – GLUING – WAXING/PARAFFIN COATING"
+msgstr "EINZUG – WELLENFORMUNG – VERLEIMUNG – WACHS- UND PARAFFINAUFTRAG"
+
+msgid "High mechanical resistance"
+msgstr "Hohe mechanische Belastbarkeit"
+
+msgid "- Excellent resistance to wax"
+msgstr "- Ausgezeichnete Wachsbeständigkeit"
+
+msgid "- Good resistance to glue"
+msgstr "- Gute Leimbeständigkeit"
+
+msgid "- Working temperature up to 100 °C"
+msgstr "- Betriebstemperatur bis 100 °C"
+
+msgid "- Double layer available"
+msgstr "- Auch zweischichtig erhältlich"
+
+msgid "2. HYPATEC Y:"
+msgstr "2. HYPATEC Y"
+
+msgid "WAXING / PARAFFIN COATING"
+msgstr "WACHS- UND PARAFFINAUFTRAG"
+
+msgid "Excellent chemical resistance to wax and paraffins"
+msgstr "Ausgezeichnete chemische Beständigkeit gegen Wachs und Paraffine"
+
+msgid "- Low friction"
+msgstr "- Geringe Reibung"
+
+msgid "3. TECNOFLEX L40 - 60 SHA:"
+msgstr "3. TECNOFLEX L40 - 60 SHA"
+
+msgid "NO CRUSH WHEELS"
+msgstr "NO-CRUSH-RÄDER"
+
+msgid "Excellent mechanical resistance"
+msgstr "Ausgezeichnete mechanische Belastbarkeit"
+
+msgid "- Excellent abrasion resistance"
+msgstr "- Ausgezeichnete Abriebfestigkeit"
+
+msgid "- Excellent elasticity"
+msgstr "- Ausgezeichnete Elastizität"
+
+msgid "- Working temperature up to 80 °C"
+msgstr "- Betriebstemperatur bis 80 °C"
+
+msgid "4. SAK S60 - 80 SHA:"
+msgstr "4. SAK S60 - 80 SHA"
+
+msgid "FLEXO INKING"
+msgstr "FARBAUFTRAG IM FLEXODRUCK"
+
+msgid "Excellent chemical resistance to flexo water based ink and varnish"
+msgstr "Ausgezeichnete chemische Beständigkeit gegen wasserbasierte Flexodruckfarben und Lacke"
+
+msgid "- High dimensional stability"
+msgstr "- Hohe Formstabilität"
+
+msgid "Discuss your specification"
+msgstr "Technische Anforderungen klären"
+
+msgid "Use the information below to help us assess your application and prepare a relevant quotation."
+msgstr "Die folgenden Angaben helfen uns, Ihren Einsatzfall zu beurteilen und ein passendes Angebot zu erstellen."
+
+msgid "Information for a roller, sleeve or seal quotation"
+msgstr "Angaben für ein Angebot zu Walzen, Sleeves oder Dichtungen"
+
+msgid "Specification"
+msgstr "Spezifikation"
+
+msgid "Details to include"
+msgstr "Erforderliche Angaben"
+
+msgid "Dimensions"
+msgstr "Abmessungen"
+
+msgid "Overall length, face length, core and finished diameters, with a drawing if available."
+msgstr "Gesamtlänge, Ballenlänge, Kern- und Fertigdurchmesser, nach Möglichkeit mit Zeichnung."
+
+msgid "Application"
+msgstr "Anwendung"
+
+msgid "Machine model, roller position and the material, ink, adhesive or process medium in contact."
+msgstr "Maschinenmodell, Einbauposition der Walze sowie Kontaktmaterial, Druckfarbe, Klebstoff oder Prozessmedium."
+
+msgid "Operating conditions"
+msgstr "Betriebsbedingungen"
+
+msgid "Temperature, speed, load, cleaning chemicals and any special requirements."
+msgstr "Temperatur, Geschwindigkeit, Belastung, Reinigungsmittel und besondere Anforderungen."
+
+msgid "Finish & quantity"
+msgstr "Ausführung & Stückzahl"
+
+msgid "Required hardness, surface finish, tolerances, quantity and requested delivery date."
+msgstr "Gewünschte Härte, Oberflächenbeschaffenheit, Toleranzen, Stückzahl und Liefertermin."
+
+msgid "Published compound and sleeve data are reference information. Confirm the final specification, compatibility and any required compliance documentation for your application before ordering."
+msgstr "Die veröffentlichten Daten zu Mischungen und Sleeves sind Richtwerte. Klären Sie vor der Bestellung die endgültige Spezifikation, die Eignung für Ihren Einsatz und die erforderlichen Konformitätsnachweise."
+
+msgid "Request a technical quote"
+msgstr "Technisches Angebot anfordern"
+
+msgid "Roller coverings for cardboard and corrugated packaging: feeding, gluing, waxing, flexo inking and no-crush wheels. Discuss your application."
+msgstr "Walzenbezüge für Karton- und Wellpappenverpackungen für Einzug, Verleimung, Wachs- und Farbauftrag im Flexodruck sowie No-Crush-Räder. Besprechen Sie Ihre Anwendung mit uns."
+
+msgid "Rollers for flexible packaging"
+msgstr "Walzen für flexible Verpackungen"
+
+msgid "Rollers for Flexible Packaging & Lamination | Roller Technic"
+msgstr "Walzen für flexible Verpackungen & Kaschierung | Roller Technic"
+
+msgid "Roller coverings and sleeves for film handling, printing, coating and lamination."
+msgstr "Walzenbezüge und Sleeves für Folienführung, Druck, Beschichtung und Kaschierung."
+
+msgid "Rollers through the converting process"
+msgstr "Walzen für die Folienverarbeitung"
+
+msgid "Flexible packaging production brings together film handling, printing, coating, lamination and converting. The covering must suit the materials and operating conditions at each stage."
+msgstr "Die Herstellung flexibler Verpackungen umfasst Folienführung, Druck, Beschichtung, Kaschierung und Weiterverarbeitung. Für jeden Arbeitsschritt muss der Bezug auf die Materialien und Betriebsbedingungen abgestimmt sein."
+
+msgid "Share the web material, ink or adhesive system, line speed and temperature. We can then discuss the covering, hardness and finish for the roller or sleeve."
+msgstr "Nennen Sie uns Bahnmaterial, Farb- oder Klebstoffsystem, Bahngeschwindigkeit und Temperatur. Anhand dieser Angaben besprechen wir Bezug, Härte und Oberfläche der Walze oder des Sleeves."
+
+msgid "Plastic & Film"
+msgstr "Kunststoff & Folie"
+
+msgid "Printing"
+msgstr "Druck"
+
+msgid "Coatings"
+msgstr "Beschichtungen"
+
+msgid "1. SAK S60 – 90 Shore A:"
+msgstr "1. SAK S60 – 90 Shore A"
+
+msgid "SPREADERS – CONVEYORS – SEPARATORS – WINDINGS"
+msgstr "BREITSTRECKEN – FÖRDERN – TRENNEN – WICKELN"
+
+msgid "- Good resistance to diluted acid and alkaline solutions"
+msgstr "- Gute Beständigkeit gegen verdünnte Säuren und Laugen"
+
+msgid "- Antistatic compounds"
+msgstr "- Antistatische Mischungen"
+
+msgid "2. SNE C60 – 90 Shore A:"
+msgstr "2. SNE C60 – 90 Shore A"
+
+msgid "TOWER NIP – DEFLECTORS – STRETCHING"
+msgstr "ABZUGSWALZEN IM FOLIENTURM – UMLENKEN – STRECKEN"
+
+msgid "Good mechanical resistance"
+msgstr "Gute mechanische Belastbarkeit"
+
+msgid "- Good resistance to wax"
+msgstr "- Gute Wachsbeständigkeit"
+
+msgid "- Very good weather resistance"
+msgstr "- Sehr gute Witterungsbeständigkeit"
+
+msgid "- Working temperature up to 120 °C"
+msgstr "- Betriebstemperatur bis 120 °C"
+
+msgid "3. ELASTEC N60 – 70 Shore A:"
+msgstr "3. ELASTEC N60 – 70 Shore A"
+
+msgid "SEPARATORS – WINDINGS – SPREADERS"
+msgstr "TRENNEN – WICKELN – BREITSTRECKEN"
+
+msgid "- Good abrasion resistance"
+msgstr "- Gute Abriebfestigkeit"
+
+msgid "- Veri good cutting resistance"
+msgstr "- Sehr gute Schnittfestigkeit"
+
+msgid "- Conductiv compound"
+msgstr "- Leitfähige Mischung"
+
+msgid "4. FEP -"
+msgstr "4. FEP -"
+
+msgid "SPECIAL ROLLERS FOR CASTING"
+msgstr "SPEZIALWALZEN FÜR GIESSFOLIEN"
+
+msgid "Covering tube made in fluoro polymer"
+msgstr "Bezugsschlauch aus Fluorpolymer"
+
+msgid "- Very high non-sticking properties"
+msgstr "- Sehr hohe Antihaftwirkung"
+
+msgid "- Working temperature up to 240 °C"
+msgstr "- Betriebstemperatur bis 240 °C"
+
+msgid "- Very high chemical resistance even against acids vapour (pvc extrusion)"
+msgstr "- Sehr hohe Chemikalienbeständigkeit, auch gegen Säuredämpfe bei der PVC-Extrusion"
+
+msgid "1. TPM T45 – 90 Shore A:"
+msgstr "1. TPM T45 – 90 Shore A"
+
+msgid "FLEXO INKING – ROTOGRAVURE INCKING – ROTOGRAVURE PRESS – COATING – VARNICHING"
+msgstr "FARBAUFTRAG IM FLEXO- UND TIEFDRUCK – TIEFDRUCKPRESSEURE – BESCHICHTEN – LACKIEREN"
+
+msgid "Excellent chemical resistance to ink and varnish (uv and solvent)"
+msgstr "Ausgezeichnete chemische Beständigkeit gegen Druckfarben und Lacke auf UV- und Lösemittelbasis"
+
+msgid "- Excellent chemical resistance to flexo water based ink and varnish"
+msgstr "- Ausgezeichnete chemische Beständigkeit gegen wasserbasierte Flexodruckfarben und Lacke"
+
+msgid "- Excellent chemical resistance to both solventless and solvent based glue"
+msgstr "- Ausgezeichnete chemische Beständigkeit gegen lösemittelfreie und lösemittelhaltige Klebstoffe"
+
+msgid "- High dimensional stabilityWorking temperature up to 120 °C"
+msgstr "- Hohe Formstabilität, Betriebstemperatur bis 120 °C"
+
+msgid "- Antistatic version available"
+msgstr "- Antistatische Ausführung erhältlich"
+
+msgid "2. SNE CX65 – 90 Shore A:"
+msgstr "2. SNE CX65 – 90 Shore A"
+
+msgid "ROTOGRAVURE ESA PRESSURE ROLLERS"
+msgstr "ESA-PRESSEURE FÜR DEN TIEFDRUCK"
+
+msgid "- Electrical properties uniform and guaranteed for esa printing"
+msgstr "- Gleichmäßige, für den ESA-Druck garantierte elektrische Eigenschaften"
+
+msgid "- High electrical stability"
+msgstr "- Hohe elektrische Stabilität"
+
+msgid "- Good solvent resistance"
+msgstr "- Gute Lösemittelbeständigkeit"
+
+msgid "- Very good wear resistance"
+msgstr "- Sehr gute Verschleißfestigkeit"
+
+msgid "- Working temperature up to 125 °C"
+msgstr "- Betriebstemperatur bis 125 °C"
+
+msgid "3. HYPATEC Y:"
+msgstr "3. HYPATEC Y"
+
+msgid "SOLVENTLESS COATING – WAXING/PARAFFIN COATING"
+msgstr "LÖSEMITTELFREIES BESCHICHTEN – WACHS- UND PARAFFINAUFTRAG"
+
+msgid "Excellent chemical resistance to solventless glue"
+msgstr "Ausgezeichnete chemische Beständigkeit gegen lösemittelfreie Klebstoffe"
+
+msgid "- Working temperature up to 140 °C"
+msgstr "- Betriebstemperatur bis 140 °C"
+
+msgid "4. SINTEC Z60 – 90 Shore A:"
+msgstr "4. SINTEC Z60 – 90 Shore A"
+
+msgid "WINDING – PERFORATION – CUTTING – SEPARATION – COLD EMBOSSING"
+msgstr "WICKELN – PERFORIEREN – SCHNEIDEN – TRENNEN – KALTPRÄGEN"
+
+msgid "- Very good abrasion cutting and tear resistance"
+msgstr "- Sehr gute Abrieb-, Schnitt- und Reißfestigkeit"
+
+msgid "- Antistatic compounds available"
+msgstr "- Antistatische Mischungen erhältlich"
+
+msgid "5. MICROGRAF:"
+msgstr "5. MICROGRAF"
+
+msgid "PAST ROLLERS – WINDING"
+msgstr "KLEBEWALZEN – WICKELN"
+
+msgid "Sponge covering"
+msgstr "Schwammgummibezug"
+
+msgid "- High elasticity"
+msgstr "- Hohe Elastizität"
+
+msgid "- Low permanent set"
+msgstr "- Geringe bleibende Verformung"
+
+msgid "- High cut resistance"
+msgstr "- Hohe Schnittfestigkeit"
+
+msgid "6. SILICONE60 – 90 Shore A:"
+msgstr "6. SILICONE60 – 90 Shore A"
+
+msgid "CORONA TREATMENT – WELDING – HOT EMBOSSING"
+msgstr "CORONABEHANDLUNG – SCHWEISSEN – HEISSPRÄGEN"
+
+msgid "High insulation"
+msgstr "Hohe Isolierwirkung"
+
+msgid "- High non-sticking properties"
+msgstr "- Hohe Antihaftwirkung"
+
+msgid "- Working temperature up to 220 °C"
+msgstr "- Betriebstemperatur bis 220 °C"
+
+msgid "Rubber and polyurethane rollers and sleeves for film handling, printing, coating and lamination in flexible packaging production."
+msgstr "Walzen und Sleeves aus Gummi und Polyurethan für Folienführung, Druck, Beschichtung und Kaschierung bei der Herstellung flexibler Verpackungen."
+
+msgid "Rollers for food processing"
+msgstr "Walzen für die Lebensmittelverarbeitung"
+
+msgid "Rollers for Food Processing | Roller Technic"
+msgstr "Walzen für die Lebensmittelverarbeitung | Roller Technic"
+
+msgid "Roller coverings for food processing and agricultural applications, with material selection matched to the operating conditions and documentation required."
+msgstr "Walzenbezüge für die Lebensmittelverarbeitung und Landwirtschaft. Die Werkstoffauswahl richtet sich nach den Betriebsbedingungen und den erforderlichen Nachweisen."
+
+msgid "Material selection for food-processing rollers"
+msgstr "Werkstoffauswahl für Walzen in der Lebensmittelindustrie"
+
+msgid "Applications include fruit handling, bakery, confectionery and meat processing. The covering must be selected for the food or process medium, cleaning chemicals and temperature."
+msgstr "Typische Einsatzbereiche sind die Obstverarbeitung, Bäckereien, die Süßwarenherstellung und die Fleischverarbeitung. Der Bezug muss auf das Lebensmittel oder Prozessmedium, die Reinigungsmittel und die Temperatur abgestimmt sein."
+
+msgid "Food-contact suitability and documentation must be confirmed for the specific compound and intended use. Include the applicable documentation requirements with your enquiry; approval is not assumed for every covering."
+msgstr "Die Eignung für den Lebensmittelkontakt und die zugehörigen Nachweise müssen für die jeweilige Mischung und den vorgesehenen Einsatz bestätigt werden. Bitte geben Sie bei der Anfrage an, welche Nachweise Sie benötigen. Eine pauschale Zulassung für alle Bezüge gibt es nicht."
+
+msgid "Rollers Available"
+msgstr "Verfügbare Walzen"
+
+msgid "Rollers Available and Suitable for the Food industry"
+msgstr "Verfügbare Walzen für die Lebensmittelindustrie"
+
+msgid "SAK S40 – 90 Shore A"
+msgstr "SAK S40 – 90 Shore A"
+
+msgid "- Excellent"
+msgstr "- Ausgezeichnete"
+
+msgid "chemical resistance to animal fats"
+msgstr "chemische Beständigkeit gegen tierische Fette"
+
+msgid "- Good"
+msgstr "- Gute"
+
+msgid "mechanical features"
+msgstr "mechanische Eigenschaften"
+
+msgid "abrasion resistance"
+msgstr "Abriebfestigkeit"
+
+msgid "- Resistan"
+msgstr "- Temperaturbeständig"
+
+msgid "t up to 95 °C"
+msgstr "bis 95 °C"
+
+msgid "PARATEC P30 – 70 Shore A"
+msgstr "PARATEC P30 – 70 Shore A"
+
+msgid "chemical resistance to aqueous foods and vegetable oils"
+msgstr "chemische Beständigkeit gegen wässrige Lebensmittel und Pflanzenöle"
+
+msgid "mechanical properties"
+msgstr "mechanische Eigenschaften"
+
+msgid "- High"
+msgstr "- Hohe"
+
+msgid "elasticity"
+msgstr "Elastizität"
+
+msgid "- Resistant"
+msgstr "- Temperaturbeständig"
+
+msgid "up to 75 °C"
+msgstr "bis 75 °C"
+
+msgid "ELASTEC N60 – 70 Shore A"
+msgstr "ELASTEC N60 – 70 Shore A"
+
+msgid "chemical resistance to aqueous food and vegetable oils"
+msgstr "chemische Beständigkeit gegen wässrige Lebensmittel und Pflanzenöle"
+
+msgid "mechanical characteristics"
+msgstr "mechanische Eigenschaften"
+
+msgid "resistance to wear"
+msgstr "Verschleißfestigkeit"
+
+msgid "up to 70 °C"
+msgstr "bis 70 °C"
+
+msgid "TECNOSINT H60 – 90 Shore A"
+msgstr "TECNOSINT H60 – 90 Shore A"
+
+msgid "wear resistance"
+msgstr "Verschleißfestigkeit"
+
+msgid "cut resistance"
+msgstr "Schnittfestigkeit"
+
+msgid "up to 80 °C"
+msgstr "bis 80 °C"
+
+msgid "SILICONE O40 – 90 Shore A"
+msgstr "SILICONE O40 – 90 Shore A"
+
+msgid "chemical resistance to aqueous food"
+msgstr "chemische Beständigkeit gegen wässrige Lebensmittel"
+
+msgid "chemical resistance to vegetable oils and animal fats"
+msgstr "chemische Beständigkeit gegen Pflanzenöle und tierische Fette"
+
+msgid "resistance to sterilization agents"
+msgstr "Beständigkeit gegen Sterilisationsmittel"
+
+msgid "heat resistance up to 230 °C"
+msgstr "Hitzebeständigkeit bis 230 °C"
+
+msgid "non-stick properties"
+msgstr "Antihaftwirkung"
+
+msgid "Roller coverings for food processing, bakery and agricultural applications. Discuss the operating medium and required food-contact documentation."
+msgstr "Walzenbezüge für Lebensmittelverarbeitung, Bäckereien und Landwirtschaft. Klären Sie mit uns das Kontaktmedium und die erforderlichen Nachweise für den Lebensmittelkontakt."
+
+msgid "Industries we support"
+msgstr "Unsere Branchen"
+
+msgid "Industrial Roller Applications | Roller Technic"
+msgstr "Einsatzbereiche von Industriewalzen | Roller Technic"
+
+msgid "Offset Industry"
+msgstr "Offsetdruck"
+
+msgid "In Offset and Web printing, roller coverings are key for quality and efficiency. Roller Technic provides high-performance coverings for demanding printers and conditions."
+msgstr "Im Offset- und Rollendruck bestimmen die Walzenbezüge maßgeblich Qualität und Effizienz. Roller Technic liefert leistungsfähige Bezüge für anspruchsvolle Druckaufträge und Betriebsbedingungen."
+
+msgid "View products"
+msgstr "Produkte ansehen"
+
+msgid "Flexible Packaging"
+msgstr "Flexible Verpackungen"
+
+msgid "The flexible packaging industry involves producing plastic film, printing, coating, gluing/laminating, and converting (cutting, welding, packaging)."
+msgstr "Die Herstellung flexibler Verpackungen reicht von der Folienproduktion über Druck, Beschichtung, Verklebung und Kaschierung bis zum Schneiden, Schweißen und Verpacken."
+
+msgid "Board Packaging"
+msgstr "Kartonverpackungen"
+
+msgid "Cardboard and corrugated cardboard are essential for packaging various products. Their production must meet high-quality standards, requiring top-tier partners."
+msgstr "Karton und Wellpappe schützen die unterschiedlichsten Produkte. Die hohen Qualitätsanforderungen an die Verpackungen erfordern verlässliche Partner in der Fertigung."
+
+msgid "Metal Packaging"
+msgstr "Metallverpackungen"
+
+msgid "Roller Technic excels in metal coatings for packaging, continuously improving compounds with input from major European users of varnishing and offset rollers."
+msgstr "Roller Technic ist auf die Beschichtung von Metallverpackungen spezialisiert. Gemeinsam mit großen europäischen Anwendern von Lackier- und Offsetwalzen entwickeln wir unsere Mischungen laufend weiter."
+
+msgid "Food Industry"
+msgstr "Lebensmittelindustrie"
+
+msgid "Roller Technic prioritizes the European agricultural and food sectors with certified, high-quality rollers that meet FDA and European legislative standards."
+msgstr "Für die europäische Land- und Lebensmittelwirtschaft bietet Roller Technic hochwertige, zertifizierte Walzen an, die den Anforderungen der FDA und den europäischen Vorschriften entsprechen."
+
+msgid "Label Printing"
+msgstr "Etikettendruck"
+
+msgid "Roller Technic excels in rollers for label printing, serving typographic and flexographic machines with optimized coatings from extensive printing experience."
+msgstr "Roller Technic liefert Walzen für den Etikettendruck auf Buch- und Flexodruckmaschinen. In die Entwicklung der Bezüge fließt unsere langjährige Erfahrung im Druck ein."
+
+msgid "Steel Industry"
+msgstr "Stahlindustrie"
+
+msgid "Roller Technic is prominent in the steel industry, working closely with major companies to develop a full range of rubber and polyurethane products for metal production."
+msgstr "Gemeinsam mit führenden Stahlunternehmen entwickelt Roller Technic ein umfassendes Sortiment an Gummi- und Polyurethanprodukten für die Metallherstellung."
+
+msgid "Other Industries"
+msgstr "Weitere Branchen"
+
+msgid "Roller Technic offers rubber and polyurethane rollers and conical sleeves for all industries, supported by extensive expertise and industry contacts."
+msgstr "Roller Technic bietet für alle Branchen Walzen aus Gummi und Polyurethan sowie konische Sleeves. Dabei greifen wir auf langjährige Erfahrung und ein breites Branchennetzwerk zurück."
+
+msgid "Contact our sales team"
+msgstr "Vertrieb kontaktieren"
+
+msgid "Roller coverings and sleeves for printing, flexible packaging, metal packaging, cardboard, food processing and steel production. Explore applications."
+msgstr "Walzenbezüge und Sleeves für Druck, flexible Verpackungen, Metallverpackungen, Karton, Lebensmittelverarbeitung und Stahlproduktion. Entdecken Sie die Anwendungen."
+
+msgid "Rollers for label printing"
+msgstr "Walzen für den Etikettendruck"
+
+msgid "Label Printing Rollers & Coverings | Roller Technic"
+msgstr "Walzen & Bezüge für den Etikettendruck | Roller Technic"
+
+msgid "Roller coverings for label printing on flexographic, letterpress and offset presses."
+msgstr "Walzenbezüge für den Etikettendruck im Flexo-, Buch- und Offsetdruck."
+
+msgid "Coverings for label presses"
+msgstr "Bezüge für Etikettendruckmaschinen"
+
+msgid "Label printing uses a range of roller applications across flexographic, letterpress and offset machines. Ink transfer, dimensional stability and compatibility with cleaning products all matter."
+msgstr "Im Flexo-, Buch- und Offsetdruck übernehmen Walzen verschiedene Aufgaben bei der Etikettenherstellung. Entscheidend sind Farbübertragung, Formstabilität und die Verträglichkeit mit Reinigungsmitteln."
+
+msgid "Share your press model, roller function, ink system and surface-finish requirements. These details help narrow the covering and hardness options."
+msgstr "Nennen Sie uns Maschinenmodell, Walzenfunktion, Farbsystem und die gewünschte Oberfläche. So können wir geeignete Bezüge und Härtegrade eingrenzen."
+
+msgid "1. TPM T50 – 70 ShA:"
+msgstr "1. TPM T50 – 70 ShA"
+
+msgid "COATING ROLLERS"
+msgstr "AUFTRAGSWALZEN"
+
+msgid "FLEXO INKING ROLLERS"
+msgstr "FLEXODRUCKFARBWALZEN"
+
+msgid "LETTERPRESS INKING ROLLERS"
+msgstr "FARBWALZEN FÜR DEN BUCHDRUCK"
+
+msgid "Excellent"
+msgstr "Ausgezeichnete"
+
+msgid "chemical resistance to inks, varnish and cleaning products"
+msgstr "chemische Beständigkeit gegen Druckfarben, Lacke und Reinigungsmittel"
+
+msgid "dimensional stability"
+msgstr "Formstabilität"
+
+msgid "- Very low"
+msgstr "- Sehr geringe"
+
+msgid "hardness change"
+msgstr "Härteänderung"
+
+msgid "- Very good"
+msgstr "- Sehr gute"
+
+msgid "finishing surface for perfect coating"
+msgstr "Oberflächengüte für einen gleichmäßigen Auftrag"
+
+msgid "2. TECNOLAST V30 – 45 ShA:"
+msgstr "2. TECNOLAST V30 – 45 ShA"
+
+msgid "OFFSET INKING AND DAMPENING ROLLERS"
+msgstr "FARB- UND FEUCHTWALZEN FÜR DEN OFFSETDRUCK"
+
+msgid "LETTERPRESS INKING ROLLER"
+msgstr "FARBWALZE FÜR DEN BUCHDRUCK"
+
+msgid "chemical resistance to inks and cleaning products"
+msgstr "chemische Beständigkeit gegen Druckfarben und Reinigungsmittel"
+
+msgid "3. IV3030ShA:"
+msgstr "3. IV3030ShA"
+
+msgid "OFFSET METERING ROLLERS"
+msgstr "DOSIERWALZEN FÜR DEN OFFSETDRUCK"
+
+msgid "chemical resistance to uv inks, even in emulsion"
+msgstr "chemische Beständigkeit gegen UV-Druckfarben, auch in Emulsion"
+
+msgid "resistance to dampening additives"
+msgstr "Beständigkeit gegen Feuchtmittelzusätze"
+
+msgid "transfer of the dampening solution"
+msgstr "Feuchtmittelübertragung"
+
+msgid "4. TECNOSINT H95 ShA:"
+msgstr "4. TECNOSINT H95 ShA"
+
+msgid "PRINTING PRESSURE ROLLERS"
+msgstr "GEGENDRUCKWALZEN"
+
+msgid "Very high"
+msgstr "Sehr hohe"
+
+msgid "printing definition"
+msgstr "Druckschärfe"
+
+msgid "mechanical resistance"
+msgstr "mechanische Belastbarkeit"
+
+msgid "permanent set"
+msgstr "bleibende Verformung"
+
+msgid "Roller coverings for label printing: flexographic, letterpress and offset applications. Discuss ink compatibility, hardness and surface finish."
+msgstr "Walzenbezüge für Etiketten im Flexo-, Buch- und Offsetdruck. Sprechen Sie mit uns über Farbverträglichkeit, Härte und Oberflächengüte."
+
+msgid "Rollers for metal packaging"
+msgstr "Walzen für Metallverpackungen"
+
+msgid "Metal Packaging & Varnishing Rollers | Roller Technic"
+msgstr "Walzen für Metallverpackungen & Lackierung | Roller Technic"
+
+msgid "Rubber and polyurethane coverings for metal printing, varnishing and coating applications."
+msgstr "Bezüge aus Gummi und Polyurethan zum Bedrucken, Lackieren und Beschichten von Metall."
+
+msgid "Coverings for printing, varnishing & coating"
+msgstr "Bezüge für Druck, Lackierung & Beschichtung"
+
+msgid "Metal packaging applications require a covering selected for the ink, varnish, cleaning solvents and required finish. Rubber and polyurethane options are available for different process requirements."
+msgstr "Bei Metallverpackungen muss der Bezug zu Druckfarbe, Lack, Reinigungslösemitteln und gewünschter Oberflächengüte passen. Je nach Verfahren kommen Gummi oder Polyurethan infrage."
+
+msgid "Tell us whether the application uses conventional, UV or LED-UV products, and provide the roller dimensions and operating conditions. Final compound selection requires compatibility checks."
+msgstr "Geben Sie an, ob Sie konventionelle, UV- oder LED-UV-Produkte einsetzen. Nennen Sie auch Walzenmaße und Betriebsbedingungen. Vor der endgültigen Auswahl der Mischung ist die Verträglichkeit zu prüfen."
+
+msgid "Polyurethane"
+msgstr "Polyurethan"
+
+msgid "Rubber"
+msgstr "Gummi"
+
+msgid "Polyurethane Rollers we offer"
+msgstr "Unsere Polyurethanwalzen"
+
+msgid "Tecnoflex L and LX polyurethane compound options are used in metal varnishing and coating applications. Share the solvent system, covering dimensions and required hardness so the appropriate option can be reviewed."
+msgstr "Zum Lackieren und Beschichten von Metall kommen die Polyurethanmischungen Tecnoflex L und LX zum Einsatz. Nennen Sie uns das Lösemittelsystem, die Abmessungen des Bezugs und die gewünschte Härte, damit wir die Eignung prüfen können."
+
+msgid "Rubber Rollers we offer"
+msgstr "Unsere Gummiwalzen"
+
+msgid "Rubber compound selection for varnishing and coating depends on the ink, varnish and cleaning system. Discuss TPM T, B and SAK S options against the required operating conditions; compatibility must be checked before selection."
+msgstr "Die Wahl der Gummimischung für Lackierung und Beschichtung richtet sich nach Druckfarbe, Lack und Reinigungssystem. Besprechen Sie mit uns, ob TPM T, B oder SAK S zu Ihren Betriebsbedingungen passen. Die Verträglichkeit ist vor der Auswahl zu prüfen."
+
+msgid "Roller coverings for metal packaging, varnishing and coating. Discuss polyurethane and rubber compounds for your inks, solvents and production process."
+msgstr "Walzenbezüge für Metallverpackungen, Lackierung und Beschichtung. Besprechen Sie mit uns die passenden Polyurethan- und Gummimischungen für Ihre Farben, Lösemittel und Prozesse."
+
+msgid "Rollers for offset printing"
+msgstr "Walzen für den Offsetdruck"
+
+msgid "Offset Printing Roller Coverings | Roller Technic"
+msgstr "Walzenbezüge für den Offsetdruck | Roller Technic"
+
+msgid "Roller coverings for inking, distributing and dampening in conventional and UV printing processes."
+msgstr "Walzenbezüge für Farbauftrag, Farbverteilung und Feuchtung im konventionellen Druck und UV-Druck."
+
+msgid "Inking, distributing & dampening rollers"
+msgstr "Farb-, Verreiber- & Feuchtwalzen"
+
+msgid "Offset presses place different demands on inking, distributing and dampening rollers. Compound selection depends on the ink system, wash chemicals, temperature and press settings."
+msgstr "Offsetmaschinen stellen unterschiedliche Anforderungen an Farb-, Verreiber- und Feuchtwalzen. Die Wahl der Mischung hängt von Farbsystem, Waschmitteln, Temperatur und Maschineneinstellungen ab."
+
+msgid "Conventional, UV and mixed printing applications need different compatibility checks. Send the press model, roller position and required dimensions when requesting a quote."
+msgstr "Konventioneller Druck, UV-Druck und Mischbetrieb erfordern jeweils eigene Verträglichkeitsprüfungen. Geben Sie bei Ihrer Anfrage Maschinenmodell, Walzenposition und Abmessungen an."
+
+msgid "Sheetfed"
+msgstr "Bogenoffset"
+
+msgid "Coldset"
+msgstr "Coldset"
+
+msgid "Heatset"
+msgstr "Heatset"
+
+msgid "Conventional inks"
+msgstr "Konventionelle Druckfarben"
+
+msgid "The compounds of the"
+msgstr "Die Mischungen der Reihe"
+
+msgid "SAK S"
+msgstr "SAK S"
+
+msgid "series, for inking and distributor rollers, offer excellent chemical resistance and durability characteristics in the most demanding operating conditions, guaranteeing high and constant print quality. The formulations, developed by the technical staff of the Roller Technic Rubber Compound Division in collaboration with the major printers and machine manufacturers, guarantee:"
+msgstr "für Farb- und Verreiberwalzen zeichnen sich auch unter anspruchsvollsten Bedingungen durch hohe chemische Beständigkeit und lange Standzeiten aus. So bleibt die Druckqualität konstant hoch. Die Fachleute für Gummimischungen bei Roller Technic haben die Rezepturen gemeinsam mit führenden Druckereien und Maschinenherstellern entwickelt. Sie bieten folgende Vorteile."
+
+msgid "resistance to abrasion and oxidation;"
+msgstr "Abrieb- und Oxidationsbeständigkeit"
+
+msgid "- Low heat"
+msgstr "- Geringe"
+
+msgid "build-up;"
+msgstr "Wärmeentwicklung"
+
+msgid "- Long time"
+msgstr "- Langfristige"
+
+msgid "dimensional stability;"
+msgstr "Formstabilität"
+
+msgid "- Easy"
+msgstr "- Einfache"
+
+msgid "to clean;"
+msgstr "Reinigung"
+
+msgid "elasticity and surface softness;"
+msgstr "Elastizität und weiche Oberfläche"
+
+msgid "- High uniformity"
+msgstr "- Besonders gleichmäßige"
+
+msgid "in the distribution of the ink"
+msgstr "Farbverteilung"
+
+msgid "compounds can be used with HYBRID inks, after technical verification by the laboratory."
+msgstr "kann nach technischer Prüfung im Labor auch mit Hybridfarben eingesetzt werden."
+
+msgid "- SAK S2525ShA:"
+msgstr "- SAK S2525ShA"
+
+msgid "Gray"
+msgstr "Grau"
+
+msgid "– low hardness ink and distributor rollers"
+msgstr "– weiche Farb- und Verreiberwalzen"
+
+msgid "- SAK S3030ShA:"
+msgstr "- SAK S3030ShA"
+
+msgid "– ink and distributor rollers"
+msgstr "– Farb- und Verreiberwalzen"
+
+msgid "- SAK S3535ShA:"
+msgstr "- SAK S3535ShA"
+
+msgid "– high performance ink and distributor rollers"
+msgstr "– Hochleistungs-Farb- und Verreiberwalzen"
+
+msgid "- SAK S4040ShA:"
+msgstr "- SAK S4040ShA"
+
+msgid "UV inks"
+msgstr "UV-Druckfarben"
+
+msgid "The UV printing sector has seen significant growth in recent decades, becoming increasingly important in paper converting and metal packaging. Through close collaboration with leading printers, Roller Technic has consistently stayed at the forefront, developing the"
+msgstr "Der UV-Druck hat in den vergangenen Jahrzehnten stark an Bedeutung gewonnen, insbesondere in der Papierverarbeitung und bei Metallverpackungen. In enger Zusammenarbeit mit führenden Druckereien entwickelte Roller Technic die Spezialmischungen der Reihe"
+
+msgid "TECNOLAST V"
+msgstr "TECNOLAST V"
+
+msgid "series of special compounds. These compounds offer high resistance to UV inks and the often aggressive washing solvents used in the process."
+msgstr "für diese Verfahren. Sie sind besonders beständig gegen UV-Druckfarben und die oft aggressiven Waschmittel."
+
+msgid "compounds main features:"
+msgstr "im Überblick"
+
+msgid "- High dynamic"
+msgstr "- Hohe dynamische"
+
+msgid "characteristics,"
+msgstr "Belastbarkeit"
+
+msgid "grinding capacity,"
+msgstr "Schleifbarkeit"
+
+msgid "inking properties,"
+msgstr "Farbannahme"
+
+msgid "- High dimensional"
+msgstr "- Hohe"
+
+msgid "stability during the time,"
+msgstr "Formstabilität über lange Zeit"
+
+msgid "heat build-up,"
+msgstr "Wärmeentwicklung"
+
+msgid "- Great"
+msgstr "- Hervorragende"
+
+msgid "mechanical and aging resistance."
+msgstr "mechanische Belastbarkeit und Alterungsbeständigkeit"
+
+msgid "All the compounds of the TECNOLAST V series are very sensitive to conventional inks and fatty solvents so much that they cannot be used with them even for very short periods"
+msgstr "Alle Mischungen der Reihe TECNOLAST V reagieren sehr empfindlich auf konventionelle Druckfarben und fetthaltige Lösemittel. Sie dürfen damit auch kurzzeitig nicht in Berührung kommen"
+
+msgid "- TECNOLAST V1130ShA:"
+msgstr "- TECNOLAST V1130ShA"
+
+msgid "Light brown"
+msgstr "Hellbraun"
+
+msgid "– special low hardness, inking and dampening rollers"
+msgstr "– besonders weiche Farb- und Feuchtwalzen"
+
+msgid "- TECNOLAST V1335ShA:"
+msgstr "- TECNOLAST V1335ShA"
+
+msgid "– inking and dampening rollers"
+msgstr "– Farb- und Feuchtwalzen"
+
+msgid "- TECNOLAST V1445ShA:"
+msgstr "- TECNOLAST V1445ShA"
+
+msgid "– inking and distributor rollers"
+msgstr "– Farb- und Verreiberwalzen"
+
+msgid "UV and conventional inks mixed use"
+msgstr "Mischbetrieb mit UV- und konventionellen Druckfarben"
+
+msgid "The growing market demands for UV printed items have pushed more and more companies to combine this type of printing with the conventional one. Hence the need to have rollers capable of being used with both conventional and UV inks."
+msgstr "Die wachsende Nachfrage nach UV-Druckerzeugnissen führt dazu, dass immer mehr Druckereien UV- und konventionellen Druck kombinieren. Sie brauchen dafür Walzen, die mit beiden Farbsystemen arbeiten können."
+
+msgid "SAK M"
+msgstr "SAK M"
+
+msgid "series meet the needs of printers who use U.V. inks or paints. alternately with conventional inks."
+msgstr "eignen sich für Druckereien, die UV-Farben oder UV-Lacke im Wechsel mit konventionellen Druckfarben einsetzen."
+
+msgid "The new"
+msgstr "Die neue Reihe"
+
+msgid "series guarantees:"
+msgstr "bietet folgende Vorteile."
+
+msgid "- High chemical"
+msgstr "- Hohe chemische"
+
+msgid "resistance to UV inks for paper (no limit of use)"
+msgstr "Beständigkeit gegen UV-Farben für Papier (uneingeschränkter Einsatz)"
+
+msgid "- Good chemical"
+msgstr "- Gute chemische"
+
+msgid "resistance to UV inks for plastic (recommended use 35%)"
+msgstr "Beständigkeit gegen UV-Farben für Kunststoff (empfohlener Einsatzanteil 35 %)"
+
+msgid "- Low"
+msgstr "- Geringe"
+
+msgid "oxidation"
+msgstr "Oxidation"
+
+msgid "colour change (conventional / UV)"
+msgstr "Umstellung zwischen konventionellen und UV-Farben"
+
+msgid "The SAK M coatings allow the continuous use of hybrid inks."
+msgstr "SAK M-Bezüge ermöglichen den kontinuierlichen Einsatz von Hybridfarben."
+
+msgid "- SAK M3135ShA:"
+msgstr "- SAK M3135ShA"
+
+msgid "Black color"
+msgstr "Schwarz"
+
+msgid "– Inking and dampening rollers"
+msgstr "– Farb- und Feuchtwalzen"
+
+msgid "- SAK M4145ShA:"
+msgstr "- SAK M4145ShA"
+
+msgid "– Inking and distributor rollers"
+msgstr "– Farb- und Verreiberwalzen"
+
+msgid "LED UV inks"
+msgstr "LED-UV-Druckfarben"
+
+msgid "The development of LED UV technology lamps has now replaced the old mercury lamps in the new installations of machines for printing with UV inks."
+msgstr "Bei neuen UV-Druckmaschinen haben LED-UV-Lampen die früher eingesetzten Quecksilberlampen abgelöst."
+
+msgid "At the same time, the new LED UV inks were developed.Tecnorulli, in collaboration with the main manufacturers of systems and installers, has immediately developed a specific series of coatings optimized to better resist to these new inks."
+msgstr "Parallel dazu wurden neue LED-UV-Farben entwickelt. Gemeinsam mit führenden Anlagenherstellern und Installationsbetrieben entwickelte Tecnorulli eine Bezugsreihe, die speziell auf die Beständigkeit gegen diese Farben ausgelegt ist."
+
+msgid "- TECNOLAST VL335ShA:"
+msgstr "- TECNOLAST VL335ShA"
+
+msgid "Purple"
+msgstr "Violett"
+
+msgid "– inking and dampening rollers for UV LED printing"
+msgstr "– Farb- und Feuchtwalzen für den LED-UV-Druck"
+
+msgid "- TECNOLAST VL445ShA:"
+msgstr "- TECNOLAST VL445ShA"
+
+msgid "– inking and distributor rolelrs for UV LED printing"
+msgstr "– Farb- und Verreiberwalzen für den LED-UV-Druck"
+
+msgid "- SAK ML335ShA:"
+msgstr "- SAK ML335ShA"
+
+msgid "Light gray"
+msgstr "Hellgrau"
+
+msgid "– Inking and dampening rollers for mixed use"
+msgstr "– Farb- und Feuchtwalzen für den Mischbetrieb"
+
+msgid "- SAK ML445ShA:"
+msgstr "- SAK ML445ShA"
+
+msgid "– Inking and distributor rollers for mixed use"
+msgstr "– Farb- und Verreiberwalzen für den Mischbetrieb"
+
+msgid "Coverings for dampening rollers"
+msgstr "Bezüge für Feuchtwalzen"
+
+msgid "The most recent Offset machines are equipped with dampening systems that require the use of low or zero IPA; rubber rollers, metering or transfer, are therefore even more fundamental, they have evolved to guarantee the necessary water flow and the best spreading of the dampening solution."
+msgstr "Moderne Offsetmaschinen arbeiten mit Feuchtwerken, die wenig oder gar keinen Isopropylalkohol (IPA) benötigen. Dosier- und Übertragungswalzen aus Gummi spielen daher eine entscheidende Rolle. Sie sorgen für die nötige Wasserzufuhr und eine gleichmäßige Verteilung des Feuchtmittels."
+
+msgid "The new coverings of series"
+msgstr "Die neuen Bezüge der Reihe"
+
+msgid "IPAR HYDROFILM"
+msgstr "IPAR HYDROFILM"
+
+msgid ", successfully tested by prestigious printers, transport the dampening solution with great regularity and constancy, creating a uniform film both in the presence of low IPA and with ZERO IPA."
+msgstr ", die führende Druckereien erfolgreich getestet haben, übertragen das Feuchtmittel gleichmäßig und konstant. So entsteht bei niedrigem IPA-Anteil und auch ohne IPA ein gleichmäßiger Film."
+
+msgid "The latest addition to the series deserves special mention: the"
+msgstr "Eine besondere Ergänzung dieser Reihe ist der neue Bezug"
+
+msgid "IPARTEC"
+msgstr "IPARTEC"
+
+msgid "coating."
+msgstr "für Dosierwalzen."
+
+msgid "Born from a study on composite materials, the"
+msgstr "Auf Basis einer Studie zu Verbundwerkstoffen entstand die Dosierwalze"
+
+msgid "roller is used as metering and guarantees an excellent water flow rate combined with an exceptional chemical inertia, a remarkable ease of cleaning and a stability and durability higher than the average of the other rollers."
+msgstr "mit ausgezeichneter Wasserübertragung und außergewöhnlicher chemischer Beständigkeit. Sie lässt sich leicht reinigen und bietet überdurchschnittliche Stabilität und Lebensdauer."
+
+msgid "- IPARI1028ShA:"
+msgstr "- IPARI1028ShA"
+
+msgid "Dark blue"
+msgstr "Dunkelblau"
+
+msgid "– Metering rollers for conventional inks with low Alcohol – IPA 5 to 8%"
+msgstr "– Dosierwalzen für konventionelle Druckfarben mit reduziertem Alkoholanteil (5 bis 8 % IPA)"
+
+msgid "- IPAR I1128ShA:"
+msgstr "- IPAR I1128ShA"
+
+msgid "Metering rollers for conventional inks with low or ZERO Alcohol – IPA <5%"
+msgstr "– Dosierwalzen für konventionelle Druckfarben mit wenig oder ganz ohne Alkohol (IPA < 5 %)"
+
+msgid "- IPAR I3030ShA:"
+msgstr "- IPAR I3030ShA"
+
+msgid "Dampening rollers for conventional inks. Metering rollers for conventional and UV."
+msgstr "– Feuchtwalzen für konventionelle Druckfarben, Dosierwalzen für konventionelle und UV-Farben."
+
+msgid "- IPAR I4040ShA:"
+msgstr "- IPAR I4040ShA"
+
+msgid "High mechanical properties – Metering rollers for conventional and UV inks."
+msgstr "– Hohe mechanische Belastbarkeit, Dosierwalzen für konventionelle und UV-Farben."
+
+msgid "- IPAR IV3030ShA:"
+msgstr "- IPAR IV3030ShA"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Special metering rollers specific for UV inks."
+msgstr "– Spezielle Dosierwalzen für UV-Farben."
+
+msgid "- IPARTEC:"
+msgstr "- IPARTEC"
+
+msgid "Black"
+msgstr "Schwarz"
+
+msgid "Metering rollers for conventional and UV inks. Ideal for mixed use. Specific for ZERO alcohol – IPA < 3%."
+msgstr "– Dosierwalzen für konventionelle und UV-Farben. Ideal für den Mischbetrieb und speziell für alkoholfreies Drucken (IPA < 3 %)."
+
+msgid "Newspaper web printing"
+msgstr "Zeitungsdruck im Rollenoffset"
+
+msgid "Roller Technic has always been present in the newspaper printing sector with the"
+msgstr "Für den Zeitungsdruck führt Roller Technic seit jeher die Bezugsreihe"
+
+msgid "SAK W"
+msgstr "SAK W"
+
+msgid "coatings series."
+msgstr "im Sortiment."
+
+msgid "This series was made to:"
+msgstr "Die Reihe wurde für folgende Anforderungen entwickelt."
+
+msgid "- Minimize"
+msgstr "- Minimale"
+
+msgid "the heat build-up at high rotation speedsIncrease mechanical resistance"
+msgstr "Wärmeentwicklung bei hohen Drehzahlen und höhere mechanische Belastbarkeit"
+
+msgid "- Maximize"
+msgstr "- Maximale"
+
+msgid "chemical resistance to inks and washing solvents"
+msgstr "chemische Beständigkeit gegen Druckfarben und Waschmittel"
+
+msgid "- Increase"
+msgstr "- Erhöhte"
+
+msgid "- Ensure high"
+msgstr "- Zuverlässig hohe"
+
+msgid "Available as:"
+msgstr "Verfügbare Ausführungen"
+
+msgid "- SAK W3336 ShA:"
+msgstr "- SAK W3336 ShA"
+
+msgid "BLACK"
+msgstr "SCHWARZ"
+
+msgid "– inking and distributors rollers"
+msgstr "– Farb- und Verreiberwalzen"
+
+msgid "- SAK W4346 ShA:"
+msgstr "- SAK W4346 ShA"
+
+msgid "- IPAR I3333 ShA:"
+msgstr "- IPAR I3333 ShA"
+
+msgid "– metering and dampening rollers"
+msgstr "– Dosier- und Feuchtwalzen"
+
+msgid "Commercial web printing"
+msgstr "Akzidenzdruck im Rollenoffset"
+
+msgid "After a long experience in web offset printing, Roller Technic R&D has developed the new"
+msgstr "Auf Grundlage langjähriger Erfahrung im Rollenoffset hat die Entwicklungsabteilung von Roller Technic die neue Reihe"
+
+msgid "Series, designed especially for the extreme demands of heatset web presses."
+msgstr "speziell für die extremen Anforderungen von Heatset-Rollenoffsetmaschinen entwickelt."
+
+msgid "Roller Technic technicians have focused their attention on improving"
+msgstr "Im Mittelpunkt der Entwicklungsarbeit standen die Mischungen der Reihe"
+
+msgid "compounds so as to produce millions of copies and reduce the roller’s maintenance."
+msgstr "für Millionenauflagen bei geringerem Wartungsaufwand."
+
+msgid "The new SAK W coverings, offer excellent performance in machines working at very high speeds. The printers that use Roller Technic rollers have improved the quality of their printing and have minimized rollers replacement."
+msgstr "Die neuen SAK W-Bezüge eignen sich besonders für Maschinen mit sehr hohen Geschwindigkeiten. Druckereien, die Walzen von Roller Technic einsetzen, konnten ihre Druckqualität verbessern und die Zahl der Walzenwechsel deutlich senken."
+
+msgid "The key point of SAK W compounds and printing rollers are:"
+msgstr "Eigenschaften der SAK W-Mischungen und -Druckwalzen"
+
+msgid "mechanical features;"
+msgstr "mechanische Eigenschaften"
+
+msgid "dynamic properties"
+msgstr "dynamische Belastbarkeit"
+
+msgid "heat build-up"
+msgstr "Wärmeentwicklung"
+
+msgid "- Superior"
+msgstr "- Hervorragende"
+
+msgid "chemical resistance"
+msgstr "chemische Beständigkeit"
+
+msgid "wear and resistance to ageing"
+msgstr "Verschleiß- und Alterungsbeständigkeit"
+
+msgid "Next are listed main compounds:"
+msgstr "Die wichtigsten Mischungen im Überblick"
+
+msgid "- IPAR I3333ShA:"
+msgstr "- IPAR I3333ShA"
+
+msgid "- IPAR I1130ShA:"
+msgstr "- IPAR I1130ShA"
+
+msgid "– low hardness metering rollers."
+msgstr "– weiche Dosierwalzen."
+
+msgid "Rubber roller coverings for offset printing, including inking and dampening applications. Discuss conventional, UV and LED-UV process requirements."
+msgstr "Walzenbezüge für den Offsetdruck, insbesondere für Farb- und Feuchtwalzen. Sprechen Sie mit uns über konventionelle, UV- und LED-UV-Druckverfahren."
+
+msgid "Rollers for other industrial applications"
+msgstr "Walzen für weitere Industrieanwendungen"
+
+msgid "Roller Coverings for Industrial Applications | Roller Technic"
+msgstr "Walzenbezüge für die Industrie | Roller Technic"
+
+msgid "Roller and sleeve coverings for wood, paper, tissue, textiles, glass and other manufacturing processes."
+msgstr "Walzen- und Sleeve-Bezüge für die Verarbeitung von Holz, Papier, Tissue, Textilien, Glas und weiteren Materialien."
+
+msgid "Discuss your industrial roller application"
+msgstr "Ihre Walzen im industriellen Einsatz"
+
+msgid "Roller and sleeve coverings are used across wood processing, paper, tissue, textiles, glass and automotive production. Each application places different demands on grip, wear and chemical resistance."
+msgstr "Walzen- und Sleeve-Bezüge kommen in der Holz-, Papier-, Tissue-, Textil-, Glas- und Automobilindustrie zum Einsatz. Die Anforderungen an Griffigkeit, Verschleißfestigkeit und Chemikalienbeständigkeit unterscheiden sich je nach Anwendung."
+
+msgid "Send the roller dimensions, machine function, contact material and operating conditions. We will review the application and confirm the available covering and servicing options."
+msgstr "Senden Sie uns Walzenmaße, Maschinenfunktion, Kontaktmaterial und Betriebsbedingungen. Wir prüfen den Einsatzfall und bestätigen, welche Bezüge und Serviceleistungen infrage kommen."
+
+msgid "Roller and sleeve coverings for wood, paper, tissue, textile, glass and other industrial applications. Discuss your machinery and operating conditions."
+msgstr "Walzen- und Sleeve-Bezüge für Holz, Papier, Tissue, Textilien, Glas und weitere Industrieanwendungen. Besprechen Sie mit uns Ihre Maschinen und Betriebsbedingungen."
+
+msgid "Rollers for steel processing"
+msgstr "Walzen für die Stahlverarbeitung"
+
+msgid "Steel Processing Roller Coverings | Roller Technic"
+msgstr "Walzenbezüge für die Stahlverarbeitung | Roller Technic"
+
+msgid "Rubber and polyurethane coverings for pickling, passivation, chemical coating and colour coating lines."
+msgstr "Gummi- und Polyurethanbezüge für Beiz-, Passivierungs-, Chemobeschichtungs- und Farbbeschichtungsanlagen."
+
+msgid "Coverings for steel production lines"
+msgstr "Bezüge für Produktionslinien der Stahlindustrie"
+
+msgid "Pickling, passivation and coating lines expose rollers to different chemicals, mechanical loads and temperatures. Coverings should be selected for the conditions at the roller position."
+msgstr "In Beiz-, Passivierungs- und Beschichtungsanlagen sind Walzen unterschiedlichen Chemikalien, mechanischen Belastungen und Temperaturen ausgesetzt. Die Wahl des Bezugs richtet sich nach den Bedingungen an der jeweiligen Einbauposition."
+
+msgid "Include the bath or coating chemistry, concentration, operating temperature, load and roller dimensions. Compatibility and temperature limits need confirmation for the selected compound."
+msgstr "Geben Sie Bad- oder Beschichtungschemikalien, Konzentration, Betriebstemperatur, Belastung und Walzenmaße an. Verträglichkeit und Temperaturgrenzen sind für die gewählte Mischung zu bestätigen."
+
+msgid "Pickling"
+msgstr "Beizen"
+
+msgid "Passivation"
+msgstr "Passivierung"
+
+msgid "Chemocoating"
+msgstr "Chemische Beschichtung"
+
+msgid "Color Coating"
+msgstr "Farbbeschichtung"
+
+msgid "SAK S60 – 90 ShA:"
+msgstr "SAK S60 – 90 ShA"
+
+msgid "resistance to oils and greas"
+msgstr "Beständigkeit gegen Öle und Fette"
+
+msgid "resistance to diluted acid and alkaline solutions"
+msgstr "Beständigkeit gegen verdünnte Säuren und Laugen"
+
+msgid "- Working temperature"
+msgstr "- Betriebstemperatur"
+
+msgid "till 100 °C"
+msgstr "bis 100 °C"
+
+msgid "SNE C65 – 90 ShA:"
+msgstr "SNE C65 – 90 ShA"
+
+msgid "resistance to diluted acid even oxidants and alkaline solutions"
+msgstr "Beständigkeit gegen verdünnte Säuren, auch oxidierende, und Laugen"
+
+msgid "weather resistance"
+msgstr "Witterungsbeständigkeit"
+
+msgid "- Working"
+msgstr "- Betriebstemperatur"
+
+msgid "temperature till 120 °C"
+msgstr "bis 120 °C"
+
+msgid "HYPATEC Y70 – 90 ShA:"
+msgstr "HYPATEC Y70 – 90 ShA"
+
+msgid "resistance to oil and grease"
+msgstr "Beständigkeit gegen Öl und Fett"
+
+msgid "resistance to acid even oxidants and alkaline solutions"
+msgstr "Beständigkeit gegen Säuren, auch oxidierende, und Laugen"
+
+msgid "resistance to weathering"
+msgstr "Witterungsbeständigkeit"
+
+msgid "temperature till 140 °C"
+msgstr "bis 140 °C"
+
+msgid "SNE C65 – 90 ShA"
+msgstr "SNE C65 – 90 ShA"
+
+msgid "resistance to oils and grease"
+msgstr "Beständigkeit gegen Öle und Fette"
+
+msgid "SINTEC Z60 – 90 ShA"
+msgstr "SINTEC Z60 – 90 ShA"
+
+msgid "abrasion and cutting resistance"
+msgstr "Abrieb- und Schnittfestigkeit"
+
+msgid "resistance to diluted acids and alkaline solutions"
+msgstr "Beständigkeit gegen verdünnte Säuren und Laugen"
+
+msgid "temperature till 100 °C"
+msgstr "bis 100 °C"
+
+msgid "- Not suitable"
+msgstr "- Ungeeignet"
+
+msgid "for oil and grease"
+msgstr "für Öl und Fett"
+
+msgid "TPM T60 – 90 ShA"
+msgstr "TPM T60 – 90 ShA"
+
+msgid "resistance to acid and alkaline solutions"
+msgstr "Beständigkeit gegen Säuren und Laugen"
+
+msgid "HYPATEC Y70 – 90 ShA"
+msgstr "HYPATEC Y70 – 90 ShA"
+
+msgid "resistance to acids even oxidants"
+msgstr "Beständigkeit auch gegen oxidierende Säuren"
+
+msgid "- Very"
+msgstr "- Sehr"
+
+msgid "good weather resistance"
+msgstr "gute Witterungsbeständigkeit"
+
+msgid "TPM T45 – 80 ShA"
+msgstr "TPM T45 – 80 ShA"
+
+msgid "resistance to polar solvents"
+msgstr "Beständigkeit gegen polare Lösemittel"
+
+msgid "finishing surface"
+msgstr "Oberflächengüte"
+
+msgid "- Not"
+msgstr "- Nicht"
+
+msgid "suitable for contact oils and greases"
+msgstr "für den Kontakt mit Ölen und Fetten geeignet"
+
+msgid "TECNOFLEX L40 – 60 ShA"
+msgstr "TECNOFLEX L40 – 60 ShA"
+
+msgid "resistance to mineral oil (not aromatics)"
+msgstr "Beständigkeit gegen Mineralöle (ausgenommen aromatische)"
+
+msgid "temperature till 80 °C"
+msgstr "bis 80 °C"
+
+msgid "TECNOFLEX LX40 – 60 ShA"
+msgstr "TECNOFLEX LX40 – 60 ShA"
+
+msgid "resistance to mineral oil even aromatics"
+msgstr "Beständigkeit gegen Mineralöle, auch aromatische"
+
+msgid "Rubber and polyurethane coverings for steel processing, including pickling, passivation, chemical coating and colour coating applications."
+msgstr "Gummi- und Polyurethanbezüge für die Stahlverarbeitung, insbesondere zum Beizen, Passivieren sowie zum chemischen Beschichten und Farbbeschichten."
+
+msgid "Privacy Policy & Website Terms | Roller Technic"
+msgstr "Datenschutz & Nutzungsbedingungen | Roller Technic"
+
+msgid "Privacy & terms"
+msgstr "Datenschutz & Nutzungsbedingungen"
+
+msgid "Effective date: 16 December 2026"
+msgstr "Gültig ab 16. Dezember 2026"
+
+msgid "Who handles your information"
+msgstr "Verantwortlicher für die Datenverarbeitung"
+
+msgid "Roller Technic d.o.o., Croatia, operates rollertechnic.hr and is the controller for information collected through this website. Email"
+msgstr "Roller Technic d.o.o., Kroatien, betreibt rollertechnic.hr und ist für die Verarbeitung der über diese Website erhobenen Daten verantwortlich. Bei Fragen oder Anliegen zum Datenschutz erreichen Sie uns unter"
+
+msgid "with questions or privacy requests."
+msgstr "per E-Mail."
+
+msgid "Enquiries and orders"
+msgstr "Anfragen und Bestellungen"
+
+msgid "We use the contact details, company information, technical specifications and correspondence you provide to answer questions and prepare quotes. Our quote form is provided by Tally. You can also email us directly. We process enquiries to take steps you request before a contract or, for business contacts, in our legitimate interest in responding and managing the relationship. We retain correspondence while needed for the enquiry, order or related claims. We retain accounting records for the applicable statutory period."
+msgstr "Wir verwenden Ihre Kontaktdaten, Unternehmensangaben, technischen Spezifikationen und Korrespondenz, um Fragen zu beantworten und Angebote zu erstellen. Unser Anfrageformular wird von Tally bereitgestellt. Sie können uns auch direkt per E-Mail kontaktieren. Wir bearbeiten Anfragen, um auf Ihren Wunsch vorvertragliche Maßnahmen zu ergreifen. Bei geschäftlichen Kontakten stützen wir uns auf unser berechtigtes Interesse, Anfragen zu beantworten und die Geschäftsbeziehung zu pflegen. Wir bewahren die Korrespondenz so lange auf, wie dies für die Anfrage, die Bestellung oder damit verbundene Ansprüche erforderlich ist. Für Buchhaltungsunterlagen gelten die gesetzlichen Aufbewahrungsfristen."
+
+msgid "Website delivery"
+msgstr "Bereitstellung der Website"
+
+msgid "GitHub Pages hosts the website and Cloudflare delivers and protects it. These providers receive technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
+msgstr "GitHub Pages hostet diese Website. Cloudflare stellt die Inhalte bereit und schützt die Website. Diese Anbieter erhalten technische Daten wie IP-Adressen und Informationen zu den Anfragen, um die Seiten auszuliefern und Missbrauch vorzubeugen. Unsere Seiten laden außerdem Schriftarten und Skriptbibliotheken von externen Anbietern. Grundlage ist unser berechtigtes Interesse am zuverlässigen und sicheren Betrieb der Website."
+
+msgid "Optional page analytics"
+msgstr "Freiwillige Seitenaufrufanalyse"
+
+msgid "If you choose Accept analytics, we send the page address (excluding its query string and fragment) and a fresh random event identifier to PostHog’s EU service. This helps us see which product pages people use. PostHog receives your IP address when your browser connects. We disable location enrichment. This integration uses no persistent analytics identifier, session recording, form capture or visitor profile."
+msgstr "Wenn Sie „Analyse erlauben“ wählen, senden wir die Seitenadresse ohne Abfrageparameter und Fragment sowie eine für jeden Aufruf neu erzeugte zufällige Ereigniskennung an den EU-Dienst von PostHog. So erfahren wir, welche Produktseiten genutzt werden. Beim Verbindungsaufbau erhält PostHog Ihre IP-Adresse. Die Anreicherung mit Standortdaten ist deaktiviert. Wir verwenden keine dauerhafte Analysekennung, zeichnen keine Sitzungen auf, erfassen keine Formulareingaben und erstellen keine Besucherprofile."
+
+msgid "We use a first-party preference cookie, rt_analytics_v1, for up to 180 days to remember either choice. Select Cookie settings on any page to withdraw consent. Declining stops future PostHog page views. Withdrawing consent does not affect processing that took place before withdrawal."
+msgstr "Wir speichern Ihre Entscheidung für oder gegen die Analyse bis zu 180 Tage lang im eigenen Cookie rt_analytics_v1. Über die „Cookie-Einstellungen“ können Sie Ihre Einwilligung auf jeder Seite widerrufen. Wenn Sie die Analyse ablehnen, werden keine weiteren Seitenaufrufe an PostHog übermittelt. Der Widerruf berührt die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung nicht."
+
+msgid "Recipients and rights"
+msgstr "Empfänger und Ihre Rechte"
+
+msgid "We share information with service providers as needed to deliver the site, handle email and enquiries, and fulfil orders. Where required for transfers outside the EEA, we rely on applicable adequacy decisions or appropriate contractual safeguards. Contact us for details. You may request access, correction, erasure, restriction or portability, object to processing based on legitimate interests, or withdraw consent. You may lodge a complaint with Croatia’s"
+msgstr "Wir geben Daten an Dienstleister weiter, soweit dies für den Betrieb der Website, die Bearbeitung von E-Mails und Anfragen sowie die Auftragsabwicklung erforderlich ist. Bei Übermittlungen außerhalb des EWR stützen wir uns, soweit erforderlich, auf geltende Angemessenheitsbeschlüsse oder geeignete vertragliche Garantien. Einzelheiten erhalten Sie auf Anfrage. Sie können Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung oder Datenübertragbarkeit verlangen, einer Verarbeitung auf Grundlage berechtigter Interessen widersprechen oder Ihre Einwilligung widerrufen. Sie können sich bei der kroatischen"
+
+msgid "Personal Data Protection Agency (AZOP)"
+msgstr "Datenschutzbehörde (AZOP)"
+
+msgid "or your local supervisory authority."
+msgstr "oder bei der für Sie zuständigen Aufsichtsbehörde beschweren."
+
+msgid "Website terms"
+msgstr "Nutzungsbedingungen"
+
+msgid "Product descriptions are general information. The specifications, prices and delivery terms for a particular job are those agreed in our quotation and order confirmation."
+msgstr "Die Produktbeschreibungen dienen der allgemeinen Information. Für den jeweiligen Auftrag gelten die Spezifikationen, Preise und Lieferbedingungen, die wir im Angebot und in der Auftragsbestätigung vereinbart haben."
+
+msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
+msgstr "Datenschutzerklärung und Nutzungsbedingungen von Roller Technic mit Informationen zu Anfragen, personenbezogenen Daten, Cookies und Kontaktmöglichkeiten."
+
+msgid "New roller cores & roller servicing"
+msgstr "Neue Walzenkerne & Walzenservice"
+
+msgid "Roller Core Repairs, Balancing & Regrinding | Roller Technic"
+msgstr "Walzenkerne reparieren, auswuchten & nachschleifen | Roller Technic"
+
+msgid "Products & services"
+msgstr "Produkte & Leistungen"
+
+msgid "New cores, core repairs, balancing, grooving and regrinding for industrial rollers. Share your drawing and required finish to discuss a suitable service."
+msgstr "Neue Walzenkerne, Kernreparaturen, Auswuchten, Nuten und Nachschleifen von Industriewalzen. Senden Sie uns Ihre Zeichnung und Angaben zur gewünschten Oberfläche, damit wir das passende Verfahren besprechen können."
+
+msgid "Services"
+msgstr "Leistungen"
+
+msgid "New roller cores"
+msgstr "Neue Walzenkerne"
+
+msgid "New cores for industrial rollers, including heating and cooling rollers, mandrels and composite designs. Send the drawing, dimensions and required construction for review."
+msgstr "Neue Kerne für Industriewalzen, darunter Heiz- und Kühlwalzen, Dorne und Verbundkonstruktionen. Senden Sie uns Zeichnung, Maße und Angaben zur gewünschten Bauweise zur Prüfung."
+
+msgid "Roller balancing"
+msgstr "Walzen auswuchten"
+
+msgid "Roller balancing to address imbalance and support the required running conditions. Share the operating speed, roller dimensions and balancing specification; ask about the inspection record required."
+msgstr "Durch Auswuchten reduzieren wir die Unwucht und unterstützen den geforderten ruhigen Lauf der Walze. Nennen Sie uns Betriebsdrehzahl, Walzenmaße und Wuchtvorgaben. Klären Sie mit uns, welches Prüfprotokoll Sie benötigen."
+
+msgid "Core inspection & repair"
+msgstr "Kerne prüfen & reparieren"
+
+msgid "Inspection and repair of existing cores, shafts and bearing locations. The repair scope and cost are agreed after reviewing the condition and required dimensions."
+msgstr "Prüfung und Reparatur vorhandener Kerne, Wellen und Lagersitze. Umfang und Kosten der Reparatur stimmen wir nach Prüfung des Zustands und der Sollmaße mit Ihnen ab."
+
+msgid "Covering grooves & profiles"
+msgstr "Nuten & Profile im Bezug"
+
+msgid "Grooving and profiling of roller coverings to the required pattern. Specify groove shape, depth, width and pitch, together with the covering material and finished diameter."
+msgstr "Wir nuten und profilieren Walzenbezüge nach Ihren Vorgaben. Geben Sie Nutform, Tiefe, Breite und Teilung sowie Bezugswerkstoff und Fertigdurchmesser an."
+
+msgid "Roller & covering regrinding"
+msgstr "Walzen & Bezüge nachschleifen"
+
+msgid "Regrinding to restore a roller covering surface where its condition and remaining thickness allow. Provide the finished diameter, minimum permitted diameter, surface finish and tolerance requirements."
+msgstr "Durch Nachschleifen lässt sich die Oberfläche des Walzenbezugs wiederherstellen, sofern Zustand und Reststärke dies zulassen. Nennen Sie Fertigdurchmesser, zulässigen Mindestdurchmesser, Oberflächengüte und Toleranzen."
+
+msgid "New roller cores, core repairs, balancing, grooving and regrinding. Discuss dimensions, surface finish and maintenance requirements with Roller Technic."
+msgstr "Neue Walzenkerne, Kernreparaturen, Auswuchten, Nuten und Nachschleifen. Klären Sie mit Roller Technic Maße, Oberflächengüte und Wartungsbedarf."
+
+msgid "Rubber & polyurethane roller coverings"
+msgstr "Walzenbezüge aus Gummi & Polyurethan"
+
+msgid "Rubber & Polyurethane Roller Coverings | Roller Technic"
+msgstr "Walzenbezüge aus Gummi & Polyurethan | Roller Technic"
+
+msgid "Roller coverings selected for your process, from printing and packaging to industrial handling. Specify the operating conditions, hardness and surface finish you need."
+msgstr "Wir wählen den Walzenbezug passend zu Ihrem Verfahren, vom Druck und der Verpackung bis zum industriellen Materialtransport. Nennen Sie Betriebsbedingungen, Härte und gewünschte Oberfläche."
+
+msgid "Covering selection at a glance"
+msgstr "Walzenbezüge im Überblick"
+
+msgid "Selected covering families — application suitability requires confirmation"
+msgstr "Ausgewählte Bezugsreihen – die Eignung für den Einsatz ist zu bestätigen"
+
+msgid "Compound family"
+msgstr "Mischungsreihe"
+
+msgid "Published range & application guide"
+msgstr "Härtebereich und typische Anwendungen"
+
+msgid "TECNOSINT H"
+msgstr "TECNOSINT H"
+
+msgid "60–95 Shore A; heavy mechanical applications."
+msgstr "60–95 Shore A für hohe mechanische Belastungen."
+
+msgid "SNE C"
+msgstr "SNE C"
+
+msgid "35–90 Shore A; printing, packaging and general industrial applications."
+msgstr "35–90 Shore A für Druck, Verpackung und allgemeine Industrieanwendungen."
+
+msgid "HYPATEC Y"
+msgstr "HYPATEC Y"
+
+msgid "60–95 Shore A; applications requiring chemical resistance."
+msgstr "60–95 Shore A für Anwendungen mit hohen Anforderungen an die Chemikalienbeständigkeit."
+
+msgid "TPM T"
+msgstr "TPM T"
+
+msgid "20–90 Shore A; polar-solvent applications; not oil resistant."
+msgstr "20–90 Shore A für den Kontakt mit polaren Lösemitteln. Nicht ölbeständig."
+
+msgid "20–95 Shore A; mineral oils, greases and non-polar solvents."
+msgstr "20–95 Shore A für Mineralöle, Fette und unpolare Lösemittel."
+
+msgid "PARATEC P"
+msgstr "PARATEC P"
+
+msgid "30–70 Shore A; non-oil applications."
+msgstr "30–70 Shore A für Anwendungen ohne Ölkontakt."
+
+msgid "SILICONE O"
+msgstr "SILICONE O"
+
+msgid "20–90 Shore A; non-stick and elevated-temperature applications."
+msgstr "20–90 Shore A für Antihaftanwendungen und erhöhte Temperaturen."
+
+msgid "TECNOSINT H60 - 95 SHA"
+msgstr "TECNOSINT H60 - 95 SHA"
+
+msgid "Superior mechanical characteristics. High resistance to abrasion, tearing and high loads. Good elasticity. Oil resistant. Thermal resistance up to 85 °C."
+msgstr "Hervorragende mechanische Eigenschaften. Hohe Abrieb- und Reißfestigkeit sowie hohe Belastbarkeit. Gute Elastizität. Ölbeständig und temperaturbeständig bis 85 °C."
+
+msgid "TECNOFLEX L- LX35 -. 60 SHA"
+msgstr "TECNOFLEX L- LX35 – 60 SHA"
+
+msgid "The only material with medium and low hardness to offer great mechanical resistance to solvents, paints, enamels and oils. Great elasticity and great cut resistance. Ideal coatings for tin painting"
+msgstr "Der einzige Werkstoff mittlerer und geringer Härte, der bei Kontakt mit Lösemitteln, Farben, Lacken und Ölen eine hohe mechanische Belastbarkeit bietet. Sehr elastisch und schnittfest. Ideal zum Lackieren von Weißblech."
+
+msgid "SERIES TECNOFLEX L, LX"
+msgstr "REIHEN TECNOFLEX L, LX"
+
+msgid "(hardness 20 to 55 Shore A)"
+msgstr "(Härte 20 bis 55 Shore A)"
+
+msgid "Medium / low hardness polyurethanes that have good mechanical and elastic properties compared to rubber of the same hardness; excellent resistance to mineral oils, including aromatic ones, very compact surface."
+msgstr "Polyurethane mittlerer und geringer Härte mit guten mechanischen und elastischen Eigenschaften im Vergleich zu Gummi gleicher Härte. Ausgezeichnete Beständigkeit gegen Mineralöle, auch aromatische, und eine sehr dichte Oberfläche."
+
+msgid "Available compounds"
+msgstr "Verfügbare Mischungen"
+
+msgid ": K17, L28, L35, L45, L50, L55, LX 3/4/5/6, LXR"
+msgstr ": K17, L28, L35, L45, L50, L55, LX 3/4/5/6, LXR"
+
+msgid "Available also in antistatic version"
+msgstr "Auch in antistatischer Ausführung erhältlich"
+
+msgid "SERIES TECNOSINT H"
+msgstr "REIHE TECNOSINT H"
+
+msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
+msgstr "Die Polyurethanmischungen Tecnosint H sind für Walzen und Zylinder unter hoher mechanischer Belastung ausgelegt. Die Härte reicht von 60 bis 95 Shore A."
+
+msgid "Thanks also to the collaboration with a well-known research laboratory, these coatings have a combination of properties that makes them very versatile and particularly suitable for the requirements of many industrial sectors."
+msgstr "In Zusammenarbeit mit einem renommierten Forschungslabor entstand eine Kombination von Eigenschaften, die diese Bezüge vielseitig einsetzbar macht und den Anforderungen zahlreicher Branchen gerecht wird."
+
+msgid "Tecnosint H adds to excellent mechanical characteristics (very high tensile strength, very high resistance to abrasion and tearing) and excellent resistance to mineral oils, also good elasticity both at medium temperature (80/85 °C) and at low temperature (-30 °C)."
+msgstr "Tecnosint H verbindet sehr hohe Zug-, Abrieb- und Reißfestigkeit mit ausgezeichneter Mineralölbeständigkeit. Der Werkstoff bleibt sowohl bei mittleren Temperaturen (80/85 °C) als auch bei niedrigen Temperaturen (−30 °C) gut elastisch."
+
+msgid "Standard colours"
+msgstr "Standardfarben"
+
+msgid ": orange, blue and black antistatic"
+msgstr ": Orange, Blau und antistatisches Schwarz"
+
+msgid "Optional colours"
+msgstr "Sonderfarben"
+
+msgid ": yellow, violet and green."
+msgstr ": Gelb, Violett und Grün."
+
+msgid "MONKAL SERIES"
+msgstr "REIHE MONKAL"
+
+msgid "These coatings are characterized by high dimensional stability, surface homogeneity, high abrasion and cutting resistance, and finally, these coatings are easy to grind. Compounds available."
+msgstr "Die Bezüge sind formstabil, haben eine gleichmäßige Oberfläche und sind sehr abrieb- und schnittfest. Sie lassen sich leicht schleifen. Folgende Mischungen sind verfügbar."
+
+msgid "Monkal 5 series JL"
+msgstr "Monkal 5, Reihe JL"
+
+msgid "Transparent neutral color, hardnesses 50, 55 and 60 Shore A. The Monkal JL series. This series of coatings is characterized by excellent mechanical properties, high cut resistance, good application and excellent price / quality ratio. Its exceptional mechanical resistance, much higher than any rubber-based coating and which does not expire significantly in contact with the paints presents on the market, allows long runs."
+msgstr "Farblos transparent, erhältlich in 50, 55 und 60 Shore A. Die Reihe Monkal JL bietet hervorragende mechanische Eigenschaften, hohe Schnittfestigkeit, einen guten Lackauftrag und ein sehr gutes Preis-Leistungs-Verhältnis. Die mechanische Belastbarkeit liegt deutlich über der von Gummibezügen und bleibt bei Kontakt mit gängigen Lacken weitgehend erhalten. Das ermöglicht lange Standzeiten."
+
+msgid "Monkal 4 series JLX"
+msgstr "Monkal 4, Reihe JLX"
+
+msgid "Havana color, hardnesses 50, 55 and 60 Shore A. A series of very high-quality coatings for painting. Excellent mechanical characteristics, high elasticity and excellent grinding ability allow it to be used in high-quality paint."
+msgstr "Havannabraun, erhältlich in 50, 55 und 60 Shore A. Die hochwertigen Lackierwalzenbezüge eignen sich dank ihrer hervorragenden mechanischen Eigenschaften, hohen Elastizität und sehr guten Schleifbarkeit für anspruchsvolle Lackierungen."
+
+msgid "Good solvent resistance allows the use of MONKAL coatings on painters with reserves."
+msgstr "Dank ihrer guten Lösemittelbeständigkeit kommen MONKAL-Bezüge unter bestimmten Voraussetzungen auch in Lackiermaschinen zum Einsatz."
+
+msgid "Excellent paint application and surface wettability characteristics also make it possible to apply thick and uniform coatings with complex paints or enamels."
+msgstr "Die gute Benetzbarkeit und der gleichmäßige Lackauftrag ermöglichen auch mit anspruchsvollen Farben und Lacken dicke, gleichmäßige Schichten."
+
+msgid "RILSAN R75 SHD"
+msgstr "RILSAN R75 SHD"
+
+msgid "Rigid plastic coating with very high chemical resistance. Good affinity towards oily and UV inks and paints. Low coating thickness"
+msgstr "Harter Kunststoffbezug mit sehr hoher Chemikalienbeständigkeit. Gute Affinität zu ölhaltigen und UV-härtenden Druckfarben und Lacken. Geringe Bezugsstärke."
+
+msgid "SNE C SERIES"
+msgstr "REIHE SNE C"
+
+msgid "(Hardness °Shore A 35–90)"
+msgstr "(Härte 35–90 Shore A)"
+
+msgid "Good mechanical and elastic properties, fair resistance to oils and good resistance to aging. Heat resistance up to 115 °C. Antistatic versions available."
+msgstr "Gute mechanische und elastische Eigenschaften, mäßige Ölbeständigkeit und gute Alterungsbeständigkeit. Hitzebeständig bis 115 °C. Antistatische Ausführungen erhältlich."
+
+msgid "Main sectors"
+msgstr "Haupteinsatzbereiche"
+
+msgid "printing industry, paper converting, packaging, tanning, textile.."
+msgstr "Druck, Papierverarbeitung, Verpackung, Gerberei und Textilindustrie."
+
+msgid "HYPATEC Y SERIES"
+msgstr "REIHE HYPATEC Y"
+
+msgid "(Hardness °Shore A 60–95)"
+msgstr "(Härte 60–95 Shore A)"
+
+msgid "Coatings with high chemical stability: ozone, atmospheric agents, bases, acids, even strong oxidants. Thermal resistance up to 130 °C, with peaks up to 150 °C. Good resistance to animal and vegetable fats, fair resistance to mineral oil."
+msgstr "Hohe Beständigkeit gegen Ozon, Witterungseinflüsse, Laugen, Säuren und selbst starke Oxidationsmittel. Temperaturbeständig bis 130 °C, kurzzeitig bis 150 °C. Gute Beständigkeit gegen tierische und pflanzliche Fette, mäßige Beständigkeit gegen Mineralöl."
+
+msgid "paper converting, packaging, tanning, textile, steel industry."
+msgstr "Papierverarbeitung, Verpackung, Gerberei, Textil- und Stahlindustrie."
+
+msgid "EBANITE E SERIES"
+msgstr "REIHE EBANITE E"
+
+msgid "(Hardness °Shore D 75 and 85)"
+msgstr "(Härte 75 und 85 Shore D)"
+
+msgid "Rigid material with great chemical resistance towards solvents, acids and bases in general. Used as a corrosion-resistant coating in different kinds of aggressive baths."
+msgstr "Harter Werkstoff mit hoher Beständigkeit gegen Lösemittel, Säuren und Laugen. Dient in verschiedenen aggressiven Bädern als Korrosionsschutz."
+
+msgid "paper converting, packaging, tanning, textile, wood industry."
+msgstr "Papierverarbeitung, Verpackung, Gerberei, Textil- und Holzindustrie."
+
+msgid "TPM T SERIES"
+msgstr "REIHE TPM T"
+
+msgid "(Hardness °Shore A 20–90)"
+msgstr "(Härte 20–90 Shore A)"
+
+msgid "Coatings with high chemical stability: ozone, atmospheric agents, even strong acids and bases, polar solvents. Thermal resistance up to 130 °C. Not oil resistant. Antistatic versions available"
+msgstr "Hohe Beständigkeit gegen Ozon, Witterungseinflüsse, auch starke Säuren und Laugen sowie polare Lösemittel. Temperaturbeständig bis 130 °C. Nicht ölbeständig. Antistatische Ausführungen erhältlich."
+
+msgid "printing, paper converting, packaging, textile, wood, steel industry"
+msgstr "Druck, Papierverarbeitung, Verpackung, Textil-, Holz- und Stahlindustrie."
+
+msgid "SAK S SERIES"
+msgstr "REIHE SAK S"
+
+msgid "(Hardness °Shore A 20–95)"
+msgstr "(Härte 20–95 Shore A)"
+
+msgid "Excellent resistance to mineral oils, greases and non-polar based solvents. Good general mechanical properties. Versions with excellent elasticity. Also available food grade compounds."
+msgstr "Ausgezeichnete Beständigkeit gegen Mineralöle, Fette und unpolare Lösemittel. Gute mechanische Eigenschaften. Auch besonders elastische Ausführungen und Mischungen für den Lebensmittelbereich erhältlich."
+
+msgid "printing, paper converting, packaging, tanning, wood, textile, food, steel industry."
+msgstr "Druck, Papierverarbeitung, Verpackung, Gerberei, Holz-, Textil-, Lebensmittel- und Stahlindustrie."
+
+msgid "PARATEC P SERIES"
+msgstr "REIHE PARATEC P"
+
+msgid "(Hardness °Shore A 30–70)"
+msgstr "(Härte 30–70 Shore A)"
+
+msgid "Excellent mechanical strength, good tear strength, high fatigue strength up to 80 °C. Excellent resistance to permanent deformation. Not resistant to oils. Versions for non-oil food applications."
+msgstr "Ausgezeichnete mechanische Festigkeit, gute Reißfestigkeit und hohe Ermüdungsfestigkeit bis 80 °C. Sehr beständig gegen bleibende Verformung. Nicht ölbeständig. Ausführungen für Lebensmittelanwendungen ohne Ölkontakt."
+
+msgid "food, textile, paper converting, packaging, tanning, wood industry."
+msgstr "Lebensmittel- und Textilindustrie, Papierverarbeitung, Verpackung, Gerberei und Holzindustrie."
+
+msgid "ELASTEC N SERIES"
+msgstr "REIHE ELASTEC N"
+
+msgid "(Hardness °Shore A 40–85)"
+msgstr "(Härte 40–85 Shore A)"
+
+msgid "Excellent mechanical resistance to abrasion, fatigue even with high operating pressures. Antistatic versions and food grades available. Not oil resistant."
+msgstr "Ausgezeichnete Abrieb- und Ermüdungsfestigkeit auch bei hohen Betriebsdrücken. Antistatische Ausführungen und Mischungen für den Lebensmittelbereich erhältlich. Nicht ölbeständig."
+
+msgid "food, tanning, paper converting, packaging, steel industry."
+msgstr "Lebensmittelindustrie, Gerberei, Papierverarbeitung, Verpackung und Stahlindustrie."
+
+msgid "SILICONE O SERIES"
+msgstr "REIHE SILICONE O"
+
+msgid "Anti-adhesive coatings, excellent heat resistance up to peaks of 250 °C. Excellent resistance to ozone and atmospheric agents, acids and bases in general"
+msgstr "Antihaftbezüge mit ausgezeichneter Hitzebeständigkeit bis zu Spitzentemperaturen von 250 °C. Ausgezeichnete Beständigkeit gegen Ozon, Witterungseinflüsse, Säuren und Laugen."
+
+msgid "textile, paper converting, packaging industry."
+msgstr "Textilindustrie, Papierverarbeitung und Verpackung."
+
+msgid "SINTEC Z SERIES"
+msgstr "REIHE SINTEC Z"
+
+msgid "(Hardness °Shore A 40–90)"
+msgstr "(Härte 40–90 Shore A)"
+
+msgid "Excellent mechanical resistance to abrasion and fatigue. Good elasticity. Not oil resistant."
+msgstr "Ausgezeichnete Abrieb- und Ermüdungsfestigkeit. Gute Elastizität. Nicht ölbeständig."
+
+msgid "Tanning, textile, paper converting, packaging, wood, steel industry."
+msgstr "Gerberei, Textilindustrie, Papierverarbeitung, Verpackung, Holz- und Stahlindustrie."
+
+msgid "TECNOLAST V SERIES"
+msgstr "REIHE TECNOLAST V"
+
+msgid "(Hardness °Shore A 38–46)"
+msgstr "(Härte 38–46 Shore A)"
+
+msgid "High chemical resistance coatings: ozone, atmospheric agents, acids and bases, polar solvents. Good elasticity. Not oil resistant."
+msgstr "Hohe Beständigkeit gegen Ozon, Witterungseinflüsse, Säuren, Laugen und polare Lösemittel. Gute Elastizität. Nicht ölbeständig."
+
+msgid "printing, paper converting, wood industry."
+msgstr "Druck, Papierverarbeitung und Holzindustrie."
+
+msgid "SAK SX SERIES"
+msgstr "REIHE SAK SX"
+
+msgid "(Hardness °Shore A 60–90)"
+msgstr "(Härte 60–90 Shore A)"
+
+msgid "Excellent resistance to mineral oils, greases and non-polar solvents. Excellent abrasion resistance and good mechanical properties. Excellent wear resistance and operating temperature up to 120 °C"
+msgstr "Ausgezeichnete Beständigkeit gegen Mineralöle, Fette und unpolare Lösemittel. Ausgezeichnete Abrieb- und Verschleißfestigkeit sowie gute mechanische Eigenschaften. Betriebstemperatur bis 120 °C."
+
+msgid "wood, textile, steel industry."
+msgstr "Holz-, Textil- und Stahlindustrie."
+
+msgid "SAK SH SERIES"
+msgstr "REIHE SAK SH"
+
+msgid "Excellent resistance to mineral oils, greases in general and non-polar based solvents. Good general mechanical properties. Operating temperature up to 160 °C"
+msgstr "Ausgezeichnete Beständigkeit gegen Mineralöle, Fette und unpolare Lösemittel. Gute mechanische Eigenschaften. Betriebstemperatur bis 160 °C."
+
+msgid "steel industry."
+msgstr "Stahlindustrie."
+
+msgid "Rubber and polyurethane roller coverings for printing, packaging and industrial machinery. Discuss compound, hardness, finish and application requirements."
+msgstr "Walzenbezüge aus Gummi und Polyurethan für Druck, Verpackung und Industriemaschinen. Besprechen Sie mit uns Mischung, Härte, Oberfläche und Einsatzbedingungen."
+
+msgid "Industrial seals & technical rubber products"
+msgstr "Industriedichtungen & technische Gummiprodukte"
+
+msgid "Custom Rubber, PTFE & PU Seals | Roller Technic"
+msgstr "Dichtungen aus Gummi, PTFE & PU nach Maß | Roller Technic"
+
+msgid "Rubber, PTFE, polyurethane and sheet gaskets for industrial applications. Send a drawing or sample dimensions so we can discuss material selection and production."
+msgstr "Dichtungen aus Gummi, PTFE und Polyurethan sowie Flachdichtungen für die Industrie. Anhand Ihrer Zeichnung oder Mustermaße besprechen wir Werkstoffwahl und Fertigung."
+
+msgid "Rubber seals & gaskets"
+msgstr "Gummi- & Flachdichtungen"
+
+msgid "Custom rubber seals and gaskets made to your drawing or sample dimensions. Specify the operating medium, temperature, pressure and quantity so the material can be assessed."
+msgstr "Gummi- und Flachdichtungen nach Zeichnung oder Mustermaßen. Nennen Sie uns Betriebsmedium, Temperatur, Druck und Stückzahl, damit wir die Werkstoffeignung beurteilen können."
+
+msgid "PTFE seals"
+msgstr "PTFE-Dichtungen"
+
+msgid "PTFE seals for applications that require this material. Send the seal profile, dimensions and service conditions so we can review the required grade and construction."
+msgstr "PTFE-Dichtungen für Anwendungen, die diesen Werkstoff erfordern. Senden Sie uns Dichtungsprofil, Maße und Einsatzbedingungen, damit wir die benötigte Qualität und Bauform prüfen können."
+
+msgid "Klingerit & Tesnit sheet gaskets"
+msgstr "Flachdichtungen aus Klingerit & Tesnit"
+
+msgid "Sheet gaskets in Klingerit or Tesnit materials, cut to the required profile. Include the flange dimensions, medium, pressure and temperature; the grade must be confirmed for the application."
+msgstr "Flachdichtungen aus Klingerit oder Tesnit, zugeschnitten nach Ihrem Profil. Nennen Sie Flanschmaße, Medium, Druck und Temperatur. Die Werkstoffsorte muss für die Anwendung bestätigt werden."
+
+msgid "Polyurethane seals"
+msgstr "Polyurethandichtungen"
+
+msgid "Polyurethane seals made to the required profile and dimensions. Discuss the movement, load, operating medium and temperature before selecting the material."
+msgstr "Polyurethandichtungen nach vorgegebenem Profil und Maß. Klären Sie vor der Werkstoffauswahl Bewegungsablauf, Belastung, Betriebsmedium und Temperatur mit uns."
+
+msgid "Technical rubber & polyurethane parts"
+msgstr "Technische Teile aus Gummi & Polyurethan"
+
+msgid "Custom rubber and polyurethane parts, including O-rings, shock absorbers, bellows, suction cups and no-crush wheels. Hardness options depend on the selected material; send a drawing and operating requirements for review."
+msgstr "Gummi- und Polyurethanteile nach Maß, darunter O-Ringe, Stoßdämpfer, Faltenbälge, Saugnäpfe und No-Crush-Räder. Die verfügbaren Härten hängen vom Werkstoff ab. Senden Sie uns eine Zeichnung und die Einsatzanforderungen zur Prüfung."
+
+msgid "Custom rubber, PTFE, polyurethane and sheet gaskets for industrial applications. Send your drawing, dimensions, operating medium and quantity for a quote."
+msgstr "Dichtungen aus Gummi, PTFE und Polyurethan sowie Flachdichtungen nach Maß für die Industrie. Für ein Angebot benötigen wir Zeichnung, Maße, Betriebsmedium und Stückzahl."
+
+msgid "Industrial roller products & services"
+msgstr "Produkte & Service für Industriewalzen"
+
+msgid "Roller Coverings, Sleeves & Seals | Roller Technic"
+msgstr "Walzenbezüge, Sleeves & Dichtungen | Roller Technic"
+
+msgid "New roller cores, core repairs, balancing, grooving and regrinding. Discuss your drawing, tolerances and required surface finish."
+msgstr "Neue Walzenkerne, Kernreparaturen, Auswuchten, Nuten und Nachschleifen. Besprechen Sie mit uns Zeichnung, Toleranzen und gewünschte Oberflächengüte."
+
+msgid "We offer fiberglass and carbon tapered sleeves with specific coatings for rotogravure printing, coating, and laminating flexible materials and adhesive products."
+msgstr "Wir bieten konische Sleeves aus Glas- und Carbonfasern mit speziellen Bezügen für den Tiefdruck, die Beschichtung und die Kaschierung flexibler Materialien und Klebeprodukte."
+
+msgid "We manufacture various rubber products, including O-rings, shock absorbers, bellows, and suction cups. Roller Technic specializes in seals, molds, and final products."
+msgstr "Wir fertigen Gummiprodukte wie O-Ringe, Stoßdämpfer, Faltenbälge und Saugnäpfe. Roller Technic ist auf Dichtungen, Formen und Fertigteile spezialisiert."
+
+msgid "We offer new cores, including heating/cooling rollers, special designs, fiber conical sleeves, support mandrels, and composite rollers."
+msgstr "Wir bieten neue Kerne für Heiz- und Kühlwalzen sowie Sonderkonstruktionen, konische Faserverbund-Sleeves, Trägerdorne und Verbundwalzen."
+
+msgid "Explore rubber and polyurethane roller coverings, printing sleeves, industrial seals, new cores, balancing and regrinding services from Roller Technic."
+msgstr "Entdecken Sie Walzenbezüge aus Gummi und Polyurethan, Drucksleeves, Industriedichtungen, neue Kerne und unseren Service für Auswuchten und Nachschleifen."
+
+msgid "View Rubber & polyurethane"
+msgstr "Zu Gummi & Polyurethan"
+
+msgid "View Sleeve coverings"
+msgstr "Zu den Sleeve-Bezügen"
+
+msgid "View Rubber seals"
+msgstr "Zu den Gummidichtungen"
+
+msgid "View New cores & roller service"
+msgstr "Zu neuen Kernen & Walzenservice"
+
+msgid "Printing sleeves & sleeve coverings"
+msgstr "Drucksleeves & Sleeve-Bezüge"
+
+msgid "Printing Sleeves & Sleeve Coverings | Roller Technic"
+msgstr "Drucksleeves & Sleeve-Bezüge | Roller Technic"
+
+msgid "Sleeves and coverings for flexography, offset printing, rotogravure and lamination. We help match the sleeve construction and covering to your press and process."
+msgstr "Sleeves und Bezüge für Flexo-, Offset- und Tiefdruck sowie Kaschierung. Wir stimmen Bauweise und Bezug des Sleeves mit Ihnen auf Ihre Maschine und Ihr Verfahren ab."
+
+msgid "Sleeve selection at a glance"
+msgstr "Sleeves im Überblick"
+
+msgid "Selected sleeve constructions — confirm the final drawing and specification"
+msgstr "Ausgewählte Sleeve-Bauarten – endgültige Zeichnung und Spezifikation bestätigen"
+
+msgid "Sleeve"
+msgstr "Sleeve"
+
+msgid "Construction & published hardness"
+msgstr "Aufbau & angegebene Härte"
+
+msgid "Glow"
+msgstr "Glow"
+
+msgid "Conductive plate sleeve; published surface hardness 75 Shore D."
+msgstr "Leitfähiger Klischeeträger mit einer angegebenen Oberflächenhärte von 75 Shore D."
+
+msgid "Shine"
+msgstr "Shine"
+
+msgid "Non-conductive polyurethane outer layer; published surface hardness 75 Shore D."
+msgstr "Nicht leitende Außenschicht aus Polyurethan mit einer angegebenen Oberflächenhärte von 75 Shore D."
+
+msgid "Bright"
+msgstr "Bright"
+
+msgid "Fibreglass outer surface for label and narrow-web applications; published surface hardness 80 Shore D."
+msgstr "Glasfaseroberfläche für Etiketten- und Schmalbahndruck mit einer angegebenen Oberflächenhärte von 80 Shore D."
+
+msgid "Lumina"
+msgstr "Lumina"
+
+msgid "Conductive fibreglass/carbon outer surface; published surface hardness 80 Shore D."
+msgstr "Leitfähige Glasfaser- und Carbonoberfläche mit einer angegebenen Oberflächenhärte von 80 Shore D."
+
+msgid "Flexography"
+msgstr "Flexodruck"
+
+msgid "Offset Printing"
+msgstr "Offsetdruck"
+
+msgid "Rotogravure"
+msgstr "Tiefdruck"
+
+msgid "Lamination"
+msgstr "Kaschierung"
+
+msgid "Conductive plate sleeve (< 1 MOhm) with high stability in printing and reduced weight, thanks to the low-density PU foam used as filling material."
+msgstr "Leitfähiger Klischee-Sleeve (< 1 MOhm) mit hoher Druckstabilität und geringem Gewicht dank einer Füllung aus PU-Schaum niedriger Dichte."
+
+msgid "The hydrophobic PU foam also prevents the sleeves from absorbing humidity on the sides and assures precise diameter tolerances.The top layer of hard polyurethane provides very good characteristics in combination with cushion-back tapes."
+msgstr "Der wasserabweisende PU-Schaum verhindert die seitliche Feuchtigkeitsaufnahme und sorgt für enge Durchmessertoleranzen. Die Deckschicht aus hartem Polyurethan eignet sich sehr gut für die Kombination mit kompressiblen Klischeeklebebändern."
+
+msgid "Note: Premium choice of our OEM customers for plate sleeves!"
+msgstr "Bei unseren OEM-Kunden die erste Wahl unter den Klischee-Sleeves."
+
+msgid "Available with PU slots or with optional PU ring"
+msgstr "Mit PU-Schlitzen oder optionalem PU-Ring erhältlich"
+
+msgid "Colour:"
+msgstr "Farbe:"
+
+msgid "Max Diameter:"
+msgstr "Maximaler Durchmesser:"
+
+msgid "700 [mm] // 27.559\""
+msgstr "700 [mm] // 27.559\""
+
+msgid "Min/Max Length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Mindest- und Höchstlänge, Toleranz UNI:ISO 2768T1m:"
+
+msgid "350 - 2.850 [mm] // 13.78\" - 112.205\""
+msgstr "350 - 2.850 [mm] // 13.78\" - 112.205\""
+
+msgid "Thickness:"
+msgstr "Wandstärke:"
+
+msgid "1,9 - 70 [mm] // 0.075\" - 2.756\""
+msgstr "1,9 - 70 [mm] // 0.075\" - 2.756\""
+
+msgid "Surface hardness - Tolerance +/- 5 Shore D:"
+msgstr "Oberflächenhärte, Toleranz ±5 Shore D:"
+
+msgid "75 Shore D"
+msgstr "75 Shore D"
+
+msgid "Electrical resistance:"
+msgstr "Elektrischer Widerstand:"
+
+msgid "<1 MOhm"
+msgstr "<1 MOhm"
+
+msgid "Compressed air for sleeve assembly:"
+msgstr "Druckluft für die Sleeve-Montage:"
+
+msgid "6 - 10 [bar] // 87 - 145 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
+msgstr "6 - 10 [bar] // 87 - 145 PSI, Mindestvolumenstrom 700 l/min, freier Durchmesser am Lufteinlass ≥ 8 mm"
+
+msgid "Operating temperature:"
+msgstr "Betriebstemperatur:"
+
+msgid "18° - 40 °C // 64,4 - 104 °F"
+msgstr "18° - 40 °C // 64,4 - 104 °F"
+
+msgid "Register notch:"
+msgstr "Registernut:"
+
+msgid "PU-Lochzunge für Wandstärke ab 7,5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
+msgstr "PU-Lochzunge für Wandstärken ab 7,5 mm, optionaler Schutzring aus Polyurethan mit integrierter Nut"
+
+msgid "Standard reference guidelines:"
+msgstr "Standardmarkierungen:"
+
+msgid "1 longitudinal corresponding to the register notch – 1 circumferential in centre"
+msgstr "1 Längslinie in Flucht mit der Registernut und 1 mittige Umfangslinie"
+
+msgid "Working tolerance:"
+msgstr "Bearbeitungstoleranz:"
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Außenfläche präzisionsgeschliffen (Ra=0,8), Rundlaufabweichung (T.I.R.) < 0,02 mm auf einem Dorn mit T.I.R. ≤ 0,005 mm"
+
+msgid "Cleaning and Storage:"
+msgstr "Reinigung und Lagerung:"
+
+msgid "Use ethanol with an additional max 20% of ethyl acetate; store vertically"
+msgstr "Mit Ethanol und maximal 20 % Ethylacetat reinigen. Senkrecht lagern."
+
+msgid "Plate holder sleeve for use with double-sided adhesive cushion tapes. The special formulation in PU of the outer layer makes it ideal for flexographic printing applications with water based and solvent based inks."
+msgstr "Klischee-Sleeve für doppelseitige, kompressible Klebebänder. Die spezielle PU-Rezeptur der Außenschicht eignet sich besonders für den Flexodruck mit wasser- und lösemittelbasierten Farben."
+
+msgid "Structure:"
+msgstr "Aufbau:"
+
+msgid "Fibreglass base sleeve covered with layers of ultralight hydrophobic polyurethane. The layer thickness varies according to the final sleeve diameter; external coating in non-conductive green PU."
+msgstr "Glasfaser-Grundsleeve mit Schichten aus ultraleichtem, wasserabweisendem Polyurethan. Die Schichtstärke richtet sich nach dem Fertigdurchmesser des Sleeves. Der Außenbezug besteht aus nicht leitendem grünem PU."
+
+msgid "Green"
+msgstr "Grün"
+
+msgid "Min / Max Length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Mindest- und Höchstlänge, Toleranz UNI:ISO 2768T1m:"
+
+msgid "PU Slot for wall thickness over 7.5 [mm]"
+msgstr "PU-Schlitz bei Wandstärken über 7,5 mm"
+
+msgid "Plate holder sleeve for use with double-sided adhesive cushion tapes. The fibreglass on the outer side surface guarantees good mechanical strength, complete resistance against all solvents and dimensional stability. Especially designed for “Label” and “Narrow Web” printing field."
+msgstr "Klischee-Sleeve für doppelseitige, kompressible Klebebänder. Die Glasfaseraußenschicht sorgt für gute mechanische Festigkeit, vollständige Lösemittelbeständigkeit und Formstabilität. Speziell für den Etiketten- und Schmalbahndruck entwickelt."
+
+msgid "Yellow"
+msgstr "Gelb"
+
+msgid "1,9 - 70 [mm] // 0.075\"- 2.756\""
+msgstr "1,9 - 70 [mm] // 0.075\"- 2.756\""
+
+msgid "Surface hardness - Tolerance +/-5 Shore D:"
+msgstr "Oberflächenhärte, Toleranz ±5 Shore D:"
+
+msgid "80 Shore D"
+msgstr "80 Shore D"
+
+msgid "18 - 40 °C // 64,4 - 104 °F"
+msgstr "18 - 40 °C // 64,4 - 104 °F"
+
+msgid "PU Slot for wall thickness over 7.5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
+msgstr "PU-Schlitz bei Wandstärken über 7,5 mm, optionaler Schutzring aus Polyurethan mit integrierter Nut"
+
+msgid "Plate mounting sleeve for use with double-sided adhesive. Lumina has a conductive outer surface with a special fibreglass and carbon fibres mix. It disperses the static charge through the use of carbon fibres and not through a conductive surface paint. Lumina has a guaranteed resistance value less than 1 [MOhm]."
+msgstr "Klischee-Sleeve für doppelseitige Klebebänder. Lumina hat eine leitfähige Oberfläche aus einer speziellen Mischung von Glas- und Carbonfasern. Die Carbonfasern leiten die statische Ladung ab. Ein leitfähiger Oberflächenlack ist dafür nicht erforderlich. Der garantierte Widerstand liegt unter 1 MOhm."
+
+msgid "This plate mounting sleeve has numerous advantages:"
+msgstr "Vorteile dieses Klischee-Sleeves"
+
+msgid "High structural rigidity and long life thanks to the particular construction"
+msgstr "Hohe Steifigkeit und lange Lebensdauer durch den speziellen Aufbau"
+
+msgid "- Excellent resistance to humidity and solvents commonly used in flexographic printing"
+msgstr "- Ausgezeichnete Beständigkeit gegen Feuchtigkeit und die im Flexodruck üblichen Lösemittel"
+
+msgid "- Total dimensional stability and very high mechanical resistance"
+msgstr "- Absolute Formstabilität und sehr hohe mechanische Belastbarkeit"
+
+msgid "- Specification for High Definition and multiple image printing"
+msgstr "- Für hochauflösenden Druck und Mehrfachnutzen ausgelegt"
+
+msgid "Available with Notch or protection ring."
+msgstr "Mit Nut oder Schutzring erhältlich."
+
+msgid "Dark Grey"
+msgstr "Dunkelgrau"
+
+msgid "Protection ring in polyurethane with integrated notch. Milled notch up to a thickness of 7 [mm]"
+msgstr "Schutzring aus Polyurethan mit integrierter Nut. Gefräste Nut bis zu einer Wandstärke von 7 mm"
+
+msgid "Standard reference scribelines:"
+msgstr "Standardmäßige Anrisslinien:"
+
+msgid "1 horizontal scribeline in line with the notch and 1 circumferential line"
+msgstr "1 horizontale Anrisslinie in Flucht mit der Nut und 1 Umfangslinie"
+
+msgid "Radiance"
+msgstr "Radiance"
+
+msgid "Antistatic plate sleeve for use with cushioning double-sided adhesive tapes. The outer surface of this sleeve is coated in a special antistatic polyurethane with dissipation of the static charge obtained through the use of carbon fibre, and not by surface painting, ensuring resistivity values below 1 [M]."
+msgstr "Antistatischer Klischee-Sleeve für doppelseitige, kompressible Klebebänder. Die Oberfläche besteht aus speziellem antistatischem Polyurethan. Die statische Ladung wird über Carbonfasern abgeleitet. So werden Widerstandswerte unter 1 [M] ohne leitfähigen Oberflächenlack erreicht."
+
+msgid "Two unique sleeves offering many advantages:"
+msgstr "Vorteile der beiden Sleeve-Ausführungen"
+
+msgid "High structural rigidity and long life thanks to its special construction"
+msgstr "Hohe Steifigkeit und lange Lebensdauer dank spezieller Bauweise"
+
+msgid "- Created specifically for high definition and multiple image printing"
+msgstr "- Speziell für hochauflösenden Druck und Mehrfachnutzen entwickelt"
+
+msgid "- Excellent resistance to moisture and solvents"
+msgstr "- Ausgezeichnete Feuchtigkeits- und Lösemittelbeständigkeit"
+
+msgid "- Absolute dimensional stability and superlative mechanical strength"
+msgstr "- Absolute Formstabilität und hervorragende mechanische Festigkeit"
+
+msgid "Thin Sleeve"
+msgstr "Thin Sleeve"
+
+msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). Furthermore, it can be used for storage of repetitive prints thanks to its competitive price."
+msgstr "Klischee-Sleeve aus Glasfaser für doppelseitige, kompressible Klebebänder. Geeignet für den ersten Druckrapport auf einem Maschinendorn oder einem Träger. Der günstige Preis macht ihn auch für die Lagerung von Klischees für Wiederholaufträge attraktiv."
+
+msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
+msgstr "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
+
+msgid "90 Shore D"
+msgstr "90 Shore D"
+
+msgid "Milled notch"
+msgstr "Gefräste Nut"
+
+msgid "AMS 87 PSI"
+msgstr "AMS 87 PSI"
+
+msgid "The first and unique polyurethane gapless sleeve designed for roto-offset printing presses with sleeves configuration with superior print quality, longevity and product’s reliability."
+msgstr "Der erste und einzige nahtlose Polyurethan-Sleeve für Rollenoffsetmaschinen mit Sleeve-System. Er verbindet hohe Druckqualität mit langer Lebensdauer und Zuverlässigkeit."
+
+msgid "New materials have been selected to compete to the highest levels of quality with final printed images in high definition thanks to a perfect dot gain and to achieve the best production efficiency."
+msgstr "Die Werkstoffe wurden auf eine präzise Tonwertzunahme, hochauflösende Druckbilder und eine effiziente Produktion abgestimmt."
+
+msgid "- Dot gain according OEM’s specs (no need of new and specific calibration of the machine)"
+msgstr "- Tonwertzunahme nach OEM-Vorgabe, daher keine gesonderte Neukalibrierung der Maschine erforderlich"
+
+msgid "- Rebound, interference gauge, printing pressure and mechanical properties fully matching Oem’s technical specs"
+msgstr "- Rückprallelastizität, Übermaß, Druckpressung und mechanische Eigenschaften entsprechen den technischen OEM-Vorgaben"
+
+msgid "- Uniform web feed behavior (slightly positive) for excellent and fast press set-up with no need of specific selection of the sleeve for the different printing unit ( only one sleeve type available)"
+msgstr "- Gleichmäßiger, leicht positiver Bahntransport für schnelles Einrichten mit einem einzigen Sleeve-Typ für alle Druckwerke"
+
+msgid "- The PU mechanical smash recovery guarantees longer life, less downtime, easier cleaning of the surface and more productivity"
+msgstr "- Das Rückstellvermögen des PU nach Quetschungen verlängert die Lebensdauer, verkürzt Stillstände, erleichtert die Reinigung und steigert die Produktivität"
+
+msgid "- Proven product on several machinesProduct available for all the printing pressesof the roto-offset market."
+msgstr "- Auf mehreren Maschinen erprobt und für alle marktüblichen Rollenoffsetmaschinen erhältlich."
+
+msgid "Grey"
+msgstr "Grau"
+
+msgid "Max Printing:"
+msgstr "Maximaler Druckumfang:"
+
+msgid "1240 [mm] - 48.8\""
+msgstr "1240 [mm] - 48.8\""
+
+msgid "Max paper width:"
+msgstr "Maximale Papierbreite:"
+
+msgid "2860 [mm] - 112.6\""
+msgstr "2860 [mm] - 112.6\""
+
+msgid "Thickness OEM specifications:"
+msgstr "Wandstärke nach OEM-Vorgabe:"
+
+msgid "2 - 2,34 - 2,46 - 2,67 [mm] - 0.078\" - 0.092\" - 0.097\" - 0.105\""
+msgstr "2 - 2,34 - 2,46 - 2,67 [mm] - 0.078\" - 0.092\" - 0.097\" - 0.105\""
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.025 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Außenfläche präzisionsgeschliffen (Ra=0,8), Rundlaufabweichung (T.I.R.) < 0,025 mm auf einem Dorn mit T.I.R. ≤ 0,005 mm"
+
+msgid "Tested for use of heatset solvents, Fogra approved – store original packaging or vertical position"
+msgstr "Für Heatset-Lösemittel geprüft und von Fogra zugelassen. In der Originalverpackung oder senkrecht lagern."
+
+msgid "Compressed air for sleeve assembly"
+msgstr "Druckluft für die Sleeve-Montage:"
+
+msgid "Max 6 [bar] - 87 PSI"
+msgstr "Max. 6 [bar] - 87 PSI"
+
+msgid "Black sleeve"
+msgstr "Schwarzer Sleeve"
+
+msgid "Plate mounting sleeve for use on roto-offset presses with variable format in the printing range 14” – 32” especially designed for label and narrow web printing."
+msgstr "Druckplattenträger für formatvariable Rollenoffsetmaschinen mit einem Druckumfang von 14\" bis 32\". Speziell für den Etiketten- und Schmalbahndruck entwickelt."
+
+msgid "The sleeves are totally encapsulated in fibreglass with an external layer of special polyurethane PU Everstat. The high thickness PU layer of the Lito Black Plate Sleeve has the special offset plate holding configuration to allow the installation of the aluminum offset plate."
+msgstr "Die Sleeves sind vollständig mit Glasfaser ummantelt und haben eine Außenschicht aus dem speziellen Polyurethan PU Everstat. Die dicke PU-Schicht des Lito Black Plate Sleeve ist mit einer besonderen Halterung zur Aufnahme der Aluminium-Offsetdruckplatte ausgestattet."
+
+msgid "The protection steel ring integrates the register notch."
+msgstr "Die Registernut ist in den Stahlschutzring integriert."
+
+msgid "Min/Max Printing repeat:"
+msgstr "Minimaler und maximaler Druckrapport:"
+
+msgid "400 - 1000 [mm] // 15.748\" - 39.37\""
+msgstr "400 - 1000 [mm] // 15.748\" - 39.37\""
+
+msgid "Protection steel ring with integrated register notch"
+msgstr "Stahlschutzring mit integrierter Registernut"
+
+msgid "75 Shore D PU Everstat"
+msgstr "75 Shore D PU Everstat"
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Außenfläche präzisionsgeschliffen (Ra=0,8), Rundlaufabweichung (T.I.R.) < 0,02 mm auf einem Dorn mit T.I.R. ≤ 0,005 mm"
+
+msgid "Glass Blanket"
+msgstr "Glass Blanket"
+
+msgid "Blanket mounting sleeve for use on roto-offset presses with variable printing (range 14\"- 32\"). The sleeve is totally encapsulated in fiberglass with an external layer of epoxy resin guaranteeing a perfect dimensional stability over time and excellent chemical resistance against solvents and humidity."
+msgstr "Gummituchträger für formatvariable Rollenoffsetmaschinen (14\" bis 32\"). Der Sleeve ist vollständig mit Glasfaser ummantelt. Die äußere Epoxidharzschicht gewährleistet dauerhafte Formstabilität und ausgezeichnete Beständigkeit gegen Lösemittel und Feuchtigkeit."
+
+msgid "Over the external surface is made an horizontal line as a reference for blanket mounting. The protection steel ring integrates the register notch."
+msgstr "Eine horizontale Linie auf der Außenseite dient als Montagehilfe für das Gummituch. Die Registernut ist in den Stahlschutzring integriert."
+
+msgid "Yellow (Fibreglass)"
+msgstr "Gelb (Glasfaser)"
+
+msgid "90 Shore D Fibreglass"
+msgstr "90 Shore D, Glasfaser"
+
+msgid "OE23 SERIES"
+msgstr "REIHE OE23"
+
+msgid "Special elastomer for coating rubber impression rollers in rotogravure printing in presence of inks with acetate solvents base, alcool, MEK and max 20% toluene."
+msgstr "Spezialelastomer für Gummibezüge von Tiefdruckpresseuren beim Einsatz von Druckfarben auf Basis von Acetatlösemitteln, Alkohol, MEK und maximal 20 % Toluol."
+
+msgid "The fiber glass conductive sleeve and the special compound make the product antistatic. Cleaning with 100% Ethyl Acetate."
+msgstr "Der leitfähige Glasfaser-Sleeve und die Spezialmischung verleihen dem Produkt antistatische Eigenschaften. Reinigung mit 100 % Ethylacetat."
+
+msgid "Rubber-coated roller - Min/Max diameter:"
+msgstr "Gummierte Walze – Mindest- und Höchstdurchmesser:"
+
+msgid "35 - 550 [mm] // 1.373\" - 21.569\""
+msgstr "35 - 550 [mm] // 1.373\" - 21.569\""
+
+msgid "Rubber-coated roller - Min / Max length including pins:"
+msgstr "Gummierte Walze – Mindest- und Höchstlänge einschließlich Zapfen:"
+
+msgid "150 - 5.000 [mm] // 5.882\" - 196.078\""
+msgstr "150 - 5.000 [mm] // 5.882\" - 196.078\""
+
+msgid "Sleeve - Min/Max diameter:"
+msgstr "Sleeve – Mindest- und Höchstdurchmesser:"
+
+msgid "80 - 450 [mm] // 3.137 - 17.647\""
+msgstr "80 - 450 [mm] // 3.137 - 17.647\""
+
+msgid "Sleeve - Min/Max length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Sleeve – Mindest- und Höchstlänge, Toleranz UNI:ISO 2768T1m:"
+
+msgid "350 - 3500 [mm] // 13.725\" - 137.255\""
+msgstr "350 - 3500 [mm] // 13.725\" - 137.255\""
+
+msgid "Coating thickness:"
+msgstr "Bezugsstärke:"
+
+msgid "5 - 35 [mm] // 0.197\" - 1.373\""
+msgstr "5 - 35 [mm] // 0.197\" - 1.373\""
+
+msgid "Min coating thickness to guarantee after grinding:"
+msgstr "Mindestbezugsstärke nach dem Schleifen:"
+
+msgid "5 [mm] // 0.197\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
+msgstr "5 [mm] // 0.197\" – Der Kunde muss den Mindestschleifwert entsprechend dem Verstellbereich der Druckmaschine vorgeben."
+
+msgid "Surface hardness - Tolerance +/-3 Shore A:"
+msgstr "Oberflächenhärte, Toleranz ±3 Shore A:"
+
+msgid "50 - 90 Shore A"
+msgstr "50 - 90 Shore A"
+
+msgid "Maximum resistance to pressure:"
+msgstr "Maximale Druckbelastung:"
+
+msgid "25 [Kg/cm]"
+msgstr "25 [Kg/cm]"
+
+msgid "< 1 MOhm"
+msgstr "< 1 MOhm"
+
+msgid "12 - 20 [bar] // 174 - 290 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
+msgstr "12 - 20 [bar] // 174 - 290 PSI, Mindestvolumenstrom 700 l/min, freier Durchmesser am Lufteinlass ≥ 8 mm"
+
+msgid "Maximum temperature resistance:"
+msgstr "Maximale Temperaturbeständigkeit:"
+
+msgid "140 °C - 284 °F"
+msgstr "140 °C - 284 °F"
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.03 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Außenfläche präzisionsgeschliffen (Ra=0,8), Rundlaufabweichung (T.I.R.) < 0,03 mm auf einem Dorn mit T.I.R. ≤ 0,005 mm"
+
+msgid "Resistance to chemicals:"
+msgstr "Chemikalienbeständigkeit:"
+
+msgid "Alcohol - Ethyl acetate - MEK - Acetone - Ozone"
+msgstr "Alkohol – Ethylacetat – MEK – Aceton – Ozon"
+
+msgid "A-EU RED"
+msgstr "A-EU RED"
+
+msgid "Special elastomer for coating rubber impression rollers with aliphatic solvents based inks and high printing pressure (up to 50 [Kg/cm]) on paper, cardboard, laminated substrates and aluminum; highly resistant to the edge cuts."
+msgstr "Spezialelastomer für Gummibezüge von Presseuren bei Druckfarben auf Basis aliphatischer Lösemittel und hoher Druckbelastung (bis 50 [Kg/cm]) auf Papier, Karton, kaschierten Bedruckstoffen und Aluminium. Sehr beständig gegen Kantenschnitte."
+
+msgid "Cleaning with gasoline or with a blend of 100% Ethyl alcool."
+msgstr "Reinigung mit Benzin oder 100 % Ethylalkohol."
+
+msgid "Red"
+msgstr "Rot"
+
+msgid "Sleeve - Min / Max diameter:"
+msgstr "Sleeve – Mindest- und Höchstdurchmesser:"
+
+msgid "80 - 450 [mm] // 3.137\" - 17.647\""
+msgstr "80 - 450 [mm] // 3.137\" - 17.647\""
+
+msgid "Sleeve - Min / Max length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Sleeve – Mindest- und Höchstlänge, Toleranz UNI:ISO 2768T1m:"
+
+msgid "Surface hardness - Tolerance +-3 Shore A:"
+msgstr "Oberflächenhärte, Toleranz ±3 Shore A:"
+
+msgid "60 - 90 Shore A"
+msgstr "60 - 90 Shore A"
+
+msgid "50 [Kg/cm]"
+msgstr "50 [Kg/cm]"
+
+msgid "120 °C - 248 °F"
+msgstr "120 °C - 248 °F"
+
+msgid "Gasolines - Alcohol - Oil"
+msgstr "Benzine – Alkohol – Öl"
+
+msgid "Silicone"
+msgstr "Silikon"
+
+msgid "Silicone elastomer particularly indicated where non-stick properties are required. Suitable for extrusion coating, hot melt, cold seal and wax coating. It can work up to 200 °C temperature. Cleaning with 100% Ethyl alcool."
+msgstr "Silikonelastomer für Anwendungen mit besonderen Anforderungen an die Antihaftwirkung. Geeignet für Extrusionsbeschichtung sowie den Auftrag von Schmelzklebstoff, Kaltsiegelmasse und Wachs. Einsatz bis 200 °C. Reinigung mit 100 % Ethylalkohol."
+
+msgid "White - Red"
+msgstr "Weiß – Rot"
+
+msgid "Rubber-coated roller - Min/Max length including pins:"
+msgstr "Gummierte Walze – Mindest- und Höchstlänge einschließlich Zapfen:"
+
+msgid "12 [mm] // 4.72\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
+msgstr "12 [mm] // 4.72\" – Der Kunde muss den Mindestschleifwert entsprechend dem Verstellbereich der Druckmaschine vorgeben."
+
+msgid "Surface hardness - Tolerance +/-5 Shore A:"
+msgstr "Oberflächenhärte, Toleranz ±5 Shore A:"
+
+msgid "40 - 90 Shore A"
+msgstr "40 - 90 Shore A"
+
+msgid "10 [Kg/cm]"
+msgstr "10 [Kg/cm]"
+
+msgid "200 °C - 392 °F"
+msgstr "200 °C - 392 °F"
+
+msgid "Alcohol - Ethyl acetate - Water - Ozone"
+msgstr "Alkohol – Ethylacetat – Wasser – Ozon"
+
+msgid "PU"
+msgstr "PU"
+
+msgid "Technopolymer designed to spread solventless glue and silicon (hardness 65 ShA) and available also in anti-static construction.Cleaning with gasoline or with a blend of 80% Ethyl alcool and 20% ethyl Acetate."
+msgstr "Technischer Kunststoff zum Auftragen lösemittelfreier Klebstoffe und von Silikon (Härte 65 ShA). Auch in antistatischer Ausführung erhältlich. Reinigung mit Benzin oder einer Mischung aus 80 % Ethylalkohol und 20 % Ethylacetat."
+
+msgid "Colour"
+msgstr "Farbe:"
+
+msgid "Surface hardness - Tolerance +/-3:"
+msgstr "Oberflächenhärte, Toleranz ±3:"
+
+msgid "50 - 95 Shore A"
+msgstr "50 - 95 Shore A"
+
+msgid "90 °C - 194 °F"
+msgstr "90 °C - 194 °F"
+
+msgid "Gasolines - Oils - Water - Isocyanate - Ozone"
+msgstr "Benzine – Öle – Wasser – Isocyanat – Ozon"
+
+msgid "Printing sleeves and sleeve coverings for flexography, offset, rotogravure and lamination. Explore designs, dimensions and application requirements."
+msgstr "Drucksleeves und Sleeve-Bezüge für Flexo-, Offset- und Tiefdruck sowie Kaschierung. Entdecken Sie Bauarten, Abmessungen und Einsatzanforderungen."
+
+msgid "uvex lifestyle sunglasses"
+msgstr "uvex Lifestyle-Sonnenbrillen"
+
+msgid "uvex Lifestyle Sunglasses | Roller Technic"
+msgstr "uvex Lifestyle-Sonnenbrillen | Roller Technic"
+
+msgid "uvex eyewear"
+msgstr "uvex Brillen"
+
+msgid "Selected models are shown as examples. Please confirm current availability, fit, lens options and the required product specification before ordering."
+msgstr "Die gezeigten Modelle sind Beispiele. Bitte klären Sie vor der Bestellung die aktuelle Verfügbarkeit, die Passform, die Glasoptionen und die benötigte Produktausführung."
+
+msgid "Made to perform under extreme conditions. Unbeatably tough and stylish lifestyle eyewear from uvex."
+msgstr "Für extreme Bedingungen entwickelt. Robuste Lifestyle-Brillen von uvex mit markantem Design."
+
+msgid "uvex LGL 45"
+msgstr "uvex LGL 45"
+
+msgid "uvex LGL 39. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
+msgstr "Fragen Sie uns nach der verfügbaren Ausführung, Passform der Fassung, Glasoptionen, Größen und aktuellen Verfügbarkeit."
+
+msgid "Ask about availability"
+msgstr "Verfügbarkeit anfragen"
+
+msgid "uvex LGL 49 P"
+msgstr "uvex LGL 49 P"
+
+msgid "The uvex lgl 49 P has the classic silhouette so typical of sunglasses and a narrow, elegant fit. The uvex polavision® lenses absorb diffuse light."
+msgstr "Die uvex lgl 49 P verbindet die klassische Silhouette einer Sonnenbrille mit einer schmalen, eleganten Passform. Die uvex polavision® Gläser absorbieren Streulicht."
+
+msgid "uvex esntl urban"
+msgstr "uvex esntl urban"
+
+msgid "The answer is the uvex esntl urban model. We’ve integrated ocean waste material into the frame. It’s developed with the future in mind while ideal for stylish protection."
+msgstr "Die Fassung der uvex esntl urban enthält Material aus recycelten Meeresabfällen. Ein zukunftsorientiertes Modell mit stilvollem Sonnenschutz."
+
+msgid "uvex LGL 43"
+msgstr "uvex LGL 43"
+
+msgid "Out and about around town, outside cafés, barbecues with friends. Our uvex lgl 43 is the perfect summer accessory."
+msgstr "Beim Stadtbummel, im Straßencafé oder beim Grillen mit Freunden ist die uvex lgl 43 das passende Sommeraccessoire."
+
+msgid "uvex LGL 51"
+msgstr "uvex LGL 51"
+
+msgid "Designed to make a statement – that’s our new uvex LGL 51 model. In striking shield colors with a contrasting frame, it guarantees you perfect vision everywhere."
+msgstr "Die neue uvex LGL 51 setzt mit kräftigen Scheibenfarben und einem kontrastierenden Rahmen Akzente und bietet überall klare Sicht."
+
+msgid "uvex LGL 39"
+msgstr "uvex LGL 39"
+
+msgid "When your sunglasses need to make you look cool in the city, at the beach or hiking in the mountains, choose uvex lgl 39."
+msgstr "Ob in der Stadt, am Strand oder auf einer Bergtour – die uvex lgl 39 passt zu jedem dieser Looks."
+
+msgid "Download the catalogue"
+msgstr "Katalog herunterladen"
+
+msgid "Explore uvex lifestyle sunglasses and everyday eyewear. Contact Roller Technic to discuss frame styles, lens options and current availability."
+msgstr "Entdecken Sie Lifestyle-Sonnenbrillen und Alltagsbrillen von uvex. Fragen Sie Roller Technic nach Fassungen, Gläsern und aktueller Verfügbarkeit."
+
+msgid "uvex safety glasses & goggles"
+msgstr "uvex Schutz- & Vollsichtbrillen"
+
+msgid "uvex Safety Glasses & Goggles | Roller Technic"
+msgstr "uvex Schutz- & Vollsichtbrillen | Roller Technic"
+
+msgid "With a choice of thousands of different use cases, styles and colors, as well as other customizations such as prescriptions, we truly offer an endless catalogue of safety eyewear."
+msgstr "Unser umfangreiches Schutzbrillensortiment bietet Tausende von Kombinationen aus Einsatzbereichen, Formen und Farben. Auch individuelle Anpassungen wie Gläser in Ihrer Sehstärke sind möglich."
+
+msgid "uvex sportstyle spectacles"
+msgstr "uvex sportstyle Bügelbrille"
+
+msgid "uvex megasonic goggles. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
+msgstr "Fragen Sie uns nach der verfügbaren Ausführung, Passform der Fassung, Scheibenoptionen, Größen und aktuellen Verfügbarkeit."
+
+msgid "uvex pheos cx2 glasses"
+msgstr "uvex pheos cx2 Schutzbrille"
+
+msgid "Optimal eye protection in many situations: the soft browguard component is injection moulded onto the lens and keeps dust and liquid splashes out of the eyes."
+msgstr "Die weiche, direkt an die Scheibe angespritzte Augenbrauenabdeckung schützt die Augen in vielen Arbeitssituationen vor Staub und Flüssigkeitsspritzern."
+
+msgid "uvex suXXeed spectacles"
+msgstr "uvex suXXeed Bügelbrille"
+
+msgid "uvex suXXeed offers all-day protection at work and in a wide range of other situations. The dynamic look, perfect-fit frame geometry and comfortable side arms leave nothing to be desired. Comfort and protection guaranteed."
+msgstr "Die uvex suXXeed schützt den ganzen Tag bei der Arbeit und in vielen weiteren Situationen. Die dynamische Form, die passgenaue Rahmengeometrie und die bequemen Bügel verbinden Schutz mit hohem Tragekomfort."
+
+msgid "uvex ultrasonic planet goggles"
+msgstr "uvex ultrasonic planet Vollsichtbrille"
+
+msgid "The combination of hard and soft material components used in the uvex ultrasonic pairs high mechanical strength with optimum wearability."
+msgstr "Die uvex ultrasonic kombiniert harte und weiche Materialkomponenten. Das sorgt für hohe mechanische Festigkeit und angenehmen Tragekomfort."
+
+msgid "uvex super OTG planet glasses"
+msgstr "uvex super OTG planet Überbrille"
+
+msgid "This model is all about comfortable protective goggles – either with flexible side arms in the uvex super f OTG or with hingeless arms in the uvex super OTG."
+msgstr "Diese komfortable Schutzbrille gibt es mit flexiblen Bügeln als uvex super f OTG oder mit scharnierlosen Bügeln als uvex super OTG."
+
+msgid "uvex megasonic goggles"
+msgstr "uvex megasonic Vollsichtbrille"
+
+msgid "The uvex megasonic’s revolutionary lens design has an exceptional field of vision to ensure the best possible visibility at all times – even under difficult conditions."
+msgstr "Das besondere Scheibendesign der uvex megasonic eröffnet ein außergewöhnlich großes Sichtfeld und sorgt auch unter schwierigen Bedingungen für gute Sicht."
+
+msgid "Explore uvex safety spectacles, protective goggles and over-glasses designs. Ask Roller Technic about model suitability, prescription options and availability."
+msgstr "Entdecken Sie Bügel-, Vollsicht- und Überbrillen von uvex. Fragen Sie Roller Technic nach geeigneten Modellen, Korrekturgläsern und Verfügbarkeit."
+
+msgid "uvex ski goggles & helmets"
+msgstr "uvex Skibrillen & Skihelme"
+
+msgid "uvex Ski Goggles & Helmets | Roller Technic"
+msgstr "uvex Skibrillen & Skihelme | Roller Technic"
+
+msgid "Made to perform under extreme conditions. Unbeatably tough and stylish ski goggles and helmets."
+msgstr "Für extreme Bedingungen entwickelt. Besonders robuste Skibrillen und Helme mit markantem Design."
+
+msgid "uvex Jakk+ IAS"
+msgstr "uvex Jakk+ IAS"
+
+msgid "uvex downhill 2000 S CV. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
+msgstr "Fragen Sie uns nach den verfügbaren Ausführungen, Größen, der Passform und der aktuellen Verfügbarkeit."
+
+msgid "uvex downhill 2100 CV"
+msgstr "uvex downhill 2100 CV"
+
+msgid "Narrow frame, extra-wide field of view and spherical lens – the uvex downhill 2100 CV is not only a smash hit on the piste, but also adds a generous portion of style to powder and park. The stylish top-of-the-range model seamlessly continues the success story of the uvex downhill 2000 series, which has been reliably protecting winter sports enthusiasts from sun, wind and weather for more than 50 years."
+msgstr "Schmaler Rahmen, besonders weites Sichtfeld und sphärische Scheibe – die uvex downhill 2100 CV macht auf der Piste, im Tiefschnee und im Park eine gute Figur. Das Spitzenmodell setzt die Geschichte der uvex downhill 2000 fort, die Wintersportler seit mehr als 50 Jahren vor Sonne, Wind und Wetter schützt."
+
+msgid "uvex epic ATTRACT"
+msgstr "uvex epic ATTRACT"
+
+msgid "If you’re looking for the ultimate in high-end ski goggles with fascinating functions and a super-cool look, you just found them. That’s because the uvex epic ATTRACT outperform anything that was technically or functionally feasible up to now."
+msgstr "Die uvex epic ATTRACT verbindet ein markantes Design mit den Funktionen einer Skibrille der Spitzenklasse. Ihre Ausstattung setzt neue Maßstäbe bei Technik und Bedienung."
+
+msgid "uvex xcitd CV"
+msgstr "uvex xcitd CV"
+
+msgid "When a futuristic design meets high-end functionality, you can be sure the uvex xcitd CV goggles are not far away. You’ll love their perfect fit on your helmet, but also their top-quality lenses with uvex colorvision® technology. Put them on and you can always count on the best vision in all visibility and light conditions."
+msgstr "Die uvex xcitd CV verbindet futuristisches Design mit hochwertiger Technik. Sie schließt passgenau am Helm ab. Die Scheiben mit uvex colorvision® Technologie sorgen bei wechselnden Licht- und Sichtverhältnissen für eine klare Sicht."
+
+msgid "uvex athletic FM"
+msgstr "uvex athletic FM"
+
+msgid "Inspired by the angular goggle designs in the 1980s, the new athletic FM is the goggle for slopes, park and powder. With know-how from the Alpine Ski World Cup uvex engineers have developed a goggle, whose edgy look causes a stir. Its large field of view makes it stand out, to make a real statement.The uvex athletic FM has been designed with an eye-catching, functional design that can fit perfectly inside a wide range of helmet models, and closes completely."
+msgstr "Die uvex athletic FM greift die kantigen Brillenformen der 1980er-Jahre auf. Für den Einsatz auf der Piste, im Park und im Tiefschnee nutzten die Entwickler von uvex ihre Erfahrung aus dem alpinen Skiweltcup. Das markante Modell bietet ein großes Sichtfeld und schließt bei vielen Helmformen lückenlos ab."
+
+msgid "uvex downhill 2000 S CV"
+msgstr "uvex downhill 2000 S CV"
+
+msgid "Since 1971, the uvex downhill 2000 series has been protecting generations of skiers from snow, wind and sun while celebrating a wealth of successes in the World Cup. An upgrade to the classic now comes in the form of the uvex downhill 2000 S CV. The innovative uvex colorvision® colour and contrast filter shortens skiers’ reaction times by improving their perception of the piste to enable maximum performance. What’s more, uvex has increased the field of vision for the popular ski goggles by 15%."
+msgstr "Seit 1971 schützt die Serie uvex downhill 2000 Generationen von Skifahrern vor Schnee, Wind und Sonne und feiert Erfolge im Weltcup. Bei der uvex downhill 2000 S CV verbessert der Farb- und Kontrastfilter uvex colorvision® die Wahrnehmung der Piste und verkürzt so die Reaktionszeit. Zudem hat uvex das Sichtfeld um 15 % vergrößert."
+
+msgid "Explore uvex ski goggles and helmets for winter sports. Ask Roller Technic about fit, lens options and current model availability."
+msgstr "Entdecken Sie Skibrillen und Helme von uvex für den Wintersport. Fragen Sie Roller Technic nach Passform, Scheiben und aktuell verfügbaren Modellen."
+
+msgid "uvex sports eyewear"
+msgstr "uvex Sportbrillen"
+
+msgid "uvex Sports Sunglasses & Eyewear | Roller Technic"
+msgstr "uvex Sportsonnenbrillen & Sportbrillen | Roller Technic"
+
+msgid "Made to perform under extreme conditions."
+msgstr "Für extreme Bedingungen entwickelt."
+
+msgid "uvex sportstyle 237"
+msgstr "uvex sportstyle 237"
+
+msgid "uvex mtn perform s. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
+msgstr "Fragen Sie uns nach der verfügbaren Ausführung, Passform der Fassung, Scheibenoptionen, Größen und aktuellen Verfügbarkeit."
+
+msgid "uvex athletic CV bike"
+msgstr "uvex athletic CV bike"
+
+msgid "The progressive uvex athletic CV goggles with mirrored cylindrical single lens, silicone strap and XXL field of vision promise full-on downhill action. With uvex supravision® anti-fog coating and contrast-intensifying uvex colorvision® technology."
+msgstr "Die uvex athletic CV ist mit ihrer verspiegelten zylindrischen Einfachscheibe, dem Silikonband und dem XXL-Sichtfeld für schnelle Abfahrten ausgelegt. Mit der Antibeschlagbeschichtung uvex supravision® und der kontrastverstärkenden uvex colorvision® Technologie."
+
+msgid "uvex mtn classic P"
+msgstr "uvex mtn classic P"
+
+msgid "The new uvex mtn classic P features uvex polavision® technology and offers adventurers and outdoor fans just as much style as protection. Inspired by traditional mountaineers’ goggles, it comes with the ultimate in glare prevention."
+msgstr "Die uvex mtn classic P mit uvex polavision® Technologie verbindet Schutz mit klassischem Design für den Bergsport und andere Outdoor-Aktivitäten. Traditionelle Bergsteigerbrillen standen Pate für dieses Modell mit besonders hohem Blendschutz."
+
+msgid "uvex mtn style P"
+msgstr "uvex mtn style P"
+
+msgid "This must-have with its outstanding glare protection isn’t just ultramodern. It also makes it really easy for you to adjust the cold-formable soft earpieces and soft nosepads for a perfect fit. With 100% UVA, UVB and UVC protection up to 400nm."
+msgstr "Das moderne Modell bietet hervorragenden Blendschutz. Die kalt verformbaren weichen Bügelenden und die weichen Nasenpads lassen sich individuell anpassen. Mit 100 % Schutz vor UVA-, UVB- und UVC-Strahlung bis 400 nm."
+
+msgid "uvex sportstyle 235 P"
+msgstr "uvex sportstyle 235 P"
+
+msgid "Our uvex sportstyle 235 P model doesn’t only look cool, it’s also highly functional. That’s because it prevents glare and reflections while absorbing scattered light. With uvex polavision® and uvex supravision® technologies, it gives you 100% protection from UVA, UVB and UVC rays up to 400nm."
+msgstr "Die uvex sportstyle 235 P reduziert Blendung und Reflexionen und absorbiert Streulicht. Ausgestattet mit uvex polavision® und uvex supravision® bietet sie 100 % Schutz vor UVA-, UVB- und UVC-Strahlung bis 400 nm."
+
+msgid "uvex mtn perform s"
+msgstr "uvex mtn perform s"
+
+msgid "Our XXL shield even works for narrower faces. That’s because we’ve produced our large outdoor glasses in a narrower model. The result: our uvex mtn perform small gives you all the advantages of large outdoor glasses but in a smaller form factor. They offer excellent protection against UV rays, fit well and ensure perfect vision."
+msgstr "Das XXL-Schild gibt es auch für schmale Gesichter. Die uvex mtn perform small bietet in einer kompakteren Fassung die Vorteile einer großen Outdoor-Brille – hohen UV-Schutz, bequemen Sitz und klare Sicht."
+
+msgid "Explore uvex sports eyewear for cycling, running and outdoor activities. Ask about lens options, fit and current model availability."
+msgstr "Entdecken Sie uvex Sportbrillen für Radsport, Laufen und Outdoor-Aktivitäten. Fragen Sie uns nach Scheiben, Passform und aktuell verfügbaren Modellen."
+
+msgid "uvex product enquiries"
+msgstr "Anfragen zu uvex Produkten"
+
+msgid "uvex Product Enquiries | Roller Technic Croatia"
+msgstr "Anfragen zu uvex Produkten | Roller Technic Kroatien"
+
+msgid "Contact Roller Technic about safety glasses, sports eyewear, lifestyle sunglasses and ski goggles. We can discuss model selection and confirm current availability."
+msgstr "Kontaktieren Sie Roller Technic zu Schutz-, Sport-, Lifestyle- und Skibrillen von uvex. Wir beraten Sie bei der Modellwahl und bestätigen die aktuelle Verfügbarkeit."
+
+msgid "Please contact us before making a visit so collection or viewing arrangements can be confirmed."
+msgstr "Bitte kontaktieren Sie uns vor Ihrem Besuch, damit wir eine Besichtigung oder Abholung vereinbaren können."
+
+msgid "Contact us about uvex"
+msgstr "uvex Produkte anfragen"
+
+msgid "Contact Roller Technic about uvex safety glasses, sports eyewear and ski goggles. Confirm product availability and collection arrangements before visiting."
+msgstr "Fragen Sie Roller Technic nach Schutz-, Sport- und Skibrillen von uvex. Klären Sie Verfügbarkeit und Abholung vor Ihrem Besuch."
+
+msgid "uvex Safety Glasses & Sports Eyewear | Roller Technic"
+msgstr "uvex Schutz- & Sportbrillen | Roller Technic"
+
+msgid "uvex safety glasses"
+msgstr "uvex Schutzbrillen"
+
+msgid "Lifestyle sunglasses for everyday use. Contact us about styles, lenses and current availability."
+msgstr "Lifestyle-Sonnenbrillen für den Alltag. Fragen Sie uns nach Modellen, Gläsern und aktueller Verfügbarkeit."
+
+msgid "Sports eyewear from uvex for running, swimming, golf, paragliding and every sport in between."
+msgstr "Sportbrillen von uvex für Laufen, Schwimmen, Golf, Gleitschirmfliegen und viele weitere Sportarten."
+
+msgid "uvex ski goggles"
+msgstr "uvex Skibrillen"
+
+msgid "Ski goggles of all styles and colours, with or without prescription lens embedded."
+msgstr "Skibrillen in vielen Formen und Farben, mit oder ohne Korrektureinsatz."
+
+msgid "uvex lifestyle eyewear"
+msgstr "uvex Lifestyle-Brillen"
+
+msgid "Stylish eyewear for all occasions, custom prescription with iconic designs from uvex."
+msgstr "Markante Designs von uvex für jeden Anlass, auch in Ihrer Sehstärke."
+
+msgid "Download the uvex safety catalogue (PDF)"
+msgstr "uvex Schutzbrillenkatalog herunterladen (PDF)"
+
+msgid "Explore uvex safety glasses, sports eyewear, lifestyle sunglasses and ski goggles. Contact Roller Technic for model selection and availability."
+msgstr "Entdecken Sie Schutz-, Sport-, Lifestyle- und Skibrillen von uvex. Roller Technic berät Sie bei der Modellwahl und informiert Sie über die Verfügbarkeit."
+
+msgid "THE CONNECTION"
+msgstr "DIE VERBINDUNG"
+
+msgid "The connection between the prepared core and its covering. The bonding system is chosen to suit the core, covering material and manufacturing process."
+msgstr "Diese Schicht verbindet den vorbereiteten Kern mit dem Bezug. Die Wahl des Haftsystems richtet sich nach Kern, Bezugswerkstoff und Fertigungsverfahren."
+
+msgid "LAYER 02"
+msgstr "SCHICHT 02"
+
+msgid "THE FOUNDATION"
+msgstr "DIE BASIS"
+
+msgid "The structural foundation of the roller. Its dimensions, journals and condition are part of the specification for a new covering or refurbishment."
+msgstr "Der Kern trägt die Walze. Bei einem neuen Bezug oder einer Überarbeitung berücksichtigen wir die Abmessungen, die Zapfen und den Zustand des Kerns."
+
+msgid "LAYER 01"
+msgstr "SCHICHT 01"
+
+msgid "Sleeve covering"
+msgstr "Sleeve-Bezug"
+
+msgid "The outer working surface of a covered sleeve. The covering material, finished diameter and surface finish are specified for the printing or coating application."
+msgstr "Die äußere Arbeitsfläche des bezogenen Sleeves. Bezugswerkstoff, Fertigdurchmesser und Oberflächengüte richten sich nach dem Druck- oder Beschichtungsverfahren."
+
+msgid "The interface between the sleeve body and its covering. The bonding system must suit the sleeve construction and the covering process; the illustrated arrangement is an example."
+msgstr "Die Haftschicht verbindet den Sleeve-Körper mit seinem Bezug. Das Haftsystem muss zur Bauart und zum Bezugsverfahren passen. Die Abbildung zeigt einen beispielhaften Aufbau."
+
+msgid "THE HOLLOW CARRIER"
+msgstr "DER HOHLKÖRPER"
+
+msgid "Sleeve body"
+msgstr "Sleeve-Körper"
+
+msgid "A hollow carrier that fits a compatible mandrel. Its bore, construction and dimensions must match the machine and application. Unlike the illustrated roller, the sleeve has no integral journals."
+msgstr "Der hohle Träger wird auf einen passenden Dorn geschoben. Bohrung, Aufbau und Maße müssen zur Maschine und zum Einsatz passen. Anders als die abgebildete Walze hat der Sleeve keine eigenen Zapfen."
+
+msgid "Select"
+msgstr "Auswahl"
+
+msgid "Explore a covered sleeve: a hollow body, bonding interface and working surface."
+msgstr "Erkunden Sie den Aufbau eines bezogenen Sleeves mit Hohlkörper, Haftschicht und Arbeitsfläche."
+
+msgid "Explore a covered roller: a steel core, bonding layer and working surface."
+msgstr "Erkunden Sie den Aufbau einer bezogenen Walze mit Stahlkern, Haftschicht und Arbeitsfläche."
+
+msgid "SLEEVE CROSS-SECTION"
+msgstr "SLEEVE-QUERSCHNITT"
+
+msgid "Interactive illustration of a covered hollow sleeve"
+msgstr "Interaktive Darstellung eines bezogenen hohlen Sleeves"
+
+msgid "Layers of a covered sleeve"
+msgstr "Schichtaufbau eines bezogenen Sleeves"
+
+msgid "Illustrative hollow sleeve body, bonding layer and outer covering. Select a layer using the drawing or numbered controls."
+msgstr "Schematische Darstellung von hohlem Sleeve-Körper, Haftschicht und Außenbezug. Wählen Sie eine Schicht in der Zeichnung oder über die nummerierten Schaltflächen aus."
+
+msgid "Illustrative steel core, bonding layer and outer covering. Select a layer using the drawing or numbered controls."
+msgstr "Schematische Darstellung von Stahlkern, Haftschicht und Außenbezug. Wählen Sie eine Schicht in der Zeichnung oder über die nummerierten Schaltflächen aus."
+
+msgid "Explore sleeve coverings"
+msgstr "Zu den Sleeve-Bezügen"
+
+msgid "Enter"
+msgstr "Eingabetaste"
+
+msgid "Assemble roller"
+msgstr "Walze zusammensetzen"
+
+msgid "Assemble sleeve"
+msgstr "Sleeve zusammensetzen"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Theme"
+msgstr "Darstellung"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "System"
+msgstr "System"
+
+msgid "Previous image"
+msgstr "Vorheriges Bild"
+
+msgid "Next image"
+msgstr "Nächstes Bild"
+
+msgid "Close gallery"
+msgstr "Galerie schließen"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "of"
+msgstr "von"
+
+msgid "Enquiry form in English"
+msgstr "Anfrageformular auf Englisch"
+
+msgid "Send an email"
+msgstr "E-Mail senden"
