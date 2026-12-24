@@ -38,8 +38,6 @@ html[data-theme=dark] .rt-theme summary .pref-dark {display:block}
  content:"";width:5px;height:10px;transform:rotate(45deg);margin:-2px 4px 0 auto;
  border:solid var(--pref-accent);border-width:0 2px 2px 0
 }
-.rt-form-note {display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font:500 14px/1.4 Inter,sans-serif;color:var(--pref-sub);margin:24px 0 12px}
-.rt-form-note a {color:var(--pref-ink)}
 @media(min-width:992px) and (max-width:1199px) {
  .navbar .nav-grid-3 {grid-template-columns:auto 1fr auto}
  .navbar .nav-menu-list {gap:0;justify-content:center}
@@ -181,7 +179,7 @@ html[data-night] body :is(p,li,td,.paragraph-standard,.technical-note,.text-rich
 html[data-night] body :is(figcaption,.site-breadcrumb,.uui-text-size-small,.uui-footer04_legal-link,.rt-layer-number,.rt-sector-end i) {color:var(--secondary)!important}
 html[data-night] body :is(.title-caption,.rt-eyebrow,.rt-detail-kicker,.rt-photo-intro>span) {color:var(--pref-accent)!important}
 html[data-night] body :is(.rt-photo-intro>span,.rt-eyebrow)::before {background:radial-gradient(circle,#ff776e 0 24%,#4b2e50 29% 100%);box-shadow:none}
-html[data-night] body :is(.site-breadcrumb a,.button-link,.text-style-link,.rt-form-note a,.text-rich-text a,.quote-brief a,.uui-footer04_social-link,.nav-footer-link,#rt-consent a) {color:var(--link)!important}
+html[data-night] body :is(.site-breadcrumb a,.button-link,.text-style-link,.text-rich-text a,.quote-brief a,.uui-footer04_social-link,.nav-footer-link,#rt-consent a) {color:var(--link)!important}
 html[data-night] body :is(.site-breadcrumb a,.text-style-link,.text-rich-text a,.quote-brief a,.uui-footer04_link,.uui-footer04_legal-link,#rt-consent a):hover {text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--pref-accent)}
 html[data-night] body :focus-visible {outline:2px solid var(--focus)!important;outline-offset:3px}
 html[data-night] ::selection {color:#fff;background:#3558ae}
@@ -287,10 +285,9 @@ html[data-night] body .spec-table :is(caption,thead,thead th) {background:var(--
 html[data-night] body .spec-table :is(th,td) {border-color:var(--line)}
 html[data-night] body .spec-table tbody tr:nth-child(even)>* {background:#1f244f}
 html[data-night] body .spec-table tbody th {color:var(--bright)}
-html[data-night] .uui-layout78_item-content img,html[data-night] iframe[data-tally-src] {
+html[data-night] .uui-layout78_item-content img {
  background:#f3f3f4;border-radius:10px;color-scheme:light
 }
-html[data-night] iframe[data-tally-src] {padding:0 12px;box-sizing:border-box}
 html[data-night] body :is(#rt-settings,#rt-consent,.navigation-icon-button) {
  background:var(--panel)!important;color:var(--bright)!important;border:1px solid #414b7e!important;box-shadow:var(--shade)!important
 }
