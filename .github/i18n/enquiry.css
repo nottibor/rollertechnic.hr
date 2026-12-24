@@ -102,3 +102,5 @@ body .contact11_content .contact11_content-right,body .contact11_content .quote-
   body .contact11_content .contact11_content-right,body .contact11_content .quote-brief {padding:20px}
   .rt-quote .rt-drop {gap:10px}
 }
+html[data-night] body .rt-quote #sent a.rt-send {color:white!important}
+.rt-quote .rt-send[aria-disabled=true] {cursor:progress}
