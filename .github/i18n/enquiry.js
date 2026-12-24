@@ -126,3 +126,34 @@
   });
   if (location.hash === '#sent') document.querySelector('#sent').focus();
 })();
+
+// Keep the customer informed during the trip to the anti-spam check.
+// Restore the original label on Back and after an interrupted navigation.
+(() => {
+  const form = document.querySelector('#rt-enquiry');
+  if (!form) return;
+  const button = form.querySelector('[type="submit"]');
+  const label = Array.from(button.childNodes);
+  const waiting = {
+    en: 'Opening spam check…',
+    hr: 'Učitavanje provjere…',
+    it: 'Apertura della verifica…',
+    de: 'Prüfung wird geladen…'
+  };
+  let timer;
+  function restore() {
+    if (!timer) return;
+    clearTimeout(timer);
+    timer = null;
+    button.removeAttribute('aria-disabled');
+    button.replaceChildren(...label);
+  }
+  form.addEventListener('submit', event => {
+    if (timer) event.preventDefault();
+    if (event.defaultPrevented) return;
+    button.setAttribute('aria-disabled','true');
+    button.textContent = waiting[document.documentElement.lang] || waiting.en;
+    timer = setTimeout(restore, 90000);
+  });
+  window.addEventListener('pageshow', restore);
+})();
