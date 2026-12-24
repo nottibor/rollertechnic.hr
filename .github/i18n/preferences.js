@@ -1,12 +1,30 @@
+// The language links are real page links. Only the preferences use local storage.
 (() => {
   const root = document.documentElement;
   const prefs = document.querySelector('.rt-prefs');
   if (!prefs) return;
   const menus = [...prefs.querySelectorAll('details')];
+  const panels = menus.map(menu => menu.querySelector('.rt-pop'));
+  const languageLinks = [...prefs.querySelectorAll('a[hreflang]')];
+  const auto = prefs.querySelector('.rt-auto');
+  const modes = [...prefs.querySelectorAll('button[data-mode]')];
+  const themeSummary = prefs.querySelector('.rt-theme summary');
+  const themeLabel = themeSummary.title;
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  const narrow = matchMedia('(max-width: 991px)');
+  const nav = prefs.closest('.w-nav');
+  const list = nav.querySelector('.nav-menu-list');
+  const hamburger = nav.querySelector('.w-nav-button');
+  const mobile = document.createElement('div');
+  mobile.className = 'rt-mobile-prefs';
+  const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  function save(key, value) {
+    try {
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch { /* Storage is optional. Links and theme choices still work. */ }
+  }
   const close = except => menus.forEach(menu => { if (menu !== except) menu.open = false; });
-  const save = (key, value) => {
-    try { localStorage.setItem(key, value); return true; } catch { return false; }
-  };
   menus.forEach(menu => {
     menu.addEventListener('toggle', () => { if (menu.open) close(menu); });
     menu.querySelector('summary').addEventListener('click', () => close(menu));
@@ -15,42 +33,94 @@
   document.addEventListener('focusin', event => { if (!prefs.contains(event.target)) close(); });
   prefs.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    prefs.querySelector('details[open] summary')?.focus();
-    close();
+    const open = prefs.querySelector('details[open] summary');
+    if (open) {
+      event.stopPropagation();
+      open.focus();
+      close();
+    }
   });
 
-  for (const link of prefs.querySelectorAll('a[hreflang]')) {
-    // Preserve links to sections and campaign parameters across languages.
+  // Reuse the actual panels and handlers. Webflow moves the nav into its overlay
+  // when opening it, so keep the panels inside the menu list on small screens.
+  function layout() {
+    const collapsed = narrow.matches && hamburger.hasAttribute('aria-controls');
+    if (mobile.isConnected === collapsed) return;
+    const focus = document.activeElement;
+    close();
+    if (collapsed) {
+      mobile.append(...panels);
+      list.append(mobile);
+      prefs.hidden = true;
+      if (prefs.contains(focus) || mobile.contains(focus)) hamburger.focus();
+    } else {
+      const index = panels.findIndex(panel => panel.contains(focus));
+      prefs.hidden = false;
+      panels.forEach((panel, i) => menus[i].append(panel));
+      mobile.remove();
+      if (index >= 0) menus[index].querySelector('summary').focus();
+    }
+  }
+  // Avoid Webflow redirecting keyboard events meant for preference controls.
+  mobile.addEventListener('keydown', event => {
+    if (['Home','End','ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(event.key))
+      event.stopPropagation();
+  });
+  panels.forEach((panel,i) => {
+    panel.setAttribute('role','group');
+    const label = panel.querySelector('strong');
+    label.id = 'rt-choices-'+i;
+    panel.setAttribute('aria-labelledby',label.id);
+  });
+  narrow.addEventListener('change', layout);
+  if (!hamburger.hasAttribute('aria-controls')) {
+    const observer = new MutationObserver(() => {
+      if (hamburger.hasAttribute('aria-controls')) {
+        observer.disconnect();
+        layout();
+      }
+    });
+    observer.observe(hamburger,{attributes:true,attributeFilter:['aria-controls']});
+  }
+
+  function preferred() {
+    const codes = languageLinks.map(a => a.hreflang);
+    return [...(navigator.languages || []),navigator.language].filter(Boolean)
+      .map(s => s.toLowerCase().split('-')[0]).find(code => codes.includes(code)) || 'en';
+  }
+  function target(link, explicit = true) {
     const url = new URL(link.href);
     url.search = location.search;
     url.searchParams.delete('lang');
     url.hash = location.hash;
-    if (url.pathname === '/') url.searchParams.set('lang','en');
-    link.href = url.href;
+    if (explicit && url.pathname === '/') url.searchParams.set('lang','en');
+    return url.href;
+  }
+  function reflectLanguage() {
+    const automatic = !get('rt-lang') && preferred() === root.lang;
+    auto.setAttribute('aria-pressed',String(automatic));
+    for (const link of languageLinks) {
+      link.href = target(link);
+      link.toggleAttribute('data-selected', !automatic && link.hreflang === root.lang);
+    }
+  }
+  for (const link of languageLinks) {
     link.addEventListener('click', () => {
       save('rt-lang', link.hreflang);
+      reflectLanguage();
       close();
     });
   }
-  const auto = prefs.querySelector('.rt-auto');
-  if (auto) {
-    auto.style.removeProperty('display');
-    auto.addEventListener('click', () => {
-      try { localStorage.removeItem('rt-lang'); } catch {}
-      const choices = [...(navigator.languages || []), navigator.language];
-      const lang = choices.filter(Boolean).map(s=>s.toLowerCase().split('-')[0])
-        .find(s=>['en','hr','it','de'].includes(s)) || 'en';
-      const dest = new URL(prefs.querySelector('a[hreflang="'+lang+'"]').href);
-      dest.searchParams.delete('lang');
-      close();
-      location.assign(dest.href);
-    });
-  }
-  const modes = [...prefs.querySelectorAll('button[data-mode]')];
-  const summary = prefs.querySelector('.rt-theme summary');
-  const label = summary.title;
-  const scheme = matchMedia('(prefers-color-scheme: dark)');
-  scheme.addEventListener('change', () => apply(root.dataset.theme));
+  auto.hidden = false;
+  auto.addEventListener('click', () => {
+    save('rt-lang', null);
+    const link = languageLinks.find(a => a.hreflang === preferred());
+    close();
+    location.assign(target(link, false));
+  });
+  window.addEventListener('hashchange', reflectLanguage);
+  window.addEventListener('languagechange', reflectLanguage);
+
   function apply(mode) {
     if (mode === 'dark' || mode === 'light') root.dataset.theme = mode;
     else { delete root.dataset.theme; mode = 'system'; }
@@ -59,25 +129,31 @@
       const active = b.dataset.mode === mode;
       b.setAttribute('aria-pressed', String(active));
       if (active) {
-        summary.title = label + ' · ' + b.textContent;
-        summary.setAttribute('aria-label', summary.title);
+        themeSummary.title = themeLabel + ' · ' + b.getAttribute('aria-label');
+        themeSummary.setAttribute('aria-label', themeSummary.title);
       }
     }
   }
-  apply(root.dataset.theme);
+  scheme.addEventListener('change', () => apply(root.dataset.theme));
   modes.forEach(b => b.addEventListener('click', () => {
+    save('rt-theme', b.dataset.mode === 'system' ? null : b.dataset.mode);
     apply(b.dataset.mode);
-    save('rt-theme', b.dataset.mode);
-    summary.focus();
+    if (!mobile.isConnected) themeSummary.focus();
     close();
   }));
-  window.addEventListener('storage', e => { if (e.key === 'rt-theme') apply(e.newValue); });
-  window.addEventListener('pageshow', () => {
-    try { apply(localStorage.getItem('rt-theme') || root.dataset.theme); } catch {}
-    close();
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === 'rt-theme') apply(get('rt-theme'));
+    if (!e.key || e.key === 'rt-lang') reflectLanguage();
   });
+  function refresh() {
+    apply(get('rt-theme'));
+    reflectLanguage();
+    layout();
+    close();
+  }
+  window.addEventListener('pageshow',refresh);
+  refresh();
 })();
-
 // Webflow creates the lightbox controls on demand.
 (() => {
   const gallery = document.querySelector('.gallery8_component[data-labels]');
