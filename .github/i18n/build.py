@@ -4,6 +4,7 @@ the lookup key. Keep the original HTML paths and shared media in the site root.
 """
 
 import re, json
+from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
 from pathlib import Path
 
@@ -44,6 +45,10 @@ from urllib.parse import urljoin, urlsplit, quote
 from html import escape
 
 base = Path(__file__).parent
+def version(asset):
+    return sha256((base / asset).read_bytes()).hexdigest()[:12]
+
+
 host = "https://rollertechnic.hr"
 names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch"}
 prefix = {k: ("" if k == "en" else "/" + k) for k in names}
@@ -227,7 +232,7 @@ def preferences(d, lang, file, T):
     label = escape(T("Language"))
     theme = escape(T("Theme"))
     langs = "".join(
-        f'<a href="{path(k,file)}" lang="{k}" hreflang="{k}" aria-current="{str(k==lang).lower()}"><span>{k.upper()}</span>{name}</a>'
+        f'<a href="{path(k,file)}" lang="{k}" hreflang="{k}" title="{name}" aria-label="{name}" aria-current="{str(k==lang).lower()}"><span>{k.upper()}</span><span class="rt-language-name">{name}</span></a>'
         for k, name in names.items()
     )
     auto = {
@@ -236,16 +241,17 @@ def preferences(d, lang, file, T):
         "it": "Lingua del browser",
         "de": "Browsersprache",
     }[lang]
+    automatic = {"en":"Automatic","hr":"Automatski","it":"Automatico","de":"Automatisch"}[lang]
+    def choice(mode):
+        text = automatic if mode == "system" else escape(T(mode.title()))
+        return f'<button type="button" data-mode="{mode}" aria-label="{text}">{icon(mode)}<span class="rt-option-name">{text}</span></button>'
     modes = ["system", "light", "dark"]
-    buttons = "".join(
-        f'<button type="button" data-mode="{m}">{icon(m)}{escape(T(m.title()))}</button>'
-        for m in modes
-    )
+    buttons = "".join(choice(m) for m in modes)
     widget = f"""<div class="rt-prefs">
  <details class="rt-languages"><summary title="{label}" aria-label="{label} · {names[lang]}">{icon('language')}{lang.upper()}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
- <div class="rt-pop"><strong>{label}</strong>{langs}<button type="button" class="rt-auto" style="display:none;font-size:13px;border-top:1px solid var(--pref-line);border-radius:0">{icon("language")}{auto}</button></div></details>
+ <div class="rt-pop rt-language-options"><strong>{label}<span class="rt-active-language" lang="{lang}">{names[lang]}</span></strong><button type="button" hidden class="rt-auto" aria-label="{auto}" title="{auto}">{icon("language")}<span class="rt-option-name">{auto}</span></button>{langs}</div></details>
  <details class="rt-theme"><summary title="{theme}" aria-label="{theme}">{''.join(icon(m) for m in modes)}</summary>
- <div class="rt-pop"><strong>{theme}</strong>{buttons}</div></details></div>"""
+ <div class="rt-pop rt-theme-options"><strong>{theme}</strong>{buttons}</div></details></div>"""
     gallery = d.select_one(".gallery8_component")
     if gallery:
         gallery["data-labels"] = json.dumps(
@@ -275,12 +281,12 @@ def preferences(d, lang, file, T):
     script.string = early
     d.head.meta.insert_after(script)
     d.head.append(
-        d.new_tag("link", rel="stylesheet", href="/css/site-preferences.css?v=2")
+        d.new_tag("link", rel="stylesheet", href="/css/site-preferences.css?v=" + version("theme.css"))
     )
     d.head.append(
         d.new_tag(
             "script",
-            src="/js/preferences.js?v=2",
+            src="/js/preferences.js?v=" + version("preferences.js"),
             attrs={"defer": "", "data-cfasync": "false"},
         )
     )
