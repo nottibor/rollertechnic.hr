@@ -4,6 +4,7 @@ the lookup key. Keep the original HTML paths and shared media in the site root.
 """
 
 import re, json
+import enquiry
 from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
 from pathlib import Path
@@ -337,6 +338,8 @@ def explorer(source, lang, T):
 
 
 def build():
+    for asset in ("enquiry.css", "enquiry.js"):
+        shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + asset)
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
     original = Path("js/roller-interactive.js").read_text()
@@ -393,6 +396,15 @@ def build():
                 and len(d.select("link[hreflang]")) == 5
             ), file
             assert d.html["lang"] == lang and d.title.string and d.h1, file
+            if page.stem == "contact-and-quote":
+                # Unlisted preview. Keep the public Tally page until delivery is active.
+                preview = load(str(d))
+                preview.head.append(preview.new_tag("meta", attrs={"name":"robots", "content":"noindex,nofollow"}))
+                enquiry.render(preview, lang, host + path(lang, "quote-preview.html"),
+                               path(lang,"privacy-and-terms/privacy-policy.html"),version)
+                for a in preview.select(".rt-languages a[hreflang]"):
+                    a["href"] = path(a["hreflang"], "quote-preview.html")
+                dest.with_name("quote-preview.html").write_text(str(preview))
             dest.write_text(str(d))
             urls.append(host + path(lang, file))
     Path("sitemap.xml").write_text(
