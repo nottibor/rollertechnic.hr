@@ -1,0 +1,104 @@
+/* Native enquiry form. These rules are only loaded on quote pages. */
+.section_contact11 {
+  --q-text:#172455; --q-muted:#545e76; --q-input:#f8f9fc; --q-edge:#d4d9e6;
+  --q-ring:#3155b9; --q-primary:#0b2275; --q-over:#153592; --q-wash:#eef2ff;
+  --q-alert:#b42a26; --q-hint:#667084;
+}
+html[data-night] .section_contact11 {
+  --q-text:var(--bright); --q-muted:#c1c9e7; --q-input:#10173e; --q-edge:#475281;
+  --q-ring:#99baff; --q-primary:var(--action); --q-over:var(--action-over);
+  --q-wash:#253160; --q-alert:#ff938c; --q-hint:#a7b1d4;
+}
+body .section_contact11 .contact11_content {
+  grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr);
+  max-width:1150px; margin-inline:auto; align-items:start;
+}
+body .contact11_content .contact11_contact-list {
+  grid-template-columns:minmax(0,1fr); grid-auto-flow:row; gap:25px; padding:0;
+}
+body .contact11_contact-list .contact11_item {grid-column:1!important}
+body .contact11_contact-list .contact11_item+.contact11_item {
+  border-top:1px solid var(--edge); padding-top:25px;
+}
+body .contact11_item a {max-width:100%;overflow-wrap:anywhere}
+body .contact11_content .contact11_content-right,body .contact11_content .quote-brief {
+  min-width:0; margin:0; padding:clamp(22px,2.6vw,36px);
+}
+.rt-quote {min-width:0; color:var(--q-text); font:400 16px/1.5 Inter,Arial,sans-serif}
+.rt-quote :is(#rt-enquiry,#sent) {scroll-margin-top:24px}
+.rt-quote .rt-form-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rt-quote .rt-form-heading h2 {margin:0}
+.rt-quote .rt-required {color:var(--q-muted);font-size:13px;align-self:end}
+.rt-quote .rt-star {color:var(--q-alert);font-weight:700}
+.rt-quote .rt-fields {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 16px; margin:24px 0 18px;
+}
+.rt-quote .rt-field {min-width:0;display:grid;gap:7px;align-content:start}
+.rt-quote .rt-wide {grid-column:1/-1}
+.rt-quote :is(label,.rt-label) {
+  display:block;font:600 14px/1.45 Inter,Arial,sans-serif;color:var(--q-text);margin:0;
+}
+.rt-field :is(input:not([type=file]),textarea) {
+  appearance:none;margin:0;width:100%;min-width:0;box-sizing:border-box;
+  border:1px solid var(--q-edge);border-radius:9px;
+  background:var(--q-input);color:var(--q-text);padding:11px 12px;
+  font:400 16px/1.45 Inter,Arial,sans-serif;
+}
+.rt-field textarea {min-height:120px;max-width:100%;resize:vertical}
+.rt-field :is(input,textarea)::placeholder {color:var(--q-hint);opacity:1;font-size:14px}
+.rt-quote .rt-field :is(input:not([type=file]),textarea):focus,
+.rt-quote .rt-drop:focus-within,.rt-quote button:focus-visible {
+  outline:2px solid var(--q-ring);outline-offset:2px;border-color:var(--q-ring);
+}
+.rt-field :is(input,textarea):user-invalid,.rt-drop:has(input[aria-invalid=true]) {
+  border-color:var(--q-alert);
+}
+.rt-quote .rt-drop {
+  position:relative;display:flex;align-items:center;justify-content:center;gap:13px;
+  padding:17px 12px;border-radius:11px;border:1.5px dashed var(--q-edge);
+  background:var(--q-input);color:var(--q-text);cursor:pointer;
+}
+.rt-drop svg {flex:none;color:var(--q-ring)}
+.rt-drop strong,.rt-drop small {display:block}
+.rt-drop strong {font-weight:600}
+.rt-drop small {font:400 13px/1.5 Inter,Arial,sans-serif;color:var(--q-muted);margin-top:2px}
+.rt-drop input[type=file] {
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;
+  font-size:16px;max-width:100%;
+}
+.rt-drop input::file-selector-button {cursor:pointer}
+.rt-quote .rt-drop:is(:hover,.is-dragging) {background:var(--q-wash);border-color:var(--q-ring)}
+.rt-quote .rt-files {margin:0;padding:0;list-style:none;font-size:14px}
+.rt-files li {display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--q-edge);padding-block:3px}
+.rt-files li span {flex:1;min-width:0;overflow-wrap:anywhere}
+.rt-files li small,.rt-file-state {color:var(--q-muted);font-size:13px}
+.rt-files li button {
+  color:var(--q-text);background:var(--q-input);font-size:21px;line-height:1;
+  border:0;border-radius:8px;min-width:40px;min-height:40px;padding:6px;cursor:pointer;
+}
+.rt-files li button:hover {color:var(--q-alert)}
+.rt-file-error {color:var(--q-alert);font-size:14px;font-weight:600}
+.rt-quote :is(.rt-files,.rt-file-error,.rt-file-state):empty {display:none}
+.rt-quote .rt-notice {font-size:13px;color:var(--q-muted);margin:0 0 20px}
+.rt-quote .rt-notice a {font-weight:600;text-underline-offset:3px}
+.rt-quote .rt-send,.rt-quote .rt-receipt a.rt-send {
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  color:#fff!important;background:var(--q-primary);border:none;border-radius:10px;
+  padding:11px 19px;font:650 16px/1.4 Inter,Arial,sans-serif;text-decoration:none;
+  min-height:44px;max-width:100%;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff24;
+}
+.rt-quote :is(.rt-send:hover,.rt-receipt a.rt-send:hover) {background:var(--q-over)}
+.rt-send svg {flex:none}
+.rt-quote .rt-receipt:not(:target),.rt-quote .rt-receipt:target~form {display:none}
+.rt-receipt p {margin:14px 0 22px}
+@media(max-width:930px){
+  body .section_contact11 .contact11_content {grid-template-columns:minmax(0,1fr);max-width:700px;gap:18px}
+}
+@media(max-width:570px){
+  .rt-quote .rt-fields {grid-template-columns:minmax(0,1fr);gap:15px}
+  .rt-quote .rt-send {width:100%}
+  body .section_contact11 .padding-global-10 {padding-inline:4%}
+  body .contact11_content .contact11_content-right,body .contact11_content .quote-brief {padding:20px}
+  .rt-quote .rt-drop {gap:10px}
+}
