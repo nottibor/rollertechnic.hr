@@ -109,7 +109,7 @@ def render(doc, lang, destination, privacy, version):
       <section class="rt-receipt quote-brief" id="sent" tabindex="-1" aria-labelledby="q-success">
         <h2 id="q-success">{copy['sent']}</h2>
         <p>{copy['confirmation']}</p>
-        <a class="rt-send" href="#rt-enquiry">{copy['another']}</a>
+        <a class="rt-send" href="{escape(destination)}">{copy['another']}</a>
       </section>
       <form class="quote-brief" id="rt-enquiry" method="post" action="https://formsubmit.co/info@rollertechnic.hr"
             enctype="multipart/form-data" accept-charset="UTF-8" aria-labelledby="q-title"
