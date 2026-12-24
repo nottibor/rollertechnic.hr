@@ -230,6 +230,12 @@ def preferences(d, lang, file, T):
         f'<a href="{path(k,file)}" lang="{k}" hreflang="{k}" aria-current="{str(k==lang).lower()}"><span>{k.upper()}</span>{name}</a>'
         for k, name in names.items()
     )
+    auto = {
+        "en": "Browser language",
+        "hr": "Jezik preglednika",
+        "it": "Lingua del browser",
+        "de": "Browsersprache",
+    }[lang]
     modes = ["system", "light", "dark"]
     buttons = "".join(
         f'<button type="button" data-mode="{m}">{icon(m)}{escape(T(m.title()))}</button>'
@@ -237,7 +243,7 @@ def preferences(d, lang, file, T):
     )
     widget = f"""<div class="rt-prefs">
  <details class="rt-languages"><summary title="{label}" aria-label="{label} · {names[lang]}">{icon('language')}{lang.upper()}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
- <div class="rt-pop"><strong>{label}</strong>{langs}</div></details>
+ <div class="rt-pop"><strong>{label}</strong>{langs}<button type="button" class="rt-auto" style="display:none;font-size:13px;border-top:1px solid var(--pref-line);border-radius:0">{icon("language")}{auto}</button></div></details>
  <details class="rt-theme"><summary title="{theme}" aria-label="{theme}">{''.join(icon(m) for m in modes)}</summary>
  <div class="rt-pop"><strong>{theme}</strong>{buttons}</div></details></div>"""
     gallery = d.select_one(".gallery8_component")
@@ -269,12 +275,12 @@ def preferences(d, lang, file, T):
     script.string = early
     d.head.meta.insert_after(script)
     d.head.append(
-        d.new_tag("link", rel="stylesheet", href="/css/site-preferences.css?v=1")
+        d.new_tag("link", rel="stylesheet", href="/css/site-preferences.css?v=2")
     )
     d.head.append(
         d.new_tag(
             "script",
-            src="/js/preferences.js?v=1",
+            src="/js/preferences.js?v=2",
             attrs={"defer": "", "data-cfasync": "false"},
         )
     )
