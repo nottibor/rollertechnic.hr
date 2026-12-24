@@ -291,20 +291,6 @@ def preferences(d, lang, file, T):
             attrs={"defer": "", "data-cfasync": "false"},
         )
     )
-    frame = d.select_one("iframe[data-tally-src]")
-    if frame:
-        frame["lang"] = "en"
-        if lang != "en":
-            p = d.new_tag("div", attrs={"class": "rt-form-note"})
-            p.string = T("Enquiry form in English")
-            a = d.new_tag(
-                "a",
-                href="mailto:info@rollertechnic.hr?subject="
-                + quote(T("Request a quote")),
-            )
-            a.string = T("Send an email") + " ↗"
-            p.append(a)
-            frame.insert_before(p)
 
 
 def explorer(source, lang, T):
@@ -397,14 +383,10 @@ def build():
             ), file
             assert d.html["lang"] == lang and d.title.string and d.h1, file
             if page.stem == "contact-and-quote":
-                # Unlisted preview. Keep the public Tally page until delivery is active.
-                preview = load(str(d))
-                preview.head.append(preview.new_tag("meta", attrs={"name":"robots", "content":"noindex,nofollow"}))
-                enquiry.render(preview, lang, host + path(lang, "quote-preview.html"),
-                               path(lang,"privacy-and-terms/privacy-policy.html"),version)
-                for a in preview.select(".rt-languages a[hreflang]"):
-                    a["href"] = path(a["hreflang"], "quote-preview.html")
-                dest.with_name("quote-preview.html").write_text(str(preview))
+                enquiry.render(d, lang, host + path(lang, file),
+                               path(lang, "privacy-and-terms/privacy-policy.html"), version)
+            if page.stem == "privacy-policy":
+                enquiry.notice(d, lang)
             dest.write_text(str(d))
             urls.append(host + path(lang, file))
     Path("sitemap.xml").write_text(
