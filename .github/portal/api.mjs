@@ -1,5 +1,6 @@
 // Identity and same-origin checks are enforced by the Worker before calling api().
 // D1 is authoritative for memberships, revisions and private document access.
+import {isSupplier,supplierAPI} from './supplier-api.mjs';
 const schema = [
   'CREATE TABLE IF NOT EXISTS rt_companies (id TEXT PRIMARY KEY, name TEXT NOT NULL, nameKey TEXT UNIQUE NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rt_members (email TEXT PRIMARY KEY, companyId TEXT NOT NULL REFERENCES rt_companies, active INTEGER NOT NULL)',
@@ -257,6 +258,7 @@ async function post(ctx,path,request) {
   if(path==='/api/members') {
     const member=field(body.email,254,true).toLowerCase(), company=field(body.companyId,36,true);
     check(validEmail(member) && member!==email && typeof body.active==='boolean',400,'Check email and membership.');
+    check(!body.active || !isSupplier(ctx.env,member),409,'Use a separate customer email address.');
     const toggle=Number(body.active);
     // A grant cannot transfer an identity between customers, even if disabled.
     const [result]=await db.batch([
@@ -326,12 +328,14 @@ export async function api(request,env,identity) {
     check(db && validEmail(owner),503,unavailable);
     check(validEmail(email),401,'Sign in first.');
     const admin=owner===email;
+    const path=new URL(request.url).pathname;
     await initialize(db,admin);
+    if(path==='/api/supplier') return await supplierAPI(request,env,email);
+    check(!isSupplier(env,email),403,denied);
     const q=(sql,...v)=>v.length ? db.prepare(sql).bind(...v) : db.prepare(sql);
     if(!admin) check(await q('SELECT 1 FROM rt_members WHERE email=? AND active=1',email).first(),403,denied);
     const scope=col=>admin?'1':col+'=(SELECT companyId FROM rt_members WHERE email=? AND active=1)';
     const ctx={env,db,q,admin,email,scope,args:admin?[]:[email]};
-    const path=new URL(request.url).pathname;
     if (request.method==='GET') {
       if(path==='/api/state') return await state(ctx);
       const id=path.match(/^\/api\/files\/([a-f0-9-]{36})$/)?.[1];

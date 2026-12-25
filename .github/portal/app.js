@@ -71,7 +71,8 @@
     const admin = data?.admin;
     $('mast').innerHTML = '<div class="wrap bar"><a class="brand" href="/"><img class="logo" src="/logo.svg" alt="Roller Technic"></a>'+
       (admin?'<nav><a href="/" '+(!access()?'aria-current="page"':'')+'>'+t('Passports','Putovnice')+
-      '</a><a href="/#access" '+(access()?'aria-current="page"':'')+'>'+t('Companies & access','Tvrtke i pristup')+'</a></nav>':'')+
+      '</a><a href="/#access" '+(access()?'aria-current="page"':'')+'>'+t('Companies & access','Tvrtke i pristup')+
+      '</a><a href="/supplier">'+t('Suppliers','Dobavljači')+'</a></nav>':'')+
       '<div class="settings"><select id="language" aria-label="'+t('Language','Jezik')+'">'+opts([['en','EN'],['hr','HR']],lang)+'</select>'+
       '<select id="theme" aria-label="'+t('Theme','Tema')+'">'+opts([['auto','Auto'],['light',t('Light','Svijetla')],['dark',t('Dark','Tamna')]],theme)+'</select>'+
       '<a href="/logout" class="logout" title="'+t('Sign out','Odjava')+'" aria-label="'+t('Sign out','Odjava')+'">'+icon('exit')+'</a></div></div>';

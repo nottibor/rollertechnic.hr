@@ -135,7 +135,7 @@ form .actions{justify-content:flex-end}
 }
 @media(max-width:800px){
   .bar{flex-wrap:wrap;min-height:0;padding:14px 0;gap:10px}
-  nav{order:3;width:100%;justify-content:center}
+  nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;row-gap:0}
   .stats button{flex-direction:column-reverse;align-items:start;justify-content:end;gap:1px;padding:10px 14px}
   .row.legend{display:none}
   .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 19px;gap:11px 8px}

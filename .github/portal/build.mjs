@@ -1,4 +1,5 @@
 // Build a single Worker for dashboard deployment. No credentials are bundled.
+import bilingual from './supplier-locale.js';
 import {build,transform} from 'esbuild';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -12,6 +13,11 @@ if(!/^[a-z0-9-]+$/.test(team||'')||!/^[0-9a-f]{64}$/.test(audience||'')||
 const min=async (src,loader='js')=>(await transform(src,{loader,minify:true,target:'es2022',legalComments:'inline'})).code;
 const assets={
   '/index.html':['text/html',(await read('index.html')).replaceAll('<script src=', '<script data-cfasync="false" src=')],
+  // Only the portal-mode entry point is deployed. No sample jobs or editor addresses.
+  '/supplier':['text/html',await read('supplier.html')],
+  '/supplier.js':['text/javascript',await min(bilingual(await read('supplier.js')))],
+  '/supplier.css':['text/css',await min(await read('supplier.css'),'css')],
+  '/trello-import.js':['text/javascript',await min(bilingual(await read('trello-import.js'),'trello'))],
   '/app.js':['text/javascript',await min(await read('app.js'))],
   '/import.js':['text/javascript',await min(await read('import.js'))],
   '/qr.js':['text/javascript',await min(await read(resolve(repo,'.github/i18n/qr.js')))],
