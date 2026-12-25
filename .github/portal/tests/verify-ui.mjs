@@ -85,19 +85,23 @@ test('Client can add service notes, see files and review a quote without exposin
   assert.equal(q('dialog a').href,'https://rollertechnic.hr/contact-and-quote.html');
   assert.equal(posts.length,1);
 });
-test('Membership and seed actions require explicit confirmation',async t=>{
+test('Manual grants require explicit confirmation for one company',async t=>{
   const {q,act,posts,submit,set}=await fixture(t,'/#access');
-  act('member');
-  set('[name=companyId]','company-a');
+  act('grant-0');
+  assert.equal(q('dialog strong').textContent,'Demo A');
+  assert.equal(q('[name=companyId]'),null);
   set('[name=email]','client@example.test');
+  await submit();
   assert.equal(posts.length,0);
+  q('dialog [type=checkbox]').checked=true;
   await submit();
   assert.deepEqual(posts[0],['/api/members',{email:'client@example.test',companyId:'company-a',active:true}]);
-  const demo=await fixture(t,'/',{companies:[],rollers:[]});
-  demo.act('seed');
-  assert.equal(demo.posts.length,0);
-  await demo.submit();
-  assert.deepEqual(demo.posts,[['/api/seed',{}]]);
+});
+test('Empty workspace cannot add sample records or reach a partner board',async t=>{
+  const {q,posts}=await fixture(t,'/',{companies:[],rollers:[]});
+  assert.equal(q('[data-action=seed],a[href*="supplier"]'),null);
+  assert.ok(q('[data-action=company]'));
+  assert.deepEqual(posts,[]);
 });
 test('Approval, edit and permanent QR label are revision- and identity-aware',async t=>{
   const {q,act,w,submit,posts,set}=await fixture(t,'/r/abc-123');
@@ -179,11 +183,11 @@ test('Admin counts open quotes per request and closes a selected request only af
 });
 test('Membership explicitly requires a separate Cloudflare Access allowlist in EN and HR',async t=>{
   const {act,q,set}=await fixture(t,'/#access');
-  act('member');
+  act('grant-0');
   assert.match(q('dialog').textContent,/No invitation.*Cloudflare Access/);
   act('close');
   set('#language','hr');
-  act('member');
+  act('grant-0');
   assert.match(q('dialog').textContent,/Pozivnica se ne šalje.*Cloudflare Access/);
 });
 
@@ -203,4 +207,71 @@ test('Changing a selected customer PDF clears the technical file confirmation',a
   reviewed.checked=true;
   q('dialog [name=pdf]').dispatchEvent(new w.Event('change',{bubbles:true}));
   assert.equal(reviewed.checked,false);
+});
+
+const directory={
+  companies:[{id:'company-a',name:'Šuma & <b>Test</b>'},{id:'company-b',name:'Example B'},{id:'company-c',name:'Example C'}],
+  members:[
+    {companyId:'company-a',email:'a@example.test',active:true},
+    {companyId:'company-a',email:'b@example.test',active:false},
+    {companyId:'company-b',email:'c@example.test',active:false}
+  ]
+};
+test('Company search, status counts and drilldowns stay local and use original company identities',async t=>{
+  const {q,w,set,posts,act}=await fixture(t,'/#access',directory);
+  assert.equal(q('[data-directory=all] strong').textContent,'3');
+  assert.equal(q('[data-directory=on] strong').textContent,'1');
+  assert.equal(q('[data-directory=off] strong').textContent,'2');
+  assert.equal(q('summary strong b'),null);
+  q('[data-directory=off]').click();
+  assert.equal(w.document.querySelectorAll('.firm').length,2);
+  assert.ok(q('.firm .flag.wait'));
+  set('#directory-search','SUMA');
+  assert.ok(q('[data-action=reset-directory]'));
+  act('reset-directory');
+  set('#directory-search','suma');
+  assert.equal(q('.firm').dataset.index,'0');
+  set('#directory-search','c@examp');
+  assert.equal(q('.firm').dataset.index,'1');
+  set('#language','hr');
+  assert.equal(q('.firm').dataset.index,'1');
+  assert.equal(q('.firm .flag').textContent,'Onemogućen');
+  act('grant-1');
+  assert.equal(q('dialog strong').textContent,'Example B');
+  act('close');
+  set('#directory-search','suma');
+  act('passports-0');
+  await new Promise(resolve=>w.setTimeout(resolve,5));
+  assert.equal(q('#company').value,'company-a');
+  assert.equal(q('.row[href] strong').textContent,'R-007');
+  assert.equal(posts.length,0);
+  assert.doesNotMatch(JSON.stringify(w.localStorage),/example.test|Šuma/i);
+});
+test('The admin starts in the directory with staged companies and no automatic access',async t=>{
+  const {q,act,set,submit,posts}=await fixture(t,'/',{companies:directory.companies,rollers:[]});
+  assert.ok(q('#directory-search'));
+  assert.equal(q('[data-directory=off] strong').textContent,'3');
+  assert.equal(q('[data-directory=on] strong').textContent,'0');
+  act('company');
+  set('[name=name]','Example D');
+  await submit();
+  assert.deepEqual(posts,[['/api/companies',{name:'Example D'}]]);
+  const other=await fixture(t,'/#passports',{companies:directory.companies,rollers:[]});
+  assert.ok(other.q('#search'));
+});
+test('Customer membership and the admin directory cannot be reached by a customer hash change',async t=>{
+  const {q,posts}=await fixture(t,'/#access',{admin:false,rollers:[]});
+  assert.equal(q('#directory-search,[data-action=company],nav'),null);
+  assert.ok(q('#search'));
+  assert.deepEqual(posts,[]);
+});
+test('A roller created from a company row stays scoped to the selected company',async t=>{
+  const {q,act,set,submit,posts}=await fixture(t,'/#access',directory);
+  act('roller-2');
+  assert.equal(q('dialog [name=companyId]'),null);
+  assert.match(q('dialog').textContent,/Example C/);
+  set('[name=ref]','R-100');
+  await submit();
+  assert.equal(posts[0][1].companyId,'company-c');
+  assert.equal(posts.length,1);
 });

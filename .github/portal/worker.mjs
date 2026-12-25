@@ -1,8 +1,5 @@
 import {createRemoteJWKSet, jwtVerify} from 'jose';
 import {api} from './api.mjs';
-import {isSupplier} from './supplier-api.mjs';
-
-const boardAssets=new Set(['/supplier','/supplier.css','/supplier.js','/trello-import.js']);
 
 // All assets are bundled by build.mjs. Never read the application identity
 // from an email header or use a request-controlled host as the issuer.
@@ -54,26 +51,16 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
       } catch { return reject(401); }
 
       try {
-        const bindings={DB:env.DB,FILES:env.FILES,ADMIN_EMAIL:administrator,SUPPLIER_EMAILS:env.SUPPLIER_ACCESS==='enabled'?(env.SUPPLIER_EMAILS||''):''};
-        const supplier=isSupplier(bindings,email);
-        const board=boardAssets.has(path) || path==='/api/supplier';
-        if(board && !supplier && email!==administrator.trim().toLowerCase())return reject(403);
+        const bindings={DB:env.DB,FILES:env.FILES,ADMIN_EMAIL:administrator};
+        if(path==='/api/seed'||path==='/api/supplier')return reject(404);
         if (path.startsWith('/api/')) {
           if (request.method==='HEAD')return reject(405);
-          if (supplier && !board)return reject(403);
-          if (!bindings.DB || (!board && !bindings.FILES))return reject(503);
+          if (!bindings.DB || !bindings.FILES)return reject(503);
           return protect(await handler(request,bindings,email));
         }
         if(change)return reject(405);
         if(path==='/logout')return protect(Response.redirect(origin+'/cdn-cgi/access/logout',302));
-        if(path==='/demo.js' || path==='/supplier.html')return reject(404);
-        if(supplier && path!=='/logo.svg') {
-          if(path!=='/' && !board)return reject(403);
-          // Deny conflicting customer identities before serving the board UI.
-          // The API repeats this check inside the actual board read/write.
-          if(await bindings.DB.prepare('SELECT 1 FROM rt_members WHERE email=? COLLATE NOCASE').bind(email).first())return reject(403);
-          if(path==='/')return protect(Response.redirect(origin+'/supplier',302));
-        }
+        if(path==='/supplier'||path==='/supplier/')return protect(Response.redirect(origin+'/',302));
         const file=path==='/'||/^\/r\/[0-9a-f-]{36}$/.test(path)?'/index.html':path;
         if(!Object.hasOwn(assets,file))return reject(404);
         const [type,body]=assets[file];

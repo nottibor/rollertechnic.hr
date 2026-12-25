@@ -175,3 +175,44 @@ form .actions{justify-content:flex-end}
   #label svg{width:50mm;height:auto}
   #label strong,#label small{color:black;overflow-wrap:anywhere;max-width:100%}
 }
+/* Customer directory */
+.directory-tools{display:flex;align-items:center;gap:16px;padding:18px 22px}
+.directory-tools .find{flex:1;max-width:530px}
+#directory-count{margin-inline-start:auto;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.directory-caption{font-size:14px;margin:14px 4px}
+.firm-grid{display:grid;grid-template-columns:minmax(0,1fr) 13% 16% minmax(135px,17%) 22px;align-items:center;gap:12px;padding:17px 22px}
+.firm-grid.legend{padding-block:11px;border-block:1px solid var(--line)}
+.firm-grid>span:nth-child(2),.firm-grid>span:nth-child(3){text-align:center;font-variant-numeric:tabular-nums}
+.firm-grid>span:nth-child(4){justify-self:end}
+.firm{padding:0;border:none;border-radius:0;background:transparent}
+.firm+.firm{border-top:1px solid var(--line)}
+.firm summary{list-style:none;font-size:15px;font-weight:540}
+.firm summary::-webkit-details-marker{display:none}
+.firm summary:focus-visible{outline-offset:-3px}
+.firm summary strong{font-size:16px;letter-spacing:-.017em}
+.firm summary:hover,.firm[open] summary{background:var(--accent)}
+.firm summary>.ic{justify-self:end;color:var(--sub);transform:rotate(90deg)}
+.firm[open] summary>.ic{transform:rotate(-90deg)}
+.firm[open] .firm-body{margin:0;padding:18px 22px;background:var(--wash)}
+.firm-body .actions{margin-top:14px}
+.firm-user+.firm-user{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.firm-user>span{min-width:0}
+@media(max-width:800px){
+  .directory-tools{padding:15px}
+  .firm-grid.legend{display:none}
+  .directory-tools{border-bottom:1px solid var(--line)}
+  .firm-grid{grid-template-columns:auto minmax(0,1fr) 22px;gap:10px 18px;padding:15px}
+  .firm-grid strong{grid-area:1/1/2/3}
+  .firm-grid>span:nth-child(2),.firm-grid>span:nth-child(3){font-size:14px;text-align:left}
+  .firm-grid>span:nth-child(4){grid-area:3/1/4/-1;justify-self:start}
+  .firm summary>.ic{grid-area:1/3}
+  .firm-grid .mobile{color:var(--sub);font-size:13px}
+  .firm[open] .firm-body{padding:15px}
+}
+@media(max-width:570px){
+  .directory-tools{flex-direction:column;gap:10px;align-items:stretch}
+  #directory-count{font-size:13px;align-self:start;margin:0}
+  .directory-stats button{font-size:12px;padding-inline:5px}
+  .firm-grid{gap:10px}
+  .firm-grid>span:nth-child(3){grid-column:2/4}
+}

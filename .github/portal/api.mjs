@@ -1,7 +1,6 @@
 // Identity and same-origin checks are enforced by the Worker before calling api().
 // D1 is authoritative for memberships, revisions and private document access.
 import {containsRestricted,restrictedText,technicalOnly} from './operational.mjs';
-import {isSupplier,supplierAPI} from './supplier-api.mjs';
 const schema = [
   'CREATE TABLE IF NOT EXISTS rt_companies (id TEXT PRIMARY KEY, name TEXT NOT NULL, nameKey TEXT UNIQUE NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rt_members (email TEXT PRIMARY KEY, companyId TEXT NOT NULL REFERENCES rt_companies, active INTEGER NOT NULL)',
@@ -127,28 +126,6 @@ function saveSpec(q,id,companyId,body,email,create) {
       JSON.stringify(item),internal,email,now(),id,marker)
   ];
 }
-async function seed(db,q,email) {
-  const jobs=[];
-  for(const [slot,label] of [[1,'Demo · North Mill'],[2,'Demo · South Press']]) {
-    const fixed=n=>'ddd00000-0000-4000-800'+slot+'-00000000000'+n;
-    const company=fixed(0);
-    jobs.push(q('INSERT OR IGNORE INTO rt_companies VALUES (?,?,?)',company,label,nameKey(label)));
-    const samples=slot===1?
-      [['NM-01','Laminator · nip','PU','80 Shore A','active'],['NM-02','Line 2 · guide','NBR','65 Shore A','inspection']]:
-      [['SP-01','Press · impression','EPDM','70 Shore A','repair'],['SP-02','Coater · applicator','Rubber','60 Shore A','ready']];
-    samples.forEach(([ref,machine,cover,hardness,status],i)=>{
-      const id=fixed(i+1);
-      const due=new Date(Date.now()+86400000*(i?14:42)).toISOString().slice(0,10);
-      jobs.push(...saveSpec(q,id,company,{ref,machine,cover,hardness,status,due,
-        size:i?'140 × 980':'200 × 1200',diameter:i?'139.8':'199.6',internal:'Fictional pilot record.'},email,true));
-      jobs.push(q("INSERT OR IGNORE INTO rt_events VALUES (?,?,?,?,?,1,?)",fixed(i+3),id,
-        now().slice(0,10),'Demo record created. Example measurements only.',email,now()));
-    });
-  }
-  await db.batch(jobs);
-  return done();
-}
-
 // Only explicitly supported technical fields can leave a specification.
 function readSpec(raw) {
   const item=JSON.parse(raw);
@@ -263,7 +240,6 @@ async function post(ctx,path,request) {
     check(!containsRestricted(body) && !Object.keys(body).some(k=>restrictedText(k)||
       /price|cost|profit|margin|markup|discount|invoice|currency|amount|ratePer|unitRate|subtotal/i.test(k)),422,technicalOnly);
   }
-  if (path==='/api/seed') return seed(db,q,email);
   if (path==='/api/companies') {
     const name=field(body.name,120,true), company=uuid();
     conflict(await q('INSERT OR IGNORE INTO rt_companies VALUES (?,?,?)',company,name,nameKey(name)).run());
@@ -272,7 +248,6 @@ async function post(ctx,path,request) {
   if(path==='/api/members') {
     const member=field(body.email,254,true).toLowerCase(), company=field(body.companyId,36,true);
     check(validEmail(member) && member!==email && typeof body.active==='boolean',400,'Check email and membership.');
-    check(!body.active || !isSupplier(ctx.env,member),409,'Use a separate customer email address.');
     const toggle=Number(body.active);
     // A grant cannot transfer an identity between customers, even if disabled.
     const [result]=await db.batch([
@@ -344,8 +319,6 @@ export async function api(request,env,identity) {
     const admin=owner===email;
     const path=new URL(request.url).pathname;
     await initialize(db,admin);
-    if(path==='/api/supplier') return await supplierAPI(request,env,email);
-    check(!isSupplier(env,email),403,denied);
     const q=(sql,...v)=>v.length ? db.prepare(sql).bind(...v) : db.prepare(sql);
     if(!admin) check(await q('SELECT 1 FROM rt_members WHERE email=? AND active=1',email).first(),403,denied);
     const scope=col=>admin?'1':col+'=(SELECT companyId FROM rt_members WHERE email=? AND active=1)';

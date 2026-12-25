@@ -13,10 +13,12 @@
   let theme = get('theme') || 'auto';
   let data, pending = false, toastTimer, sequence = 0;
   let filter = 'all', query = '', company = '', status = '';
+  let directoryQuery='', directoryFilter='all', expanded='';
   const t = (en,hr) => lang==='hr' ? hr : en;
   const path = () => location.pathname.match(/^\/r\/([a-zA-Z0-9_-]+)\/?$/)?.[1];
   const record = () => data.rollers.find(r => r.id===path());
-  const access = () => !path() && data.admin && location.hash==='#access';
+  const access = () => !path() && data.admin &&
+    (location.hash==='#access' || (!location.hash && data.companies.length>0 && !data.rollers.length));
   const client = id => data.companies.find(c=>c.id===id)?.name || '—';
   const today = () => {
     const d = new Date();
@@ -70,9 +72,9 @@
     options();
     const admin = data?.admin;
     $('mast').innerHTML = '<div class="wrap bar"><a class="brand" href="/"><img class="logo" src="/logo.svg" alt="Roller Technic"></a>'+
-      (admin?'<nav><a href="/" '+(!access()?'aria-current="page"':'')+'>'+t('Passports','Putovnice')+
+      (admin?'<nav><a href="/#passports" '+(!access()?'aria-current="page"':'')+'>'+t('Passports','Putovnice')+
       '</a><a href="/#access" '+(access()?'aria-current="page"':'')+'>'+t('Companies & access','Tvrtke i pristup')+
-      '</a><a href="/supplier">'+t('Suppliers','Dobavljači')+'</a></nav>':'')+
+      '</a></nav>':'')+
       '<div class="settings"><select id="language" aria-label="'+t('Language','Jezik')+'">'+opts([['en','EN'],['hr','HR']],lang)+'</select>'+
       '<select id="theme" aria-label="'+t('Theme','Tema')+'">'+opts([['auto','Auto'],['light',t('Light','Svijetla')],['dark',t('Dark','Tamna')]],theme)+'</select>'+
       '<a href="/logout" class="logout" title="'+t('Sign out','Odjava')+'" aria-label="'+t('Sign out','Odjava')+'">'+icon('exit')+'</a></div></div>';
@@ -143,8 +145,8 @@
   }
   const openCount = r => (r.requests||[]).filter(q=>!q.closed).length;
   const repeatLabel = () => t('Request repeat quote','Ponovi upit za ponudu');
-  const memberNotice = () => t('No invitation is sent. During the pilot, each member’s email must also be allowed separately in Cloudflare Access before they can sign in.',
-    'Pozivnica se ne šalje. Tijekom probnog razdoblja prije prijave treba zasebno odobriti e-adresu svakog člana u sustavu Cloudflare Access.');
+  const memberNotice = () => t('No invitation is sent. Allow this email in Cloudflare Access separately before the customer can sign in.',
+    'Pozivnica se ne šalje. Prije prijave kupca zasebno odobrite ovu e-adresu u sustavu Cloudflare Access.');
   function dashboard() {
     const admin=data.admin;
     const intro=heading(t('Roller passports','Putovnice valjaka'),
@@ -181,8 +183,9 @@
       const empty=!data.rollers.length;
       $('rows').innerHTML='<div class="empty center">'+(empty?roller():'')+'<h2>'+
         (empty?t('No roller passports yet','Još nema putovnica valjaka'):t('No matching rollers','Nema odgovarajućih valjaka'))+'</h2>'+
-        (empty && data.admin?'<p>'+t('Start with a company and its first roller, or explore two fictional companies.','Dodajte tvrtku i prvi valjak ili istražite dvije izmišljene tvrtke.')+'</p>'+
-        btn('seed',t('Add sample records','Dodaj ogledne zapise')):empty?'':btn('clear',t('Clear filters','Očisti filtre')))+'</div>';
+        (empty && data.admin?'<p>'+t('Select a company when you create the first roller passport.',
+          'Pri izradi prve putovnice valjka odaberite tvrtku.')+'</p><a class="btn" href="/#access">'+
+          t('Companies & access','Tvrtke i pristup')+icon('arrow')+'</a>':empty?'':btn('clear',t('Clear filters','Očisti filtre')))+'</div>';
       return;
     }
     $('rows').innerHTML='<div class="row legend"><span>'+t('Roller / machine','Valjak / stroj')+'</span><span>'+t('Covering','Obloga')+'</span><span>Status</span>'+
@@ -193,17 +196,68 @@
       '<span>'+text(r.cover||'—')+'<small>'+text([r.hardness,r.diameter?'Ø '+r.diameter+' mm':''].filter(Boolean).join(' · '))+'</small></span>'+
       '<span>'+state(r)+'</span><span><small class="mobile">'+fieldNames().due+'</small>'+next(r)+'</span><span>'+approved(r)+'</span>'+icon('arrow')+'</a>').join('');
   }
+  const fold = s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  const directoryIntro = ()=>t('Adding a company saves its name only. Access is granted manually. No invitation is sent.',
+    'Dodavanjem tvrtke spremate samo njezin naziv. Pristup odobravate ručno. Pozivnica se ne šalje.');
   function users() {
     const list=data.members || [];
-    view.innerHTML=heading(t('Companies & access','Tvrtke i pristup'),btn('company',t('Add company','Dodaj tvrtku'),'plus')+
-      (data.companies.length?btn('member',t('Grant access','Dodijeli pristup'),'plus','primary'):''))+
-      '<p>'+memberNotice()+'</p><div class="stack">'+(data.companies.length?'':'<p class="panel box">'+noCompany()+'.</p>')+
-      data.companies.map(c=>'<section class="panel box"><h2>'+text(c.name)+'</h2><p>'+t('Rollers','Valjci')+' · '+
-        data.rollers.filter(r=>r.companyId===c.id).length+'</p>'+
-        (list.map((m,i)=>m.companyId!==c.id?'':'<div class="spread ruled"><span>'+text(m.email)+'<small>'+
-        (m.active?t('Access granted','Pristup odobren'):t('Access disabled','Pristup onemogućen'))+'</small></span>'+
-        btn('member-'+i,m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup'))+'</div>').join('')||'<p>'+t('No members','Nema članova')+'</p>')+
-      '</section>').join('')+'</div>';
+    const directory=data.companies.map((c,i)=>({...c,i,people:[],count:0,active:0}));
+    const byId=new Map(directory.map(c=>[c.id,c]));
+    list.forEach((m,i)=>{
+      const c=byId.get(m.companyId);
+      if(c){c.people.push({...m,i});if(m.active)c.active++;}
+    });
+    for(const r of data.rollers){const c=byId.get(r.companyId);if(c)c.count++;}
+    directory.sort((a,b)=>a.name.localeCompare(b.name,t('en','hr'),{sensitivity:'base',numeric:true}));
+    const n=directory.length, enabled=directory.filter(c=>c.active>0).length;
+    const tabs=[['all',t('All companies','Sve tvrtke'),n],['off',t('No access','Bez pristupa'),n-enabled],
+      ['on',t('Access granted','Odobren pristup'),enabled]];
+    const prompt=t('Search by company or email','Traži po tvrtki ili e-adresi');
+    view.innerHTML=heading(t('Companies & access','Tvrtke i pristup'),
+      btn('refresh',t('Refresh','Osvježi'),'refresh')+btn('company',t('Add company','Dodaj tvrtku'),'plus','primary'))+
+      '<div class="panel stats directory-stats">'+tabs.map(([key,label,count])=>
+        '<button type="button" data-directory="'+key+'"><span>'+label+'</span><strong>'+count+'</strong></button>').join('')+'</div>'+
+      '<section class="panel library directory"><div class="directory-tools"><label class="find">'+icon('search')+
+      '<input id="directory-search" type="search" autocomplete="off" value="'+text(directoryQuery)+'" aria-label="'+prompt+'" placeholder="'+prompt+'"></label>'+
+      '<span role="status" id="directory-count"></span></div><div id="directory-rows"></div></section>'+
+      '<p class="directory-caption">'+directoryIntro()+'</p>';
+    function refresh(){
+      const needle=fold(directoryQuery.trim());
+      const rows=directory.filter(c=>(directoryFilter==='all'||(directoryFilter==='on')===(c.active>0))&&
+        (!needle||fold(c.name).includes(needle)||c.people.some(m=>fold(m.email).includes(needle))));
+      for(const tab of view.querySelectorAll('[data-directory]'))tab.setAttribute('aria-pressed',String(tab.dataset.directory===directoryFilter));
+      $('directory-count').textContent=t('Showing ','Prikazano ')+rows.length+t(' of ',' od ')+n;
+      $('directory-rows').innerHTML=rows.length?
+        '<div class="firm-grid legend" aria-hidden="true"><span>'+fieldNames().companyId+'</span><span>'+
+        t('Passports','Putovnice')+'</span><span>'+t('Active users','Aktivni korisnici')+'</span><span>'+
+        t('Portal access','Pristup portalu')+'</span></div>'+rows.map(c=>{
+          const state=c.active?t('Granted','Odobren'):c.people.length?t('Disabled','Onemogućen'):t('No access','Bez pristupa');
+          const users=c.people.map(m=>'<div class="spread firm-user"><span>'+text(m.email)+'<small>'+
+            (m.active?t('Access granted','Pristup odobren'):t('Access disabled','Pristup onemogućen'))+'</small></span>'+
+            btn('member-'+m.i,m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup'))+'</div>').join('');
+          return '<details class="firm" data-index="'+c.i+'"'+(expanded===c.id?' open':'')+'><summary class="firm-grid">'+
+            '<strong>'+text(c.name)+'</strong><span><span class="mobile">'+t('Passports','Putovnice')+'</span>'+c.count+
+            '</span><span><span class="mobile">'+t('Active users','Aktivni korisnici')+'</span>'+c.active+
+            '</span><span><span class="flag '+(c.active?'ok':c.people.length?'wait':'')+'">'+state+'</span></span>'+icon('arrow')+'</summary>'+
+            '<div class="firm-body">'+(users||'<p class="hint">'+t('No users have been added to this company.','Ovoj tvrtki još nisu dodani korisnici.')+'</p>')+
+            '<div class="actions">'+(c.count?btn('passports-'+c.i,t('View passports','Prikaži putovnice'),'files'):
+              btn('roller-'+c.i,t('New roller','Novi valjak'),'plus'))+btn('grant-'+c.i,t('Grant access','Dodijeli pristup'),'plus')+'</div></div></details>';
+        }).join(''):
+        '<div class="empty center"><h2>'+(n?t('No matching companies','Nema odgovarajućih tvrtki'):noCompany())+'</h2>'+
+        (n?btn('reset-directory',t('Clear filters','Očisti filtre')):'')+'</div>';
+    }
+    $('directory-search').oninput=e=>{directoryQuery=e.target.value;refresh();};
+    for(const tab of view.querySelectorAll('[data-directory]'))tab.onclick=()=>{directoryFilter=tab.dataset.directory;refresh();};
+    $('directory-rows').addEventListener('toggle',e=>{
+      const row=e.target;
+      if(!row.classList.contains('firm')||!row.isConnected)return;
+      const c=data.companies[Number(row.dataset.index)];
+      if(row.open){
+        expanded=c.id;
+        for(const other of view.querySelectorAll('.firm[open]'))if(row!==other)other.open=false;
+      } else if(expanded===c.id) expanded='';
+    },true);
+    refresh();
   }
   function details(r) {
     if(!r)return notice(t('Passport unavailable','Putovnica nije dostupna'),t('Check the label or contact Roller Technic.','Provjerite oznaku ili kontaktirajte Roller Technic.'),false);
@@ -299,13 +353,13 @@
   const lines = r => ['ref','machine','cover','hardness','size','diameter'].filter(k=>r[k]).map(k=>fieldNames()[k]+' · '+r[k]).join('\n');
   const reviewNote = () => msg(t('Saving creates a new revision that needs engineering review.',
     'Spremanjem nastaje nova revizija koju mora provjeriti stručnjak.'));
-  function edit(existing=null,imported=null) {
+  function edit(existing=null,imported=null,selected=null) {
     const m=existing||imported||{};
     const title=existing?t('Edit roller','Uredi valjak'):imported?t('Review local passport','Provjerite lokalnu putovnicu'):t('New roller','Novi valjak');
     const carry=imported?[m.cert,m.log].filter(Boolean).join('\n'):'';
     ask(title,(imported?msg(t('Check each field. Only the form values below will be shared with the selected company.',
       'Provjerite sva polja. S odabranom tvrtkom podijelit će se samo podaci iz obrasca.')):'')+
-      (existing?msg(client(existing.companyId)+' · Rev. '+existing.revision):selectCompany())+
+      (existing?msg(client(existing.companyId)+' · Rev. '+existing.revision):selected?msg(selected.name):selectCompany())+
       '<div class="pair">'+['ref','machine','cover','hardness','size','diameter'].map(k=>field(k,m[k],k==='ref'?'required maxlength="90"':'maxlength="160"')).join('')+
       choose('status',Object.entries(stages()),m.status || 'active')+field('due',m.due,'','date')+'</div>'+
       (carry?'<details><summary>'+t('Local notes excluded from upload','Lokalne bilješke izuzete iz prijenosa')+'</summary>'+
@@ -315,6 +369,7 @@
       area('internal',existing?.internal)+'</details>'+reviewNote(),
       existing?saveText():t('Create passport','Izradi putovnicu'),async fd=>{
         const obj=Object.fromEntries(fd);
+        if(selected)obj.companyId=selected.id;
         if(existing)Object.assign(obj,{companyId:existing.companyId,revision:existing.revision});
         const result=await request(existing?'rollers/'+part(existing.id):'rollers',obj);
         return {path:!existing&&result.id?'/r/'+part(result.id):null};
@@ -363,15 +418,29 @@
           await request('requests/'+part(q.id)+'/close',{});return {};
         });
     }
-    if(action==='company')ask(addCompany,field('name','','required maxlength="120"'),addCompany,async fd=>{
+    if(action==='company')ask(addCompany,field('name','','required maxlength="120"')+msg(directoryIntro()),addCompany,async fd=>{
       const result=await request('companies',{name:fd.get('name')});
-      if(result.id)company=result.id;
+      if(result.id){company=expanded=result.id;directoryFilter='all';directoryQuery='';}
       return {};
     });
-    if(action==='member')ask(grant,selectCompany()+field('email','','maxlength="254" required','email')+msg(noMail),grant,async fd=>{
-      await request('members',{...Object.fromEntries(fd),active:true});
-      return {message:t('Member added. Check Cloudflare Access.','Član dodan. Provjerite Cloudflare Access.')};
-    });
+    if(action==='reset-directory'){directoryQuery='';directoryFilter='all';users();$('directory-search').focus();return;}
+    const match=action.match(/^(grant|passports|roller)-(\d+)$/);
+    if(match && access()){
+      const selected=data.companies[Number(match[2])];
+      if(!selected)return;
+      expanded=selected.id;
+      if(match[1]==='passports'){
+        company=selected.id;filter='all';query=status='';
+        location.hash='passports';
+      }else if(match[1]==='roller')edit(null,null,selected);
+      else ask(grant,'<strong>'+text(selected.name)+'</strong>'+field('email','','maxlength="254" required autocomplete="off"','email')+
+        msg(noMail)+'<label class="confirm"><input type="checkbox" required>'+t('Allow this person to view this company’s passports and documents.',
+          'Odobravam ovoj osobi pregled putovnica i dokumenata ove tvrtke.')+'</label>',grant,async fd=>{
+          await request('members',{companyId:selected.id,email:fd.get('email'),active:true});
+          return {message:t('Access granted. Check Cloudflare Access.','Pristup je odobren. Provjerite Cloudflare Access.')};
+        });
+      return;
+    }
     if(action.startsWith('member-')) {
       const m=data.members[Number(action.slice(7))];
       const label=m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup');
@@ -379,10 +448,6 @@
         await request('members',{email:m.email,companyId:m.companyId,active:!m.active});return {};
       });
     }
-    if(action==='seed')ask(t('Add sample records','Dodaj ogledne zapise'),
-      msg(t('Adds two fictional companies and example passports to this workspace. Sample records stay in the database.',
-        'U ovaj prostor dodaju se dvije izmišljene tvrtke i primjeri putovnica. Ogledni zapisi ostaju u bazi.')),
-      t('Add examples','Dodaj primjere'),async()=>{await request('seed',{});company='';return {};});
     if(action==='new')edit();
     if(action==='edit'&&r)edit(r);
     if(action==='import')ask(t('Open a local passport','Otvori lokalnu putovnicu'),
@@ -452,7 +517,7 @@
   });
   window.addEventListener('hashchange',()=>{if(data&&!pending){closeDialog();render();}});
   window.addEventListener('pagehide',()=>{
-    sequence++;data=null;closeDialog();view.replaceChildren();$('foot').replaceChildren();$('mast').replaceChildren();$('alerts').textContent='';
+    sequence++;data=null;directoryQuery=expanded='';closeDialog();view.replaceChildren();$('foot').replaceChildren();$('mast').replaceChildren();$('alerts').textContent='';
   });
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',options);

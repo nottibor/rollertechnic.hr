@@ -45,7 +45,13 @@ function fixture(t) {
 }
 const a='first@example.test',b='second@example.test';
 async function pilot(f) {
-  await f.admin('seed',{});
+  for (const name of ['Factory A','Factory B']) {
+    const {id:companyId}=await f.admin('companies',{name});
+    for (const ref of ['Guide','Nip']) {
+      const {id}=await f.admin('rollers',{companyId,ref});
+      await f.admin('rollers/'+id+'/events',{date:'2026-01-01',text:'Initial inspection'});
+    }
+  }
   const {companies,rollers}=await f.admin();
   const companyId=companies[0].id, other=companies[1].id;
   await f.admin('members',{companyId,email:a,active:true});
@@ -67,10 +73,10 @@ test('Unbound database, missing admin and unknown identities fail closed',async 
   f.env.DB=null;
   await f.admin('state',undefined,503);
 });
-test('Seed is repeatable, memberships scoped, disabled access immediately lost',async t=>{
+test('Seeding unavailable, memberships scoped, disabled access immediately lost',async t=>{
   const f=fixture(t);
   const {companyId,other,r}=await pilot(f);
-  await f.admin('seed',{});
+  await f.admin('seed',{},404);
   const all=await f.admin();
   assert.equal(all.companies.length,2);
   assert.equal(all.rollers.length,4);
@@ -251,5 +257,21 @@ test('Technical passports exclude commercial inputs, historical extra keys, note
     const current=view.rollers.find(x=>x.id===r.id);
     assert.equal(current.cover,'');
     assert.doesNotMatch(JSON.stringify(current),/legacy|markup|25 EUR|Margin|cost/);
+  }
+});
+
+test('A directory of companies has no memberships, history or invitations by default',async t=>{
+  const f=fixture(t);
+  for (const name of ['Factory A','Factory B']) await f.admin('companies',{name});
+  await f.admin('companies',{name:'factory  A'},409);
+  const {companies,members,rollers}=await f.admin();
+  assert.equal(companies.length,2);
+  assert.deepEqual(members,[]);
+  assert.deepEqual(rollers,[]);
+  assert.equal(f.db.prepare('SELECT count(*) AS n FROM rt_grants').get().n,0);
+  await f.read(a,'state',undefined,403);
+  for (const path of ['supplier','seed']) {
+    await f.admin(path,undefined,404);
+    await f.admin(path,{},404);
   }
 });

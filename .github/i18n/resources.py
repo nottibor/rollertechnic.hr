@@ -10,14 +10,14 @@ HERE = Path(__file__).parent
 BASE = 'https://rollertechnic.hr'
 PORTAL = 'https://portal.rollertechnic.hr/'
 PORTAL_LABELS = {
-    'en': ('Login', 'Client & partner login'),
-    'hr': ('Prijava', 'Prijava za klijente i partnere'),
-    'it': ('Accesso', 'Accesso clienti e partner'),
-    'de': ('Login', 'Kunden- und Partnerlogin'),
-    'zh': ('登录', '客户及合作伙伴登录'),
-    'fr': ('Connexion', 'Connexion clients et partenaires'),
-    'es': ('Acceso', 'Acceso para clientes y socios'),
-    'pl': ('Logowanie', 'Logowanie klientów i partnerów'),
+    'en': ('Login', 'Customer login'),
+    'hr': ('Prijava', 'Prijava za kupce'),
+    'it': ('Accesso', 'Accesso clienti'),
+    'de': ('Login', 'Kundenlogin'),
+    'zh': ('登录', '客户登录'),
+    'fr': ('Connexion', 'Connexion clients'),
+    'es': ('Acceso', 'Acceso para clientes'),
+    'pl': ('Logowanie', 'Logowanie klientów'),
 }
 TOOL = 'tools/roller-specification.html'
 INDEX = 'engineering/index.html'
