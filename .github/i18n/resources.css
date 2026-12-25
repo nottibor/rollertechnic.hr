@@ -89,6 +89,22 @@ html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:l
  .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:clamp(5px, .72vw, 11px)}
 }
 .navbar .et-nav[aria-current],.rt-res .rr-header .rr-kicker a {color:var(--pref-accent)}
+.navbar .rr-login {gap:6px;color:var(--pref-ink)}
+.navbar .rr-login svg {flex:none}
+.rr-login:focus-visible {outline:2px solid var(--pref-ink);outline-offset:3px}
+.uui-footer04_link-list .rr-login {text-align:center;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:992px) {
+ .navbar .rr-login-full {display:none}
+}
+@media(min-width:992px) and (max-width:1139px) {
+ .navbar .rr-login-short {display:none}
+ .navbar .rr-login {min-width:44px;justify-content:center}
+ .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:5px}
+}
+@media(max-width:991px) {
+ .navbar .rr-login-short {display:none}
+ .navbar .rr-login {gap:9px}
+}
 .rt-res .rr-header .rr-kicker a {text-decoration:none}
 .rt-res .rr-header .rr-kicker a:hover {text-decoration:underline}
 .et-batch-link {max-width:1150px;margin:0 auto 16px;display:flex;justify-content:flex-start}

@@ -8,6 +8,17 @@ import engineering as et
 
 HERE = Path(__file__).parent
 BASE = 'https://rollertechnic.hr'
+PORTAL = 'https://portal.rollertechnic.hr/'
+PORTAL_LABELS = {
+    'en': ('Login', 'Client & partner login'),
+    'hr': ('Prijava', 'Prijava za klijente i partnere'),
+    'it': ('Accesso', 'Accesso clienti e partner'),
+    'de': ('Login', 'Kunden- und Partnerlogin'),
+    'zh': ('登录', '客户及合作伙伴登录'),
+    'fr': ('Connexion', 'Connexion clients et partenaires'),
+    'es': ('Acceso', 'Acceso para clientes y socios'),
+    'pl': ('Logowanie', 'Logowanie klientów i partnerów'),
+}
 TOOL = 'tools/roller-specification.html'
 INDEX = 'engineering/index.html'
 SOLUTIONS = 'services/roller-applications.html'
@@ -141,6 +152,22 @@ class Resources:
         shortcut=d.new_tag('a',href=self.url(et.HUB),attrs={'class':'nav-link-4 w-nav-link et-nav'})
         shortcut.string=self.short
         d.select('.nav-menu-list > a.nav-link-4')[-1].insert_before(shortcut)
+        # Webflow moves this menu into the mobile overlay. Use one link and
+        # keep its complete accessible name even when only the icon fits.
+        short,full=PORTAL_LABELS[self.lang]
+        login=d.new_tag('a',href=PORTAL,attrs={
+            'class':'nav-link-4 w-nav-link rr-login', 'aria-label':full,
+            'title':full, 'referrerpolicy':'no-referrer'
+        })
+        login.append(dom('''<svg width="19" height="19" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            aria-hidden="true"><circle cx="12" cy="7.5" r="4"/>
+            <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>''').svg)
+        for key,text in [('short',short),('full',full)]:
+            label=d.new_tag('span',attrs={'class':'rr-login-'+key})
+            label.string=text
+            login.append(label)
+        d.select_one('.navbar .nav-menu-list').append(login)
         for dest in [SOLUTIONS,INDEX,TOOL]:
             a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
             a.string=self.pages[dest][0]
@@ -200,6 +227,12 @@ class Resources:
                 hub=d.new_tag('a',href=self.url(et.HUB),attrs={'class':'uui-footer04_link w-inline-block rr-footer'})
                 hub.string=self.pages[et.HUB][0]
                 foot.append(hub)
+                portal=d.new_tag('a',href=PORTAL,attrs={
+                    'class':'uui-footer04_link w-inline-block rr-footer rr-login',
+                    'referrerpolicy':'no-referrer'
+                })
+                portal.string=full
+                foot.append(portal)
                 break
 
     def listing(self,keys):

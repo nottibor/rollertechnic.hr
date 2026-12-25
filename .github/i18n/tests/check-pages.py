@@ -36,6 +36,13 @@ for url in urls:
     assert len(d.select('h1'))==1 and d.h1.get_text(strip=True),(url,len(d.select('h1')))
     assert len(d.select('.rr-related'))<=1,url
     assert len(d.select('.rr-menu'))==3,url
+    portal='https://portal.rollertechnic.hr/'
+    login=d.select_one('.navbar .nav-menu-list > a.rr-login')
+    footer=d.select_one('.uui-footer04_link-list > a.rr-login')
+    assert login and footer and login['href']==footer['href']==portal,url
+    assert len(d.select(f'a[href="{portal}"]'))==2,url
+    assert login['aria-label']==login['title']==login.select_one('.rr-login-full').get_text(strip=True)==footer.get_text(strip=True),url
+    assert login.select_one('svg[aria-hidden=true]') and login.select_one('.rr-login-short').get_text(strip=True),url
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url
