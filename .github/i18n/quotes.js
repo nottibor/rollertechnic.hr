@@ -10,6 +10,7 @@
   const errors = JSON.parse(labels.messages);
   const lang = document.documentElement.lang;
   const chinese = lang === 'zh-Hans';
+  const receiptLocale = chinese ? 'zh' : ['fr','es','pl'].includes(lang) ? lang : null;
   const picker = form.querySelector('#rt-files');
   const formats = form.querySelector('#q-formats');
   const accepted = new Set(picker.accept.split(','));
@@ -156,9 +157,8 @@
     for (const key of ['first', 'last', 'email', 'phone', 'company', 'product', 'message']) {
       body.append(key, form.querySelector('#q-' + key).value.trim());
     }
-    // The previous Worker accepts only the original four language codes.
-    // Specify the Chinese receipt separately so form delivery survives a staged rollout.
-    body.append('lang', chinese ? 'en' : lang);
+    // Pass new locales separately so older Workers can still accept each enquiry.
+    body.append('lang', receiptLocale ? 'en' : lang);
     body.append('_honey', form.querySelector('#q-honey').value);
     // Keep one retry ID in memory while the fields and File objects are unchanged.
     // Never put enquiry data in URLs, analytics, or browser storage.
@@ -176,7 +176,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 120000);
     try {
-      const response = await fetch(chinese ? endpoint + '?locale=zh' : endpoint, {
+      const response = await fetch(receiptLocale ? endpoint + '?locale='+receiptLocale : endpoint, {
         method: 'POST', body, signal: controller.signal,
         headers: {'X-Turnstile-Token': token},
         credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'

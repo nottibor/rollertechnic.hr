@@ -113,6 +113,41 @@
       close();
     });
   }
+  // Leave the URL alone on a first visit. Keep deep links stable for sharing.
+  const invitations = {
+    hr:['Nastavi na hrvatskom','Zatvori'], it:['Continua in italiano','Chiudi'],
+    de:['Weiter auf Deutsch','Schließen'], 'zh-Hans':['切换到简体中文','关闭'],
+    fr:['Continuer en français','Fermer'], es:['Continuar en español','Cerrar'],
+    pl:['Przejdź na język polski','Zamknij']
+  };
+  function offerLanguage() {
+    const old=document.querySelector('.rt-suggestion');
+    if (old) old.remove();
+    if (location.pathname!=='/' || get('rt-lang') ||
+        new URLSearchParams(location.search).get('lang')==='en') return;
+    const choice=preferred(), words=invitations[choice];
+    if (!words) return;
+    try { if (sessionStorage.getItem('rt-skip-lang')===choice) return; } catch {}
+    const link=languageLinks.find(a=>a.hreflang===choice);
+    if (!link) return;
+    const bar=document.createElement('aside');
+    bar.className='rt-suggestion';
+    bar.lang=choice;
+    const go=document.createElement('a');
+    go.textContent=words[0]+' →';
+    go.href=target(link,false);
+    go.addEventListener('click',()=>save('rt-lang',choice));
+    const dismiss=document.createElement('button');
+    dismiss.type='button';
+    dismiss.textContent='×';
+    dismiss.setAttribute('aria-label',words[1]);
+    dismiss.addEventListener('click',()=>{
+      try { sessionStorage.setItem('rt-skip-lang',choice); } catch {}
+      bar.remove();
+    });
+    bar.append(go,dismiss);
+    nav.after(bar);
+  }
   auto.hidden = false;
   auto.addEventListener('click', () => {
     save('rt-lang', null);
@@ -121,7 +156,7 @@
     location.assign(target(link, false));
   });
   window.addEventListener('hashchange', reflectLanguage);
-  window.addEventListener('languagechange', reflectLanguage);
+  window.addEventListener('languagechange', () => { reflectLanguage(); offerLanguage(); });
 
   function apply(mode) {
     if (mode === 'dark' || mode === 'light') root.dataset.theme = mode;
@@ -145,11 +180,12 @@
   }));
   window.addEventListener('storage', e => {
     if (!e.key || e.key === 'rt-theme') apply(get('rt-theme'));
-    if (!e.key || e.key === 'rt-lang') reflectLanguage();
+    if (!e.key || e.key === 'rt-lang') { reflectLanguage(); offerLanguage(); }
   });
   function refresh() {
     apply(get('rt-theme'));
     reflectLanguage();
+    offerLanguage();
     layout();
     close();
   }

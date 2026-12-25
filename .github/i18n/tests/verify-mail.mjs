@@ -48,6 +48,7 @@ async function post(lang, query='', id=randomUUID(), token='pass') {
   return {status:res.status, result, calls:calls.slice(), id};
 }
 const subjects = {
+  fr:/reçu votre demande/, es:/recibido su consulta/, pl:/Otrzymaliśmy Twoje zapytanie/,
   en:/received your enquiry/i, hr:/Zaprimili smo vaš upit/, it:/Abbiamo ricevuto la tua richiesta/,
   de:/Wir haben Ihre Anfrage erhalten/, zh:/[\u4e00-\u9fff]{2}/,
 };
@@ -92,15 +93,15 @@ function check(run,lang) {
     assert.ok(msg.html.includes('href="'+origin+(lang==='en'?'/':'/'+lang+'/')+'"'));
   }
 }
-for (const lang of ['en','hr','it','de','zh']) {
+for (const lang of Object.keys(subjects)) {
   test('Office and customer mail in '+lang,async()=>check(await post(lang),lang));
 }
-test('Chinese query compatibility and retry idempotency',async()=>{
+for(const code of ['zh','fr','es','pl'])test(code+' query compatibility and retry idempotency',async()=>{
   const id=randomUUID();
-  const modern=await post('zh','',id);
-  const legacy=await post('en','?locale=zh',id);
-  check(legacy,'zh');
-  check(modern,'zh');
+  const modern=await post(code,'',id);
+  const legacy=await post('en','?locale='+code,id);
+  check(legacy,code);
+  check(modern,code);
   assert.deepEqual(legacy.calls,modern.calls);
   assert.deepEqual(legacy.result,modern.result);
 });

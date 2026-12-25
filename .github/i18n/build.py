@@ -5,6 +5,7 @@ the lookup key. Keep the original HTML paths and shared media in the site root.
 
 import re, json
 import quotes as enquiry
+import resources
 from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
 from pathlib import Path
@@ -51,7 +52,7 @@ def version(asset):
 
 
 host = "https://rollertechnic.hr"
-names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch", "zh": "简体中文"}
+names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch", "zh": "简体中文", "fr": "Français", "es": "Español", "pl": "Polski"}
 tags = {k: "zh-Hans" if k == "zh" else k for k in names}
 short = {k: "中文" if k == "zh" else k.upper() for k in names}
 prefix = {k: ("" if k == "en" else "/" + k) for k in names}
@@ -187,7 +188,7 @@ def metadata(d, lang, file, T):
         d.new_tag(
             "meta",
             property="og:locale",
-            content={"en": "en_GB", "hr": "hr_HR", "it": "it_IT", "de": "de_DE", "zh": "zh_CN"}[lang],
+            content={"en": "en_GB", "hr": "hr_HR", "it": "it_IT", "de": "de_DE", "zh": "zh_CN", "fr": "fr_FR", "es": "es_ES", "pl": "pl_PL"}[lang],
         )
     )
     for sc in d.select('script[type="application/ld+json"]'):
@@ -215,8 +216,9 @@ early = """(()=>{
  if(mode==='light'||mode==='dark')root.dataset.theme=mode;
  root.toggleAttribute('data-night',mode==='dark'||(mode!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));
  if(location.pathname!=='/' || new URLSearchParams(location.search).get('lang')==='en')return;
- const choices=[get('rt-lang'),...(navigator.languages||[]),navigator.language];
- const chosen=choices.filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).map(x=>x==='cmn'?'zh':x).find(x=>['en','hr','it','de','zh'].includes(x));
+ // Browser preferences are suggestions. Redirect only on a saved, explicit choice.
+ const choices=[get('rt-lang')];
+ const chosen=choices.filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).map(x=>x==='cmn'?'zh':x).find(x=>['en','hr','it','de','zh','fr','es','pl'].includes(x));
  if(chosen&&chosen!=='en')location.replace('/'+chosen+'/'+location.search+location.hash);
 })();"""
 icons = {
@@ -243,9 +245,9 @@ def preferences(d, lang, file, T):
         "hr": "Jezik preglednika",
         "it": "Lingua del browser",
         "de": "Browsersprache",
-        "zh": "浏览器语言",
+        "zh": "浏览器语言", "fr": "Langue du navigateur", "es": "Idioma del navegador", "pl": "Język przeglądarki",
     }[lang]
-    automatic = {"en":"Automatic","hr":"Automatski","it":"Automatico","de":"Automatisch","zh":"自动"}[lang]
+    automatic = {"en":"Automatic","hr":"Automatski","it":"Automatico","de":"Automatisch","zh":"自动","fr":"Automatique","es":"Automático","pl":"Automatyczny"}[lang]
     def choice(mode):
         text = automatic if mode == "system" else escape(T(mode.title()))
         return f'<button type="button" data-mode="{mode}" aria-label="{text}">{icon(mode)}<span class="rt-option-name">{text}</span></button>'
@@ -276,7 +278,7 @@ def preferences(d, lang, file, T):
         "hr": "Izbornik",
         "it": "Menu",
         "de": "Menü",
-        "zh": "菜单",
+        "zh": "菜单", "fr":"Menu", "es":"Menú", "pl":"Menu",
     }[lang]
     d.select_one(".w-nav-brand")["aria-label"] = T("Roller Technic home")
     d.select_one(".nav-button-wrapper-4").insert(
@@ -329,7 +331,7 @@ def explorer(source, lang, T):
 
 def build():
     enquiry.publish_logo()
-    for asset in ("quotes.css", "quotes.js"):
+    for asset in ("quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js"):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + asset)
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
@@ -337,6 +339,7 @@ def build():
     catalogs = {lang: catalog(lang) for lang in names}
     for lang, T in catalogs.items():
         explorer(original, lang, T)
+    editions = {lang: resources.Resources(lang, prefix, tags, version) for lang in names}
     urls = []
     for file, page in sorted(pages.items()):
         source = page.read_text()
@@ -366,17 +369,32 @@ def build():
             if page.stem == "privacy-policy":
                 note = d.new_tag("p")
                 note.string = {
+                    "fr": "Votre navigateur mémorise vos choix de langue et de thème (rt-lang et rt-theme). Modifiez-les dans l’en-tête ou effacez les données du site dans votre navigateur.",
+                    "es": "Su navegador guarda sus preferencias de idioma y tema (rt-lang y rt-theme). Puede cambiarlas en la cabecera o borrar los datos del sitio en el navegador.",
+                    "pl": "Przeglądarka zapisuje wybrany język i motyw (rt-lang i rt-theme). Możesz je zmienić w nagłówku lub usunąć w ustawieniach danych witryny.",
                     "zh": "当您选择语言或主题时，浏览器会在本地保存这些偏好设置（rt-lang 和 rt-theme）。您可以在页眉中更改设置，也可以在浏览器的网站数据中将其清除。",
                     "en": "When you choose a language or theme, your browser stores that preference locally (rt-lang and rt-theme). You can change it in the header or clear it in your browser’s site data.",
                     "hr": "Kada odaberete jezik ili temu, preglednik lokalno sprema vaš odabir (rt-lang i rt-theme). Odabir možete promijeniti u zaglavlju ili izbrisati u postavkama podataka web-mjesta u pregledniku.",
                     "de": "Wenn Sie eine Sprache oder ein Erscheinungsbild wählen, speichert Ihr Browser diese Einstellung lokal (rt-lang und rt-theme). Sie können sie in der Kopfzeile ändern oder über die Websitedaten Ihres Browsers löschen.",
                     "it": "Quando scegli la lingua o il tema, il browser salva la preferenza in locale (rt-lang e rt-theme). Puoi modificarla in alto nella pagina o cancellare i dati del sito nel browser.",
                 }[lang]
+                note.string += " " + {
+                    "en":"If you transfer a roller specification, your browser keeps the values in this tab until the form reads them. The form accepts them for five minutes. They are sent to us only when you submit the enquiry.",
+                    "hr":"Pri prijenosu specifikacije valjka preglednik čuva vrijednosti u ovoj kartici dok ih obrazac ne preuzme. Obrazac ih prihvaća pet minuta. Šalju nam se tek kada pošaljete upit.",
+                    "de":"Beim Übertragen einer Walzenspezifikation speichert der Browser die Werte in diesem Tab, bis das Formular sie übernimmt. Es akzeptiert die Daten fünf Minuten lang. Wir erhalten sie erst beim Absenden Ihrer Anfrage.",
+                    "it":"Se trasferisci una scheda tecnica, il browser conserva i dati nella scheda aperta fino alla lettura da parte del modulo, che li accetta per cinque minuti. Li riceviamo solo quando invii la richiesta.",
+                    "zh":"转入辊筒规格时，浏览器会在当前标签页中暂存数据，直至表单读取。表单只接受五分钟内转入的数据。仅当您提交询价时，我们才会收到这些信息。",
+                    "fr":"Si vous transférez une fiche, le navigateur conserve les données dans cet onglet jusqu’à leur lecture par le formulaire, qui les accepte pendant cinq minutes. Nous les recevons uniquement à l’envoi de la demande.",
+                    "es":"Si transfiere una ficha técnica, el navegador conserva los datos en esta pestaña hasta que el formulario los lee. El formulario los acepta durante cinco minutos. Solo los recibimos cuando envía su solicitud.",
+                    "pl":"Podczas przenoszenia specyfikacji przeglądarka przechowuje dane w tej karcie do czasu ich odczytania przez formularz. Formularz przyjmuje dane przez pięć minut. Otrzymujemy je dopiero po wysłaniu zapytania."
+                }[lang]
                 d.find(
                     string=lambda x: x
                     and "rt_analytics_v1" in x
                     and x.parent.name == "p"
                 ).parent.insert_after(note)
+            if lang == "en":
+                resources.proofread(d, file)
             links(d, lang, file, T)
             metadata(d, lang, file, T)
             preferences(d, lang, file, T)
@@ -393,8 +411,13 @@ def build():
                                path(lang, "privacy-and-terms/privacy-policy.html"), version)
             if page.stem == "privacy-policy":
                 enquiry.notice(d, lang)
+            editions[lang].augment(d, file)
             dest.write_text(str(d))
             urls.append(host + path(lang, file))
+    for edition in editions.values():
+        urls.extend(edition.publish())
+    resources.legacy()
+    assert len(urls) == len(set(urls))
     Path("sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join("<url><loc>" + u + "</loc></url>\n" for u in urls)

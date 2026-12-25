@@ -10,7 +10,7 @@ const dir=process.env.RT_ROOT || process.argv[2] || process.cwd();
 const read=p=>readFileSync(join(dir,p),'utf8');
 const host='https://rollertechnic.hr';
 const zh='zh-Hans';
-const locales={en:'/',hr:'/hr/',de:'/de/',it:'/it/',[zh]:'/zh/'};
+const locales=Object.fromEntries(Array.from(new JSDOM(read('index.html')).window.document.querySelectorAll('link[hreflang]:not([hreflang="x-default"])'),l=>[l.hreflang,new URL(l.href).pathname]));
 const chinese=/\p{Script=Han}/u;
 const flush=()=>new Promise(r=>setImmediate(r));
 function page(t,path,langs=['zh-CN','en'],query='') {
@@ -49,15 +49,15 @@ function page(t,path,langs=['zh-CN','en'],query='') {
   return {w,d,$,toggle,lang,navigations,early,run,loc};
 }
 
-test('first visit redirects to Simplified Chinese for Mandarin locales, preserves fragments and respects previous choices',t=>{
+test('first visit stays on the requested URL and only saved explicit choices redirect',t=>{
   const {w,lang,navigations,early,loc,d,toggle}=page(t,'/',[],'?src=example#gallery');
   const redir=(xs,target)=>{
     navigations.length=0;lang(xs);early();
     assert.deepEqual(navigations,target?[host+target+'?src=example#gallery']:[],xs.join(', '));
   };
-  for(const tag of ['zh','zh-CN','zh-Hans','zh-Hans-CN','zh-SG','zh-TW','zh-Hant-HK','cmn','cmn-Hans-CN'])redir([tag,'en'],'/zh/');
-  redir(['fr-FR','zh-CN','en'],'/zh/');
-  redir(['de-DE','zh-CN'],'/de/');
+  for(const tag of ['zh','zh-CN','zh-Hans','zh-Hans-CN','zh-SG','zh-TW','zh-Hant-HK','cmn','cmn-Hans-CN'])redir([tag,'en'],null);
+  redir(['fr-FR','zh-CN','en'],null);
+  redir(['de-DE','zh-CN'],null);
   redir(['en-US','zh-CN'],null);
   redir(['ja-JP'],null);
   w.localStorage.setItem('rt-lang','it');redir(['zh-CN'],'/it/');
@@ -69,15 +69,26 @@ test('first visit redirects to Simplified Chinese for Mandarin locales, preserve
   w.localStorage.setItem('rt-theme','light');early();assert.ok(!d.documentElement.hasAttribute('data-night'));
 });
 
+test('A first visit offers a language without moving or hiding the page',t=>{
+  const {w,$,run,early,navigations}=page(t,'/',['zh-Hans-CN'],'?src=web#industries');
+  early();run('preferences');
+  assert.equal(navigations.length,0);
+  assert.equal($('.rt-suggestion a').href,host+'/zh/?src=web#industries');
+  $('.rt-suggestion button').click();
+  w.dispatchEvent(new w.Event('pageshow'));
+  assert.equal($('.rt-suggestion'),null);
+  assert.equal(w.localStorage.getItem('rt-lang'),null);
+});
+
 for(const [code,prefix] of Object.entries(locales))test(code+' language selector, browser preference, alternate URLs and mobile themes',async t=>{
   const url=prefix+'contact-and-quote.html',query='?ref=test#q-title';
   const {d,w,$,early,run,toggle,lang,navigations}=page(t,url,['cmn-Hans-CN','en'],query);
   early();assert.equal(navigations.length,0);
   assert.equal(d.documentElement.lang,code);
   assert.equal($('link[rel=canonical]').href,host+url);
-  assert.equal(d.querySelectorAll('head link[hreflang]').length,6);
+  assert.equal(d.querySelectorAll('head link[hreflang]').length,Object.keys(locales).length+1);
   const langPanel=$('.rt-language-options'),prefs=$('.rt-prefs'),auto=$('.rt-auto');
-  assert.equal(langPanel.querySelectorAll('a[hreflang]').length,5);
+  assert.equal(langPanel.querySelectorAll('a[hreflang]').length,Object.keys(locales).length);
   run('preferences');
   assert.ok(!auto.hidden);
   assert.equal(auto.getAttribute('aria-pressed'),String(code===zh));
@@ -100,7 +111,7 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   hamburger.setAttribute('aria-controls','test-overlay');
   await flush();
   assert.equal($('.nav-menu-list .rt-mobile-prefs .rt-language-options'),langPanel);
-  assert.equal(d.querySelectorAll('.rt-mobile-prefs a[hreflang]').length,5);
+  assert.equal(d.querySelectorAll('.rt-mobile-prefs a[hreflang]').length,Object.keys(locales).length);
   assert.ok(prefs.hidden);
   china.addEventListener('click',e=>e.preventDefault());
   china.click();
@@ -184,9 +195,10 @@ for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, va
   assert.equal(call.method,'POST');assert.equal(call.headers['X-Turnstile-Token'],'local-token');
   assert.equal(call.url.pathname,'/quote');assert.equal(call.url.protocol,'https:');
   assert.equal(widgets[0].action,'quote');assert.equal(widgets[0].language.toLowerCase(),code===zh?'zh-cn':code);
-  assert.equal(body.get('lang'),code===zh?'en':code);
+  assert.equal(body.get('lang'),[zh,'fr','es','pl'].includes(code)?'en':code);
   if(code===zh)assert.equal(call.url.searchParams.get('locale'),'zh');
-  else assert.notEqual(call.url.searchParams.get('locale'),'zh');
+  else if(['fr','es','pl'].includes(code))assert.equal(call.url.searchParams.get('locale'),code);
+  else assert.equal(call.url.searchParams.get('locale'),null);
   for(const [name,value] of Object.entries(vals))assert.equal(body.get(name),value);
   assert.equal(body.get('attachment').name,attachment.name);
   assert.equal(body.get('attachment').size,attachment.size);

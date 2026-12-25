@@ -116,7 +116,7 @@ body .nav-button.product-page,body .nav-button.cleanup-cta {display:inline-flex;
  background:none;box-shadow:none;border:0;border-top:1px solid var(--pref-line);
  padding:14px 0 8px;border-radius:0
 }
-.rt-mobile-prefs .rt-language-options {grid-template-columns:1.25fr repeat(5,minmax(0,1fr))}
+.rt-mobile-prefs .rt-language-options {grid-template-columns:repeat(4,minmax(0,1fr))}
 .rt-mobile-prefs .rt-theme-options {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
 .rt-mobile-prefs .rt-pop strong {
  display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;
@@ -300,10 +300,14 @@ html[data-night] body :is(#rt-settings,.navigation-icon-button):is(:hover,:focus
 }
 
 
-/* Keep the six language controls usable on narrow phones. */
-@media(max-width:380px) {
- .rt-mobile-prefs .rt-language-options {grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+/* Separate the automatic option from the language buttons. */
+.rt-mobile-prefs .rt-auto {grid-column:1/-1}
+.rt-prefs .rt-pop {max-height:calc(100dvh - 94px);overflow-y:auto}
+.rt-suggestion {display:flex;align-items:center;justify-content:center;gap:10px;background:var(--pref-on);color:var(--pref-ink);font:650 15px/1.4 Inter,Arial,sans-serif;position:relative;z-index:2}
+.rt-suggestion a,.rt-suggestion button {padding:12px;color:inherit;text-decoration:none;min-height:44px}
+.rt-suggestion a:hover {text-decoration:underline}
+.rt-suggestion button {font-size:22px;line-height:1;background:transparent;min-width:44px}
+.rt-suggestion :focus-visible {outline:2px solid currentColor;outline-offset:-3px}
 html:lang(zh) .rt-mobile-prefs :is(.rt-auto,[data-mode=system])::before {content:"自动"}
 html:lang(zh) body {--face:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-family:var(--face)}
 html:lang(zh) body[data-rt-inner] h1 {line-height:1.32!important;letter-spacing:normal!important}

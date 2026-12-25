@@ -1,0 +1,323 @@
+"""Shared landing pages for the engineering library, services and specification tool."""
+from html import escape as esc
+from pathlib import Path
+import json
+from bs4 import BeautifulSoup
+import spec
+
+HERE = Path(__file__).parent
+BASE = 'https://rollertechnic.hr'
+TOOL = 'tools/roller-specification.html'
+INDEX = 'engineering/index.html'
+SOLUTIONS = 'services/roller-applications.html'
+CONTACT = 'contact-and-quote.html'
+PRODUCTS = 'services/services.html'
+SLEEVES = 'services/sleeve-coverings.html'
+RUBBER = 'services/rubber-polyurethane-coverings.html'
+REPAIR = 'services/new-cores-service.html'
+TOPICS = {
+    'rubber-roller-refurbishment': (REPAIR,'regrind-or-recover','finished'),
+    'polyurethane-rollers': (RUBBER,'rubber-vs-polyurethane','grooved'),
+    'epdm-rollers': (RUBBER,'epdm-vs-nbr','finished'),
+    'aluminium-varnishing-rollers': ('industries/metal-packaging.html','cracking-and-swelling','silicone'),
+    'flexographic-sleeves': (SLEEVES,'printing-sleeve-life','sleeves'),
+    'roller-regrinding': (REPAIR,'measuring-a-roller','grooved'),
+    'lamination-nip-rollers': ('industries/flexible-packaging.html','shore-hardness','finished'),
+    'silicone-rollers': (RUBBER,'delamination','silicone'),
+    'roller-repair': (REPAIR,'delamination','grooved'),
+    'heatset-rollers': ('industries/offset-industry.html','shore-hardness','finished')
+}
+GUIDES = {
+    'measuring-a-roller':'roller-regrinding',
+    'regrind-or-recover':'rubber-roller-refurbishment',
+    'rubber-vs-polyurethane':'polyurethane-rollers',
+    'shore-hardness':'lamination-nip-rollers',
+    'epdm-vs-nbr':'epdm-rollers',
+    'cracking-and-swelling':'aluminium-varnishing-rollers',
+    'printing-sleeve-life':'flexographic-sleeves',
+    'delamination':'roller-repair'
+}
+EXTRA = {'industries/food-industry.html':'silicone-rollers',
+         'industries/board-packaging.html':'roller-regrinding',
+         'industries/steel-industry.html':'polyurethane-rollers',
+         'industries/label-printing-industry.html':'flexographic-sleeves',
+         'industries/other-industries.html':'rubber-roller-refurbishment',
+         'industries/industries.html':'lamination-nip-rollers'}
+def article(slug):
+    return ('engineering/' if slug in GUIDES else 'services/') + slug + '.html'
+
+# Navigation, introduction, CTA and checklist copy in the page language.
+UI = {
+'en': [
+'Engineering library','Practical guides to roller dimensions, surface wear, elastomer selection and print quality. Start with the question that brought you here.',
+'Rollers by application','Find a covering or repair service for your production line and see which details to send with your enquiry.',
+'Roller specification builder','Select a dimension on the drawing. Add the measurements you know and print the sheet or include it in a quote request.',
+'What to include in your enquiry','What to check','Related resources','Build a specification','Request a quote','Roller engineering',
+'Which roller do you need?','Measure a roller, compare materials or find a service for your application.'],
+'hr': [
+'Tehnička knjižnica','Praktični vodiči za mjerenje valjaka, trošenje površine, odabir elastomera i kvalitetu tiska. Krenite od pitanja koje vas zanima.',
+'Valjci prema primjeni','Pronađite oblogu ili uslugu popravka za svoju proizvodnu liniju i provjerite koje podatke poslati uz upit.',
+'Izrada specifikacije valjka','Odaberite kotu na crtežu. Unesite poznate mjere pa ispišite specifikaciju ili je priložite upitu.',
+'Što navesti u upitu','Što provjeriti','Povezani sadržaji','Izradite specifikaciju','Zatražite ponudu','Tehnika valjaka',
+'Koji vam valjak treba?','Izmjerite valjak, usporedite materijale ili pronađite odgovarajuću uslugu.'],
+'de': [
+'Technische Bibliothek','Praxisleitfäden zu Walzenmaßen, Verschleiß, Elastomerauswahl und Druckqualität. Wählen Sie das passende Thema.',
+'Walzen nach Anwendung','Finden Sie den passenden Bezug oder Reparaturservice für Ihre Anlage und erfahren Sie, welche Angaben wir für ein Angebot benötigen.',
+'Walzenspezifikation erstellen','Wählen Sie ein Maß in der Zeichnung. Tragen Sie die bekannten Werte ein. Das Datenblatt können Sie ausdrucken oder Ihrer Anfrage beifügen.',
+'Angaben für Ihre Anfrage','Prüfpunkte','Passend zum Thema','Spezifikation erstellen','Angebot anfordern','Walzentechnik',
+'Welche Walze benötigen Sie?','Messen Sie Ihre Walze, vergleichen Sie Werkstoffe oder wählen Sie den passenden Service.'],
+'it': [
+'Biblioteca tecnica','Guide pratiche alle dimensioni dei rulli, all’usura delle superfici, alla scelta degli elastomeri e alla qualità di stampa. Scegli l’argomento che ti interessa.',
+'Rulli per applicazione','Trova il rivestimento o il servizio di riparazione per la tua linea e verifica quali dati inviare con la richiesta.',
+'Configura la scheda del rullo','Seleziona una quota sul disegno. Inserisci le misure note e stampa la scheda oppure allegala alla richiesta di preventivo.',
+'Dati da includere nella richiesta','Cosa controllare','Approfondimenti','Crea la scheda','Richiedi un preventivo','Tecnica dei rulli',
+'Quale rullo ti serve?','Misura il rullo, confronta i materiali o trova il servizio adatto alla tua applicazione.'],
+'zh': [
+'辊筒技术资料库','了解辊筒尺寸、表面磨损、弹性体选择和印刷质量。从您关心的技术问题开始查阅。',
+'按用途选择辊筒','根据生产线的需求查找合适的包胶或维修服务，并了解询价时需要提供的资料。',
+'辊筒规格填写工具','在图中选择尺寸并填写已知数据。您可以打印规格表，也可以将规格随询价单一起提交。',
+'询价时请提供','检查要点','相关资料','填写规格表','询价','辊筒技术',
+'您需要哪种辊筒？','测量辊筒、对比材料或按用途查找服务。'],
+'fr': [
+'Bibliothèque technique','Des guides pratiques sur les dimensions des rouleaux, l’usure, le choix des élastomères et la qualité d’impression. Choisissez le sujet qui vous intéresse.',
+'Rouleaux par application','Trouvez le revêtement ou le service de réparation pour votre ligne et les données à joindre à votre demande.',
+'Fiche technique du rouleau','Sélectionnez une cote sur le dessin. Indiquez les dimensions connues, puis imprimez la fiche ou joignez-la à votre demande de devis.',
+'À préciser dans votre demande','Points à vérifier','Pour aller plus loin','Créer une fiche','Demander un devis','Technique des rouleaux',
+'Quel rouleau vous faut-il ?','Mesurez votre rouleau, comparez les matériaux ou trouvez le service adapté à votre application.'],
+'es': [
+'Biblioteca técnica','Guías prácticas sobre dimensiones de rodillos, desgaste, selección de elastómeros y calidad de impresión. Elija el tema que le interese.',
+'Rodillos por aplicación','Encuentre el recubrimiento o la reparación para su línea y descubra qué datos incluir en la solicitud.',
+'Ficha técnica del rodillo','Seleccione una cota en el dibujo. Introduzca las medidas conocidas e imprima la ficha o adjúntela a su solicitud de presupuesto.',
+'Datos para su solicitud','Puntos de revisión','Recursos relacionados','Crear ficha técnica','Solicitar presupuesto','Ingeniería de rodillos',
+'¿Qué rodillo necesita?','Mida el rodillo, compare materiales o encuentre el servicio adecuado para su aplicación.'],
+'pl': [
+'Biblioteka techniczna','Praktyczne poradniki o wymiarach wałków, zużyciu powierzchni, doborze elastomerów i jakości druku. Wybierz interesujący Cię temat.',
+'Wałki według zastosowania','Znajdź odpowiednią powłokę lub usługę naprawy dla swojej linii i sprawdź, jakie dane podać w zapytaniu.',
+'Specyfikacja wałka','Wybierz wymiar na rysunku. Wpisz znane wartości i wydrukuj kartę lub dołącz ją do zapytania ofertowego.',
+'Dane do zapytania','Co sprawdzić','Powiązane materiały','Utwórz specyfikację','Poproś o wycenę','Technika wałków',
+'Jakiego wałka potrzebujesz?','Zmierz wałek, porównaj materiały lub znajdź usługę odpowiednią dla swojego zastosowania.']
+}
+
+def dom(s):
+    return BeautifulSoup(s,'html.parser')
+
+def underline(title,lang):
+    a, sep, b = title.rpartition(' ')
+    if lang=='zh' and len(b)>5:
+        a,b=b[:-4],b[-4:]
+    return esc(a+sep)+'<em class="rt-mark">'+esc(b)+'''<svg aria-hidden="true" viewBox="0 0 440 14" preserveAspectRatio="none"><path d="M1 8Q52 3 112 4L100 3Q177 1 236 4C305 5 371 1 431 6L422 7L440 9L421 9L428 11C276 5 140 10 14 11L21 10L0 11Z"/></svg></em>'''
+
+class Resources:
+    def __init__(self,lang,prefix,tags,version):
+        self.lang,self.pre,self.tags,self.version=lang,prefix,tags,version
+        self.ui=UI[lang]
+        self.pages={INDEX:self.ui[:2],SOLUTIONS:self.ui[2:4],TOOL:self.ui[4:6]}
+        for name, slugs in [('topics',TOPICS),('guides',GUIDES)]:
+            rows=json.loads((HERE/(name+'.json')).read_text())
+            for key in slugs:
+                data=rows[key][lang]
+                assert len(data)==9 and all(data), (key,lang)
+                self.pages[article(key)]=data
+
+    def url(self,file,lang=None):
+        return self.pre[lang or self.lang]+'/'+file.removesuffix('index.html')
+
+    def button(self,file,title=None,kind=''):
+        label=title or self.pages[file][0]
+        return f'<a class="rr-go {kind}" href="{self.url(file)}">{esc(label)}<span aria-hidden="true">↗</span></a>'
+
+    def related(self,files):
+        links=''.join(self.button(f) for f in dict.fromkeys(files))
+        return f'<nav class="rr-related" aria-label="{esc(self.ui[8])}"><h2>{esc(self.ui[8])}</h2><div>{links}</div></nav>'
+
+    def augment(self,d,file):
+        # Add crawlable links to the Webflow export without altering product photos.
+        ui=self.ui
+        menu=d.select_one('.products-menu-links')
+        assert menu,file
+        for dest in [SOLUTIONS,INDEX,TOOL]:
+            a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
+            a.string=self.pages[dest][0]
+            menu.append(a)
+        d.head.append(d.new_tag('link',rel='stylesheet',href='/css/resources.css?v='+self.version('resources.css')))
+        if file==SLEEVES:
+            # Some legacy dual units use a conflicting conversion. Show their original
+            # metric source only. Leave vendor tolerances, limits and notes intact.
+            import re
+            incorrect=r'1[.,]373|21[.,]569|196[.,]078|17[.,]647|137[.,]255|4[.,]72(?![0-9])'
+            for node in list(d.find_all(string=re.compile(incorrect))):
+                if 'mm' not in node or node.parent.name in ('script','style'):
+                    continue
+                raw=str(node)
+                if re.search(r'4[.,]72(?![0-9])',raw):
+                    raw=re.sub(r'\s*/{1,2}\s*4[.,]72\s*(?:"|″|英寸|inches|in\b|pulgadas|cala)', '',raw)
+                else:
+                    raw=re.split(r'\s*/{1,2}\s*',raw,maxsplit=1)[0]
+                node.replace_with(raw)
+        if file==PRODUCTS:
+            desc=d.select_one('.feature-outline-s .paragraph-regular')
+            if desc:
+                desc.string={
+                    'en':'Compare rubber and polyurethane roller coverings for printing, packaging and industrial handling by hardness, material and finish.',
+                    'hr':'Usporedite gumene i poliuretanske obloge valjaka za tisak, ambalažu i transport prema tvrdoći, materijalu i završnoj obradi.',
+                    'de':'Vergleichen Sie Gummi- und Polyurethanbezüge für Druck, Verpackung und Fördertechnik nach Härte, Werkstoff und Oberfläche.',
+                    'it':'Confronta i rivestimenti in gomma e poliuretano per stampa, imballaggio e movimentazione in base a durezza, materiale e finitura.',
+                    'zh':'按硬度、材料和表面处理方式，对比适用于印刷、包装与工业输送的橡胶及聚氨酯辊筒包胶。',
+                    'fr':'Comparez les revêtements en caoutchouc et en polyuréthane pour l’impression, l’emballage et la manutention selon la dureté, la matière et la finition.',
+                    'es':'Compare los recubrimientos de caucho y poliuretano para impresión, embalaje y transporte industrial según su dureza, material y acabado.',
+                    'pl':'Porównaj powłoki gumowe i poliuretanowe do druku, produkcji opakowań i transportu pod kątem twardości, materiału i wykończenia.'
+                }[self.lang]
+        if file==CONTACT:
+            d.head.append(d.new_tag('script',src='/js/spec.js?v='+self.version('spec.js'),attrs={'defer':''}))
+        if file=='index.html':
+            block=f'<section class="rr-feature"><div><h2>{ui[12]}</h2><p>{ui[13]}</p></div><div>{self.button(TOOL,ui[9],"rr-primary")}{self.button(INDEX)}{self.button(SOLUTIONS)}</div></section>'
+            d.select_one('#roller-layers').insert_after(dom(block))
+        else:
+            related=[article(key) for key,(f,_,_) in TOPICS.items() if f==file]
+            if file in EXTRA:
+                related.append(article(EXTRA[file]))
+            if file==PRODUCTS:
+                related=[SOLUTIONS,INDEX]
+            if related:
+                d.select_one('.uui-page-padding').insert_before(dom(self.related(related+[TOOL])))
+        for selector in ['.uui-footer04_link-list','.footer-section .uui-footer04_link-list']:
+            foot=d.select_one(selector)
+            if foot:
+                a=d.new_tag('a',href=self.url(INDEX),attrs={'class':'uui-footer04_link w-inline-block rr-footer'})
+                a.string=ui[0]
+                foot.append(a)
+                break
+
+    def listing(self,keys):
+        cards=[]
+        for i,key in enumerate(keys,1):
+            file=article(key)
+            title,desc=self.pages[file][:2]
+            cards.append(f'''<a href="{self.url(file)}" class="rr-card">
+            <div class="rr-count" aria-hidden="true">{i:02d}<span>↗</span></div>
+            <h2>{esc(title)}</h2><p>{esc(desc)}</p></a>''')
+        return '<div class="rr-grid">'+''.join(cards)+'</div>'
+
+    def detail(self,file):
+        key=Path(file).stem
+        is_guide=key in GUIDES
+        match=GUIDES[key] if is_guide else key
+        parent,guide,pic=TOPICS[match]
+        source=Path(self.url(parent).lstrip('/'))
+        parent_title=dom(source.read_text()).h1.get_text(' ',strip=True)
+        u=self.ui
+        _,_,h2,p,h3,q,*items=map(esc,self.pages[file])
+        points=''.join('<li>'+s+'</li>' for s in items)
+        trail=[article(match if is_guide else guide),INDEX if is_guide else SOLUTIONS,TOOL]
+        copy=f'''<div class="rr-article"><article>
+         <h2>{h2}</h2><p>{p}</p><h2>{h3}</h2><p>{q}</p>
+         {self.button(parent,parent_title)}
+        </article><aside><div class="rr-check">
+        <h2>{u[7 if is_guide else 6]}</h2><ul>{points}</ul>
+        {self.button(TOOL,u[9],"rr-primary")}{self.button(CONTACT,u[10])}
+        </div></aside></div>'''
+        return copy+self.related(trail),pic
+
+    def create(self,file,template):
+        # Reuse the translated header, footer, theme, analytics consent and navigation.
+        d=BeautifulSoup(template,'html5lib')
+        lang=self.lang
+        u=self.ui
+        url=BASE+self.url(file)
+        title,desc=self.pages[file][:2]
+        head=title+' | Roller Technic'
+        guide=file.startswith('engineering/')
+        index=file in (INDEX,SOLUTIONS)
+        tool=file==TOOL
+        parent=(INDEX if guide else SOLUTIONS)
+        pic='finished'
+        if tool:
+            content=spec.render(lang)+self.related([article('measuring-a-roller'),INDEX,SOLUTIONS])
+            d.head.append(d.new_tag('link',rel='stylesheet',href='/css/spec.css?v='+self.version('spec.css')))
+            d.head.append(d.new_tag('script',src='/js/spec.js?v='+self.version('spec.js'),attrs={'defer':''}))
+        elif index:
+            content=self.listing(GUIDES if guide else TOPICS)+self.related([TOOL,SOLUTIONS if guide else INDEX])
+            pic='grooved' if guide else 'finished'
+        else:
+            content,pic=self.detail(file)
+        sub=u[11] if tool or index else self.pages[parent][0]
+        lead=f'''<header class="rr-header"><div class="rr-kicker">{esc(sub)}</div>
+          <h1>{underline(title,lang)}</h1><p>{esc(desc)}</p></header>'''
+        d.select_one('body > .rr-related').decompose()
+        d.select_one('.products-section-main').replace_with(dom('<main class="rt-res">'+lead+content+'</main>'))
+        d.body['data-rt-inner']='specification' if tool else 'engineering'
+        d.title.string=head
+        d.select_one('link[rel=canonical]')['href']=url
+        for a in d.select('a.w--current'):
+            a['class'].remove('w--current')
+            a.attrs.pop('aria-current',None)
+        for a in d.select('.rr-menu'):
+            if a['href']==self.url(file):a['aria-current']='page'
+        tags={**{v:k for k,v in self.tags.items()},'x-default':'en'}
+        for a in d.select('link[hreflang],a[hreflang]'):
+            dest=self.url(file,tags[a['hreflang']])
+            a['href']=BASE+dest if a.name=='link' else dest
+        img=BASE+'/images/rt-'+pic+'.webp'
+        for attr,value in [('description',desc),('og:title',head),('twitter:title',head),('og:description',desc),('twitter:description',desc),('og:url',url),('og:image',img),('twitter:image',img),('og:type','article' if guide and not index else 'website')]:
+            for tag in d.select(f'meta[property="{attr}"],meta[name="{attr}"]'):
+                tag['content']=value
+        crumbs=d.select_one('.site-breadcrumb ol')
+        home=crumbs.a.get_text(strip=True)
+        crumbs.clear()
+        chain=[(home,'')]
+        if not index and not tool:chain.append((self.pages[parent][0],parent))
+        chain.append((title,file))
+        trail=[]
+        for i,(label,f) in enumerate(chain,1):
+            target=self.url(f)
+            li=d.new_tag('li')
+            tag=d.new_tag('span',attrs={'aria-current':'page'}) if f==file else d.new_tag('a',href=target)
+            tag.string=label
+            li.append(tag)
+            crumbs.append(li)
+            trail.append({'@type':'ListItem','position':i,'name':label,'item':BASE+target})
+        script=d.select_one('script[type="application/ld+json"]')
+        graph=json.loads(script.string)
+        for item in graph['@graph']:
+            if item['@type']=='WebPage':
+                item.update({'@id':url+'#webpage','url':url,'name':head,'description':desc,'image':img})
+                if index:item['@type']='CollectionPage'
+                if guide and not index:item['@type']='TechArticle'
+            if item['@type']=='BreadcrumbList':item['itemListElement']=trail
+        script.string=json.dumps(graph,ensure_ascii=False).replace('</','<\\/')
+        out=Path(self.pre[lang].lstrip('/'))/file
+        out.parent.mkdir(exist_ok=True,parents=True)
+        out.write_text(str(d))
+        return url
+
+    def publish(self):
+        template=Path(self.url(PRODUCTS).lstrip('/')).read_text()
+        return [self.create(file,template) for file in self.pages]
+
+
+def proofread(d,file):
+    fixes={
+        'Veri good':'Very good', 'Conductiv compound':'Conductive compound',
+        'INCKING':'INKING', 'VARNICHING':'VARNISHING',
+        'PU-Lochzunge für Wandstärke ab 7,5 [mm]':'PU register tab for wall thicknesses of 7.5 mm and above'
+    }
+    for node in list(d.find_all(string=True)):
+        if node.parent.name in ('script','style'):continue
+        before=str(node)
+        after=before
+        for old,new in fixes.items():after=after.replace(old,new)
+        if before!=after:node.replace_with(after)
+
+
+def legacy():
+    # GitHub Pages cannot configure HTTP redirects. Fixed zero-delay redirects
+    # keep historical backlinks useful even when JavaScript is disabled.
+    for folder, target in [('en','/'),('en/home','/'),('products','/'+PRODUCTS)]:
+        out=Path(folder)/'index.html'
+        out.parent.mkdir(parents=True,exist_ok=True)
+        if out.exists():
+            raise ValueError('Legacy page already exists: '+folder)
+        out.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Roller Technic</title><link rel="canonical" href="{BASE+target}">
+<meta http-equiv="refresh" content="0; url={target}"></head>
+<body><a href="{target}">Continue to Roller Technic</a></body></html>''')

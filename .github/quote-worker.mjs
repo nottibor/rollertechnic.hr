@@ -1,5 +1,41 @@
 // Transactional mail. The visitor's text, links and filenames belong only in the office copy.
 const copy = {
+  fr: {
+    subject:'Nous avons reçu votre demande', heading:['Demande','reçue.'],
+    preview:'Conservez cette référence pour nos prochains échanges.',
+    intro:'Merci d’avoir contacté Roller Technic. Nous allons étudier les détails de votre demande et vous répondrons par e-mail.',
+    prompt:'Une précision à apporter ?',
+    reply:'Répondez à cet e-mail pour nous transmettre des cotes, des plans ou des photos supplémentaires.',
+    ref:'Référence', files:'Pièces jointes', country:'Croatie',
+    office:'Demande de devis', officeTitle:['Nouvelle','demande.'],
+    officePreview:'Nouvelle demande sur le site. Répondez à cet e-mail pour contacter le client.',
+    name:'Nom', company:'Entreprise', email:'E-mail', phone:'Téléphone',
+    product:'Produit ou application', message:'Message',
+  },
+  es: {
+    subject:'Hemos recibido su consulta', heading:['Consulta','recibida.'],
+    preview:'Guarde esta referencia para futuras consultas.',
+    intro:'Gracias por contactar con Roller Technic. Revisaremos su solicitud y le responderemos por correo electrónico.',
+    prompt:'¿Quiere añadir algún detalle?',
+    reply:'Responda a este correo para enviarnos otras medidas, planos o fotografías.',
+    ref:'Referencia', files:'Archivos adjuntos', country:'Croacia',
+    office:'Solicitud de presupuesto', officeTitle:['Nueva','consulta.'],
+    officePreview:'Ha recibido una consulta desde la web. Responda a este mensaje para contactar con el cliente.',
+    name:'Nombre', company:'Empresa', email:'Correo electrónico', phone:'Teléfono',
+    product:'Producto o aplicación', message:'Mensaje',
+  },
+  pl: {
+    subject:'Otrzymaliśmy Twoje zapytanie', heading:['Zapytanie','przyjęte.'],
+    preview:'Zachowaj numer zapytania do dalszej korespondencji.',
+    intro:'Dziękujemy za kontakt z Roller Technic. Zapoznamy się ze szczegółami zapytania i odpowiemy e-mailem.',
+    prompt:'Chcesz uzupełnić informacje?',
+    reply:'Odpowiedz na tę wiadomość, aby przesłać dodatkowe wymiary, rysunki lub zdjęcia.',
+    ref:'Numer zapytania', files:'Załączniki', country:'Chorwacja',
+    office:'Zapytanie ofertowe', officeTitle:['Nowe','zapytanie.'],
+    officePreview:'Nowe zapytanie ze strony internetowej. Odpowiedz na tę wiadomość, aby skontaktować się z klientem.',
+    name:'Imię i nazwisko', company:'Firma', email:'E-mail', phone:'Telefon',
+    product:'Produkt lub zastosowanie', message:'Wiadomość',
+  },
   en: {
     subject: 'We’ve received your enquiry', heading: ['Enquiry', 'received.'],
     preview: 'Keep this reference handy if you need to send more details.',
@@ -335,7 +371,8 @@ export default {
       } catch { return fail('validation'); }
       const data = decode(form);
       if (data.error) return fail(data.error, data.error === 'size' ? 413 : 400);
-      if (data.lang === 'en' && url.searchParams.get('locale') === 'zh') data.lang = 'zh';
+      const requested = url.searchParams.get('locale');
+      if (data.lang === 'en' && ['zh','es','fr','pl'].includes(requested)) data.lang = requested;
       const id = data.requestId.toLowerCase();
       const reference = 'RT-' + id.replaceAll('-','').slice(0,12).toUpperCase();
       const office = await submitMail(env.RESEND_API_KEY,'rt-office/'+id, await officeBody({

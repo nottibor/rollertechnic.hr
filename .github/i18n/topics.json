@@ -1,0 +1,902 @@
+{
+  "rubber-roller-refurbishment": {
+    "en": [
+      "Rubber roller refurbishment",
+      "Assess whether a worn roller needs regrinding, a new rubber covering or core repair. Send the working diameter and a description of the wear.",
+      "Can the existing covering be saved?",
+      "A smooth, shiny band and a deep cut can lead to different repair plans. Regrinding removes material, so we compare the depth of damage with the smallest diameter your machine can accept. Tell us if the rubber is lifting at the ends.",
+      "When to consider re-covering",
+      "If the damage runs too deep, ask about stripping the old rubber and reusing the core. A change of ink, adhesive or wash since the last refurbishment is a reason to revisit the compound.",
+      "Current and minimum permissible diameters",
+      "Location and depth of visible damage",
+      "Original covering specification and any process changes"
+    ],
+    "hr": [
+      "Obnova gumiranih valjaka",
+      "Provjerite treba li valjak prebrusiti, ponovno gumirati ili popraviti jezgru. Pošaljite radni promjer i opis istrošenosti.",
+      "Može li se zadržati postojeća obloga?",
+      "Sjajna traka na površini i dubok rez mogu zahtijevati različite zahvate. Brušenjem se skida materijal pa dubinu oštećenja uspoređujemo s najmanjim promjerom koji stroj dopušta. Navedite odvaja li se guma na krajevima.",
+      "Kada razmotriti ponovno gumiranje",
+      "Ako je oštećenje preduboko, raspitajte se o skidanju stare gume i ponovnoj uporabi jezgre. Ako ste od zadnje obnove promijenili boju, ljepilo ili sredstvo za pranje, vrijedi ponovno provjeriti odabir smjese.",
+      "Trenutačni i najmanji dopušteni promjer",
+      "Položaj i dubina vidljivih oštećenja",
+      "Izvorna specifikacija obloge i promjene u procesu"
+    ],
+    "it": [
+      "Ricondizionamento dei rulli gommati",
+      "Valuta se il rullo richiede una rettifica, una nuova gommatura o la riparazione dell’anima. Inviaci il diametro di lavoro e una descrizione dell’usura.",
+      "Si può conservare il rivestimento?",
+      "Una fascia lucida e un taglio profondo possono richiedere interventi diversi. La rettifica asporta materiale, quindi confrontiamo la profondità del danno con il diametro minimo ammesso dalla macchina. Segnalaci eventuali distacchi della gomma alle estremità.",
+      "Quando valutare una nuova gommatura",
+      "Se il danno è troppo profondo, possiamo valutare la rimozione della gomma e il riutilizzo dell’anima. Se dall’ultimo intervento hai cambiato inchiostro, adesivo o detergente, conviene rivedere la scelta della mescola.",
+      "Diametro attuale e minimo ammesso",
+      "Posizione e profondità dei danni visibili",
+      "Specifica del rivestimento originale e modifiche al processo"
+    ],
+    "de": [
+      "Gummiwalzen aufarbeiten",
+      "Nachschleifen, Neugummierung oder Kernreparatur? Senden Sie uns den Arbeitsdurchmesser Ihrer Walze und eine Beschreibung des Verschleißes.",
+      "Lässt sich der Bezug erhalten?",
+      "Ein glänzender Streifen und ein tiefer Schnitt können unterschiedliche Maßnahmen erfordern. Da Schleifen Material abträgt, prüfen wir, ob sich der Schaden innerhalb des zulässigen Mindestdurchmessers ausschleifen lässt. Geben Sie an, ob sich der Bezug an den Enden löst.",
+      "Wann sich eine Neugummierung anbietet",
+      "Bei tiefen Schäden können wir prüfen, ob sich der alte Bezug entfernen und der Kern weiterverwenden lässt. Haben sich Druckfarbe, Klebstoff oder Waschmittel seit der letzten Aufarbeitung geändert, lohnt sich eine erneute Prüfung der Mischung.",
+      "Aktueller und kleinster zulässiger Durchmesser",
+      "Lage und Tiefe sichtbarer Schäden",
+      "Ursprüngliche Bezugsspezifikation und Prozessänderungen"
+    ],
+    "zh": [
+      "胶辊翻新与重新包胶",
+      "胶辊磨损后，是重磨、更换胶层，还是修复辊芯？请提供工作直径及磨损情况，便于评估翻新方案。",
+      "现有胶层还能保留吗？",
+      "辊面局部磨亮和胶层深度割伤，处理方式可能不同。重磨会去除一部分胶料，因此需要结合损伤深度和设备允许的最小直径，判断能否磨去受损部分。若辊端出现脱胶，也请说明。",
+      "何时考虑重新包胶？",
+      "如果损伤过深，可以评估能否去掉旧胶层并继续使用原辊芯。若上次翻新后更换过油墨、胶黏剂或清洗剂，建议重新核对胶料的适用性。",
+      "现有直径和允许的最小直径",
+      "可见损伤的位置和深度",
+      "原包胶规格及工艺变更情况"
+    ],
+    "fr": [
+      "Réfection de rouleaux caoutchoutés",
+      "Rectification, regarnissage ou réparation du noyau ? Envoyez le diamètre de travail du rouleau et une description de son usure pour évaluer les options.",
+      "Peut-on conserver le garnissage ?",
+      "Une bande brillante et une coupure profonde peuvent nécessiter des interventions différentes. La rectification enlève de la matière. Nous comparons donc la profondeur du défaut au diamètre minimal admissible sur votre machine. Signalez tout décollement aux extrémités.",
+      "Quand envisager un regarnissage ?",
+      "Si le défaut est trop profond, demandez une étude du dégarnissage et du réemploi du noyau. Un changement d’encre, de colle ou de produit de lavage depuis la dernière réfection justifie de revoir le choix du mélange.",
+      "Diamètre actuel et diamètre minimal admissible",
+      "Emplacement et profondeur des défauts visibles",
+      "Caractéristiques du garnissage initial et évolutions du procédé"
+    ],
+    "es": [
+      "Renovación de rodillos de caucho",
+      "Valora si el rodillo necesita rectificado, un nuevo revestimiento o la reparación del núcleo. Envíanos el diámetro de trabajo y una descripción del desgaste.",
+      "¿Se puede conservar el revestimiento?",
+      "Una franja brillante y un corte profundo pueden requerir intervenciones distintas. Como el rectificado elimina material, comparamos la profundidad del daño con el diámetro mínimo admisible de la máquina. Indica si la goma se desprende en los extremos.",
+      "Cuándo renovar el revestimiento",
+      "Si el daño es demasiado profundo, consulta la posibilidad de retirar la goma y reutilizar el núcleo. Si has cambiado de tinta, adhesivo o detergente desde la última renovación, conviene revisar la elección del compuesto.",
+      "Diámetro actual y mínimo admisible",
+      "Ubicación y profundidad de los daños visibles",
+      "Especificaciones del revestimiento original y cambios en el proceso"
+    ],
+    "pl": [
+      "Regeneracja wałków gumowanych",
+      "Sprawdź, czy wałek wymaga szlifowania, ponownego gumowania lub naprawy rdzenia. Prześlij średnicę roboczą i opis zużycia.",
+      "Czy można zachować obecną okładzinę?",
+      "Błyszczący pas i głębokie nacięcie mogą wymagać różnych zabiegów. Szlifowanie usuwa materiał, dlatego sprawdzamy, czy da się usunąć uszkodzenie bez przekroczenia dolnej granicy średnicy dopuszczalnej w maszynie. Zgłoś też odspajanie się gumy na końcach.",
+      "Kiedy rozważyć ponowne gumowanie?",
+      "Jeśli uszkodzenie jest zbyt głębokie, zapytaj o usunięcie starej gumy i ponowne wykorzystanie rdzenia. Zmiana farby, kleju lub środka myjącego od ostatniej regeneracji to powód do ponownego sprawdzenia doboru mieszanki.",
+      "Średnica obecna i minimalna dopuszczalna",
+      "Położenie i głębokość widocznych uszkodzeń",
+      "Specyfikacja pierwotnej okładziny i zmiany w procesie"
+    ]
+  },
+  "polyurethane-rollers": {
+    "en": [
+      "Polyurethane roller coverings",
+      "Specify a polyurethane roller for conveying, pressing or coating. Compare the contact material, working load and required finish before choosing a PU grade.",
+      "Where does the roller wear?",
+      "A narrow web may leave tracks near its edges. A full-width sheet can wear the entire face. Mark the working width on the drawing and show where you see cuts, grooves or a polished band.",
+      "Matching the polyurethane to the job",
+      "TECNOSINT H is one option for heavy mechanical duty. For metal coating, we can review TECNOFLEX L or LX against the varnish and cleaning system. Include the hardness scale with any reading from the old roller.",
+      "Roller face length and actual contact width",
+      "Load, speed and operating temperature",
+      "Hardness, surface finish and chemicals in contact"
+    ],
+    "hr": [
+      "Poliuretanske obloge valjaka",
+      "Odredite zahtjeve za poliuretanski valjak za transport, prešanje ili nanošenje premaza. Za odabir PU smjese važni su materijal, opterećenje i završna obrada.",
+      "Gdje se valjak troši?",
+      "Uska traka može ostaviti tragove duž svojih rubova. Široki arak može istrošiti cijelu radnu površinu valjka. Na nacrtu označite radnu širinu i mjesta na kojima uočavate rezove, utore ili sjajnu traku.",
+      "Odabir poliuretana prema namjeni",
+      "TECNOSINT H jedna je od mogućnosti za velika mehanička opterećenja. Za premazivanje metala možemo provjeriti odgovaraju li TECNOFLEX L ili LX vašem laku i sustavu pranja. Uz izmjerenu tvrdoću starog valjka navedite ljestvicu.",
+      "Duljina radne površine i stvarna širina kontakta",
+      "Opterećenje, brzina i radna temperatura",
+      "Tvrdoća, završna obrada i kemikalije u dodiru s oblogom"
+    ],
+    "it": [
+      "Rivestimenti in poliuretano per rulli",
+      "Per un rullo in poliuretano da trasporto, pressione o spalmatura, indica il materiale a contatto, il carico di lavoro e la finitura desiderata.",
+      "Dove si usura il rullo?",
+      "Un nastro stretto può lasciare tracce in corrispondenza dei bordi. Un foglio a tutta larghezza può consumare l’intera tavola del rullo. Segna sul disegno la larghezza di lavoro e le zone con tagli, solchi o fasce lucide.",
+      "Scegliere il poliuretano in base al processo",
+      "TECNOSINT H è una delle opzioni per carichi meccanici elevati. Per la verniciatura dei metalli possiamo valutare TECNOFLEX L o LX in base alla vernice e al sistema di lavaggio. Specifica la scala usata per misurare la durezza del vecchio rullo.",
+      "Lunghezza della tavola e larghezza effettiva di contatto",
+      "Carico, velocità e temperatura di esercizio",
+      "Durezza, finitura e prodotti chimici a contatto"
+    ],
+    "de": [
+      "Polyurethan-Walzenbezüge",
+      "Für eine PU-Walze zum Fördern, Pressen oder Beschichten benötigen wir Angaben zu Kontaktmaterial, Belastung und gewünschter Oberfläche.",
+      "Wo verschleißt die Walze?",
+      "Eine schmale Bahn kann an ihren Kanten Laufspuren hinterlassen. Ein Bogen über die volle Breite kann den gesamten Ballen beanspruchen. Markieren Sie in der Zeichnung die Arbeitsbreite sowie Schnitte, Riefen oder glänzende Streifen.",
+      "Polyurethan passend zum Einsatz",
+      "Für hohe mechanische Belastungen kommt TECNOSINT H infrage. Bei der Metallbeschichtung prüfen wir TECNOFLEX L oder LX anhand des Lack- und Reinigungssystems. Geben Sie zu jedem Härtemesswert der alten Walze die verwendete Skala an.",
+      "Ballenlänge und tatsächliche Kontaktbreite",
+      "Belastung, Geschwindigkeit und Betriebstemperatur",
+      "Härte, Oberflächengüte und Kontaktchemikalien"
+    ],
+    "zh": [
+      "聚氨酯胶辊与包胶",
+      "为输送、压合或涂布工位选择聚氨酯胶辊时，请说明接触材料、工作负荷和辊面加工要求，便于筛选合适的 PU 配方。",
+      "磨损集中在哪里？",
+      "窄幅卷材的两侧边缘可能在辊面上留下两道痕迹，而全幅片材可能使整个辊面磨损。请在图纸上标出实际工作宽度，以及出现割痕、沟槽或光亮带的位置。",
+      "按工况选择聚氨酯",
+      "对于机械负荷较大的工位，可考虑 TECNOSINT H。金属涂布工位则可根据涂料和清洗体系，评估 TECNOFLEX L 或 LX 的适用性。如果提供旧辊的硬度读数，请同时注明所用标尺。",
+      "辊面长度和实际接触宽度",
+      "负荷、速度和工作温度",
+      "硬度、表面加工要求及接触的化学品"
+    ],
+    "fr": [
+      "Garnissage de rouleaux en polyuréthane",
+      "Pour un rouleau en polyuréthane de transport, de pression ou d’enduction, précisez le matériau en contact, la charge de travail et la finition requise.",
+      "Où le rouleau s’use-t-il ?",
+      "Une bande étroite peut laisser des traces au niveau de ses bords. Une feuille de pleine largeur peut user toute la table du rouleau. Sur le plan, indiquez la largeur de travail et repérez les coupures, sillons ou zones brillantes.",
+      "Choisir le polyuréthane selon l’usage",
+      "TECNOSINT H convient à certaines applications à forte charge mécanique. Pour l’enduction de métal, nous pouvons étudier TECNOFLEX L ou LX en fonction du vernis et du système de lavage. Précisez l’échelle de dureté utilisée sur l’ancien rouleau.",
+      "Longueur de table et largeur réelle de contact",
+      "Charge, vitesse et température de service",
+      "Dureté, état de surface et produits chimiques en contact"
+    ],
+    "es": [
+      "Revestimientos de poliuretano para rodillos",
+      "Para elegir un rodillo de poliuretano de transporte, presión o aplicación, indica el material en contacto, la carga de trabajo y el acabado requerido.",
+      "¿Dónde se desgasta el rodillo?",
+      "Una banda estrecha puede dejar marcas a la altura de los bordes. Una hoja de ancho completo puede desgastar toda la tabla del rodillo. Señala en el plano el ancho de trabajo y las zonas con cortes, surcos o franjas brillantes.",
+      "Elección del poliuretano según el proceso",
+      "TECNOSINT H es una opción para cargas mecánicas elevadas. Para recubrir metales podemos evaluar TECNOFLEX L o LX en función del barniz y el sistema de lavado. Indica la escala de dureza utilizada en el rodillo antiguo.",
+      "Longitud de tabla y ancho real de contacto",
+      "Carga, velocidad y temperatura de trabajo",
+      "Dureza, acabado y productos químicos en contacto"
+    ],
+    "pl": [
+      "Powłoki poliuretanowe wałków",
+      "Przy doborze wałka poliuretanowego do transportu, docisku lub powlekania podaj rodzaj materiału stykającego się z wałkiem, obciążenie i wymagane wykończenie.",
+      "Gdzie zużywa się wałek?",
+      "Wąska wstęga może pozostawić ślady w miejscach przebiegu krawędzi. Szeroki arkusz może zużywać całą powierzchnię roboczą. Zaznacz na rysunku szerokość roboczą oraz miejsca, w których występują nacięcia, rowki lub błyszczące pasy.",
+      "Dobór poliuretanu do zastosowania",
+      "Przy dużych obciążeniach mechanicznych można rozważyć TECNOSINT H. Do powlekania metali możemy ocenić TECNOFLEX L lub LX pod kątem lakieru i systemu mycia. Podając twardość starej powłoki, wskaż też skalę pomiarową.",
+      "Długość części roboczej i rzeczywista szerokość styku",
+      "Obciążenie, prędkość i temperatura pracy",
+      "Twardość, wykończenie powierzchni i stosowane środki chemiczne"
+    ]
+  },
+  "epdm-rollers": {
+    "en": [
+      "EPDM rollers for UV printing",
+      "Considering EPDM for a UV printing roller? Share your inks, varnishes and wash products for a compatibility review before specifying the covering.",
+      "Does the press run UV jobs exclusively?",
+      "Some dedicated UV printing applications use EPDM rubber. If the press also runs conventional inks, identify which products reach this particular roller. Mineral oil exposure can damage EPDM, even when it occurs only during cleaning.",
+      "Check the full wash cycle",
+      "Include the cleaner used at colour changes and any stronger product used during maintenance. A product name or technical data sheet helps us assess whether to consider EPDM or review an alternative compound.",
+      "Press model and roller position",
+      "Ink and varnish product names",
+      "Wash products, dilution and contact time"
+    ],
+    "hr": [
+      "EPDM valjci za UV tisak",
+      "Razmatrate EPDM za valjak u UV tisku? Pošaljite podatke o bojama, lakovima i sredstvima za pranje kako bismo provjerili kompatibilnost prije odabira obloge.",
+      "Radite li isključivo s UV bojama?",
+      "EPDM guma koristi se u nekim primjenama namijenjenima isključivo UV tisku. Ako stroj radi i s konvencionalnim bojama, navedite koji proizvodi dolaze do tog valjka. Mineralna ulja mogu oštetiti EPDM čak i ako je dodir ograničen na pranje.",
+      "Provjerite cijeli postupak pranja",
+      "Navedite sredstvo koje upotrebljavate pri promjeni boje i jača sredstva za povremeno održavanje. Naziv proizvoda ili tehnički list pomaže nam procijeniti dolazi li EPDM u obzir ili treba razmotriti drugu smjesu.",
+      "Model stroja i položaj valjka",
+      "Nazivi tiskarskih boja i lakova",
+      "Sredstva za pranje, razrjeđenje i vrijeme kontakta"
+    ],
+    "it": [
+      "Rulli in EPDM per stampa UV",
+      "Stai valutando l’EPDM per un rullo da stampa UV? Inviaci i dati su inchiostri, vernici e detergenti per verificare la compatibilità del rivestimento.",
+      "La macchina stampa esclusivamente con inchiostri UV?",
+      "La gomma EPDM trova impiego in alcune applicazioni dedicate alla stampa UV. Se usi anche inchiostri convenzionali, indica quali prodotti raggiungono il rullo in esame. Gli oli minerali possono danneggiare l’EPDM anche se il contatto avviene solo durante il lavaggio.",
+      "Verifica l’intero ciclo di lavaggio",
+      "Includi il detergente usato al cambio colore e gli eventuali prodotti più aggressivi impiegati in manutenzione. Il nome commerciale o la scheda tecnica ci aiuta a valutare l’EPDM o una mescola alternativa.",
+      "Modello della macchina e posizione del rullo",
+      "Nomi commerciali di inchiostri e vernici",
+      "Detergenti, diluizione e tempo di contatto"
+    ],
+    "de": [
+      "EPDM-Walzen für den UV-Druck",
+      "Kommt EPDM für Ihre UV-Druckwalze infrage? Nennen Sie uns Farben, Lacke und Waschmittel, damit wir die Verträglichkeit vor der Auswahl prüfen können.",
+      "Drucken Sie ausschließlich mit UV-Farben?",
+      "EPDM kommt bei bestimmten Anwendungen im reinen UV-Druck zum Einsatz. Verarbeiten Sie auch konventionelle Farben, geben Sie an, welche Produkte diese Walze tatsächlich berühren. Mineralöle können EPDM auch dann schädigen, wenn der Kontakt auf die Reinigung beschränkt ist.",
+      "Den gesamten Waschgang berücksichtigen",
+      "Nennen Sie das Waschmittel für Farbwechsel und stärkere Reiniger für Wartungsarbeiten. Anhand der Produktnamen oder technischen Datenblätter können wir EPDM und mögliche Alternativen beurteilen.",
+      "Maschinenmodell und Walzenposition",
+      "Produktnamen der Farben und Lacke",
+      "Waschmittel, Verdünnung und Kontaktzeit"
+    ],
+    "zh": [
+      "UV 印刷用 EPDM 胶辊",
+      "准备为 UV 印刷辊选用三元乙丙橡胶（EPDM）？请提供油墨、光油及清洗剂资料，以便在选材前核对相容性。",
+      "这台印刷机只使用 UV 油墨吗？",
+      "部分专用 UV 印刷工位可以考虑 EPDM。如果设备还使用常规油墨，请指出这根胶辊实际接触哪些产品。即使只在清洗时接触矿物油，也可能损伤 EPDM。",
+      "核对整个清洗流程",
+      "请列出换色时使用的清洗剂，以及维护时偶尔使用的强力清洗剂。提供商品名称或技术数据表，有助于评估 EPDM 是否适用，或是否需要考虑其他胶料。",
+      "印刷机型号及胶辊位置",
+      "油墨和光油的商品名称",
+      "清洗剂、稀释比例及接触时间"
+    ],
+    "fr": [
+      "Rouleaux en EPDM pour l’impression UV",
+      "Vous envisagez un rouleau en EPDM pour l’impression UV ? Précisez les encres, vernis et produits de lavage afin de vérifier leur compatibilité.",
+      "Votre presse utilise-t-elle exclusivement des encres UV ?",
+      "L’EPDM s’emploie dans certaines applications réservées à l’impression UV. Si vous utilisez aussi des encres conventionnelles, indiquez les produits qui touchent ce rouleau. Les huiles minérales peuvent endommager l’EPDM, même si le contact se limite au nettoyage.",
+      "Vérifier tout le cycle de lavage",
+      "Précisez le nettoyant utilisé aux changements de couleur et les produits plus puissants employés lors de la maintenance. Le nom commercial ou la fiche technique nous aide à évaluer l’EPDM et les mélanges de remplacement.",
+      "Modèle de presse et position du rouleau",
+      "Noms des encres et vernis",
+      "Produits de lavage, dilution et temps de contact"
+    ],
+    "es": [
+      "Rodillos de EPDM para impresión UV",
+      "¿Valoras el EPDM para un rodillo de impresión UV? Indica las tintas, los barnices y los productos de lavado para comprobar su compatibilidad.",
+      "¿La prensa trabaja exclusivamente con tintas UV?",
+      "El caucho EPDM se utiliza en algunas aplicaciones exclusivas de impresión UV. Si también usas tintas convencionales, identifica los productos que entran en contacto con ese rodillo. Los aceites minerales pueden dañar el EPDM incluso si el contacto se limita a la limpieza.",
+      "Revisa todo el ciclo de lavado",
+      "Incluye el limpiador utilizado en los cambios de color y los productos más agresivos empleados durante el mantenimiento. El nombre comercial o la ficha técnica nos ayuda a valorar el EPDM y otros compuestos.",
+      "Modelo de prensa y posición del rodillo",
+      "Nombres comerciales de tintas y barnices",
+      "Productos de lavado, dilución y tiempo de contacto"
+    ],
+    "pl": [
+      "Wałki EPDM do druku UV",
+      "Rozważasz okładzinę EPDM do druku UV? Podaj stosowane farby, lakiery i środki myjące, abyśmy mogli sprawdzić ich zgodność z gumą.",
+      "Czy maszyna drukuje wyłącznie farbami UV?",
+      "Gumę EPDM stosuje się w niektórych maszynach przeznaczonych wyłącznie do druku UV. Jeśli używasz również farb konwencjonalnych, wskaż produkty mające kontakt z danym wałkiem. Oleje mineralne mogą uszkodzić EPDM nawet wtedy, gdy kontakt występuje tylko podczas mycia.",
+      "Sprawdź cały cykl mycia",
+      "Uwzględnij środek do mycia przy zmianie koloru i silniejsze preparaty używane podczas konserwacji. Nazwa handlowa lub karta techniczna pomoże nam ocenić przydatność EPDM i innych mieszanek.",
+      "Model maszyny i położenie wałka",
+      "Nazwy handlowe farb i lakierów",
+      "Środki myjące, rozcieńczenie i czas kontaktu"
+    ]
+  },
+  "aluminium-varnishing-rollers": {
+    "en": [
+      "Varnishing rollers for aluminium packaging",
+      "Specify a rubber or polyurethane roller for aluminium coating. Include the varnish system, sheet or strip width and required surface finish.",
+      "Where does the mark appear?",
+      "If a line appears in the varnish, note its distance from the operator side. Does it follow the edge when the sheet width changes? A marked sample or a sketch can help locate the area to inspect.",
+      "Reviewing the coating station",
+      "Identify the applicator and metering rollers on the machine drawing. Tell us which one needs a covering and which products touch it during production and wash-up. We can then review rubber and polyurethane options for that position.",
+      "Sheet or strip width and thickness",
+      "Varnish type, curing system and cleaner",
+      "Finished diameter, hardness and surface finish"
+    ],
+    "hr": [
+      "Valjci za lakiranje aluminijske ambalaže",
+      "Za odabir gumene ili poliuretanske obloge valjka za lakiranje aluminija navedite vrstu laka, širinu lima ili trake i željenu završnu obradu.",
+      "Gdje se pojavljuje trag?",
+      "Ako se u laku vidi crta, navedite njezinu udaljenost od strane rukovatelja. Pomiče li se s rubom kad se promijeni širina lima? Označeni uzorak ili skica pomoći će odrediti koje područje pregledati.",
+      "Provjera jedinice za lakiranje",
+      "Na nacrtu stroja označite valjak za nanošenje i dozirni valjak. Navedite kojemu treba obloga i s čime dolazi u dodir tijekom rada i pranja. Zatim možemo razmotriti gumene i poliuretanske obloge za taj položaj.",
+      "Širina i debljina lima ili trake",
+      "Vrsta laka, način otvrdnjavanja i sredstvo za čišćenje",
+      "Završni promjer, tvrdoća i obrada površine"
+    ],
+    "it": [
+      "Rulli per la verniciatura di imballaggi in alluminio",
+      "Per scegliere un rivestimento in gomma o poliuretano per la verniciatura dell’alluminio, indica vernice, larghezza del foglio o nastro e finitura.",
+      "Dove appare il segno?",
+      "Se vedi una riga nella vernice, indica la distanza dal lato operatore. Segue il bordo quando cambia la larghezza del foglio? Un campione contrassegnato o uno schizzo aiuta a localizzare la zona da esaminare.",
+      "Il gruppo di verniciatura",
+      "Segna sul disegno della macchina il rullo applicatore e quello dosatore. Indica quale va rivestito e quali prodotti lo toccano in produzione e durante il lavaggio. Possiamo così valutare gomma e poliuretano per quella posizione.",
+      "Larghezza e spessore del foglio o nastro",
+      "Vernice, sistema di indurimento e detergente",
+      "Diametro finale, durezza e finitura superficiale"
+    ],
+    "de": [
+      "Lackierwalzen für Aluminiumverpackungen",
+      "Für Gummi- und PU-Walzen zur Aluminiumlackierung benötigen wir Angaben zum Lacksystem, zur Blech- oder Bandbreite und zur gewünschten Oberfläche.",
+      "Wo zeigt sich der Streifen?",
+      "Geben Sie bei einem Streifen im Lack den Abstand zur Bedienseite an. Wandert er bei einer anderen Blechbreite mit der Kante mit? Ein markiertes Muster oder eine Skizze hilft, den Prüfbereich einzugrenzen.",
+      "Das Lackierwerk im Detail",
+      "Kennzeichnen Sie Auftrags- und Dosierwalze in der Maschinenzeichnung. Welche benötigt einen Bezug und welche Produkte berühren sie im Betrieb und beim Waschen? Anhand dieser Angaben prüfen wir Gummi- und Polyurethanbezüge für diese Position.",
+      "Breite und Dicke von Blech oder Band",
+      "Lack, Aushärtungsverfahren und Reiniger",
+      "Fertigdurchmesser, Härte und Oberflächengüte"
+    ],
+    "zh": [
+      "铝制包装用涂漆辊",
+      "为铝板或铝带涂漆工位选择橡胶或聚氨酯包胶时，请提供涂料体系、板带宽度和辊面加工要求。",
+      "条纹出现在哪里？",
+      "如果漆面出现条纹，请注明条纹与操作侧的距离。换用不同宽度的铝板时，条纹会随板边移动吗？标有缺陷位置的样品或示意图有助于确定检查区域。",
+      "明确涂漆机组中的辊位",
+      "请在设备图纸上标出涂布辊和计量辊，说明哪根辊需要包胶，以及该辊在生产和清洗时分别接触哪些产品。我们会据此评估适合该工位的橡胶和聚氨酯方案。",
+      "铝板或铝带的宽度和厚度",
+      "涂料类型、固化方式及清洗剂",
+      "成品直径、硬度及辊面加工要求"
+    ],
+    "fr": [
+      "Rouleaux de vernissage pour emballages en aluminium",
+      "Pour le vernissage de l’aluminium sur rouleaux caoutchouc ou polyuréthane, précisez le vernis, la largeur de feuille ou de bande et la finition.",
+      "Où apparaît la marque ?",
+      "Si une ligne apparaît dans le vernis, indiquez sa distance par rapport au côté conducteur. Suit-elle le bord quand la largeur de feuille change ? Un échantillon annoté ou un croquis aide à délimiter la zone à examiner.",
+      "Étudier le groupe de vernissage",
+      "Repérez les rouleaux applicateur et doseur sur le plan. Indiquez lequel doit être garni et les produits qui le touchent en production et au lavage. Nous pouvons alors étudier les options en caoutchouc et polyuréthane pour ce poste.",
+      "Largeur et épaisseur de la feuille ou de la bande",
+      "Type de vernis, procédé de durcissement et nettoyant",
+      "Diamètre fini, dureté et état de surface"
+    ],
+    "es": [
+      "Rodillos de barnizado para envases de aluminio",
+      "Para elegir un rodillo de caucho o poliuretano para barnizar aluminio, indica el tipo de barniz, el ancho de la hoja o banda y el acabado requerido.",
+      "¿Dónde aparece la marca?",
+      "Si el barniz presenta una línea, indica la distancia desde el lado del operador. ¿Se desplaza con el borde al cambiar el ancho de la hoja? Una muestra marcada o un croquis ayuda a localizar la zona que conviene revisar.",
+      "Revisión del grupo de barnizado",
+      "Identifica los rodillos aplicador y dosificador en el plano de la máquina. Indica cuál necesita revestimiento y qué productos lo tocan durante la producción y el lavado. Así podremos evaluar el caucho y el poliuretano para esa posición.",
+      "Ancho y espesor de la hoja o banda",
+      "Tipo de barniz, sistema de curado y limpiador",
+      "Diámetro final, dureza y acabado superficial"
+    ],
+    "pl": [
+      "Wałki lakiernicze do opakowań aluminiowych",
+      "Przy doborze gumowej lub poliuretanowej okładziny wałka do lakierowania aluminium podaj rodzaj lakieru, szerokość arkusza lub taśmy i wymagane wykończenie.",
+      "Gdzie pojawia się ślad?",
+      "Jeśli w lakierze widać linię, podaj jej odległość od strony operatora. Czy przy zmianie szerokości arkusza przesuwa się wraz z krawędzią? Oznaczona próbka lub szkic pomogą ustalić obszar do sprawdzenia.",
+      "Ocena zespołu lakierującego",
+      "Zaznacz na rysunku maszyny wałek nanoszący i dozujący. Wskaż, który wymaga okładziny i z jakimi produktami styka się podczas produkcji oraz mycia. Na tej podstawie ocenimy zastosowanie gumy lub poliuretanu na tym stanowisku.",
+      "Szerokość i grubość arkusza lub taśmy",
+      "Rodzaj lakieru, sposób utwardzania i środek czyszczący",
+      "Średnica końcowa, twardość i wykończenie powierzchni"
+    ]
+  },
+  "flexographic-sleeves": {
+    "en": [
+      "Flexographic printing sleeves",
+      "Specify a flexo plate sleeve for a particular mandrel and print repeat. Include the mounting tape, plate thickness and register notch drawing.",
+      "Start with the print repeat",
+      "Two jobs with the same repeat can use different plate and tape combinations. Give us the required repeat and the thickness of each layer. If you supply an outside diameter, state whether it includes the mounted plate and tape.",
+      "Match the sleeve to the press",
+      "Check which mandrel or adapter carries the sleeve. A sketch of the register notch should show its position from the reference end. Include any electrical resistance requirement so we can review conductive and non-conductive options.",
+      "Mandrel diameter and sleeve length",
+      "Print repeat, plate and tape thicknesses",
+      "Notch detail and conductivity requirement"
+    ],
+    "hr": [
+      "Sleeveovi za fleksotisak",
+      "Za odabir sleevea za montažu klišeja navedite trn i raport tiska. Priložite podatke o montažnoj traci, debljini klišeja i nacrt utora za registar.",
+      "Krenite od raporta",
+      "Dva posla s jednakim raportom mogu imati različite kombinacije klišeja i montažne trake. Navedite traženi raport i debljinu svakog sloja. Uz vanjski promjer naznačite uključuje li montirani klišej i traku.",
+      "Uskladite sleeve sa strojem",
+      "Provjerite na koji se trn ili adapter sleeve montira. Na skici utora za registar označite njegov položaj u odnosu na referentni kraj. Navedite zahtjev za električni otpor kako bismo razmotrili vodljive i nevodljive izvedbe.",
+      "Promjer trna i duljina sleevea",
+      "Raport te debljine klišeja i trake",
+      "Detalj utora i zahtjev za vodljivost"
+    ],
+    "it": [
+      "Maniche per stampa flessografica",
+      "Per scegliere una manica portacliché indica il mandrino e lo sviluppo di stampa. Allega i dati del biadesivo, lo spessore del cliché e il disegno della tacca.",
+      "Partire dallo sviluppo di stampa",
+      "Due lavori con lo stesso sviluppo possono usare combinazioni diverse di cliché e biadesivo. Indica lo sviluppo richiesto e lo spessore di ogni strato. Se fornisci il diametro esterno, specifica se comprende il cliché montato e il biadesivo.",
+      "Abbinare la manica alla macchina",
+      "Verifica su quale mandrino o adattatore si monta la manica. Indica sul disegno la posizione della tacca di registro rispetto all’estremità di riferimento. Segnala eventuali requisiti di resistenza elettrica per valutare maniche conduttive e non conduttive.",
+      "Diametro del mandrino e lunghezza della manica",
+      "Sviluppo, spessori del cliché e del biadesivo",
+      "Dettaglio della tacca e requisiti di conducibilità"
+    ],
+    "de": [
+      "Drucksleeves für den Flexodruck",
+      "Für die Auswahl eines Klischeesleeves benötigen wir Dorn und Druckrapport sowie Angaben zu Montageband, Klischeedicke und Registerkerbe.",
+      "Vom Druckrapport ausgehen",
+      "Zwei Aufträge mit gleichem Rapport können unterschiedliche Kombinationen aus Klischee und Klebeband erfordern. Nennen Sie den gewünschten Rapport und die Dicke jeder Schicht. Geben Sie beim Außendurchmesser an, ob das montierte Klischee und das Klebeband enthalten sind.",
+      "Sleeve und Druckmaschine abstimmen",
+      "Auf welchem Dorn oder Adapter sitzt der Sleeve? Kennzeichnen Sie in der Skizze die Lage der Registerkerbe zur Bezugsseite. Nennen Sie den geforderten elektrischen Widerstand, damit wir leitfähige und nicht leitfähige Ausführungen prüfen können.",
+      "Dorndurchmesser und Sleevelänge",
+      "Druckrapport, Klischee- und Klebebanddicke",
+      "Kerbenzeichnung und Anforderungen an die Leitfähigkeit"
+    ],
+    "zh": [
+      "柔版印刷套筒",
+      "选配柔印印版套筒时，请明确芯轴尺寸和印刷重复长度，并提供贴版胶带、印版厚度及定位槽图纸。",
+      "从印刷重复长度入手",
+      "即使两个订单的印刷重复长度相同，印版和贴版胶带的组合也可能不同。请提供所需的重复长度及各层厚度。若注明外径，请说明是否已计入装好的印版和胶带。",
+      "与印刷机匹配",
+      "请确认套筒安装在哪根芯轴或哪个转接套筒上，并在示意图上标明定位槽相对于基准端的位置。如有电阻要求，请一并注明，便于我们比较导电和非导电方案。",
+      "芯轴直径与套筒长度",
+      "印刷重复长度、印版及胶带厚度",
+      "定位槽详图与导电要求"
+    ],
+    "fr": [
+      "Manchons pour impression flexographique",
+      "Pour un manchon porte-cliché flexo, précisez le mandrin et le développement d’impression. Joignez les épaisseurs d’adhésif et de cliché et le plan de l’encoche.",
+      "Partir du développement d’impression",
+      "Deux travaux de même développement peuvent employer différentes combinaisons de cliché et d’adhésif double face. Indiquez le développement requis et l’épaisseur de chaque couche. Pour un diamètre extérieur, précisez s’il inclut le cliché monté et l’adhésif.",
+      "Adapter le manchon à la presse",
+      "Vérifiez le mandrin ou l’adaptateur sur lequel se monte le manchon. Cotez l’encoche de repérage depuis l’extrémité de référence. Précisez la résistance électrique requise pour étudier les versions conductrices et non conductrices.",
+      "Diamètre du mandrin et longueur du manchon",
+      "Développement et épaisseurs du cliché et de l’adhésif",
+      "Détail de l’encoche et exigences de conductivité"
+    ],
+    "es": [
+      "Mangas para impresión flexográfica",
+      "Para elegir una manga portaclichés, indica el mandril y el desarrollo de impresión. Adjunta el espesor de la cinta y del cliché y el plano de la muesca.",
+      "Empieza por el desarrollo de impresión",
+      "Dos trabajos con el mismo desarrollo pueden usar distintas combinaciones de cliché y cinta de montaje. Indica el desarrollo requerido y el espesor de cada capa. Si facilitas el diámetro exterior, especifica si incluye el cliché montado y la cinta.",
+      "Ajuste de la manga a la prensa",
+      "Comprueba en qué mandril o adaptador se monta la manga. Acota la muesca de registro desde el extremo de referencia. Indica la resistencia eléctrica requerida para valorar las versiones conductoras y no conductoras.",
+      "Diámetro del mandril y longitud de la manga",
+      "Desarrollo y espesores del cliché y la cinta",
+      "Detalle de la muesca y requisitos de conductividad"
+    ],
+    "pl": [
+      "Tuleje do druku fleksograficznego",
+      "Dobierz tuleję formową do trzpienia i raportu druku. Podaj grubość taśmy montażowej i formy drukowej oraz dołącz rysunek wycięcia pasującego.",
+      "Zacznij od raportu druku",
+      "Dwa zlecenia o tym samym raporcie mogą wymagać różnych zestawień formy i taśmy. Podaj wymagany raport i grubość każdej warstwy. Przy średnicy zewnętrznej zaznacz, czy uwzględnia ona zamontowaną formę i taśmę.",
+      "Dopasuj tuleję do maszyny",
+      "Sprawdź, na którym trzpieniu lub adapterze montowana jest tuleja. Na szkicu zaznacz położenie wycięcia pasującego względem końca bazowego. Podaj wymaganą rezystancję elektryczną, abyśmy mogli rozważyć wersje przewodzące i nieprzewodzące.",
+      "Średnica trzpienia i długość tulei",
+      "Raport druku oraz grubość formy i taśmy",
+      "Rysunek wycięcia i wymagania dotyczące przewodności"
+    ]
+  },
+  "roller-regrinding": {
+    "en": [
+      "Rubber roller regrinding",
+      "Check how much material can be removed from a rubber roller while keeping its diameter, profile and surface finish within your machine limits.",
+      "How much stock is available?",
+      "Subtract the minimum allowed diameter from the smallest measured diameter. Half that difference is the theoretical radial allowance at that point. Runout and local damage can reduce the usable allowance. A deep score may remain even after the roller reaches its limit.",
+      "Which profile should we restore?",
+      "Specify whether the face is cylindrical or crowned. For a crown, attach the profile drawing and indicate whether the values refer to radius or diameter. Include any groove dimensions that must remain after grinding.",
+      "Diameter readings at both ends and the centre",
+      "Minimum diameter and profile drawing",
+      "Finish, runout tolerance and reference surfaces"
+    ],
+    "hr": [
+      "Ponovno brušenje gumiranih valjaka",
+      "Provjerite koliko se gume može skinuti brušenjem da promjer, profil i završna obrada valjka ostanu unutar zahtjeva stroja.",
+      "Koliki je dodatak za brušenje?",
+      "Od najmanjeg izmjerenog promjera oduzmite najmanji dopušteni promjer. Polovica razlike teorijski je raspoloživ radijalni dodatak na tom mjestu. Radijalno bacanje i lokalna oštećenja mogu ga smanjiti. Duboka ogrebotina može ostati i kad se dosegne granični promjer.",
+      "Koji profil treba obnoviti?",
+      "Navedite je li valjak cilindričan ili bombiran. Za bombirani valjak priložite nacrt profila i naznačite odnose li se vrijednosti na polumjer ili promjer. Dodajte mjere žljebova koje treba zadržati nakon brušenja.",
+      "Promjeri na oba kraja i u sredini",
+      "Najmanji dopušteni promjer i nacrt profila",
+      "Završna obrada, tolerancija bacanja i referentne površine"
+    ],
+    "it": [
+      "Rettifica dei rulli gommati",
+      "Verifica quanta gomma si può asportare rispettando i limiti della macchina per diametro, profilo e finitura del rullo.",
+      "Quanto materiale si può asportare?",
+      "Sottrai il diametro minimo ammesso dal diametro più piccolo rilevato. Metà della differenza è il sovrametallo radiale teorico in quel punto. Oscillazione radiale e danni locali possono ridurre il margine utile. Un solco profondo può rimanere anche al diametro limite.",
+      "Quale profilo occorre ripristinare?",
+      "Specifica se il rullo è cilindrico o bombato. Per un rullo bombato, allega il disegno del profilo e indica se le quote si riferiscono al raggio o al diametro. Riporta le dimensioni delle scanalature da mantenere dopo la rettifica.",
+      "Diametri alle estremità e al centro",
+      "Diametro minimo ammesso e disegno del profilo",
+      "Finitura, tolleranza di oscillazione radiale e superfici di riferimento"
+    ],
+    "de": [
+      "Gummiwalzen nachschleifen",
+      "Prüfen Sie, wie viel Gummi sich unter Einhaltung der Vorgaben für Walzendurchmesser, Profil und Oberflächengüte abschleifen lässt.",
+      "Wie viel Schleifzugabe bleibt?",
+      "Ziehen Sie den zulässigen Mindestdurchmesser vom kleinsten gemessenen Durchmesser ab. Die Hälfte der Differenz ist die theoretische radiale Zugabe an dieser Stelle. Rundlaufabweichungen und örtliche Schäden können den Spielraum einschränken. Tiefe Riefen können selbst beim Mindestdurchmesser verbleiben.",
+      "Welches Profil benötigen Sie?",
+      "Ist der Ballen zylindrisch oder ballig? Senden Sie bei einer Bombierung die Profilzeichnung mit Angabe, ob sich die Werte auf Radius oder Durchmesser beziehen. Nennen Sie die nach dem Schleifen erforderlichen Nutmaße.",
+      "Durchmesser an beiden Enden und in der Mitte",
+      "Mindestdurchmesser und Profilzeichnung",
+      "Oberflächengüte, Rundlauftoleranz und Bezugsflächen"
+    ],
+    "zh": [
+      "胶辊重磨",
+      "在满足设备对辊径、辊形和表面光洁度要求的前提下，评估现有胶辊还可磨去多少胶料。",
+      "还有多少磨削余量？",
+      "用实测最小直径减去设备允许的最小直径，差值的一半就是该处理论上的径向磨削余量。径向跳动和局部损伤可能使实际余量更小。即使磨至允许的最小直径，较深的划痕也可能依然存在。",
+      "需要恢复哪种辊形？",
+      "请说明辊面是圆柱形还是中高形。若有中高要求，请附上辊形图，注明图中数值按半径还是直径计算。如有沟槽，请提供重磨后需保留的槽形尺寸。",
+      "辊面两端和中部的直径读数",
+      "最小允许直径及辊形图",
+      "表面加工要求、跳动公差及测量基准面"
+    ],
+    "fr": [
+      "Rectification des rouleaux caoutchoutés",
+      "Évaluez la matière à retirer d’un rouleau caoutchouté en respectant les limites de diamètre, de profil et d’état de surface de votre machine.",
+      "Quelle surépaisseur reste-t-il ?",
+      "Soustrayez le diamètre minimal admissible du plus petit diamètre mesuré. La moitié de cet écart donne la marge radiale théorique à cet endroit. Le faux-rond et les défauts locaux peuvent réduire la marge utile. Une rayure profonde peut subsister au diamètre limite.",
+      "Quel profil rétablir ?",
+      "Précisez si le rouleau est cylindrique ou bombé. Pour un bombé, joignez le plan du profil et indiquez si les cotes sont données au rayon ou au diamètre. Précisez les dimensions des rainures à conserver après rectification.",
+      "Diamètres aux deux extrémités et au centre",
+      "Diamètre minimal et plan du profil",
+      "Finition, tolérance de faux-rond et surfaces de référence"
+    ],
+    "es": [
+      "Rectificado de rodillos de caucho",
+      "Calcula cuánto material se puede retirar del rodillo de caucho respetando los límites de diámetro, perfil y acabado de la máquina.",
+      "¿Qué margen queda para rectificar?",
+      "Resta el diámetro mínimo admisible del menor diámetro medido. La mitad de la diferencia es el margen radial teórico en ese punto. El salto radial y los daños locales pueden reducir el margen útil. Un surco profundo puede persistir incluso al alcanzar el diámetro límite.",
+      "¿Qué perfil hay que recuperar?",
+      "Indica si el rodillo es cilíndrico o abombado. Si tiene bombeo, adjunta el plano del perfil e indica si las cotas se expresan en radio o diámetro. Incluye las dimensiones de las ranuras que se deben conservar tras el rectificado.",
+      "Diámetros en ambos extremos y en el centro",
+      "Diámetro mínimo y plano del perfil",
+      "Acabado, tolerancia de salto radial y superficies de referencia"
+    ],
+    "pl": [
+      "Szlifowanie wałków gumowanych",
+      "Sprawdź, ile gumy można usunąć z wałka, zachowując wymaganą średnicę, profil i wykończenie powierzchni przewidziane dla maszyny.",
+      "Jaki naddatek pozostał na szlifowanie?",
+      "Od najmniejszej zmierzonej średnicy odejmij minimalną dopuszczalną średnicę. Połowa różnicy to teoretyczny naddatek promieniowy w tym miejscu. Bicie i miejscowe uszkodzenia mogą ograniczyć dostępny naddatek. Głęboka rysa może pozostać nawet po osiągnięciu granicznej średnicy.",
+      "Jaki profil trzeba odtworzyć?",
+      "Określ, czy wałek jest walcowy, czy ma profil wypukły. W przypadku wypukłości dołącz rysunek profilu i zaznacz, czy wartości dotyczą promienia, czy średnicy. Podaj wymiary rowków, które należy zachować po szlifowaniu.",
+      "Średnice na obu końcach i pośrodku",
+      "Minimalna średnica i rysunek profilu",
+      "Wykończenie, tolerancja bicia i powierzchnie bazowe"
+    ]
+  },
+  "lamination-nip-rollers": {
+    "en": [
+      "Lamination nip rollers",
+      "Choose a pressure roller covering for laminating film, foil or paper. Describe the layers, adhesive and contact conditions across the web.",
+      "What passes through the nip?",
+      "List the layers in order and identify the one that touches the covered roller. In a film and foil laminate, the same roller may contact a different surface when the winding direction changes. Include the material and temperature of the opposing roller.",
+      "Where does the bond vary?",
+      "If you see wrinkles or weak adhesion, mark their position across the web. Note whether the pattern changes with line speed or after warm-up. This helps us review the roller profile and finish alongside your process settings.",
+      "Layer sequence and range of web widths",
+      "Adhesive system and cleaning products",
+      "Nip load with units, speed and temperature"
+    ],
+    "hr": [
+      "Pritisni valjci za kaširanje",
+      "Odaberite oblogu pritisnog valjka za kaširanje plastičnih folija, aluminija ili papira. Opišite slojeve, ljepilo i uvjete kontakta po širini trake.",
+      "Što prolazi između valjaka?",
+      "Navedite redoslijed slojeva i označite koji dodiruje obloženi valjak. Kod kaširanja plastične i aluminijske folije promjena smjera namatanja može promijeniti površinu koja dodiruje valjak. Navedite i materijal te temperaturu protuvaljka.",
+      "Gdje se mijenja čvrstoća spoja?",
+      "Ako uočite nabore ili slabo prianjanje, označite njihov položaj po širini trake. Zabilježite mijenja li se uzorak s brzinom linije ili nakon zagrijavanja. Tako možemo razmotriti profil valjka i obradu površine zajedno s postavkama procesa.",
+      "Redoslijed slojeva i raspon širina trake",
+      "Vrsta ljepila i sredstva za čišćenje",
+      "Opterećenje u dodiru s mjernom jedinicom, brzina i temperatura"
+    ],
+    "it": [
+      "Rulli pressori per accoppiamento",
+      "Scegli il rivestimento del rullo pressore per accoppiare film, alluminio o carta. Descrivi gli strati, l’adesivo e il contatto lungo la fascia.",
+      "Cosa passa tra i rulli?",
+      "Elenca gli strati in ordine e indica quale tocca il rullo rivestito. Nell’accoppiamento di film e alluminio, un cambio del senso di avvolgimento può cambiare il lato a contatto con il rullo. Indica anche materiale e temperatura del controrullo.",
+      "Dove varia l’adesione?",
+      "Se compaiono pieghe o zone con scarsa adesione, segna la posizione lungo la larghezza del nastro. Il difetto cambia con la velocità o dopo il riscaldamento? Queste informazioni ci aiutano a valutare profilo e finitura insieme alle impostazioni della linea.",
+      "Sequenza degli strati e larghezze del nastro",
+      "Sistema adesivo e detergenti",
+      "Carico al punto di contatto con unità di misura, velocità e temperatura"
+    ],
+    "de": [
+      "Andruckwalzen für Kaschieranlagen",
+      "Wählen Sie den Bezug für die Kaschierung von Kunststofffolie, Aluminiumfolie oder Papier. Beschreiben Sie Schichtaufbau, Klebstoff und Kontakt im Walzenspalt.",
+      "Was läuft durch den Walzenspalt?",
+      "Listen Sie die Schichten in der Reihenfolge auf und markieren Sie die Schicht, die den Walzenbezug berührt. Beim Kaschieren von Kunststoff- und Aluminiumfolie kann sich die Kontaktseite mit der Wickelrichtung ändern. Geben Sie auch Material und Temperatur der Gegenwalze an.",
+      "Wo schwankt die Haftung?",
+      "Markieren Sie Falten oder Stellen mit geringer Haftung über die Bahnbreite. Ändert sich das Muster mit der Geschwindigkeit oder nach dem Aufwärmen? So können wir Walzenprofil und Oberfläche im Zusammenhang mit den Prozesseinstellungen prüfen.",
+      "Schichtfolge und Bereich der Bahnbreiten",
+      "Klebstoffsystem und Reinigungsmittel",
+      "Anpresslast mit Einheit, Geschwindigkeit und Temperatur"
+    ],
+    "zh": [
+      "复合机压辊",
+      "为塑料薄膜、铝箔或纸张复合工位选择压辊包胶。请说明各层材料、胶黏剂及幅宽方向的接触情况。",
+      "哪些材料通过压合区？",
+      "请按顺序列出各层材料，并标明哪一层与胶辊接触。以薄膜和铝箔复合为例，收卷方向改变时，同一根胶辊接触的材料表面也可能发生变化。另请说明对辊的材质与温度。",
+      "哪些位置的黏合力有差异？",
+      "若出现褶皱或黏合不牢，请在幅宽方向标出具体位置，并记录缺陷分布是否会随线速度变化或设备升温而改变。这样便于结合工艺参数评估辊形和辊面加工要求。",
+      "材料层序及幅宽范围",
+      "胶黏剂体系和清洗剂",
+      "压合负荷及单位、线速度和温度"
+    ],
+    "fr": [
+      "Rouleaux presseurs de complexage",
+      "Choisissez le garnissage d’un rouleau presseur pour le complexage de films, d’aluminium ou de papier. Précisez les couches, la colle et les conditions de contact.",
+      "Que passe-t-il entre les rouleaux ?",
+      "Énumérez les couches dans l’ordre et identifiez celle qui touche le rouleau garni. Lors du complexage d’un film et d’une feuille d’aluminium, un changement du sens d’enroulement peut modifier la face en contact. Indiquez le matériau et la température du contre-rouleau.",
+      "Où l’adhérence varie-t-elle ?",
+      "Repérez les plis ou les défauts d’adhérence sur la largeur de la bande. Leur répartition varie-t-elle avec la vitesse ou après la montée en température ? Ces indications aident à étudier le profil et la finition en fonction de vos réglages.",
+      "Ordre des couches et largeur des bandes",
+      "Système adhésif et produits de nettoyage",
+      "Charge au pincement avec unité, vitesse et température"
+    ],
+    "es": [
+      "Rodillos de presión para laminación",
+      "Elige el revestimiento del rodillo de presión para laminar film, aluminio o papel. Describe las capas, el adhesivo y el contacto a lo ancho de la banda.",
+      "¿Qué pasa entre los rodillos?",
+      "Enumera las capas en orden e identifica la que toca el rodillo revestido. Al laminar film y aluminio, un cambio del sentido de bobinado puede modificar la cara en contacto. Indica el material y la temperatura del contrarrodillo.",
+      "¿Dónde varía la adhesión?",
+      "Marca las arrugas o zonas de poca adherencia a lo ancho de la banda. ¿Cambia el patrón con la velocidad de línea o tras el calentamiento? Estos datos ayudan a evaluar el perfil y el acabado junto con los ajustes del proceso.",
+      "Secuencia de capas y rango de anchos de banda",
+      "Sistema adhesivo y productos de limpieza",
+      "Carga de contacto con unidades, velocidad y temperatura"
+    ],
+    "pl": [
+      "Wałki dociskowe do laminowania",
+      "Dobierz okładzinę wałka dociskowego do laminowania folii z tworzyw, aluminium lub papieru. Opisz układ warstw, klej i warunki styku na szerokości wstęgi.",
+      "Co przechodzi między wałkami?",
+      "Wymień warstwy w kolejności i wskaż tę, która styka się z okładziną. Przy laminowaniu folii z tworzywa i aluminium zmiana kierunku nawijania może zmienić stronę stykającą się z wałkiem. Podaj też materiał i temperaturę przeciwległego wałka.",
+      "Gdzie zmienia się przyczepność?",
+      "Zaznacz zmarszczenia lub obszary słabej przyczepności na szerokości wstęgi. Czy ich układ zmienia się wraz z prędkością lub po rozgrzaniu? Pozwala to ocenić profil i wykończenie wałka w powiązaniu z nastawami linii.",
+      "Kolejność warstw i zakres szerokości wstęgi",
+      "System klejowy i środki czyszczące",
+      "Obciążenie w strefie docisku z jednostką, prędkość i temperatura"
+    ]
+  },
+  "silicone-rollers": {
+    "en": [
+      "Silicone rubber rollers",
+      "Specify a silicone roller covering for hot embossing, sealing or release applications. Include the surface temperature, contact time and material being processed.",
+      "What sticks to the roller?",
+      "Tell us whether film, adhesive or a transferred coating builds up on the surface. Identify the side of the web that touches the silicone. If sticking starts only after a long run, include the elapsed time and any cleaning steps.",
+      "Describe the heat cycle",
+      "The heater setting and the temperature at the roller face can differ. Supply both readings when available and indicate where each was taken. Separate short temperature peaks from normal running conditions when requesting a compound review.",
+      "Web material and any residue",
+      "Continuous and peak temperatures with duration",
+      "Contact time, required hardness and finish"
+    ],
+    "hr": [
+      "Silikonski valjci",
+      "Za silikonsku oblogu valjka za vruće utiskivanje, zavarivanje ili odvajanje materijala navedite temperaturu površine, trajanje kontakta i materijal.",
+      "Što se lijepi za valjak?",
+      "Navedite nakuplja li se na površini folija, ljepilo ili preneseni premaz. Označite koja strana trake dodiruje silikon. Ako lijepljenje počne tek nakon duljeg rada, zabilježite koliko je vremena prošlo i kako čistite valjak.",
+      "Opišite toplinski ciklus",
+      "Postavka grijača i temperatura radne površine valjka mogu se razlikovati. Ako su dostupne obje vrijednosti, pošaljite ih i navedite gdje ste ih očitali. Za procjenu smjese odvojeno navedite kratkotrajne vršne temperature i uobičajene radne uvjete.",
+      "Materijal trake i vrsta naslaga",
+      "Stalna i vršna temperatura te trajanje izlaganja",
+      "Vrijeme kontakta, tražena tvrdoća i završna obrada"
+    ],
+    "it": [
+      "Rulli in gomma siliconica",
+      "Per un rullo in silicone destinato a goffratura a caldo, saldatura o distacco, indica temperatura superficiale, tempo di contatto e materiale lavorato.",
+      "Cosa aderisce al rullo?",
+      "Descrivi gli accumuli sulla superficie, come film, adesivo o residui di rivestimento. Specifica quale lato del nastro tocca il silicone. Se il materiale inizia ad aderire solo dopo un lungo ciclo, indica dopo quanto tempo e come pulisci il rullo.",
+      "Descrivi il ciclo termico",
+      "La temperatura impostata sul riscaldatore può essere diversa da quella sulla tavola del rullo. Se disponibili, indica entrambe le letture e i punti di misura. Per valutare la mescola è utile distinguere i picchi brevi dalle normali condizioni di lavoro.",
+      "Materiale del nastro ed eventuali residui",
+      "Temperature continue e di picco con relativa durata",
+      "Tempo di contatto, durezza e finitura richieste"
+    ],
+    "de": [
+      "Silikonwalzen",
+      "Für Silikonbezüge zum Heißprägen, Schweißen oder Ablösen von Material benötigen wir Oberflächentemperatur, Kontaktzeit und Angaben zum verarbeiteten Material.",
+      "Was haftet an der Walze?",
+      "Bilden sich Rückstände von Folie, Klebstoff oder Beschichtung auf der Oberfläche? Nennen Sie die Bahnseite, die das Silikon berührt. Beginnt das Anhaften erst nach einem längeren Lauf, geben Sie die Laufzeit und die Reinigungsschritte an.",
+      "Den Temperaturverlauf beschreiben",
+      "Der Sollwert der Heizung kann von der Temperatur am Walzenballen abweichen. Geben Sie nach Möglichkeit beide Werte mit Messstelle an. Unterscheiden Sie bei der Anfrage zwischen kurzen Temperaturspitzen und den üblichen Betriebsbedingungen.",
+      "Bahnmaterial und mögliche Rückstände",
+      "Dauer- und Spitzentemperatur mit Einwirkdauer",
+      "Kontaktzeit, gewünschte Härte und Oberflächengüte"
+    ],
+    "zh": [
+      "硅橡胶辊",
+      "为热压花、热封或防粘工位选择硅橡胶辊时，请说明辊面温度、接触时间及加工材料。",
+      "辊面上粘附了什么？",
+      "请说明辊面堆积的是薄膜、胶黏剂还是转移过来的涂层，并标明卷材的哪一面接触硅橡胶。若长时间运行后才出现粘辊，请记录从开机到出现问题的时间和清洗步骤。",
+      "说明温度变化过程",
+      "加热器设定温度与辊面实际温度可能不同。如有这两项数据，请分别提供，并注明测量位置。评估硅橡胶配方时，需要区分短时温度峰值与正常运行温度。",
+      "卷材材质及残留物类型",
+      "连续工作温度、峰值温度及持续时间",
+      "接触时间、硬度与辊面加工要求"
+    ],
+    "fr": [
+      "Rouleaux en silicone",
+      "Pour un rouleau en silicone destiné au gaufrage à chaud, au soudage ou au démoulage, précisez la température de surface, le temps de contact et la matière.",
+      "Qu’est-ce qui adhère au rouleau ?",
+      "Décrivez les dépôts de film, de colle ou de revêtement sur la surface. Précisez la face de la bande qui touche le silicone. Si le collage commence après un long cycle, indiquez le délai et les opérations de nettoyage.",
+      "Décrire le cycle thermique",
+      "La consigne de chauffage et la température à la surface du rouleau peuvent différer. Si possible, communiquez ces deux valeurs et les points de mesure. Pour le choix du mélange, distinguez les pics brefs des conditions normales de fonctionnement.",
+      "Matière de la bande et nature des résidus",
+      "Températures en continu et en pointe avec durées",
+      "Temps de contact, dureté et finition souhaitées"
+    ],
+    "es": [
+      "Rodillos de silicona",
+      "Para un rodillo de silicona de gofrado en caliente, termosellado o desmoldeo, indica la temperatura superficial, el tiempo de contacto y el material procesado.",
+      "¿Qué se adhiere al rodillo?",
+      "Describe los depósitos de film, adhesivo o recubrimiento sobre la superficie. Identifica la cara de la banda que toca la silicona. Si el material se pega tras un ciclo largo, indica cuánto tarda y cómo limpias el rodillo.",
+      "Describe el ciclo térmico",
+      "La temperatura programada en el calentador y la temperatura superficial del rodillo pueden diferir. Si dispones de ambas lecturas, indica los puntos de medición. Para evaluar el compuesto, distingue los picos breves de las condiciones normales de trabajo.",
+      "Material de la banda y residuos",
+      "Temperaturas continuas y máximas con duración",
+      "Tiempo de contacto, dureza y acabado requeridos"
+    ],
+    "pl": [
+      "Wałki silikonowe",
+      "Dobierając wałek silikonowy do tłoczenia na gorąco, zgrzewania lub oddzielania materiału, podaj temperaturę powierzchni, czas kontaktu i rodzaj materiału.",
+      "Co przywiera do wałka?",
+      "Opisz, czy na powierzchni gromadzi się folia, klej lub przeniesiona powłoka. Wskaż stronę wstęgi, która styka się z silikonem. Jeżeli materiał zaczyna przywierać po dłuższej pracy, podaj po jakim czasie i opisz sposób czyszczenia.",
+      "Opisz cykl cieplny",
+      "Temperatura zadana grzejnika i temperatura powierzchni wałka mogą się różnić. Jeśli to możliwe, podaj obie wartości i miejsca pomiaru. Na potrzeby doboru mieszanki oddziel krótkie skoki temperatury od typowych warunków pracy.",
+      "Materiał wstęgi i rodzaj osadu",
+      "Temperatury pracy ciągłej i szczytowe wraz z czasem trwania",
+      "Czas kontaktu, wymagana twardość i wykończenie"
+    ]
+  },
+  "roller-repair": {
+    "en": [
+      "Industrial roller repair",
+      "Request a repair assessment for a roller core, shaft or bearing seat. Send the drawing and mark the damaged end to define the scope of work.",
+      "Which end needs attention?",
+      "Mark the drive side and operator side on a sketch. For a worn bearing seat, include its nominal diameter, specified fit and any inspection readings. Identify the shoulder and seal running surface so we can distinguish adjacent areas of wear.",
+      "Plan the return to service",
+      "Tell us whether the covering must stay in place or will also be replaced. If balancing is required, specify the operating speed, which components belong in the assembly and what inspection record you need.",
+      "Core drawing with both ends identified",
+      "Bearing designation, fit and measured dimensions",
+      "Balancing requirements and inspection documents"
+    ],
+    "hr": [
+      "Popravak industrijskih valjaka",
+      "Zatražite procjenu popravka jezgre, vratila ili dosjeda ležaja. Pošaljite nacrt i označite oštećeni kraj valjka kako bismo odredili opseg radova.",
+      "Na kojem je kraju oštećenje?",
+      "Na skici označite pogonsku stranu i stranu rukovatelja. Za istrošen dosjed ležaja navedite nazivni promjer, propisani dosjed i rezultate mjerenja. Označite rame vratila i kontaktnu površinu brtve kako bismo razlikovali susjedna područja trošenja.",
+      "Priprema za povratak u rad",
+      "Navedite treba li oblogu sačuvati ili ćete je zamijeniti. Ako je potrebno balansiranje, pošaljite radnu brzinu vrtnje, popis dijelova sklopa i zahtjeve za zapisnik o kontroli.",
+      "Nacrt jezgre s označena oba kraja",
+      "Oznaka ležaja, dosjed i izmjerene dimenzije",
+      "Zahtjevi za balansiranje i dokumentaciju o kontroli"
+    ],
+    "it": [
+      "Riparazione di rulli industriali",
+      "Richiedi una valutazione per riparare l’anima, l’albero o la sede del cuscinetto. Invia il disegno con l’estremità danneggiata ben indicata.",
+      "Quale estremità richiede un intervento?",
+      "Segna sullo schizzo il lato trasmissione e il lato operatore. Per una sede usurata indica diametro nominale, accoppiamento prescritto e misure rilevate. Evidenzia lo spallamento e la pista di scorrimento della tenuta per distinguere le zone di usura adiacenti.",
+      "Pianifica la rimessa in servizio",
+      "Indica se il rivestimento va conservato o sostituito. Se occorre l’equilibratura, specifica il regime di rotazione, i componenti da includere nel gruppo e il tipo di rapporto di controllo richiesto.",
+      "Disegno dell’anima con entrambe le estremità identificate",
+      "Sigla del cuscinetto, accoppiamento e quote rilevate",
+      "Requisiti di equilibratura e documentazione di controllo"
+    ],
+    "de": [
+      "Reparatur von Industriewalzen",
+      "Lassen Sie die Reparatur von Walzenkern, Welle oder Lagersitz beurteilen. Senden Sie die Zeichnung mit markierter Schadstelle zur Klärung des Umfangs.",
+      "Welche Seite ist betroffen?",
+      "Kennzeichnen Sie Antriebs- und Bedienseite in einer Skizze. Geben Sie bei einem verschlissenen Lagersitz Nenndurchmesser, vorgeschriebene Passung und Messwerte an. Markieren Sie Wellenabsatz und Dichtungslauffläche, damit sich benachbarte Verschleißstellen zuordnen lassen.",
+      "Den Wiedereinbau planen",
+      "Soll der Bezug erhalten bleiben oder ebenfalls erneuert werden? Ist Auswuchten erforderlich, nennen Sie die Betriebsdrehzahl, die zur Baugruppe gehörenden Teile und das benötigte Prüfprotokoll.",
+      "Kernzeichnung mit gekennzeichneten Enden",
+      "Lagerbezeichnung, Passung und Istmaße",
+      "Auswuchtvorgaben und Prüfunterlagen"
+    ],
+    "zh": [
+      "工业辊筒维修",
+      "需要修复辊芯、辊轴或轴承配合部位？请在图纸上标出受损的一端，便于评估维修范围。",
+      "哪一端需要修复？",
+      "请在示意图上标出传动侧和操作侧。若轴承配合处磨损，请提供公称直径、规定的配合要求和实测数据。请同时标明轴肩及密封件接触面，便于区分相邻部位的磨损。",
+      "安排维修后的复装",
+      "请说明现有包胶需要保留还是一并更换。如需做动平衡，请注明工作转速、需要一同装配的零件，以及所需的检测报告。",
+      "标明两端的辊芯图纸",
+      "轴承型号、配合要求和实测尺寸",
+      "动平衡要求及检测文件"
+    ],
+    "fr": [
+      "Réparation de rouleaux industriels",
+      "Faites évaluer la réparation d’un noyau, d’un arbre ou d’une portée de roulement. Envoyez le plan en indiquant l’extrémité endommagée.",
+      "Quelle extrémité est concernée ?",
+      "Repérez le côté entraînement et le côté conducteur sur un croquis. Pour une portée usée, joignez le diamètre nominal, l’ajustement prescrit et les relevés de contrôle. Identifiez l’épaulement et la portée du joint pour distinguer les zones d’usure voisines.",
+      "Préparer la remise en service",
+      "Précisez si le garnissage doit être conservé ou remplacé. Si un équilibrage est requis, indiquez le régime de rotation, les pièces à intégrer à l’ensemble et le rapport de contrôle souhaité.",
+      "Plan du noyau avec repérage des deux extrémités",
+      "Référence du roulement, ajustement et cotes relevées",
+      "Exigences d’équilibrage et documents de contrôle"
+    ],
+    "es": [
+      "Reparación de rodillos industriales",
+      "Solicita una evaluación para reparar el núcleo, el eje o el asiento del rodamiento. Envía el plano con el extremo dañado identificado.",
+      "¿Qué extremo necesita atención?",
+      "Marca en un croquis el lado de accionamiento y el del operador. Para un asiento desgastado, incluye el diámetro nominal, el ajuste especificado y las mediciones disponibles. Identifica el hombro del eje y la pista del retén para distinguir zonas de desgaste próximas.",
+      "Prepara la vuelta al servicio",
+      "Indica si el revestimiento debe conservarse o renovarse. Si se requiere equilibrado, especifica el régimen de giro, los componentes del conjunto y el informe de inspección necesario.",
+      "Plano del núcleo con ambos extremos identificados",
+      "Referencia del rodamiento, ajuste y dimensiones medidas",
+      "Requisitos de equilibrado y documentos de inspección"
+    ],
+    "pl": [
+      "Naprawa wałków przemysłowych",
+      "Poproś o ocenę możliwości naprawy rdzenia, wału lub czopa pod łożysko. Prześlij rysunek z oznaczeniem uszkodzonego końca, aby ustalić zakres prac.",
+      "Który koniec wymaga naprawy?",
+      "Na szkicu zaznacz stronę napędu i stronę operatora. Przy zużytym czopie podaj średnicę nominalną, wymagane pasowanie i wyniki pomiarów. Zaznacz stopień wału oraz powierzchnię współpracującą z uszczelnieniem, aby rozróżnić sąsiednie obszary zużycia.",
+      "Zaplanuj powrót do pracy",
+      "Wskaż, czy okładzinę należy zachować, czy wymienić. Jeśli potrzebne jest wyważanie, podaj roboczą prędkość obrotową, elementy wchodzące w skład zespołu i rodzaj wymaganego protokołu kontroli.",
+      "Rysunek rdzenia z oznaczeniem obu końców",
+      "Oznaczenie łożyska, pasowanie i zmierzone wymiary",
+      "Wymagania dotyczące wyważania i dokumentacji kontrolnej"
+    ]
+  },
+  "heatset-rollers": {
+    "en": [
+      "Heatset web offset rollers",
+      "Identify the inking, distributor or dampening roller on your heatset press and match the covering to the ink, wash and running conditions.",
+      "Which roller in the printing unit?",
+      "Two rollers of similar size may serve different functions. Send the position number from the press diagram. For heatset printing, our range includes SAK W options for inking and distribution and IPAR I options for metering and dampening.",
+      "What changes during a run?",
+      "If ink transfer changes as the press warms up, record the speed and roller temperature when the issue appears. Note any recent changes to the ink, fountain solution or wash. These details help narrow the choice of compound.",
+      "Press model, unit and roller position",
+      "Finished diameter and specified Shore A hardness",
+      "Ink, fountain solution and wash product names"
+    ],
+    "hr": [
+      "Valjci za heatset rotacijski ofset",
+      "Odredite položaj valjka za bojenje, razribavanje ili vlaženje na heatset rotaciji i uskladite oblogu s bojom, pranjem i radnim uvjetima.",
+      "Koji valjak u tiskovnoj jedinici?",
+      "Dva valjka sličnih dimenzija mogu imati različite uloge. Pošaljite broj položaja sa sheme stroja. Za heatset tisak u ponudi su smjese SAK W za bojenje i razribavanje te IPAR I za doziranje i vlaženje.",
+      "Što se mijenja tijekom naklade?",
+      "Ako se prijenos boje mijenja kako se stroj zagrijava, zabilježite brzinu i temperaturu valjka pri pojavi problema. Navedite nedavne promjene boje, otopine za vlaženje ili sredstva za pranje. Ti podaci pomažu suziti izbor smjese.",
+      "Model stroja, tiskovna jedinica i položaj valjka",
+      "Završni promjer i propisana tvrdoća Shore A",
+      "Nazivi boje, otopine za vlaženje i sredstva za pranje"
+    ],
+    "it": [
+      "Rulli per rotative offset heatset",
+      "Individua il rullo inchiostratore, distributore o bagnatore della rotativa heatset e scegli il rivestimento in base a inchiostro, lavaggio e condizioni di lavoro.",
+      "Quale rullo del gruppo stampa?",
+      "Due rulli di dimensioni simili possono avere funzioni diverse. Inviaci il numero di posizione sullo schema della macchina. Per la stampa heatset la nostra gamma comprende mescole SAK W per inchiostrazione e distribuzione e IPAR I per dosaggio e bagnatura.",
+      "Cosa cambia durante la tiratura?",
+      "Se il trasferimento dell’inchiostro varia mentre la macchina si scalda, annota velocità e temperatura del rullo quando compare il problema. Segnala eventuali cambi di inchiostro, soluzione di bagnatura o detergente. Questi dettagli aiutano a restringere la scelta della mescola.",
+      "Modello, gruppo stampa e posizione del rullo",
+      "Diametro finale e durezza Shore A prescritta",
+      "Nomi di inchiostro, soluzione di bagnatura e detergente"
+    ],
+    "de": [
+      "Walzen für den Heatset-Rollenoffsetdruck",
+      "Bestimmen Sie die Position der Farb-, Verreib- oder Feuchtwalze und stimmen Sie den Bezug auf Druckfarbe, Waschmittel und Betriebsbedingungen ab.",
+      "Welche Walze im Druckwerk?",
+      "Ähnlich große Walzen können unterschiedliche Aufgaben haben. Senden Sie uns die Positionsnummer aus dem Walzenplan. Für den Heatset-Druck umfasst unser Sortiment SAK W für Farb- und Verreibwalzen sowie IPAR I für Dosier- und Feuchtwalzen.",
+      "Was verändert sich während der Auflage?",
+      "Ändert sich die Farbübertragung beim Warmlaufen, halten Sie Geschwindigkeit und Walzentemperatur beim Auftreten des Problems fest. Nennen Sie kürzliche Wechsel bei Druckfarbe, Feuchtmittel oder Waschmittel. Diese Angaben grenzen die Auswahl der Mischung ein.",
+      "Maschinenmodell, Druckwerk und Walzenposition",
+      "Fertigdurchmesser und vorgeschriebene Shore-A-Härte",
+      "Produktnamen von Druckfarbe, Feuchtmittel und Waschmittel"
+    ],
+    "zh": [
+      "热固型卷筒纸胶印机用胶辊",
+      "请先确定热固型卷筒纸胶印机上的着墨辊、匀墨辊或润版辊位置，再结合油墨、清洗剂和运行工况选择包胶。",
+      "胶辊在印刷单元的哪个位置？",
+      "两根尺寸相近的胶辊可能承担不同的功能。请提供设备辊系图上的位置编号。用于热固型胶印时，我们的 SAK W 系列可供着墨及匀墨工位选择，IPAR I 系列则可供计量及润版工位选择。",
+      "印刷过程中有哪些变化？",
+      "若随着设备升温，油墨转移情况发生变化，请记录问题出现时的机速和辊温。如近期更换过油墨、润版液或清洗剂，也请注明。这些信息有助于缩小胶料的选择范围。",
+      "设备型号、印刷单元及辊位",
+      "成品直径和规定的邵氏 A 硬度",
+      "油墨、润版液及清洗剂的商品名称"
+    ],
+    "fr": [
+      "Rouleaux pour rotatives offset heatset",
+      "Identifiez le rouleau encreur, distributeur ou mouilleur de la rotative heatset et adaptez son garnissage à l’encre, au lavage et aux conditions de marche.",
+      "Quel rouleau dans le groupe d’impression ?",
+      "Deux rouleaux de taille voisine peuvent avoir des fonctions différentes. Envoyez le numéro de position figurant sur le schéma. Notre gamme heatset comprend des mélanges SAK W pour l’encrage et la distribution et IPAR I pour le dosage et le mouillage.",
+      "Que se passe-t-il en cours de tirage ?",
+      "Si le transfert d’encre varie avec l’échauffement de la presse, relevez la vitesse et la température du rouleau à l’apparition du problème. Signalez toute modification récente de l’encre, de la solution de mouillage ou du produit de lavage pour orienter le choix du mélange.",
+      "Modèle de rotative, groupe et position du rouleau",
+      "Diamètre fini et dureté Shore A prescrite",
+      "Noms de l’encre, de la solution de mouillage et du produit de lavage"
+    ],
+    "es": [
+      "Rodillos para rotativas offset heatset",
+      "Identifica el rodillo entintador, distribuidor o mojador de la rotativa heatset y adapta el revestimiento a la tinta, el lavado y las condiciones de trabajo.",
+      "¿Qué rodillo del cuerpo de impresión?",
+      "Dos rodillos de tamaño similar pueden cumplir funciones diferentes. Envíanos el número de posición del esquema de la prensa. Nuestra gama heatset incluye compuestos SAK W para entintado y distribución e IPAR I para dosificación y mojado.",
+      "¿Qué cambia durante la tirada?",
+      "Si la transferencia de tinta varía al calentarse la máquina, anota la velocidad y la temperatura del rodillo al aparecer el problema. Indica cualquier cambio reciente de tinta, solución de mojado o limpiador para orientar la elección del compuesto.",
+      "Modelo de prensa, cuerpo y posición del rodillo",
+      "Diámetro final y dureza Shore A especificada",
+      "Nombres de tinta, solución de mojado y producto de lavado"
+    ],
+    "pl": [
+      "Wałki do offsetu zwojowego heatset",
+      "Określ pozycję wałka farbowego, rozcierającego lub nawilżającego w maszynie heatset. Dobierz okładzinę do farby, środków myjących i warunków pracy.",
+      "Który wałek zespołu drukującego?",
+      "Dwa wałki o zbliżonych wymiarach mogą pełnić różne funkcje. Prześlij numer pozycji ze schematu maszyny. Do druku heatset oferujemy mieszanki SAK W do nakładania i rozcierania farby oraz IPAR I do dozowania i nawilżania.",
+      "Co zmienia się w trakcie nakładu?",
+      "Jeśli przenoszenie farby zmienia się w miarę rozgrzewania maszyny, zanotuj prędkość i temperaturę wałka w chwili wystąpienia problemu. Informacje o ostatnich zmianach farby, roztworu nawilżającego lub środka myjącego pomagają zawęzić wybór mieszanki.",
+      "Model maszyny, zespół drukujący i położenie wałka",
+      "Średnica końcowa i wymagana twardość Shore A",
+      "Nazwy farby, roztworu nawilżającego i środka myjącego"
+    ]
+  }
+}
