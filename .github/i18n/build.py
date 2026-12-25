@@ -397,6 +397,8 @@ def build():
                 resources.proofread(d, file)
             links(d, lang, file, T)
             metadata(d, lang, file, T)
+            if file == "index.html" and lang == "en":
+                d.head.append(d.new_tag("meta", attrs={"name": "msvalidate.01", "content": "7BB38B990B0FC0AC40A94B3CDF59EE4F"}))
             preferences(d, lang, file, T)
             dest = page if lang == "en" else Path(lang) / page
             dest.parent.mkdir(exist_ok=True, parents=True)
