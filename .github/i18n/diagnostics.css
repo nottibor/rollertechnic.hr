@@ -1,0 +1,110 @@
+.rt-dg {
+  --dg-body:var(--body,#39435e);--dg-inset:var(--inset,#f5f7fc);
+  --dg-blue:var(--link,#13368f);--dg-error:var(--pref-accent);
+  text-align:left;color:var(--pref-ink);font:500 16px/1.48 var(--face,Inter,Arial,sans-serif);
+  letter-spacing:normal;font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+.rt-dg * {box-sizing:border-box}
+.rt-dg [hidden] {display:none!important}
+.rt-dg .dg-wrap {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(12px,2vw,24px);
+  align-items:start;margin-bottom:36px
+}
+.rt-dg .dg-card {
+  box-shadow:var(--rr-shadow);background:var(--pref-bg);border-radius:15px;min-width:0;
+  padding:clamp(20px,2.65vw,32px)
+}
+.rt-dg .dg-stack {display:flex;flex-direction:column;gap:18px;min-width:0}
+.rt-dg .dg-stack>* {min-width:0}
+.rt-dg h2,.rt-dg h3,.rt-dg p {padding:0;margin:0;text-align:left;text-transform:none;color:var(--pref-ink)}
+.rt-dg h2 {font:720 clamp(21px,2vw,25px)/1.25 var(--face,Inter,Arial,sans-serif);letter-spacing:-.03em}
+.rt-dg h3 {font:660 17px/1.39 var(--face,Inter,Arial,sans-serif);letter-spacing:-.01em}
+.rt-dg p {font:400 16px/1.5 var(--face,Inter,Arial,sans-serif);color:var(--dg-body);letter-spacing:0}
+.rt-dg .dg-field,.rt-dg .dg-check {
+  min-width:0;margin:0;padding:0;color:var(--pref-ink);font:620 15px/1.43 var(--face,Inter,Arial,sans-serif)
+}
+.rt-dg .dg-field {display:flex;flex-direction:column;gap:6px;justify-content:end}
+.rt-dg .dg-field :is(select,input) {
+  background:var(--dg-inset);border:1px solid var(--pref-line);border-radius:9px;
+  width:100%;min-width:0;height:46px;min-height:46px;padding:8px 12px;margin:0;
+  font:500 16px/1.4 var(--face,Inter,Arial,sans-serif);color:var(--pref-ink);text-overflow:ellipsis
+}
+.rt-dg select {cursor:pointer}
+.rt-dg :is(input,select,summary):focus-visible {outline:3px solid var(--dg-blue);outline-offset:2px}
+.rt-dg input[aria-invalid=true] {border-color:var(--dg-error)}
+.rt-dg #dg-error {color:var(--dg-error);font-weight:600}
+.rt-dg .dg-check {display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.rt-dg .dg-check input {
+  height:19px;width:19px;min-width:19px;margin:0;cursor:pointer;
+  accent-color:var(--dg-blue)
+}
+.rt-dg .dg-notes {border-top:1px solid var(--pref-line);padding-top:5px}
+.rt-dg .dg-notes summary {cursor:pointer;padding:12px 0;min-height:44px;font-weight:650}
+.rt-dg .dg-notes[open] summary {margin-bottom:6px}
+.rt-dg .dg-pitch {display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,26%);gap:10px;align-items:end}
+.rt-dg :is(.dg-hint,.dg-meta,.dg-field small,.dg-key) {
+  font-weight:500;font-size:14px;line-height:1.46;color:var(--pref-sub)
+}
+.rt-dg .dg-hint {margin-top:-10px}
+.rt-dg .dg-meta {margin-top:14px}
+.rt-dg .dg-compare {border-top:1px solid var(--pref-line);padding-top:20px}
+.rt-dg .dg-cols {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.rt-dg .dg-cols input {padding-inline:8px}
+.rt-dg .dg-gaps {margin-top:6px;font-weight:620}
+.rt-dg .dg-field small {font-size:13px}
+.rt-dg .dg-advice p {margin-top:4px}
+.rt-dg .dg-result {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
+.rt-dg output {font:730 clamp(24px,2.8vw,32px)/1.2 var(--face,Inter,Arial,sans-serif);color:var(--dg-blue);letter-spacing:-.03em}
+.rt-dg .dg-stage {background:var(--dg-inset);border-radius:12px;overflow:hidden}
+.rt-dg .dg-drawing {width:100%;height:auto;display:block}
+.rt-dg .dg-drawing :is(#dg-repeat,#dg-marks) {fill:#da3932;stroke:#fff;stroke-width:1.4}
+.rt-dg .dg-key {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:6px 16px 14px}
+.rt-dg .dg-key b {color:var(--pref-ink)}
+.rt-dg #dg-formula:not(:empty) {display:block;color:var(--pref-ink);margin-bottom:6px}
+.rt-dg .dg-answer {background:var(--dg-inset);border-radius:10px;padding:17px 20px}
+.rt-dg .dg-answer h2::before {
+  content:"";display:inline-block;width:5px;height:.82em;margin-right:11px;
+  transform:skewX(-16deg);background:var(--pref-accent)
+}
+.rt-dg .dg-answer p {margin-top:8px}
+.rt-dg .dg-list {list-style:none;padding:0;margin:-8px 0 0;display:grid;gap:10px}
+.rt-dg .dg-list li {
+  display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;
+  gap:12px;margin:0;padding:10px;border-radius:10px;
+  color:var(--dg-body);font:430 15px/1.44 var(--face,Inter,Arial,sans-serif)
+}
+.rt-dg .dg-list li.dg-first {background:var(--pref-on)}
+.rt-dg .dg-list b {
+  display:block;color:var(--pref-ink);font-weight:700;font-size:15px;text-align:center;
+  border:1px solid var(--pref-line);border-radius:9px;padding:6px 3px;align-self:start
+}
+.rt-dg .dg-list .dg-first b {background:var(--action,#0b2275);color:#fff;border-color:transparent}
+.rt-dg .dg-list strong {display:block;font-weight:650;color:var(--pref-ink);margin-bottom:2px}
+@media (max-width:850px) {
+  .rt-dg .dg-wrap {grid-template-columns:minmax(0,1fr)}
+  .rt-dg .dg-stack {gap:14px}
+}
+@media (max-width:440px) {
+  .rt-dg .dg-card {padding:16px}
+  .rt-dg .dg-cols {gap:6px}
+  .rt-dg .dg-list li {grid-template-columns:56px minmax(0,1fr);gap:9px;padding:10px 6px}
+  .rt-dg .dg-list b {font-size:14px}
+}
+@media print {
+  body .rt-dg {
+    --dg-body:#222;--pref-ink:#11214b;--pref-bg:#fff;--pref-sub:#333;--dg-blue:#11214b;
+    --dg-inset:#fff;--pref-on:#eef2fc;--pref-line:#ccc;--action:#0b2275;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact
+  }
+  body .rt-dg .dg-wrap {margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+  body .rt-dg .dg-stack {gap:9px}
+  body .rt-dg .dg-card {padding:0;box-shadow:none}
+  body .rt-dg .dg-field :is(input,select) {padding:4px;min-height:0;height:auto;font-size:13px}
+  body .rt-dg .dg-list {gap:6px}
+  body .rt-dg .dg-list li {padding:5px;gap:9px}
+  body .rt-dg :is(.dg-list li,p) {font-size:13px;color:#222!important}
+  body .rt-dg :is(h2,h3) {font-size:17px;color:#11214b!important}
+  body .rt-dg .dg-result output {font-size:23px}
+  body .rt-dg .dg-card,body .rt-dg .dg-list li {break-inside:avoid}
+  body .rt-dg [data-rt-actions] {display:none!important}
+}

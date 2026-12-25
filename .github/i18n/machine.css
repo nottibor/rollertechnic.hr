@@ -1,0 +1,93 @@
+#rt-machine {
+  --rm-ink:#102677; --rm-blue:#102677; --rm-text:#263550; --rm-line:#d7dfed;
+  --rm-paper:#fff; --rm-wash:#f3f6fc; --rm-accent:#b32728; --rm-sub:#4d607c;
+  --rm-plate:#dde6f4; --rm-edge:#b6c5d8; --rm-focus:#1e69cd;
+  color:var(--rm-text); text-align:left; font-size:1rem; line-height:1.55;
+  overflow-wrap:anywhere; min-width:0;
+}
+@media screen {
+  html[data-night] #rt-machine {
+    --rm-ink:#f2f5ff; --rm-blue:#3257b5; --rm-text:#e4e9fd; --rm-line:#3b4870;
+    --rm-paper:#19204a; --rm-wash:#10173e; --rm-accent:#ff948b; --rm-sub:#bcc9e9;
+    --rm-plate:#242e59; --rm-edge:#475889; --rm-focus:#98d7ff;
+  }
+}
+#rt-machine * {box-sizing:border-box}
+#rt-machine [hidden] {display:none!important}
+#rt-machine :is(.rm-switch,.rm-nav,.rm-pin,.rm-options) {display:none}
+#rt-machine :is(.rm-switch,.rm-nav,.rm-stage,.rm-options) button {
+  appearance:none; cursor:pointer; margin:0; border:1px solid transparent; border-radius:10px;
+  background:transparent; color:var(--rm-ink); font:inherit; font-size:.92rem; font-weight:650;
+  min-height:44px; padding:8px 12px; line-height:1.28; white-space:normal; width:auto;
+}
+#rt-machine :is(button,a):focus-visible {outline:3px solid var(--rm-focus);outline-offset:3px;z-index:2}
+#rt-machine.rm-live .rm-switch {display:flex; flex-wrap:wrap; padding:5px; gap:5px; border:1px solid var(--rm-line);
+  background:var(--rm-paper); border-radius:15px}
+#rt-machine .rm-switch button {flex:1 1 135px}
+#rt-machine .rm-switch button:hover,#rt-machine .rm-options button:hover {background:var(--rm-wash);border-color:var(--rm-line)}
+#rt-machine .rm-switch button[aria-pressed=true] {background:var(--rm-blue);color:#fff}
+#rt-machine.rm-live .rm-nav {display:flex; gap:12px; align-items:center; justify-content:space-between;
+  color:var(--rm-sub);font-size:.92rem;margin:12px 0}
+#rt-machine .rm-nav button {display:flex; align-items:center;gap:9px; flex:none; border-color:var(--rm-line);
+  background:var(--rm-paper);max-width:48%}
+#rt-machine .rm-nav button:hover {border-color:var(--rm-ink)}
+#rt-machine .rm-motion::before {content:""; border:6px solid transparent; border-left:9px solid; border-right:0; flex:none}
+#rt-machine.rm-running .rm-motion::before {height:12px; width:4px; border:0; border-inline:3px solid;box-sizing:content-box}
+#rt-machine .rm-page {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  gap:clamp(12px,1.5vw,22px); margin:0 0 18px; padding:0}
+#rt-machine :is(.rm-visual,.rm-details) {background:var(--rm-paper); border:1px solid var(--rm-line);
+  border-radius:18px; box-shadow:0 4px 18px #0b246307;min-width:0}
+#rt-machine :is(.rm-page h2,.rm-page h3,.rm-page h4,.rm-page p,.rm-caution) {
+  margin:0; padding:0; text-align:left; font:inherit; color:inherit;letter-spacing:normal;text-transform:none;
+}
+#rt-machine .rm-page h2 {font-size:1.2rem; font-weight:730; color:var(--rm-ink); padding:17px 21px;line-height:1.32}
+#rt-machine .rm-stage {position:relative; background:radial-gradient(var(--rm-line) .8px,transparent 1px) 50% 50% / 16px 16px var(--rm-wash)}
+#rt-machine .rm-diagram {display:block;width:100%;height:auto}
+#rt-machine .rm-mount {fill:var(--rm-plate);stroke:var(--rm-edge)}
+#rt-machine .rm-arrow {stroke:var(--rm-ink)}
+#rt-machine .rm-ring {fill:none;stroke:none}
+#rt-machine .rm-ring.rm-current {stroke:#fff;stroke-width:2.5}
+#rt-machine .rm-stage .rm-pin {
+  position:absolute; transform:translate(-50%,-50%); width:clamp(25px,8.4%,36px); min-height:0; aspect-ratio:1;
+  padding:0; color:white; background:#102677; font-size:clamp(11px,2.4vw,14px);
+  border:2px solid #fff; border-radius:50%;box-shadow:0 2px 5px #11205260;
+}
+#rt-machine.rm-live .rm-stage .rm-pin {display:grid;place-items:center}
+#rt-machine .rm-stage .rm-pin:hover {outline:2px solid #102677;outline-offset:1px}
+#rt-machine .rm-stage .rm-pin[aria-pressed=true] {background:#c23330;box-shadow:0 0 0 2px #a31d19}
+#rt-machine.rm-live .rm-options {display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px}
+#rt-machine .rm-options button {display:flex;align-items:center;text-align:left;gap:10px;border-color:var(--rm-line);padding:8px 10px}
+#rt-machine .rm-options button span {color:var(--rm-accent);font-weight:750;font-size:.85em}
+#rt-machine .rm-options button[aria-pressed=true] {border-color:var(--rm-ink);background:var(--rm-wash);box-shadow:0 0 0 1px inset}
+#rt-machine .rm-details {padding:clamp(20px,2.1vw,34px);display:flex;flex-direction:column;align-items:stretch;gap:24px}
+#rt-machine .rm-counter {font-size:.8rem;color:var(--rm-accent);font-weight:720;letter-spacing:.06em;text-transform:uppercase}
+#rt-machine .rm-page h3 {font-size:clamp(1.35rem,2vw,1.85rem);line-height:1.18;letter-spacing:-.025em;
+  font-weight:750; color:var(--rm-ink); margin:10px 0 14px}
+#rt-machine .rm-page h4 {padding-top:20px;margin:22px 0 8px; color:var(--rm-ink); font-weight:740; border-top:1px solid var(--rm-line)}
+#rt-machine .rm-details a {display:flex;align-items:center;gap:9px;align-self:flex-start; margin-top:auto;
+  font-size:.96rem;font-weight:680;color:var(--rm-ink);text-decoration:none}
+#rt-machine .rm-details a:hover {text-decoration:underline;text-underline-offset:4px}
+#rt-machine .rm-details a span {font-size:1.35rem}
+#rt-machine .rm-caution {font-size:.88rem;color:var(--rm-sub);max-width:90ch;margin-bottom:20px}
+@keyframes rm-turn {to{transform:rotate(360deg)}}
+@keyframes rm-feed {to{stroke-dashoffset:-60}}
+#rt-machine .rm-spin {transform-origin:0 0; animation-name:rm-turn;animation-timing-function:linear;
+  animation-iteration-count:infinite;animation-play-state:paused}
+#rt-machine .rm-flow {animation:rm-feed 1s linear infinite paused}
+#rt-machine.rm-running :is(.rm-spin,.rm-flow) {animation-play-state:running}
+@media (max-width:880px) {
+  #rt-machine .rm-page {grid-template-columns:minmax(0,1fr)}
+  #rt-machine .rm-switch button {flex-basis:29%}
+}
+@media (max-width:550px) {
+  #rt-machine .rm-switch button {flex-basis:43%;padding:7px 5px}
+  #rt-machine.rm-live .rm-options {padding:9px}
+  #rt-machine .rm-options button {font-size:.84rem;gap:5px;padding:7px 6px}
+  #rt-machine .rm-page h2 {font-size:1.05rem;padding:14px}
+}
+@media print {
+  #rt-machine.rm-live :is(.rm-switch,.rm-nav,.rm-options,.rm-details a) {display:none}
+  #rt-machine :is(.rm-spin,.rm-flow) {animation:none}
+  #rt-machine .rm-page {break-inside:avoid}
+  #rt-machine .rm-pin {print-color-adjust:exact}
+}

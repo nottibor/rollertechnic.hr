@@ -82,3 +82,14 @@ html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:l
   body[data-rt-inner=specification] .rt-res {padding:0;width:100%;margin:0}
   body[data-rt-inner=specification] .rt-res>:is(header,nav) {display:none!important}
 }
+/* Keep the full navigation and longer translated labels on one line. */
+@media(min-width:992px) and (max-width:1470px) {
+ .navbar .nav-grid-3 {grid-template-columns:auto minmax(0,1fr) auto}
+ .navbar .nav-menu-list {gap:0;justify-content:center}
+ .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:clamp(5px, .72vw, 11px)}
+}
+.navbar .et-nav[aria-current],.rt-res .rr-header .rr-kicker a {color:var(--pref-accent)}
+.rt-res .rr-header .rr-kicker a {text-decoration:none}
+.rt-res .rr-header .rr-kicker a:hover {text-decoration:underline}
+.et-batch-link {max-width:1150px;margin:0 auto 16px;display:flex;justify-content:flex-start}
+body[data-rt-inner] .rt-res .rr-header h1 .rt-mark {overflow-wrap:anywhere;white-space:normal}

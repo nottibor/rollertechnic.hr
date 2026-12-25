@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 from bs4 import BeautifulSoup
 import spec
+import engineering as et
 
 HERE = Path(__file__).parent
 BASE = 'https://rollertechnic.hr'
@@ -112,6 +113,8 @@ class Resources:
         self.lang,self.pre,self.tags,self.version=lang,prefix,tags,version
         self.ui=UI[lang]
         self.pages={INDEX:self.ui[:2],SOLUTIONS:self.ui[2:4],TOOL:self.ui[4:6]}
+        self.short,tools=et.labels(lang)
+        self.pages.update(tools)
         for name, slugs in [('topics',TOPICS),('guides',GUIDES)]:
             rows=json.loads((HERE/(name+'.json')).read_text())
             for key in slugs:
@@ -135,6 +138,9 @@ class Resources:
         ui=self.ui
         menu=d.select_one('.products-menu-links')
         assert menu,file
+        shortcut=d.new_tag('a',href=self.url(et.HUB),attrs={'class':'nav-link-4 w-nav-link et-nav'})
+        shortcut.string=self.short
+        d.select('.nav-menu-list > a.nav-link-4')[-1].insert_before(shortcut)
         for dest in [SOLUTIONS,INDEX,TOOL]:
             a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
             a.string=self.pages[dest][0]
@@ -168,9 +174,10 @@ class Resources:
                     'pl':'Porównaj powłoki gumowe i poliuretanowe do druku, produkcji opakowań i transportu pod kątem twardości, materiału i wykończenia.'
                 }[self.lang]
         if file==CONTACT:
+            d.select_one('.contact11_content').insert_before(dom('<div class="et-batch-link">'+self.button(et.BATCH)+'</div>'))
             d.head.append(d.new_tag('script',src='/js/spec.js?v='+self.version('spec.js'),attrs={'defer':''}))
         if file=='index.html':
-            block=f'<section class="rr-feature"><div><h2>{ui[12]}</h2><p>{ui[13]}</p></div><div>{self.button(TOOL,ui[9],"rr-primary")}{self.button(INDEX)}{self.button(SOLUTIONS)}</div></section>'
+            block=f'<section class="rr-feature"><div><h2>{ui[12]}</h2><p>{ui[13]}</p></div><div>{self.button(et.HUB,kind="rr-primary")}{self.button(TOOL)}{self.button(INDEX)}{self.button(SOLUTIONS)}</div></section>'
             d.select_one('#roller-layers').insert_after(dom(block))
         else:
             related=[article(key) for key,(f,_,_) in TOPICS.items() if f==file]
@@ -178,6 +185,10 @@ class Resources:
                 related.append(article(EXTRA[file]))
             if file==PRODUCTS:
                 related=[SOLUTIONS,INDEX]
+            if file==REPAIR:related.extend([et.BATCH,et.COST])
+            if file==RUBBER:related.append(et.MATERIAL)
+            if file==SLEEVES:related.append(et.DEFECT)
+            if file.startswith('industries/'):related.append(et.MACHINE)
             if related:
                 d.select_one('.uui-page-padding').insert_before(dom(self.related(related+[TOOL])))
         for selector in ['.uui-footer04_link-list','.footer-section .uui-footer04_link-list']:
@@ -186,6 +197,9 @@ class Resources:
                 a=d.new_tag('a',href=self.url(INDEX),attrs={'class':'uui-footer04_link w-inline-block rr-footer'})
                 a.string=ui[0]
                 foot.append(a)
+                hub=d.new_tag('a',href=self.url(et.HUB),attrs={'class':'uui-footer04_link w-inline-block rr-footer'})
+                hub.string=self.pages[et.HUB][0]
+                foot.append(hub)
                 break
 
     def listing(self,keys):
@@ -209,6 +223,12 @@ class Resources:
         _,_,h2,p,h3,q,*items=map(esc,self.pages[file])
         points=''.join('<li>'+s+'</li>' for s in items)
         trail=[article(match if is_guide else guide),INDEX if is_guide else SOLUTIONS,TOOL]
+        trail.append({
+            'epdm-vs-nbr':et.MATERIAL,'rubber-vs-polyurethane':et.MATERIAL,
+            'delamination':et.DEFECT,'cracking-and-swelling':et.DEFECT,
+            'printing-sleeve-life':et.COST,'regrind-or-recover':et.BATCH,
+            'shore-hardness':et.MACHINE,'measuring-a-roller':et.PASS,
+        }[guide])
         copy=f'''<div class="rr-article"><article>
          <h2>{h2}</h2><p>{p}</p><h2>{h3}</h2><p>{q}</p>
          {self.button(parent,parent_title)}
@@ -227,30 +247,46 @@ class Resources:
         title,desc=self.pages[file][:2]
         head=title+' | Roller Technic'
         guide=file.startswith('engineering/')
-        index=file in (INDEX,SOLUTIONS)
-        tool=file==TOOL
-        parent=(INDEX if guide else SOLUTIONS)
+        index=file in (INDEX,SOLUTIONS,et.HUB)
+        tool=file in et.ROUTES[1:]
+        parent=et.HUB if tool else (INDEX if guide else SOLUTIONS)
         pic='finished'
-        if tool:
-            content=spec.render(lang)+self.related([article('measuring-a-roller'),INDEX,SOLUTIONS])
+        if file==TOOL:
+            content=spec.render(lang)+self.related([article('measuring-a-roller'),et.MATERIAL,et.BATCH,et.HUB])
             d.head.append(d.new_tag('link',rel='stylesheet',href='/css/spec.css?v='+self.version('spec.css')))
             d.head.append(d.new_tag('script',src='/js/spec.js?v='+self.version('spec.js'),attrs={'defer':''}))
+        elif file in et.ROUTES:
+            next_steps={
+                et.HUB:[INDEX,SOLUTIONS],
+                et.MACHINE:[TOOL,et.MATERIAL,et.DEFECT],
+                et.MATERIAL:[article('epdm-vs-nbr'),article('rubber-vs-polyurethane'),TOOL],
+                et.DEFECT:[article('cracking-and-swelling'),article('regrind-or-recover'),et.MATERIAL],
+                et.COST:[article('printing-sleeve-life'),et.BATCH,et.PASS],
+                et.BATCH:[article('measuring-a-roller'),et.PASS,TOOL],
+                et.PASS:[article('measuring-a-roller'),et.BATCH,TOOL],
+            }
+            content=et.render(self,d,file)+self.related(next_steps[file]+([et.HUB] if tool else []))
         elif index:
-            content=self.listing(GUIDES if guide else TOPICS)+self.related([TOOL,SOLUTIONS if guide else INDEX])
+            content=self.listing(GUIDES if guide else TOPICS)+self.related([et.HUB,TOOL,SOLUTIONS if guide else INDEX])
             pic='grooved' if guide else 'finished'
         else:
             content,pic=self.detail(file)
-        sub=u[11] if tool or index else self.pages[parent][0]
-        lead=f'''<header class="rr-header"><div class="rr-kicker">{esc(sub)}</div>
+        sub=esc(u[11] if index else self.pages[parent][0])
+        if tool:sub=f'<a href="{self.url(et.HUB)}">← {sub}</a>' 
+        lead=f'''<header class="rr-header"><div class="rr-kicker">{sub}</div>
           <h1>{underline(title,lang)}</h1><p>{esc(desc)}</p></header>'''
         d.select_one('body > .rr-related').decompose()
         d.select_one('.products-section-main').replace_with(dom('<main class="rt-res">'+lead+content+'</main>'))
-        d.body['data-rt-inner']='specification' if tool else 'engineering'
+        d.body['data-rt-inner']='specification' if file==TOOL else 'engineering'
         d.title.string=head
         d.select_one('link[rel=canonical]')['href']=url
         for a in d.select('a.w--current'):
             a['class'].remove('w--current')
             a.attrs.pop('aria-current',None)
+        if file in et.ROUTES:
+            nav=d.select_one('.et-nav')
+            nav['class'].append('w--current')
+            if file==et.HUB:nav['aria-current']='page'
         for a in d.select('.rr-menu'):
             if a['href']==self.url(file):a['aria-current']='page'
         tags={**{v:k for k,v in self.tags.items()},'x-default':'en'}
@@ -265,7 +301,7 @@ class Resources:
         home=crumbs.a.get_text(strip=True)
         crumbs.clear()
         chain=[(home,'')]
-        if not index and not tool:chain.append((self.pages[parent][0],parent))
+        if not index:chain.append((self.pages[parent][0],parent))
         chain.append((title,file))
         trail=[]
         for i,(label,f) in enumerate(chain,1):

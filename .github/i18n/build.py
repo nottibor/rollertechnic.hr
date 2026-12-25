@@ -331,7 +331,7 @@ def explorer(source, lang, T):
 
 def build():
     enquiry.publish_logo()
-    for asset in ("quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js"):
+    for asset in ("quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + asset)
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
@@ -387,6 +387,16 @@ def build():
                     "fr":"Si vous transférez une fiche, le navigateur conserve les données dans cet onglet jusqu’à leur lecture par le formulaire, qui les accepte pendant cinq minutes. Nous les recevons uniquement à l’envoi de la demande.",
                     "es":"Si transfiere una ficha técnica, el navegador conserva los datos en esta pestaña hasta que el formulario los lee. El formulario los acepta durante cinco minutos. Solo los recibimos cuando envía su solicitud.",
                     "pl":"Podczas przenoszenia specyfikacji przeglądarka przechowuje dane w tej karcie do czasu ich odczytania przez formularz. Formularz przyjmuje dane przez pięć minut. Otrzymujemy je dopiero po wysłaniu zapytania."
+                }[lang]
+                note.string += " " + {
+                    "en":"Other tool summaries use the same transfer. Spreadsheets are read locally. If you save an encrypted passport in this browser it remains until removed or site data is cleared. QR codes and files are independent snapshots.",
+                    "hr":"Sažeci ostalih alata prenose se jednako. Tablice se čitaju lokalno. Šifrirana putovnica koju spremite u preglednik ostaje do uklanjanja ili brisanja podataka web-mjesta. QR kodovi i datoteke zasebne su kopije.",
+                    "de":"Für weitere Tool-Ergebnisse gilt dasselbe. Tabellen werden lokal gelesen. Im Browser gespeicherte verschlüsselte Pässe bleiben bis zur Entfernung oder Löschung der Websitedaten erhalten. QR-Codes und Dateien sind unabhängige Kopien.",
+                    "it":"Lo stesso vale per gli altri riepiloghi. I fogli sono letti localmente. I passaporti cifrati salvati nel browser rimangono fino alla rimozione o alla cancellazione dei dati del sito. Codici QR e file sono copie indipendenti.",
+                    "zh":"其他工具摘要以相同方式传输。表格在本地读取。存入浏览器的加密档案会一直保留，直至被移除或清除网站数据。二维码和文件是独立的快照。",
+                    "fr":"Il en va de même pour les autres résumés. Les feuilles sont lues localement. Un passeport chiffré enregistré dans le navigateur y reste jusqu’à sa suppression ou à celle des données du site. Les QR codes et fichiers sont des copies indépendantes.",
+                    "es":"Los demás resúmenes se transfieren igual. Las hojas se leen localmente. Los pasaportes cifrados guardados en el navegador se conservan hasta eliminarlos o borrar los datos del sitio. Los códigos QR y archivos son copias independientes.",
+                    "pl":"Tak samo przekazywane są inne podsumowania. Arkusze są odczytywane lokalnie. Zaszyfrowane paszporty zapisane w przeglądarce pozostają do czasu ich usunięcia lub wyczyszczenia danych strony. Kody QR i pliki to niezależne kopie."
                 }[lang]
                 d.find(
                     string=lambda x: x

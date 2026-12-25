@@ -1,0 +1,175 @@
+"""Static, translatable UI for the roller defect and covering comparison tools."""
+
+# Roll circumference model: E. Cohen, Coating Defects, Detection, Causes and Cures
+# https://library.rolltoroll.org/content/files/2024/03/cohen2.pdf
+# https://wolorin.com/blog/repeat-marks-web-materials/
+DEFECT = {
+'en': """Repeating marks|Distance between marks|Units|Equally spaced marks per turn|Compare roller diameters (optional)|Diameter difference|Estimated diameter|Illustration only|Use the average spacing on a sample. Slip, compression and web stretch can change the repeat. A close match is a clue, not proof.|Enter a positive decimal without thousands separators.|Other signs|Cracks or swelling|List the fluids, cleaners and temperature changes before the damage appeared.|Uneven wear|Compare the centre and end diameters from your inspection report.|Cover separating|Record where the separation starts and any recent changes in load or heat.|Measure along the direction of travel.|Known diameters""",
+'hr': """Tragovi koji se ponavljaju|Razmak između tragova|Jedinice|Jednoliko raspoređeni tragovi po okretaju|Usporedba promjera valjaka (neobavezno)|Razlika u promjeru|Procijenjeni promjer|Shematski prikaz|Koristite prosječan razmak na uzorku. Proklizavanje, stlačivanje i istezanje trake mogu utjecati na razmak. Podudarnost nije dokaz uzroka.|Unesite pozitivan broj bez razdjelnika tisućica.|Ostali znakovi|Pukotine ili bubrenje|Navedite tekućine, sredstva za čišćenje i promjene temperature prije pojave oštećenja.|Neravnomjerno trošenje|Usporedite promjere u sredini i na krajevima iz izvješća o pregledu.|Odvajanje obloge|Zabilježite početak odvajanja i nedavne promjene opterećenja ili temperature.|Mjerite u smjeru kretanja trake.|Poznati promjeri""",
+'it': """Segni ripetitivi|Distanza tra i segni|Unità|Segni equidistanti per giro|Confronto dei diametri (facoltativo)|Differenza di diametro|Diametro stimato|Schema indicativo|Usi la distanza media su un campione. Slittamento, compressione e allungamento del nastro possono alterare il passo. Una corrispondenza è solo un indizio.|Inserisca un numero positivo senza separatori delle migliaia.|Altri sintomi|Crepe o rigonfiamenti|Indichi i fluidi, i detergenti e le variazioni di temperatura precedenti al danno.|Usura irregolare|Confronti i diametri al centro e alle estremità nel rapporto di controllo.|Distacco del rivestimento|Annoti dove inizia il distacco ed eventuali variazioni recenti di carico o temperatura.|Misuri nel senso di avanzamento.|Diametri noti""",
+'de': """Wiederkehrende Abdrücke|Abstand der Abdrücke|Einheiten|Gleichmäßig verteilte Abdrücke pro Umdrehung|Walzendurchmesser vergleichen (optional)|Durchmesserabweichung|Geschätzter Durchmesser|Schematische Darstellung|Nutzen Sie den mittleren Abstand auf einem Muster. Schlupf, Kompression und Bahndehnung können den Abstand ändern. Eine Übereinstimmung ist nur ein Hinweis.|Bitte eine positive Zahl ohne Tausendertrennzeichen eingeben.|Weitere Anzeichen|Risse oder Quellung|Notieren Sie Medien, Reiniger und Temperaturänderungen vor dem Schaden.|Ungleichmäßiger Verschleiß|Vergleichen Sie die Durchmesser an den Enden und in der Mitte laut Prüfbericht.|Ablösung des Bezugs|Notieren Sie den Ausgangspunkt der Ablösung und Änderungen der Last oder Temperatur.|In Laufrichtung messen.|Bekannte Durchmesser""",
+'fr': """Marques périodiques|Distance entre les marques|Unités|Marques équidistantes par tour|Comparer les diamètres (facultatif)|Écart de diamètre|Diamètre estimé|Schéma indicatif|Utilisez l’écart moyen sur un échantillon. Glissement, compression et étirement de la bande peuvent modifier le pas. Une correspondance reste un indice.|Saisissez un nombre positif sans séparateur de milliers.|Autres symptômes|Fissures ou gonflement|Listez les fluides, nettoyants et variations de température avant le défaut.|Usure irrégulière|Comparez les diamètres au centre et aux extrémités dans le rapport de contrôle.|Décollement du revêtement|Notez le point de départ du décollement et tout changement récent de charge ou de température.|Mesurez dans le sens de défilement.|Diamètres connus""",
+'es': """Marcas periódicas|Distancia entre marcas|Unidades|Marcas equidistantes por vuelta|Comparar diámetros (opcional)|Diferencia de diámetro|Diámetro estimado|Esquema orientativo|Use la distancia media en una muestra. El deslizamiento, la compresión y el estiramiento de la banda pueden alterar el paso. Una coincidencia es solo una pista.|Introduzca un número positivo sin separador de miles.|Otros síntomas|Grietas o hinchamiento|Anote los fluidos, limpiadores y cambios de temperatura previos al daño.|Desgaste desigual|Compare los diámetros del centro y los extremos del informe de inspección.|Desprendimiento del recubrimiento|Anote dónde empieza el desprendimiento y los cambios recientes de carga o temperatura.|Mida en el sentido de avance.|Diámetros conocidos""",
+'pl': """Powtarzające się ślady|Odstęp między śladami|Jednostki|Równomiernie rozmieszczone ślady na obrót|Porównaj średnice wałków (opcjonalnie)|Różnica średnic|Szacowana średnica|Schemat poglądowy|Użyj średniego odstępu na próbce. Poślizg, ściskanie i rozciąganie wstęgi mogą zmieniać odstęp. Zgodność to tylko wskazówka.|Wpisz liczbę dodatnią bez separatora tysięcy.|Inne objawy|Pęknięcia lub pęcznienie|Wymień płyny, środki czyszczące i zmiany temperatury przed pojawieniem się uszkodzeń.|Nierównomierne zużycie|Porównaj średnice na końcach i w środku z protokołu kontroli.|Odspajanie powłoki|Zapisz miejsce początku odspojenia i ostatnie zmiany obciążenia lub temperatury.|Mierz w kierunku przesuwu wstęgi.|Znane średnice""",
+'zh': """周期性印痕|相邻印痕间距|单位|每转一圈产生的等距印痕数|比较已知辊径（选填）|辊径差值|估算辊径|示意图|取样品上多个间距的平均值。打滑、压缩和卷材拉伸都可能改变间距。尺寸吻合只能提供线索，不能确定原因。|请输入正数，不要使用千位分隔符。|其他迹象|开裂或溶胀|列出受损前接触的液体、清洗剂和温度变化。|磨损不均|对比检验报告中的辊面中部和两端直径。|包胶脱层|记录脱层起点以及近期载荷和温度的变化。|沿卷材运行方向测量。|已知辊径"""
+}
+
+# Starting points for a technical review, deliberately no product ratings.
+# https://www.hannecard.com/media/files/hannecard-selection-guide-en.pdf
+# https://www.trelleborg.com/en/fluidhandling/about-us/knowledge-and-experience/epdm-or-nbr
+MATERIAL = {
+'en': """Operating conditions|Contact medium|Dry contact|Water|Mineral oil|Ink, solvent or mixture|Unknown|Main priority|General use|Abrasion resistance|Release|Weather resistance|Surface temperature|Ambient|Elevated|Load|Steady|Heavy or cyclic|Families to compare|Discuss first|Technical review|Polyurethane|Consider for dry abrasion. Check heat build-up under load.|Nitrile rubber|Consider for mineral oils. Check additives and temperature.|Consider for water or ozone exposure. Avoid mineral oils.|Silicone|Consider for heat or release. Check wear under load.|Provide the fluid and cleaner names, concentration and contact time.|Confirm continuous and peak temperatures, speed and load.|Combined demands need a compound review.|This screen cannot confirm compatibility. Validate the exact formulation in service conditions before ordering.|Ethylene propylene diene rubber|Covering selection""",
+'hr': """Radni uvjeti|Kontaktni medij|Suhi kontakt|Voda|Mineralno ulje|Boja, otapalo ili mješavina|Nepoznato|Glavni zahtjev|Opća uporaba|Otpornost na habanje|Neprianjanje|Otpornost na vremenske utjecaje|Temperatura površine|Temperatura okoline|Povišena|Opterećenje|Stalno|Veliko ili cikličko|Usporedba materijala|Prvo razmotrite|Tehnička provjera|Poliuretan|Za suho habanje. Provjerite zagrijavanje pod opterećenjem.|Nitrilna guma|Za mineralna ulja. Provjerite aditive i temperaturu.|Za vodu ili ozon. Izbjegavajte mineralna ulja.|Silikon|Za toplinu ili neprianjanje. Provjerite trošenje pod opterećenjem.|Navedite nazive tekućina i sredstava za čišćenje, koncentraciju i trajanje kontakta.|Potvrdite stalnu i vršnu temperaturu, brzinu i opterećenje.|Kombinirani zahtjevi traže provjeru smjese.|Ovaj pregled ne potvrđuje kompatibilnost. Prije narudžbe provjerite konkretnu smjesu u radnim uvjetima.|Etilen-propilen-dienska guma|Odabir obloge""",
+'it': """Condizioni operative|Mezzo a contatto|Contatto a secco|Acqua|Olio minerale|Inchiostro, solvente o miscela|Non noto|Priorità|Uso generale|Resistenza all’abrasione|Antiaderenza|Resistenza agli agenti atmosferici|Temperatura superficiale|Ambiente|Elevata|Carico|Costante|Elevato o ciclico|Materiali a confronto|Da valutare per primo|Verifica tecnica|Poliuretano|Per abrasione a secco. Verificare il riscaldamento sotto carico.|Gomma nitrilica|Per oli minerali. Verificare additivi e temperatura.|Per acqua o ozono. Evitare gli oli minerali.|Silicone|Per calore o antiaderenza. Verificare l’usura sotto carico.|Indicare fluidi e detergenti, concentrazione e durata del contatto.|Confermare temperature continue e di picco, velocità e carico.|I requisiti combinati richiedono una verifica della mescola.|La selezione non garantisce la compatibilità. Prima dell’ordine verificare la mescola specifica nelle condizioni operative.|Gomma etilene-propilene-diene|Scelta del rivestimento""",
+'de': """Betriebsbedingungen|Kontaktmedium|Trockenkontakt|Wasser|Mineralöl|Druckfarbe, Lösemittel oder Gemisch|Unbekannt|Hauptanforderung|Allgemeiner Einsatz|Abriebfestigkeit|Antihaftwirkung|Witterungsbeständigkeit|Oberflächentemperatur|Umgebungstemperatur|Erhöht|Belastung|Gleichmäßig|Hoch oder zyklisch|Werkstoffvergleich|Zuerst prüfen|Technische Prüfung|Polyurethan|Bei trockenem Abrieb. Erwärmung unter Last prüfen.|Nitrilkautschuk|Bei Mineralölen. Zusätze und Temperatur prüfen.|Bei Wasser oder Ozon. Mineralöle vermeiden.|Silikon|Bei Hitze oder für Antihaftwirkung. Verschleiß unter Last prüfen.|Medien und Reiniger, Konzentration und Kontaktdauer angeben.|Dauer- und Spitzentemperatur, Geschwindigkeit und Last bestätigen.|Die Kombination erfordert eine Prüfung der Mischung.|Die Vorauswahl bestätigt keine Verträglichkeit. Prüfen Sie die konkrete Mischung vor Bestellung unter Einsatzbedingungen.|Ethylen-Propylen-Dien-Kautschuk|Bezugsauswahl""",
+'fr': """Conditions de service|Milieu en contact|Contact à sec|Eau|Huile minérale|Encre, solvant ou mélange|Inconnu|Priorité|Usage général|Résistance à l’abrasion|Antiadhérence|Résistance aux intempéries|Température de surface|Ambiante|Élevée|Charge|Constante|Forte ou cyclique|Familles à comparer|À étudier en premier|Étude technique|Polyuréthane|Pour l’abrasion à sec. Vérifier l’échauffement en charge.|Caoutchouc nitrile|Pour les huiles minérales. Vérifier les additifs et la température.|Pour l’eau ou l’ozone. Éviter les huiles minérales.|Silicone|Pour la chaleur ou l’antiadhérence. Vérifier l’usure en charge.|Préciser les fluides et nettoyants, la concentration et la durée de contact.|Confirmer les températures en continu et en pointe, la vitesse et la charge.|Ces exigences combinées nécessitent une étude du mélange.|Ce premier tri ne garantit pas la compatibilité. Validez la formulation en conditions réelles avant toute commande.|Caoutchouc éthylène-propylène-diène|Choix du revêtement""",
+'es': """Condiciones de trabajo|Medio de contacto|Contacto seco|Agua|Aceite mineral|Tinta, disolvente o mezcla|Desconocido|Prioridad|Uso general|Resistencia a la abrasión|Antiadherencia|Resistencia a la intemperie|Temperatura superficial|Ambiente|Elevada|Carga|Constante|Alta o cíclica|Familias para comparar|Evaluar primero|Revisión técnica|Poliuretano|Para abrasión en seco. Compruebe el calentamiento bajo carga.|Caucho nitrílico|Para aceites minerales. Compruebe aditivos y temperatura.|Para agua u ozono. Evite los aceites minerales.|Silicona|Para calor o antiadherencia. Compruebe el desgaste bajo carga.|Indique fluidos y limpiadores, concentración y tiempo de contacto.|Confirme temperaturas continuas y máximas, velocidad y carga.|Los requisitos combinados requieren revisar el compuesto.|Esta selección no confirma la compatibilidad. Valide la formulación en condiciones de trabajo antes de hacer el pedido.|Caucho de etileno-propileno-dieno|Selección de recubrimiento""",
+'pl': """Warunki pracy|Medium kontaktowe|Kontakt na sucho|Woda|Olej mineralny|Farba, rozpuszczalnik lub mieszanina|Nieznane|Priorytet|Zastosowanie ogólne|Odporność na ścieranie|Nieprzywieranie|Odporność na warunki atmosferyczne|Temperatura powierzchni|Otoczenia|Podwyższona|Obciążenie|Stałe|Wysokie lub cykliczne|Porównanie materiałów|Sprawdź najpierw|Ocena techniczna|Poliuretan|Przy ścieraniu na sucho. Sprawdź nagrzewanie pod obciążeniem.|Kauczuk nitrylowy|Przy olejach mineralnych. Sprawdź dodatki i temperaturę.|Przy kontakcie z wodą lub ozonem. Unikaj olejów mineralnych.|Silikon|Przy wysokiej temperaturze lub przywieraniu. Sprawdź zużycie pod obciążeniem.|Podaj nazwy płynów i środków czyszczących, stężenie i czas kontaktu.|Potwierdź temperaturę ciągłą i szczytową, prędkość i obciążenie.|Połączenie wymagań wymaga sprawdzenia mieszanki.|Wynik nie potwierdza zgodności. Przed zamówieniem sprawdź konkretną mieszankę w warunkach pracy.|Kauczuk etylenowo-propylenowo-dienowy|Dobór powłoki""",
+'zh': """工况|接触介质|干接触|水|矿物油|油墨、溶剂或混合物|未知|首要要求|一般用途|耐磨|防粘|耐候|表面温度|常温|高温|载荷|稳定|重载或循环载荷|材料对比|优先评估|技术评估|聚氨酯|可考虑用于干摩擦工况。需核实受载发热情况。|丁腈橡胶|可考虑用于矿物油工况。需核实添加剂和温度。|可考虑用于接触水或臭氧的工况。避免接触矿物油。|硅橡胶|可考虑用于高温或防粘工况。需核实受载磨损情况。|请提供接触液体及清洗剂的名称、浓度和接触时间。|请确认持续工作温度、峰值温度、速度和载荷。|多项要求并存时，需专门评估配方。|初筛不能确认相容性。订购前需在实际工况下验证具体配方。|三元乙丙橡胶|包胶材料选择"""
+}
+
+MORE = {
+'en':'Cleaning agents|Line speed|Extra details (optional)|Industry|Temperature|Example|No repeating marks|Repeat pitch',
+'hr':'Sredstva za čišćenje|Brzina linije|Dodatni podaci (neobavezno)|Industrija|Temperatura|Primjer|Bez ponavljajućih tragova|Korak ponavljanja',
+'it':'Detergenti|Velocità di linea|Dati aggiuntivi (facoltativi)|Settore|Temperatura|Esempio|Nessun segno ripetitivo|Passo di ripetizione',
+'de':'Reinigungsmittel|Bahngeschwindigkeit|Weitere Angaben (optional)|Branche|Temperatur|Beispiel|Keine wiederkehrenden Abdrücke|Wiederholabstand',
+'fr':'Produits de nettoyage|Vitesse de ligne|Précisions (facultatives)|Secteur|Température|Exemple|Aucune marque périodique|Pas de répétition',
+'es':'Productos de limpieza|Velocidad de línea|Datos adicionales (opcionales)|Sector|Temperatura|Ejemplo|Sin marcas periódicas|Paso de repetición',
+'pl':'Środki czyszczące|Prędkość linii|Dodatkowe dane (opcjonalnie)|Branża|Temperatura|Przykład|Bez powtarzających się śladów|Skok powtórzenia',
+'zh':'清洗剂|线速度|更多信息（选填）|行业|温度|示例|无周期性印痕|重复间距'
+}
+
+
+NONE = {'en':'None','hr':'Bez sredstva','it':'Nessuno','de':'Keine','fr':'Aucun','es':'Ninguno','pl':'Brak','zh':'无'}
+OBS = {
+    'en':'Select observed symptoms', 'hr':'Odaberite uočene znakove', 'it':'Selezioni i sintomi osservati',
+    'de':'Beobachtete Anzeichen auswählen', 'es':'Seleccione los síntomas observados',
+    'fr':'Sélectionnez les symptômes observés', 'pl':'Zaznacz zaobserwowane objawy', 'zh':'请选择已观察到的现象'
+}
+
+
+def _choice(key, title, options, selected=0):
+    tags=''.join(f'<option value="{k}"{" selected" if j==selected else ""}>{label}</option>'
+                 for j, (k,label) in enumerate(options))
+    return f'<label class="dg-field"><span>{title}</span><select id="dg-{key}">{tags}</select></label>'
+
+
+def _number(key, title, default=''):
+    return f'''<label class="dg-field"><span>{title} <small data-dg-unit>mm</small></span>
+        <input inputmode="decimal" id="dg-{key}" maxlength="18" value="{default}" aria-describedby="dg-error" autocomplete="off"></label>'''
+
+
+# A schematic side view. Reposition both the contact marks and the dimension as
+# the repeat changes. There are deliberately no animated moving parts.
+_WHEEL = """
+<svg class="dg-drawing" viewBox="0 0 440 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <radialGradient id="dg-rubber" cx="25%" cy="17%" r="88%">
+  <stop stop-color="#6687d8"/><stop offset=".48" stop-color="#2447a1"/><stop offset="1" stop-color="#0b1a65"/>
+ </radialGradient>
+ <linearGradient id="dg-steel" x1=".2" y1="0" x2=".9" y2="1">
+  <stop stop-color="#77859e"/><stop offset=".34" stop-color="#f9fcff"/><stop offset=".59" stop-color="#bac8da"/><stop offset=".84" stop-color="#778197"/><stop offset="1" stop-color="#dce9f7"/>
+ </linearGradient>
+ <pattern id="dg-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+  <circle cx="8" cy="8" r=".7" fill="currentColor" opacity=".22"/>
+ </pattern>
+</defs>
+<rect width="440" height="192" fill="url(#dg-grid)"/>
+<g id="dg-cylinder" transform="translate(84 93)">
+ <circle r="44" fill="url(#dg-rubber)" stroke="#112662" stroke-width="1"/>
+ <circle r="41.5" fill="none" stroke="#8bafff" stroke-width=".65"/>
+ <circle r="32" fill="url(#dg-steel)" stroke="#162761" stroke-width="1.6"/>
+ <circle r="24" fill="none" stroke="#4e5971" stroke-width=".55"/>
+ <circle r="15" fill="#39475e"/><circle r="13" fill="url(#dg-steel)"/>
+ <circle r="5" fill="#253851"/>
+ <path d="M0 -5v-3h4v6h-4" fill="#253851"/>
+ <path d="M-35 11a37 37 0 0 0 12 18m-7 1 8-.4-2-8" fill="none" stroke="#eaf3ff" stroke-width="2" stroke-linecap="round"/>
+ <g id="dg-marks"></g>
+</g>
+<g stroke="currentColor" fill="none" stroke-width="1.2">
+ <path d="M12 142H428M12 152H428M376 174H420l-7-6m7 6-7 6"/>
+ <path id="dg-dimension"/>
+</g>
+<g id="dg-repeat"></g>
+</svg>"""
+
+
+def defect(lang):
+    p=DEFECT[lang].split('|')
+    m=MORE[lang].split('|')
+    assert len(p)==19 and len(m)==8
+    units=_choice('units',p[2],[('mm','mm'),('in','in')])
+    count=_choice('count',p[3],[(n,n) for n in range(1,9)])
+    examples='628.32' if lang in ('en','zh') else '628,32'
+    known=''.join(_number('known-'+k,'Ø '+k) for k in 'ABC')
+    deltas=''.join(f'<span id="dg-gap-{k}">—</span>' for k in 'ABC')
+    symptoms=''.join(f'''<label class="dg-check"><input type="checkbox" value="{p[k]}">
+      <span>{p[k]}</span></label>''' for k in [11,13,15])
+    advice=''.join(f'<div class="dg-advice"><h3>{p[k]}</h3><p>{p[k+1]}</p></div>' for k in [11,13,15])
+    return f'''<section class="rt-dg" id="dg-defect" data-heading="{p[0]}" data-known="{p[18]}">
+    <div class="dg-wrap">
+    <div class="dg-card dg-stack">
+     <h2>{p[0]}</h2>
+     <label class="dg-check"><input type="checkbox" id="dg-none"><span>{m[6]}</span></label>
+     <div class="dg-stack" id="dg-measure">
+      <div class="dg-pitch">{_number('pitch',p[1],examples)}{units}</div>
+      <div class="dg-hint"><span id="dg-example">{m[5]} · </span>{p[17]}</div>
+      {count}
+      <div class="dg-compare">
+       <h3>{p[4]}</h3>
+       <div class="dg-cols">{known}</div>
+       <div class="dg-meta">{p[5]} · <span data-dg-unit>mm</span></div>
+       <div class="dg-cols dg-gaps" aria-live="polite">{deltas}</div>
+      </div>
+      <div id="dg-error" role="alert" hidden>{p[9]}</div>
+     </div>
+     <details id="dg-signs" class="dg-notes"><summary>{p[10]}</summary>
+      <div class="dg-stack"><p>{OBS[lang]}</p>{symptoms}</div></details>
+    </div>
+    <div class="dg-card dg-stack">
+     <div class="dg-stack" id="dg-estimate">
+      <div class="dg-result" aria-live="polite"><h2>{p[6]}</h2><output id="dg-diameter">—</output></div>
+      <div class="dg-stage">{_WHEEL}
+       <div class="dg-key"><span>{m[7]} <b id="dg-readout"></b></span><span>{p[7]}</span></div>
+      </div>
+      <div class="dg-explanation"><b id="dg-formula"></b><p>{p[8]}</p></div>
+     </div>
+     <div class="dg-stack" id="dg-checks"><h2>{p[10]}</h2>{advice}</div>
+     <div data-rt-actions></div>
+    </div>
+    </div></section>'''
+
+
+def material(lang):
+    p=MATERIAL[lang].split('|')
+    m=MORE[lang].split('|')
+    assert len(p)==34
+    fluid=list(zip(['dry','water','oil','mixed','unknown'],p[2:7]))
+    controls=(
+        _choice('medium',p[1],fluid)
+        +_choice('priority',p[7],zip(['general','wear','release','weather'],p[8:12]),1)
+        +_choice('thermal',p[12],[('ambient',p[13]),('hot',p[14]),('unknown',p[6])])
+        +_choice('load',p[15],[('steady',p[16]),('heavy',p[17]),('unknown',p[6])])
+        +_choice('clean',m[0],[('dry',NONE[lang]),*fluid[1:]])
+    )
+    notes=''.join(f'''<label class="dg-field"><span>{title}</span>
+        <input type="text" maxlength="70" autocomplete="off"></label>'''
+        for title in [m[3],p[1],m[4]+' (°C)',m[1]+' (m/min)'])
+    families=[('PU',21,22),('NBR',23,24),('EPDM',32,25),('VMQ',26,27)]
+    cards=''.join(f'''<li data-family="{key}"><b>{key}</b><div><strong>{p[name]}</strong>
+      <span>{p[info]}</span></div></li>''' for key,name,info in families)
+    return f'''<section class="rt-dg" id="dg-material" data-heading="{p[33]}" data-review="{p[20]}"
+    data-first="{p[19]}" data-fluids="{p[28]}" data-heat="{p[29]}" data-check="{p[30]}">
+    <div class="dg-wrap">
+     <div class="dg-card dg-stack">
+      <h2>{p[0]}</h2>{controls}
+      <details class="dg-notes"><summary>{m[2]}</summary><div class="dg-stack">{notes}</div></details>
+     </div>
+     <div class="dg-card dg-stack">
+      <div class="dg-answer" aria-live="polite"><h2>{p[20]}</h2><p></p></div>
+      <h3>{p[18]}</h3>
+      <ul class="dg-list">{cards}</ul>
+      <p>{p[31]}</p>
+      <div data-rt-actions></div>
+     </div>
+    </div></section>'''

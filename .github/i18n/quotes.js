@@ -2,6 +2,8 @@
 (() => {
   const form = document.querySelector('#rt-enquiry');
   if (!form) return;
+  const batch = document.getElementById('et-batch') ? window.rtBatch : null;
+  if (document.getElementById('et-batch') && !batch) return;
   const labels = form.dataset;
   const {endpoint, sitekey} = labels;
   if (!endpoint || !sitekey || !window.fetch || !window.AbortController ||
@@ -46,6 +48,7 @@
     error.textContent = message;
     formats.hidden = !badFile;
     status.textContent = files.length ? size(total) + ' / 10 MB' : '';
+    batch?.files(files.map(file => file.name));
     list.replaceChildren();
     files.forEach((file, i) => {
       const row = document.createElement('li');
@@ -90,6 +93,7 @@
   form.addEventListener('reset', () => {
     files = [];
     previous = null;
+    batch?.reset();
     alert.hidden = true;
     render();
   });
@@ -152,10 +156,10 @@
     }
   }
 
-  function payload() {
+  function payload(message) {
     const body = new FormData();
     for (const key of ['first', 'last', 'email', 'phone', 'company', 'product', 'message']) {
-      body.append(key, form.querySelector('#q-' + key).value.trim());
+      body.append(key, key === 'message' ? message : form.querySelector('#q-' + key).value.trim());
     }
     // Pass new locales separately so older Workers can still accept each enquiry.
     body.append('lang', receiptLocale ? 'en' : lang);
@@ -193,6 +197,7 @@
 
   function busy(state) {
     sending = state;
+    batch?.busy(state);
     for (const control of form.querySelectorAll('input, textarea, button')) control.disabled = state;
     form.setAttribute('aria-busy', String(state));
     button.setAttribute('aria-disabled', String(state));
@@ -203,12 +208,15 @@
     event.preventDefault();
     if (sending || form.hidden) return;
     alert.hidden = true;
+    const extra = form.querySelector('#q-message').value.trim();
+    const message = batch ? batch.message(extra) : extra;
+    if (message === null) return;
     required.forEach(validate);
     if (!form.reportValidity()) return;
 
     busy(true);
     try {
-      const body = payload();
+      const body = payload(message);
       const token = await challenge();
       const result = await deliver(body, token);
       // Office acceptance is final, even when the customer's receipt is delayed.

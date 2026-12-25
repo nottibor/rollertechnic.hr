@@ -1,4 +1,4 @@
-"""Server-rendered controls and technical sketch for the specification builder."""
+"""Localized controls for roller geometry, surface preview and drawing export."""
 from html import escape
 
 # Store related terms together so changes to the dimensional key stay in sync.
@@ -44,74 +44,72 @@ WORDS = {
 }
 
 
-def drawing():
-    # Individual machined steel journals, an exposed core and a concentric covering.
-    rings = ''.join(f'<ellipse cx="522" cy="164" rx="{r*.5}" ry="{r}"/>' for r in range(21, 67, 3))
-    grooves = ''.join(f'<path d="M{x} 79a42.5 85 0 0 0 0 170"/>' for x in range(179, 519, 22))
-    return f"""
-    <svg aria-hidden="true" viewBox="0 0 680 328" class="rs-drawing" fill="none">
-      <defs>
-        <linearGradient id="rs-blue" x2="0" y2="1">
-          <stop stop-color="#153475"/><stop offset=".06" stop-color="#385dba"/>
-          <stop offset=".19" stop-color="#638de3"/><stop offset=".31" stop-color="#416bc1"/>
-          <stop offset=".54" stop-color="#204497"/><stop offset=".82" stop-color="#0a1e60"/>
-          <stop offset=".97" stop-color="#1d3992"/><stop offset="1" stop-color="#3858a5"/>
-        </linearGradient>
-        <linearGradient id="rs-metal" x2="0" y2="1">
-          <stop stop-color="#6b758c"/><stop offset=".15" stop-color="#ced5df"/>
-          <stop offset=".28" stop-color="#fff"/><stop offset=".46" stop-color="#a9b7ca"/>
-          <stop offset=".69" stop-color="#5e6e85"/><stop offset=".9" stop-color="#bdcbd5"/><stop offset="1" stop-color="#737e93"/>
-        </linearGradient>
-        <linearGradient id="rs-face" x2=".85" y2=".55">
-          <stop stop-color="#6c7b96"/><stop offset=".48" stop-color="#f4f8ff"/><stop offset=".72" stop-color="#aab8c8"/><stop offset="1" stop-color="#e1e6ef"/>
-        </linearGradient>
-        <radialGradient id="rs-shadow">
-          <stop stop-color="#091741" stop-opacity=".28"/><stop offset="1" stop-color="#102052" stop-opacity="0"/>
-        </radialGradient>
-        <pattern id="rs-grid" width="17" height="17" patternUnits="userSpaceOnUse">
-          <path d="M0 17V0H17" stroke="currentColor" stroke-opacity=".1"/>
-        </pattern>
-      </defs>
-      <rect width="680" height="328" fill="url(#rs-grid)"/>
-      <ellipse cx="350" cy="260" rx="262" ry="14" fill="url(#rs-shadow)"/>
-      <g stroke="#647794" stroke-width=".7">
-        <path d="M155 143H110a10 21 0 0 0 0 42H155" fill="url(#rs-metal)"/>
-        <path d="M110 150H73a7 14 0 0 0 0 28H110a7 14 0 0 1 0-28Z" fill="url(#rs-metal)"/>
-      </g>
-      <path d="M522 79H158a42.5 85 0 0 0 0 170H522Z" fill="url(#rs-blue)"/>
-      <g id="rs-grooves" stroke="#091a4f" stroke-opacity=".58" stroke-width="3">{grooves}</g>
-      <path d="M151 80H522" stroke="#acc7ff" stroke-opacity=".52"/>
-      <ellipse cx="522" cy="164" rx="42.5" ry="85" fill="#203f93" stroke="#7899e3" stroke-width="2"/>
-      <ellipse cx="522" cy="164" rx="34.5" ry="69" fill="#bc3d36" stroke="#192b73"/>
-      <ellipse cx="522" cy="164" rx="33.5" ry="67" fill="url(#rs-face)" stroke="#4c5a72"/>
-      <g stroke="#36466c" stroke-width=".6" opacity=".32">{rings}</g>
-      <ellipse cx="522" cy="164" rx="13" ry="26" fill="#465778"/>
-      <path d="M522 143H579V185H522a10.5 21 0 0 1 0-42Z" fill="url(#rs-metal)" stroke="#596e8a"/>
-      <ellipse cx="579" cy="164" rx="10.5" ry="21" fill="url(#rs-face)" stroke="#647794"/>
-      <path d="M579 150H607V178H579a7 14 0 0 1 0-28Z" fill="url(#rs-metal)" stroke="#647794"/>
-      <ellipse cx="607" cy="164" rx="7" ry="14" fill="url(#rs-face)" stroke="#647794"/>
-      <ellipse cx="607" cy="164" rx="3.5" ry="7" fill="#394965"/>
-      <g stroke-width="1.5" stroke="currentColor">
-        <path data-line="A" d="M146 79H29M146 249H29M40 79V249M36 90L40 79L44 90M36 238L40 249L44 238"/>
-        <path data-line="B" d="M524 97H651M524 231H651M640 97V231M636 108L640 97L644 108M636 220L640 231L644 220"/>
-        <path data-line="C" d="M158 73V23M522 73V23M158 34H522M169 30L158 34L169 38M511 30L522 34L511 38"/>
-        <path data-line="D" d="M73 186V305M607 186V305M73 294H607M84 290L73 294L84 298M596 290L607 294L596 298"/>
-      </g>
-    </svg>"""
+WORDS.update({
+    'model': '3D view|3D prikaz|3D-Ansicht|Vista 3D|三维预览|Vue 3D|Vista 3D|Widok 3D',
+    'view': 'View angle|Kut gledanja|Blickwinkel|Angolo di vista|视角|Angle de vue|Ángulo de vista|Kąt widzenia',
+    'reference': 'Illustrative geometry and colours. Verify dimensions against your machine drawing.|Geometrija i boje služe za prikaz. Provjerite mjere prema crtežu stroja.|Geometrie und Farben sind beispielhaft. Maße mit der Maschinenzeichnung abgleichen.|Geometria e colori indicativi. Verifica le quote sul disegno della macchina.|几何形状与颜色仅供参考。请对照设备图纸核实尺寸。|Géométrie et couleurs indicatives. Vérifiez les cotes sur le plan de la machine.|Geometría y colores ilustrativos. Compruebe las cotas en el plano de la máquina.|Kształt i kolory są poglądowe. Sprawdź wymiary na rysunku maszyny.',
+    'nts': 'Reference drawing · Not to scale|Informativni crtež · Nije u mjerilu|Referenzskizze · Nicht maßstäblich|Disegno indicativo · Fuori scala|参考示意图 · 未按比例绘制|Schéma indicatif · Hors échelle|Esquema orientativo · Sin escala|Rysunek poglądowy · Bez skali',
+    'shaft': 'Shaft ends|Krajevi osovine|Wellenenden|Estremità dell’albero|轴头|Extrémités d’arbre|Extremos del eje|Końce wału',
+    'E': 'Left shaft diameter|Lijevi promjer osovine|Wellendurchmesser links|Diametro albero sinistro|左轴头直径|Diamètre d’arbre gauche|Diámetro del eje izquierdo|Średnica lewego czopa',
+    'F': 'Right shaft diameter|Desni promjer osovine|Wellendurchmesser rechts|Diametro albero destro|右轴头直径|Diamètre d’arbre droit|Diámetro del eje derecho|Średnica prawego czopa',
+    'G': 'Left extension|Lijevi prepust|Überstand links|Sporgenza sinistra|左侧伸出长度|Dépassement gauche|Saliente izquierdo|Wysunięcie z lewej',
+    'H': 'Right extension|Desni prepust|Überstand rechts|Sporgenza destra|右侧伸出长度|Dépassement droit|Saliente derecho|Wysunięcie z prawej',
+    'extensions': 'Check all lengths. D must equal C + G + H.|Provjerite duljine. D mora biti C + G + H.|Längen prüfen. D muss C + G + H entsprechen.|Controlla le lunghezze. D deve essere uguale a C + G + H.|请检查长度，应满足 D = C + G + H。|Vérifiez les longueurs. D doit être égal à C + G + H.|Revise las longitudes. D debe ser igual a C + G + H.|Sprawdź długości. D musi równać się C + G + H.',
+    'zero': 'Enter zero or a positive length.|Unesite nulu ili pozitivnu duljinu.|Null oder positive Länge eingeben.|Inserisci zero o una lunghezza positiva.|请输入零或正长度。|Entrez zéro ou une longueur positive.|Introduzca cero o una longitud positiva.|Wpisz zero lub dodatnią długość.',
+    'pattern': 'Groove pattern|Raspored utora|Nutmuster|Tipo di scanalatura|槽纹|Motif des rainures|Patrón de ranuras|Układ rowków',
+    'smooth': 'Smooth|Glatki|Glatt|Liscio|光面|Lisse|Liso|Gładki',
+    'chevron': 'Chevron|V-uzorak|Pfeilnut|A V|人字纹|Chevron|En V|Jodełka',
+    'spiral': 'Spiral|Spiralni|Spirale|Spirale|螺旋纹|Spirale|Espiral|Spiralne',
+    'diamond': 'Diamond|Rombovi|Rauten|Romboidale|菱形纹|Losanges|Rombos|Rombowe',
+    'rings': 'Rings|Prstenasti|Ringnuten|Anelli|环形槽|Anneaux|Anillos|Pierścienie',
+    'pitch': 'Axial pitch|Aksijalni korak|Axialteilung|Passo assiale|轴向节距|Pas axial|Paso axial|Podziałka osiowa',
+    'depth': 'Groove depth|Dubina utora|Nuttiefe|Profondità scanalatura|槽深|Profondeur de rainure|Profundidad de ranura|Głębokość rowka',
+    'width': 'Axial groove width|Aksijalna širina utora|Axiale Nutbreite|Larghezza assiale|轴向槽宽|Largeur axiale|Ancho axial de ranura|Szerokość osiowa rowka',
+    'checkwidth': 'Width must be less than pitch.|Širina mora biti manja od koraka.|Breite muss kleiner als die Teilung sein.|La larghezza deve essere inferiore al passo.|槽宽应小于节距。|La largeur doit être inférieure au pas.|El ancho debe ser menor que el paso.|Szerokość musi być mniejsza niż podziałka.',
+    'checkdepth': 'Depth must be less than the covering thickness.|Dubina mora biti manja od debljine obloge.|Tiefe muss kleiner als die Belagstärke sein.|La profondità deve essere inferiore allo spessore del rivestimento.|槽深应小于包胶厚度。|La profondeur doit être inférieure à l’épaisseur du revêtement.|La profundidad debe ser menor que el espesor del recubrimiento.|Głębokość musi być mniejsza niż grubość powłoki.',
+    'finish': 'Surface finish|Završna obrada|Oberflächenfinish|Finitura|表面处理|Finition|Acabado|Wykończenie',
+    'ground': 'Ground|Brušena|Geschliffen|Rettificata|磨削|Rectifiée|Rectificado|Szlifowana',
+    'polished': 'Polished|Polirana|Poliert|Lucidata|抛光|Polie|Pulido|Polerowana',
+    'fine': 'Fine ground|Fino brušena|Feingeschliffen|Rettifica fine|精磨|Rectification fine|Rectificado fino|Szlifowana precyzyjnie',
+    'colour': 'Colour|Boja|Farbe|Colore|颜色|Couleur|Color|Kolor',
+    'blue': 'Blue|Plava|Blau|Blu|蓝色|Bleu|Azul|Niebieski',
+    'red': 'Red|Crvena|Rot|Rosso|红色|Rouge|Rojo|Czerwony',
+    'black': 'Black|Crna|Schwarz|Nero|黑色|Noir|Negro|Czarny',
+    'white': 'White|Bijela|Weiß|Bianco|白色|Blanc|Blanco|Biały',
+    'green': 'Green|Zelena|Grün|Verde|绿色|Vert|Verde|Zielony',
+    'orange': 'Orange|Narančasta|Orange|Arancione|橙色|Orange|Naranja|Pomarańczowy',
+    'export': 'Download SVG|Preuzmi SVG|SVG laden|Scarica SVG|下载 SVG|Télécharger SVG|Descargar SVG|Pobierz SVG',
+    'drawing': 'Drawing|Crtež|Skizze|Disegno|图纸|Schéma|Dibujo|Rysunek',
+    'pitchdemo': 'Preview pitch|Korak u prikazu|Teilung in der Ansicht|Passo in anteprima|预览节距|Pas de l’aperçu|Paso de la vista previa|Podziałka na podglądzie',
+})
 
 
 def render(lang):
     i = LANGS.index(lang)
     t = {k: escape(v.split('|')[i], quote=True) for k, v in WORDS.items()}
-    attrs = ' '.join(f'data-{k}="{t[k]}"' for k in ('title','positive','diameter','length','count','shore','empty','thickness'))
+    attrs = ' '.join(f'data-{k}="{t[k]}"' for k in ('title','positive','diameter','length','count','shore','empty','thickness',
+        'extensions','zero','checkwidth','checkdepth','nts','sketch','reference','pattern'))
     pins = ''.join(
         f'<button class="rs-pin" type="button" data-pin="{k}" aria-label="{k} · {t[k]}" aria-controls="rs-{k}">{k}</button>'
         for k in 'ABCD'
     )
+    motifs = {
+        'smooth': 'M4 8H32',
+        'chevron': 'M3 5L10 1L17 5M3 11L10 7L17 11M19 5L26 1L33 5M19 11L26 7L33 11',
+        'spiral': 'M3 1L10 13M11 1L18 13M19 1L26 13M27 1L34 13',
+        'diamond': 'M2 7L7 2L18 13L29 2L34 7M2 7L7 12L18 1L29 12L34 7',
+        'rings': 'M6 1V13M14 1V13M22 1V13M30 1V13',
+    }
+    patterns = ''.join(
+        f'<button type="button" data-pattern="{k}" aria-pressed="false">'
+        f'<svg aria-hidden="true" viewBox="0 0 36 14" width="36" height="14" fill="none" stroke="currentColor" stroke-width="1.5">'
+        f'<path d="{motif}"/></svg>{t[k]}</button>'
+        for k, motif in motifs.items()
+    )
 
     def field(k, suffix='', tip=''):
-        key = f'<b>{k}</b>' if k in 'ABCD' else ''
-        unit = '<span data-unit>mm</span>' if key else f'<span>{suffix}</span>'
+        key = f'<b>{k}</b>' if k in 'ABCDEFGH' else ''
+        unit = f'<span>{suffix}</span>' if suffix or k == 'quantity' else '<span data-unit>mm</span>'
         mode = 'numeric' if k == 'quantity' else 'decimal'
         return f"""<div class="rs-field">
         <label for="rs-{k}">{key}{t[k]}</label>
@@ -128,30 +126,61 @@ def render(lang):
     return f"""
     <form id="rs-builder" novalidate hidden {attrs} data-goto="../contact-and-quote.html">
       <div class="rs-plate">
-        <div class="rs-row"><strong>{t['sketch']}</strong>
+        <div class="rs-row">
+          <div class="rs-modes" role="group" aria-label="{t['sketch']}">
+            <button type="button" data-view="model" aria-pressed="true">{t['model']}</button>
+            <button type="button" data-view="sketch" aria-pressed="false">{t['drawing']}</button>
+          </div>
           <div role="group" aria-label="{t['units']}" class="rs-units">
             <button type="button" data-switch="mm" aria-pressed="true">mm</button>
             <button type="button" data-switch="in" aria-pressed="false">in</button>
           </div>
         </div>
-        <div class="rs-sketch">{drawing()}{pins}</div>
-        <div class="rs-caption">{t['hint']}</div>
+        <div id="rs-model">
+          <div class="rs-stage"><canvas id="rs-render" width="1100" height="517" role="img" aria-label="{t['sketch']}"></canvas></div>
+          <div class="rs-slide">
+            <label for="rs-angle">{t['view']}</label>
+            <input id="rs-angle" type="range" min="-62" max="62" value="25"/>
+            <output id="rs-degrees" for="rs-angle">25°</output>
+          </div>
+        </div>
+        <div id="rs-sketch" hidden>
+          <div class="rs-sketch"><div id="rs-diagram"></div>{pins}</div>
+          <div class="rs-caption">{t['hint']}</div>
+        </div>
+        <div class="rs-patterns" role="group" aria-label="{t['pattern']}">{patterns}</div>
+        <div class="rs-slide" id="rs-pitch-slider" hidden>
+          <label for="rs-spacing">{t['pitchdemo']}</label>
+          <input id="rs-spacing" type="range" min="1" max="60" step="0.1" value="24"/>
+          <output id="rs-preview-pitch" for="rs-spacing"></output>
+        </div>
         <div class="rs-calc">
           <div>{t['thickness']} <small>(A − B) / 2</small></div>
           <output id="rs-thickness" for="rs-A rs-B" aria-live="polite"></output>
         </div>
+        <div class="rs-caption">{t['reference']}</div>
       </div>
       <div class="rs-controls">
         <fieldset><legend>{t['size']}</legend>
           <div class="rs-note">{t['optional']}</div>
           <div class="rs-grid">{''.join(field(k) for k in 'ABCD')}</div>
+          <details id="rs-shafts"><summary>{t['shaft']}</summary>
+            <div class="rs-note">D = G + C + H</div>
+            <div class="rs-grid">{''.join(field(k) for k in 'EFGH')}</div>
+          </details>
         </fieldset>
         <fieldset><legend>{t['cover']}</legend>
           <div class="rs-grid">
             {dropdown('material',('rubber','pu','EPDM','NBR','silicone','custom'))}
             {field('hardness','Shore A','0–100')}
+            {dropdown('colour',('blue','red','black','white','green','orange','custom'))}
+            {dropdown('finish',('ground','fine','polished','custom'))}
             {dropdown('profile',('plain','crown','grooves','custom'))}
             {field('quantity')}
+          </div>
+          <div class="rs-grid" id="rs-groove-fields" hidden>
+            {dropdown('pattern',('chevron','spiral','diamond','rings','custom'))}
+            {field('pitch')}{field('width')}{field('depth')}
           </div>
         </fieldset>
         <div class="rs-note">{t['transfer']}</div>
@@ -159,6 +188,7 @@ def render(lang):
         <div class="rs-actions">
           <button type="submit">{t['go']} <span aria-hidden="true">→</span></button>
           <button type="button" id="rs-print">{t['print']}</button>
+          <button type="button" id="rs-export">{t['export']}</button>
           <button type="reset">{t['reset']}</button>
         </div>
         <div id="rs-copy" hidden><label for="rs-text">{t['copy']}</label>
@@ -167,6 +197,7 @@ def render(lang):
         </div>
       </div>
       <div class="rs-sheet"><strong>Roller Technic · {t['title']}</strong>
+        <div id="rs-print-diagram"></div><small>{t['nts']}</small>
         <pre id="rs-values"></pre><small>rollertechnic.hr · info@rollertechnic.hr</small>
       </div>
     </form>

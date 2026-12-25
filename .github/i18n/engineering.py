@@ -1,0 +1,211 @@
+"""Engineering hub content, stable routes and shared tool controls."""
+from html import escape
+from pathlib import Path
+import json
+
+HUB='tools/index.html'
+SPEC='tools/roller-specification.html'
+MACHINE='tools/machine-explorer.html'
+DEFECT='tools/roller-defects.html'
+MATERIAL='tools/material-selector.html'
+COST='tools/lifetime-cost.html'
+BATCH='tools/multi-roller-quote.html'
+PASS='tools/roller-passport.html'
+ROUTES=[HUB,SPEC,MACHINE,DEFECT,MATERIAL,COST,BATCH,PASS]
+ASSETS=['tools.css','tools.js','machine.css','machine.js','diagnostics.css','diagnostics.js','batch.js','sheet.js','cost.js','cost.css','passport.js','qr.js']
+LANGS=['en','hr','it','de','zh','fr','es','pl']
+
+# Short navigation, heading, meta description and card text, in the same order as ROUTES.
+NAMES={
+'en': """Tools
+Engineering tools|Configure a roller, trace a repeating mark or compare lifetime costs. Print the results or include them in an enquiry.
+3D roller configurator|Choose a covering and groove pattern, set dimensions and download a drawing for your quote.
+Explore a production line|Follow material through five machines. Select a roller to explore its job and covering options.
+Roller defect finder|Match repeating marks to possible roller diameters and investigate common signs of surface wear.
+Material selector|Compare rubber and polyurethane options for your operating conditions, cleaning fluids and production process.
+Lifetime cost calculator|Compare two rollers or sleeves by purchase price, service life and downtime per change.
+Multi-roller quote|Import a spreadsheet or add individual rollers, match drawings to each line and send one enquiry.
+Digital roller passport|Keep dimensions, covering details and service history together. Save a protected QR snapshot for the next service.""",
+'hr': """Alati
+Inženjerski alati|Konfigurirajte valjak, istražite tragove koji se ponavljaju ili usporedite troškove. Ispišite rezultate ili ih priložite upitu.
+3D konfigurator valjaka|Odaberite oblogu i uzorak utora, unesite mjere i preuzmite crtež za upit.
+Istražite proizvodnu liniju|Pratite materijal kroz pet strojeva. Odaberite valjak i saznajte njegovu ulogu i moguće obloge.
+Dijagnostika oštećenja|Povežite razmak tragova s mogućim promjerima valjaka i istražite česte znakove trošenja površine.
+Odabir materijala|Usporedite gumu i poliuretan prema uvjetima rada, sredstvima za čišćenje i proizvodnom procesu.
+Kalkulator ukupnog troška|Usporedite dva valjka ili rukavca prema cijeni, vijeku trajanja i zastoju pri zamjeni.
+Ponuda za više valjaka|Uvezite tablicu ili dodajte valjke, povežite nacrte sa stavkama i pošaljite jedan upit.
+Digitalna putovnica valjka|Zabilježite mjere, oblogu i povijest održavanja. Spremite zaštićeni zapis u QR kod za sljedeći servis.""",
+'it': """Strumenti
+Strumenti tecnici|Configura un rullo, analizza i segni ricorrenti o confronta i costi. Stampa i risultati o allegali alla richiesta.
+Configuratore 3D per rulli|Scegli il rivestimento e le scanalature, imposta le misure e scarica il disegno per il preventivo.
+Esplora la linea di produzione|Segui il materiale attraverso cinque macchine. Seleziona un rullo per scoprirne la funzione e i rivestimenti.
+Diagnosi dei difetti|Collega i segni ripetitivi ai possibili diametri dei rulli e analizza le tracce di usura superficiale.
+Selettore dei materiali|Confronta gomma e poliuretano in base a condizioni di lavoro, detergenti e processo di produzione.
+Calcolo del costo di esercizio|Confronta due rulli o maniche per prezzo, durata e fermo macchina a ogni sostituzione.
+Preventivo per più rulli|Importa un foglio di calcolo o inserisci i rulli, abbina i disegni e invia una sola richiesta.
+Passaporto digitale del rullo|Raccogli misure, rivestimento e storico degli interventi. Salva una copia protetta in un codice QR per la prossima manutenzione.""",
+'de': """Tools
+Technische Werkzeuge|Konfigurieren Sie eine Walze, prüfen Sie wiederkehrende Abdrücke oder vergleichen Sie Kosten. Ergebnisse lassen sich drucken oder anfragen.
+3D-Walzenkonfigurator|Wählen Sie Bezug und Rillenprofil, geben Sie Maße ein und laden Sie die Zeichnung für Ihre Anfrage herunter.
+Produktionslinien erkunden|Verfolgen Sie die Bahn durch fünf Maschinen. Wählen Sie eine Walze und prüfen Sie Funktion und Bezugsoptionen.
+Walzenfehler erkennen|Vergleichen Sie den Abstand wiederkehrender Abdrücke mit Walzendurchmessern und prüfen Sie Verschleißbilder.
+Werkstoffauswahl|Vergleichen Sie Gummi und Polyurethan anhand von Betriebsbedingungen, Reinigungsmitteln und Produktionsverfahren.
+Betriebskosten berechnen|Vergleichen Sie zwei Walzen oder Sleeves nach Preis, Standzeit und Stillstand beim Wechsel.
+Anfrage für mehrere Walzen|Importieren Sie eine Tabelle oder erfassen Sie einzelne Walzen, ordnen Sie Zeichnungen zu und senden Sie eine gemeinsame Anfrage.
+Digitaler Walzenpass|Erfassen Sie Maße, Bezug und Wartungsverlauf. Speichern Sie den geschützten Stand als QR-Code für den nächsten Service.""",
+'zh': """工具
+工程工具|配置辊筒、排查周期性印痕或比较使用成本。可打印结果或随询价单发送。
+辊筒三维配置器|选择包胶材料和沟槽形式，输入尺寸并下载询价图纸。
+探索生产线|跟随材料了解五类设备。选择辊筒，查看其功能和可选包胶材料。
+辊面缺陷排查|根据周期性印痕的间距推算可能的辊径，了解常见的辊面磨损现象。
+包胶材料选择|根据工况、清洗剂及生产工艺比较橡胶与聚氨酯材料。
+使用成本计算器|根据采购价、使用寿命和每次更换的停机时间比较两种辊筒或套筒。
+多辊筒询价|导入电子表格或逐个添加辊筒，为各项匹配图纸并统一询价。
+辊筒数字档案|集中记录尺寸、包胶信息和维修历史。将加密快照保存为二维码，方便下次维修时查看。""",
+'fr': """Outils
+Outils techniques|Configurez un rouleau, analysez des marques répétitives ou comparez les coûts. Imprimez les résultats ou joignez-les à votre demande.
+Configurateur 3D de rouleaux|Choisissez un revêtement et un profil de rainures, indiquez les cotes et téléchargez le plan pour votre demande.
+Explorer une ligne de production|Suivez la matière dans cinq machines. Sélectionnez un rouleau pour découvrir son rôle et les revêtements possibles.
+Diagnostic des défauts|Comparez les marques répétitives aux diamètres possibles et examinez les signes courants d’usure de surface.
+Sélection des matériaux|Comparez caoutchouc et polyuréthane selon les conditions de service, les nettoyants et le procédé.
+Calcul du coût d’utilisation|Comparez deux rouleaux ou manchons selon le prix, la durée de vie et les arrêts à chaque remplacement.
+Devis pour plusieurs rouleaux|Importez un tableau ou ajoutez des rouleaux, associez les plans aux lignes et envoyez une seule demande.
+Passeport numérique du rouleau|Regroupez les cotes, le revêtement et l’historique des interventions. Enregistrez une copie protégée en code QR pour le prochain entretien.""",
+'es': """Herramientas
+Herramientas de ingeniería|Configure un rodillo, investigue marcas repetitivas o compare costes. Imprima los resultados o adjúntelos a su consulta.
+Configurador 3D de rodillos|Elija el recubrimiento y el ranurado, indique las medidas y descargue el plano para su consulta.
+Explore una línea de producción|Siga el material por cinco máquinas. Seleccione un rodillo para conocer su función y sus posibles recubrimientos.
+Diagnóstico de defectos|Compare las marcas repetitivas con posibles diámetros de rodillos y analice el desgaste de la superficie.
+Selector de materiales|Compare caucho y poliuretano según las condiciones de trabajo, los limpiadores y el proceso de producción.
+Calculadora de coste de uso|Compare dos rodillos o camisas según su precio, duración y tiempo de parada en cada cambio.
+Presupuesto para varios rodillos|Importe una hoja de cálculo o añada rodillos, asigne los planos a cada línea y envíe una sola consulta.
+Pasaporte digital del rodillo|Reúna las medidas, el recubrimiento y el historial de mantenimiento. Guarde una copia protegida en un código QR para la próxima revisión.""",
+'pl': """Narzędzia
+Narzędzia inżynierskie|Skonfiguruj wałek, zbadaj powtarzające się ślady lub porównaj koszty. Wydrukuj wyniki lub dodaj je do zapytania.
+Konfigurator wałków 3D|Wybierz powłokę i wzór rowków, wpisz wymiary i pobierz rysunek do zapytania.
+Poznaj linię produkcyjną|Prześledź drogę materiału przez pięć maszyn. Wybierz wałek, aby poznać jego zadanie i możliwe powłoki.
+Diagnostyka wad|Porównaj rozstaw śladów z możliwymi średnicami wałków i sprawdź typowe objawy zużycia powierzchni.
+Dobór materiału|Porównaj gumę i poliuretan z uwzględnieniem warunków pracy, środków czyszczących i procesu produkcji.
+Kalkulator kosztów eksploatacji|Porównaj dwa wałki lub tuleje pod względem ceny, trwałości i przestoju przy każdej wymianie.
+Wycena wielu wałków|Importuj arkusz lub dodaj wałki, przypisz rysunki do pozycji i wyślij jedno zapytanie.
+Cyfrowa karta wałka|Zapisz wymiary, powłokę i historię serwisu. Zachowaj zabezpieczoną kopię w kodzie QR na potrzeby kolejnego serwisu."""
+}
+def labels(lang):
+    short,*rows=NAMES[lang].splitlines()
+    assert len(rows)==len(ROUTES)
+    return short,{r:line.split('|') for r,line in zip(ROUTES,rows)}
+
+def strings(group,lang):
+    keys=group[0].split()
+    return dict(zip(keys,group[1+LANGS.index(lang)].split('|'),strict=True))
+
+GENERAL=[
+'quote print manual off back',
+'Use in quote request|Print / PDF|Copy these details into your enquiry|Enable JavaScript to use this tool or contact us.|Review quote',
+'Dodaj u upit|Ispis / PDF|Kopirajte ove podatke u upit|Omogućite JavaScript za rad s alatom ili nam se javite.|Pregled upita',
+'Aggiungi alla richiesta|Stampa / PDF|Copia i dati nella richiesta|Attiva JavaScript per usare lo strumento o contattaci.|Rivedi la richiesta',
+'Zur Anfrage hinzufügen|Drucken / PDF|Angaben in die Anfrage kopieren|Aktivieren Sie JavaScript oder kontaktieren Sie uns.|Anfrage prüfen',
+'添加到询价单|打印 / PDF|将以下信息复制到询价单|请启用 JavaScript 或联系我们。|查看询价单',
+'Joindre à la demande|Imprimer / PDF|Copiez ces informations dans votre demande|Activez JavaScript pour utiliser cet outil ou contactez-nous.|Vérifier la demande',
+'Añadir a la consulta|Imprimir / PDF|Copie estos datos en su consulta|Active JavaScript para utilizar la herramienta o contáctenos.|Revisar la consulta',
+'Dodaj do zapytania|Drukuj / PDF|Skopiuj te dane do zapytania|Włącz JavaScript, aby użyć narzędzia, lub skontaktuj się z nami.|Sprawdź zapytanie']
+
+def artwork(index):
+    """Small self-contained technical drawings, no product or customer photos."""
+    shapes=[]
+    def circle(x,y,r):
+        return f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#dr{index})"/><circle cx="{x}" cy="{y}" r="{r*.54}" fill="url(#metal{index})"/><circle cx="{x}" cy="{y}" r="{r*.21}" fill="#203762"/>'
+    def roller(x,y,length,r):
+        return f'''<g transform="translate({x} {y})">
+        <rect x="{-r}" y="{-r*.22}" width="{length+r*2}" height="{r*.44}" rx="3" fill="url(#metal{index})"/>
+        <path d="M0 -{r}h{length}v{2*r}H0A{r*.42} {r} 0 0 1 0 -{r}" fill="url(#bar{index})"/>
+        <ellipse cx="{length}" rx="{r*.42}" ry="{r}" fill="#193c8e" stroke="#86a7e6"/>
+        <ellipse cx="{length}" rx="{r*.33}" ry="{r*.8}" fill="url(#metal{index})" stroke="#db554b" stroke-width="1.5"/>
+        <path d="M{length} -{r*.24}h{r}v{r*.48}h-{r}" fill="url(#metal{index})"/>
+        <ellipse cx="{length+r}" rx="{r*.105}" ry="{r*.24}" fill="#9aaac1"/>
+        <ellipse cx="{length+r}" rx="{r*.052}" ry="{r*.13}" fill="#414e70"/></g>'''
+    if index==1:
+        shapes.append(roller(83,79,189,45))
+        shapes.append('<path d="M83 25V12m0 7h189m0 6V12M23 34h14m-7 0v90m-7 0h14" fill="none" stroke="#cc413c" stroke-width="1.8"/>')
+    elif index==2:
+        shapes.extend([circle(54,85,36),circle(130,65,17),circle(206,42,22),circle(206,88,22),circle(296,94,31)])
+        shapes.append('<path d="M54 48h76q18 0 38 17h128" fill="none" stroke="#dc4039" stroke-width="3"/>')
+    elif index==3:
+        shapes.append(roller(86,74,172,41))
+        shapes.append('<path d="m178 44 -9 14 8 7-8 16 4 7" stroke="#efeeed" stroke-width="2.4" fill="none"/><circle cx="173" cy="66" r="40" fill="#a0d8ff29" stroke="#ea5544" stroke-width="4"/><path d="m202 94 38 34" stroke="#df4739" stroke-width="9" stroke-linecap="round"/>')
+    elif index==4:
+        for x,y,c in [(88,90,'#193d8b'),(156,76,'#c65344'),(224,62,'#238176')]:
+            shapes.append(f'<path d="M{x} {y}v16a46 14 0 0 0 92 0v-16" fill="{c}"/><ellipse cx="{x+46}" cy="{y}" rx="46" ry="14" fill="{c}"/><ellipse cx="{x+46}" cy="{y}" rx="46" ry="14" fill="#ffffff35"/><ellipse cx="{x+46}" cy="{y}" rx="22" ry="7" fill="#15255299"/>')
+    elif index==5:
+        for i,y in enumerate([48,63,85,92,108]):
+            shapes.append(f'<rect x="{72+45*i}" y="{129-y}" width="29" height="{y}" rx="4" fill="url(#bar{index})"/>')
+        shapes.append('<path d="M58 102l72-31 39 4 57-38 65-8m-17-9 17 9-12 16" fill="none" stroke="#d93a32" stroke-width="4"/>')
+    elif index==6:
+        for i in range(3): shapes.append(roller(68+i*24,36+i*40,154,17))
+    else:
+        shapes.append(roller(73,73,137,33))
+        shapes.append('<rect x="192" y="36" width="98" height="91" rx="6" fill="white" stroke="#b6c6e7"/>')
+        shapes.append('<path d="M206 48h20v20h-20zM256 48h20v20h-20zM206 96h20v20h-20zM205 81h20m12-36v12m1 10v23h20v19h17m-35-10v18m10-39h25v14" stroke="#132965" fill="none" stroke-width="6"/>')
+    return f'''<svg viewBox="0 0 350 150" class="et-art" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="bar{index}" x2="0" y2="1"><stop stop-color="#163473"/><stop offset=".16" stop-color="#6685d4"/><stop offset=".4" stop-color="#3059b9"/><stop offset=".78" stop-color="#112765"/><stop offset="1" stop-color="#486abd"/></linearGradient>
+    <linearGradient id="metal{index}" x2="0" y2="1"><stop stop-color="#7789a9"/><stop offset=".29" stop-color="#f5f8ff"/><stop offset=".61" stop-color="#879ab5"/><stop offset=".9" stop-color="#dbe5f4"/><stop offset="1" stop-color="#92a3be"/></linearGradient>
+    <radialGradient id="dr{index}"><stop stop-color="#7895d2"/><stop offset="1" stop-color="#183d8a"/></radialGradient>
+    </defs>{''.join(shapes)}</svg>'''
+
+def hub(r):
+    cards=[]
+    for i,path in enumerate(ROUTES[1:],1):
+        name,description=r.pages[path]
+        cards.append(f'''<a class="et-card" href="{r.url(path)}"><div class="et-picture">{artwork(i)}</div>
+        <div class="et-copy"><span aria-hidden="true">0{i}<b>↗</b></span><h2>{escape(name)}</h2><p>{escape(description)}</p></div></a>''')
+    return '<div class="et-grid">'+''.join(cards)+'</div>'
+
+def render(r,doc,file):
+    from bs4 import BeautifulSoup
+    lang=r.lang
+    def asset(name):
+        href='/'+name.split('.')[-1]+'/'+name+'?v='+r.version(name)
+        if name.endswith('.js'):
+            doc.head.append(doc.new_tag('script',src=href,attrs={'defer':'','data-cfasync':'false'}))
+        else:doc.head.append(doc.new_tag('link',rel='stylesheet',href=href))
+    asset("tools.css")
+    if file==HUB:return hub(r)
+    t=strings(GENERAL,lang)
+    data=dict(t,contact=r.url('contact-and-quote.html'),title=r.pages[file][0])
+    asset("tools.js")
+    if file==MACHINE:
+        import machine
+        asset("machine.css")
+        asset("machine.js")
+        inside=machine.render(lang)
+    elif file in (MATERIAL,DEFECT):
+        import diagnostics
+        asset("diagnostics.css")
+        asset("diagnostics.js")
+        inside=(diagnostics.material if file==MATERIAL else diagnostics.defect)(lang)
+    elif file==BATCH:
+        import batch,quotes
+        inside=batch.render(lang)
+        asset("sheet.js")
+        asset("batch.js")
+        contact=BeautifulSoup(Path(r.url('contact-and-quote.html').lstrip('/')).read_text(),'html.parser')
+        inside+='<div class="section_contact11 et-enquiry">'+str(contact.select_one(".rt-quote"))+'</div>'
+        asset("quotes.css")
+        asset("quotes.js")
+    elif file==PASS:
+        import passport
+        asset('qr.js')
+        asset('passport.js')
+        inside=passport.render(lang)
+        # Never send a passport reference in an outbound referrer.
+        for tag in doc.select('script[src*="webfont"],script:not([src])'):
+            if tag.has_attr('src') or 'WebFont.load' in tag.get_text():tag.decompose()
+        doc.head.insert(1,doc.new_tag('meta',attrs={'name':'referrer','content':'no-referrer'}))
+    else:
+        import costs
+        asset("cost.css")
+        asset("cost.js")
+        inside=costs.render(lang)
+    config=escape(json.dumps(data,ensure_ascii=False))
+    return f'''<section class="et-app" data-tool="{config}"><noscript><a href="{data['contact']}">{t['off']}</a></noscript>{inside}</section>'''
+

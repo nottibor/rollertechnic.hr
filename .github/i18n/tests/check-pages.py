@@ -10,7 +10,7 @@ host='https://rollertechnic.hr'
 urls=[v.text for v in xml.parse('sitemap.xml').findall('.//{*}loc')]
 pages=set(urls)
 codes={'en':'','hr':'/hr','de':'/de','it':'/it','zh-Hans':'/zh','fr':'/fr','pl':'/pl','es':'/es'}
-assert len(urls)==len(pages)==len(codes)*44
+assert len(urls)==len(pages)==len(codes)*51
 titles=set()
 descriptions=set()
 links=0
