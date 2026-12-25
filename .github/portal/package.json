@@ -1,0 +1,17 @@
+{
+  "name": "roller-technic-portal",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.mjs"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "jsdom": "^26.1.0"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "private": true
+}

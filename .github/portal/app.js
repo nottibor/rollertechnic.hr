@@ -1,0 +1,451 @@
+// All records come from a tenant-scoped API. Keep working data only in this tab.
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const view = $('view'), modal = $('modal');
+  const text = value => String(value ?? '').replace(/[<>&"']/g, c => ({
+    '<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;', "'":'&#39;'
+  }[c]));
+  const part = id => encodeURIComponent(id);
+  const get = key => { try { return localStorage.getItem('rt-portal-'+key); } catch { return null; } };
+  const set = (key,val) => { try { localStorage.setItem('rt-portal-'+key,val); } catch {} };
+  let lang = get('lang') || (navigator.language?.startsWith('hr') ? 'hr' : 'en');
+  let theme = get('theme') || 'auto';
+  let data, pending = false, toastTimer, sequence = 0;
+  let filter = 'all', query = '', company = '', status = '';
+  const t = (en,hr) => lang==='hr' ? hr : en;
+  const path = () => location.pathname.match(/^\/r\/([a-zA-Z0-9_-]+)\/?$/)?.[1];
+  const record = () => data.rollers.find(r => r.id===path());
+  const access = () => !path() && data.admin && location.hash==='#access';
+  const client = id => data.companies.find(c=>c.id===id)?.name || '—';
+  const today = () => {
+    const d = new Date();
+    return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  };
+  const due = r => Boolean(r.due && r.status!=='retired' && r.due<=today());
+  const date = s => {
+    if (!s) return '—';
+    const d = new Date(String(s).slice(0,10)+'T12:00:00');
+    return isNaN(+d) ? '—' : d.toLocaleDateString(t('en-GB','hr-HR'),{day:'numeric',month:'short',year:'numeric'});
+  };
+  const stages = () => ({
+    active:t('In use','U radu'), inspection:t('Inspection','Pregled'), repair:t('Under repair','Na popravku'),
+    ready:t('Ready','Spreman'), retired:t('Retired','Izvan uporabe')
+  });
+  const fieldNames = () => ({
+    ref:t('Roller reference','Oznaka valjka'),machine:t('Machine and position','Stroj i položaj'),
+    cover:t('Covering / compound','Obloga / smjesa'),hardness:t('Shore hardness and scale','Tvrdoća i ljestvica Shore'),
+    size:t('Original dimensions (mm)','Izvorne dimenzije (mm)'),diameter:t('Current diameter (mm)','Trenutačni promjer (mm)'),
+    status:'Status',due:t('Next service','Sljedeći servis'),companyId:t('Company','Tvrtka'),
+    cost:t('Cost and currency','Trošak i valuta'),internal:t('Internal notes','Interne bilješke'),
+    quantity:t('Quantity','Količina'),
+    name:t('Company name','Naziv tvrtke'),email:t('Work email','Poslovna e-adresa'),date:t('Service date','Datum servisa'),
+    note:t('Work performed or observation','Obavljeni radovi ili zapažanja'),file:t('Local passport (.rtp)','Lokalna putovnica (.rtp)'),
+    pw:t('Passport passphrase','Lozinka putovnice'),pdf:t('PDF document','PDF dokument')
+  });
+  const paths = {
+    plus:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18L18 6', arrow:'M4 12h16m-6-6 6 6-6 6',
+    exit:'M10 4H4v16h6m5-13 5 5-5 5m-6-5h11', back:'M20 12H4m6-6-6 6 6 6',
+    files:'M6 2h8l5 5v15H6zM14 2v6h5M9 13h7m-7 4h5', search:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+    upload:'M12 16V3l-5 5m5-5 5 5M4 15v5h16v-5', download:'M12 3v13l-5-5m5 5 5-5M4 16v5h16v-5',
+    check:'M4 12l5 5L20 6', calendar:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16', refresh:'M20 10a8 8 0 1 0-2 8m2-14v6h-6',
+    qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3m4-3v7h-4', edit:'M15 5l4 4m-16 12 5-1L21 7l-4-4L4 16z'
+  };
+  const icon = k => '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>';
+  const btn = (action,label,k='',cls='') => '<button type="button" class="'+cls+'" data-action="'+action+'">'+(k?icon(k):'')+text(label)+'</button>';
+  const opts = (entries,val) => entries.map(([id,name])=>'<option value="'+text(id)+'"'+(val===id?' selected':'')+'>'+text(name)+'</option>').join('');
+  const orgs = () => data.companies.map(c=>[c.id,c.name]);
+  const noCompany = () => t('Add a company first','Najprije dodajte tvrtku');
+  const shortApproval = r => r.approvedBy ? t('Approved','Odobreno') : t('Awaiting review','Čeka provjeru');
+  const services = () => t('Service history','Povijest servisa');
+  const approved = r => '<span class="flag '+(r.approvedBy?'ok':'wait')+'">'+shortApproval(r)+'</span>';
+  const state = r => '<span class="flag '+(r.status==='active'||r.status==='ready'?'ok':r.status==='repair'?'wait':'')+'">'+text(stages()[r.status])+'</span>';
+  const next = r => '<span class="'+(due(r)?'late':'')+'">'+date(r.due)+(due(r)?' · '+t('Due','Dospjelo'):'')+'</span>';
+  const options = () => {
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.theme = theme==='auto'
+      ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light') : theme;
+  };
+  function chrome() {
+    options();
+    const admin = data?.admin;
+    $('mast').innerHTML = '<div class="wrap bar"><a class="brand" href="/"><img class="logo" src="/logo.svg" alt="Roller Technic"></a>'+
+      (admin?'<nav><a href="/" '+(!access()?'aria-current="page"':'')+'>'+t('Passports','Putovnice')+
+      '</a><a href="/#access" '+(access()?'aria-current="page"':'')+'>'+t('Companies & access','Tvrtke i pristup')+'</a></nav>':'')+
+      '<div class="settings"><select id="language" aria-label="'+t('Language','Jezik')+'">'+opts([['en','EN'],['hr','HR']],lang)+'</select>'+
+      '<select id="theme" aria-label="'+t('Theme','Tema')+'">'+opts([['auto','Auto'],['light',t('Light','Svijetla')],['dark',t('Dark','Tamna')]],theme)+'</select>'+
+      '<a href="/logout" class="logout" title="'+t('Sign out','Odjava')+'" aria-label="'+t('Sign out','Odjava')+'">'+icon('exit')+'</a></div></div>';
+    $('foot').innerHTML = '<span>My Roller Technic'+(data?' · '+text(data.email)+' · '+(admin?t('Administrator','Administrator'):t('Customer','Korisnik')):'')+
+      '</span><a href="https://rollertechnic.hr/'+t('','hr/')+'privacy-and-terms/privacy-policy.html" rel="noreferrer">'+t('Privacy policy','Pravila privatnosti')+'</a>';
+    $('theme').onchange=e=>{theme=e.target.value;set('theme',theme);options();};
+    $('language').onchange=e=>{lang=e.target.value;set('lang',lang);data?render():load();};
+  }
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    $('alerts').textContent=msg;
+    toastTimer=setTimeout(()=>$('alerts').textContent='',4200);
+  }
+  function notice(title,msg,retry=true) {
+    view.innerHTML='<section class="panel center"><h1>'+text(title)+'</h1><p>'+text(msg)+'</p>'+
+      (retry?btn('refresh',t('Try again','Pokušaj ponovno'),'refresh'):'<a class="btn" href="/">'+t('All passports','Sve putovnice')+'</a>')+'</section>';
+  }
+  async function request(url,payload) {
+    const init = {credentials:'same-origin',cache:'no-store',redirect:'error',headers:{Accept:'application/json'}};
+    if(payload) {
+      init.method='POST';
+      init.headers['X-RT-Request']='portal';
+      if(payload instanceof FormData) init.body=payload;
+      else {init.headers['Content-Type']='application/json';init.body=JSON.stringify(payload);}
+    }
+    let res;
+    try { res=await fetch('/api/'+url,init); }
+    catch { throw Error(t('Connection interrupted. Refresh before retrying.','Veza je prekinuta. Osvježite stranicu prije ponovnog pokušaja.')); }
+    if ([401,403].includes(res.status)) {
+      const err=Error(t('Sign in with an authorised work email. Ask Roller Technic for access if needed.',
+        'Prijavite se odobrenom poslovnom adresom. Po potrebi zatražite pristup od Roller Technica.'));
+      err.auth=true;throw err;
+    }
+    const answer=await res.json().catch(()=>null);
+    if(res.status===409)throw Error(t('This entry already exists or has changed. Refresh and check the latest version.',
+      'Ovaj zapis već postoji ili je izmijenjen. Osvježite stranicu i provjerite zadnju verziju.'));
+    if(!res.ok || !answer || (payload && answer.ok!==true))throw Error(answer?.error || t('Unable to complete this request.','Zahtjev nije moguće izvršiti.'));
+    return answer;
+  }
+  function failed(e) {
+    data=null;closeDialog();chrome();
+    notice(e.auth?t('Access required','Potreban je pristup'):t('Portal unavailable','Portal nije dostupan'), e.message);
+  }
+  async function load() {
+    const ticket=++sequence;
+    try {
+      const result=await request('state');
+      if(ticket!==sequence)return;
+      data=result;render();
+    }catch(e){if(ticket===sequence)failed(e);}
+  }
+  function heading(title,actions,eyebrow) {
+    document.title=title+' · My Roller Technic';
+    return '<div class="heading"><div><div class="kicker">'+text(eyebrow||'My Roller Technic')+'</div><h1>'+text(title)+'</h1></div>'+
+      '<div class="actions">'+actions+'</div></div>';
+  }
+  function roller() {
+    // A schematic for orientation, independent of the actual dimensions.
+    return '<svg class="roller" aria-hidden="true" viewBox="0 0 400 150"><defs>'+
+      '<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#8a9cbc"/><stop offset=".3" stop-color="#fff"/><stop offset=".64" stop-color="#687995"/><stop offset="1" stop-color="#d9e2f1"/></linearGradient>'+
+      '<linearGradient id="coat" x2="0" y2="1"><stop stop-color="#173067"/><stop offset=".14" stop-color="#728bd8"/><stop offset=".43" stop-color="#2452b3"/><stop offset=".76" stop-color="#0b2266"/><stop offset="1" stop-color="#4760a0"/></linearGradient></defs>'+
+      '<g transform="rotate(-8 200 75)"><g fill="url(#steel)"><rect x="12" y="64" width="360" height="22" rx="5"/><rect x="44" y="60" width="292" height="30" rx="5"/></g>'+
+      '<path d="M87 19H315V131H87A23 56 0 0 1 87 19" fill="url(#coat)"/><ellipse cx="315" cy="75" rx="23" ry="56" fill="#244caa" stroke="#7693d8"/>'+
+      '<ellipse cx="315" cy="75" rx="19" ry="46" fill="url(#steel)" stroke="#d73d39" stroke-width="2"/><ellipse cx="315" cy="75" rx="12" ry="30" fill="#7c8cac"/>'+
+      '<rect x="313" y="58" width="39" height="34" fill="url(#steel)" rx="5"/><rect x="350" y="64" width="36" height="22" rx="3" fill="url(#steel)"/><ellipse cx="386" cy="75" rx="5" ry="11" fill="#8897b5"/><ellipse cx="386" cy="75" rx="2" ry="5" fill="#1f2f51"/></g></svg>';
+  }
+  const openCount = r => (r.requests||[]).filter(q=>!q.closed).length;
+  const repeatLabel = () => t('Request repeat quote','Ponovi upit za ponudu');
+  const memberNotice = () => t('No invitation is sent. During the pilot, each member’s email must also be allowed separately in Cloudflare Access before they can sign in.',
+    'Pozivnica se ne šalje. Tijekom probnog razdoblja prije prijave treba zasebno odobriti e-adresu svakog člana u sustavu Cloudflare Access.');
+  function dashboard() {
+    const admin=data.admin;
+    const intro=heading(t('Roller passports','Putovnice valjaka'),
+      btn('refresh',t('Refresh','Osvježi'),'refresh')+
+      (admin?(data.companies.length?btn('import',t('Import .rtp','Uvezi .rtp'),'upload')+
+      btn('new',t('New roller','Novi valjak'),'plus','primary'):btn('company',t('Add company','Dodaj tvrtku'),'plus','primary')):''),
+      admin?'My Roller Technic':data.companies.map(c=>c.name).join(' · '));
+    const names=[[ 'all',t('All rollers','Svi valjci')],['due',t('Service due','Za servis')],['review',t('Awaiting review','Čeka provjeru')]];
+    if(admin)names.push(['quotes',t('Open quote requests','Otvoreni upiti')]);
+    view.innerHTML=intro+'<div class="panel stats">'+names.map(([id,name])=>'<button type="button" data-filter="'+id+'">'+
+      '<span>'+name+'</span><strong></strong></button>').join('')+'</div><section class="panel library"><div class="filters">'+
+      '<label class="find">'+icon('search')+'<input id="search" type="search" value="'+text(query)+'" aria-label="'+t('Search rollers','Traži valjke')+
+      '" placeholder="'+t('Search reference, machine or covering','Traži po oznaci, stroju ili oblozi')+'"></label>'+
+      (admin?'<select id="company" aria-label="'+fieldNames().companyId+'">'+opts([['',t('All companies','Sve tvrtke')],...orgs()],company)+'</select>':'')+
+      '<select id="status" aria-label="Status">'+opts([['',t('All statuses','Svi statusi')],...Object.entries(stages())],status)+'</select></div>'+
+      '<div id="rows"></div></section>';
+    $('search').oninput=e=>{query=e.target.value;rows();};
+    $('status').onchange=e=>{status=e.target.value;rows();};
+    if(admin)$('company').onchange=e=>{company=e.target.value;rows();};
+    for(const tab of view.querySelectorAll('[data-filter]'))tab.onclick=()=>{filter=tab.dataset.filter;rows();};
+    rows();
+  }
+  function rows() {
+    const needle=query.trim().toLowerCase();
+    const items=data.rollers.filter(r=>(!company||r.companyId===company)&&(!status||r.status===status)&&
+      (!needle||[r.ref,r.machine,r.cover,client(r.companyId)].join(' ').toLowerCase().includes(needle)));
+    const sets={all:items,quotes:items.filter(openCount),due:items.filter(due),review:items.filter(r=>!r.approvedBy&&r.status!=='retired')};
+    for(const tab of view.querySelectorAll('[data-filter]')) {
+      tab.setAttribute('aria-pressed',String(filter===tab.dataset.filter));
+      tab.querySelector('strong').textContent=tab.dataset.filter==='quotes' ?
+        sets.quotes.reduce((sum,r)=>sum+openCount(r),0) : sets[tab.dataset.filter].length;
+    }
+    if(!sets[filter].length) {
+      const empty=!data.rollers.length;
+      $('rows').innerHTML='<div class="empty center">'+(empty?roller():'')+'<h2>'+
+        (empty?t('No roller passports yet','Još nema putovnica valjaka'):t('No matching rollers','Nema odgovarajućih valjaka'))+'</h2>'+
+        (empty && data.admin?'<p>'+t('Start with a company and its first roller, or explore two fictional companies.','Dodajte tvrtku i prvi valjak ili istražite dvije izmišljene tvrtke.')+'</p>'+
+        btn('seed',t('Add sample records','Dodaj ogledne zapise')):empty?'':btn('clear',t('Clear filters','Očisti filtre')))+'</div>';
+      return;
+    }
+    $('rows').innerHTML='<div class="row legend"><span>'+t('Roller / machine','Valjak / stroj')+'</span><span>'+t('Covering','Obloga')+'</span><span>Status</span>'+
+      '<span>'+fieldNames().due+'</span><span>'+t('Specification','Specifikacija')+'</span></div>'+
+      sets[filter].map(r=>'<a class="row" href="/r/'+part(r.id)+'"><span><strong>'+text(r.ref)+'</strong>'+
+      (data.admin&&openCount(r)?'<small class="late">'+t('Open requests','Otvoreni upiti')+' · '+openCount(r)+'</small>':'')+
+      '<small>'+text([r.machine,data.admin?client(r.companyId):''].filter(Boolean).join(' · '))+'</small></span>'+
+      '<span>'+text(r.cover||'—')+'<small>'+text([r.hardness,r.diameter?'Ø '+r.diameter+' mm':''].filter(Boolean).join(' · '))+'</small></span>'+
+      '<span>'+state(r)+'</span><span><small class="mobile">'+fieldNames().due+'</small>'+next(r)+'</span><span>'+approved(r)+'</span>'+icon('arrow')+'</a>').join('');
+  }
+  function users() {
+    const list=data.members || [];
+    view.innerHTML=heading(t('Companies & access','Tvrtke i pristup'),btn('company',t('Add company','Dodaj tvrtku'),'plus')+
+      (data.companies.length?btn('member',t('Grant access','Dodijeli pristup'),'plus','primary'):''))+
+      '<p>'+memberNotice()+'</p><div class="stack">'+(data.companies.length?'':'<p class="panel box">'+noCompany()+'.</p>')+
+      data.companies.map(c=>'<section class="panel box"><h2>'+text(c.name)+'</h2><p>'+t('Rollers','Valjci')+' · '+
+        data.rollers.filter(r=>r.companyId===c.id).length+'</p>'+
+        (list.map((m,i)=>m.companyId!==c.id?'':'<div class="spread ruled"><span>'+text(m.email)+'<small>'+
+        (m.active?t('Access granted','Pristup odobren'):t('Access disabled','Pristup onemogućen'))+'</small></span>'+
+        btn('member-'+i,m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup'))+'</div>').join('')||'<p>'+t('No members','Nema članova')+'</p>')+
+      '</section>').join('')+'</div>';
+  }
+  function details(r) {
+    if(!r)return notice(t('Passport unavailable','Putovnica nije dostupna'),t('Check the label or contact Roller Technic.','Provjerite oznaku ili kontaktirajte Roller Technic.'),false);
+    const admin=data.admin;
+    const term = (label,value) => '<div><dt>'+text(label)+'</dt><dd>'+text(value||'—')+'</dd></div>';
+    const info=fieldNames();
+    const files=r.files||[],events=r.events||[],requests=r.requests||[];
+    const eligible=r.approvedBy;
+    const docTitle=t('Certificates & drawings','Certifikati i crteži');
+    const reviewer=who=>who==='Customer'?t('Customer','Korisnik'):text(who);
+    view.innerHTML='<a href="/" class="back">'+icon('back')+t('All passports','Sve putovnice')+'</a>'+
+      heading(r.ref,btn('print',t('Print QR label','Ispiši QR oznaku'),'qr')+
+      (admin?btn('edit',t('Edit roller','Uredi valjak'),'edit'):'')+
+      btn('quote',eligible?t('New specification','Nova specifikacija'):t('Request a quote','Zatraži ponudu'),'arrow',eligible?'':'primary')+
+      (eligible?btn('repeat',repeatLabel(),'plus','primary'):''),client(r.companyId))+
+      '<div class="columns"><div class="stack"><section class="panel"><div class="visual">'+roller()+
+      '<div><div class="kicker">'+info.machine+'</div><h2>'+text(r.machine||'—')+'</h2>'+state(r)+'</div></div>'+
+      '<div class="box"><dl>'+['cover','hardness','size','diameter'].map(k=>term(info[k],r[k])).join('')+'</dl>'+
+      '<div class="spread ruled"><strong>'+info.due+'</strong>'+next(r)+'</div></div></section>'+
+      (requests.length?'<section class="panel box"><h2>'+t('Repeat quote requests','Ponovljeni upiti za ponudu')+'</h2>'+
+        requests.map((q,i)=>'<article class="entry"><div class="spread"><strong>'+date(q.date)+' · Rev. '+text(q.revision)+
+          ' · '+info.quantity+' '+text(q.quantity)+'</strong><span class="flag '+(q.closed?'':'wait')+'">'+
+          (q.closed?t('Closed','Zatvoreno'):t('Open','Otvoreno'))+'</span></div>'+
+          (q.by?'<small>'+reviewer(q.by)+'</small>':'')+(q.note?'<p>'+text(q.note)+'</p>':'')+
+          (admin&&!q.closed?btn('finish-'+i,t('Close request','Zatvori upit'),'check'):'')+'</article>').join('')+'</section>':'')+
+      '<section class="panel box"><div class="spread"><h2>'+services()+'</h2>'+btn('service',t('Add entry','Dodaj zapis'),'plus')+'</div>'+
+      (events.length?events.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(ev=>'<article class="entry"><strong>'+date(ev.date)+'</strong>'+
+      (ev.by?' · '+reviewer(ev.by):'')+'<p>'+text(ev.text)+'</p></article>').join(''):'<p>'+t('No service entries yet.','Još nema servisnih zapisa.')+'</p>')+'</section></div>'+
+      '<div class="stack"><section class="panel box"><div class="spread"><h2>'+t('Technical review','Tehnička provjera')+'</h2><strong class="revision">Rev. '+text(r.revision)+'</strong></div>'+
+      '<p>'+approved(r)+'</p>'+(r.approvedBy?'<p>'+reviewer(r.approvedBy)+' · '+date(r.approvedAt)+'</p>':
+      '<p>'+t('The current revision needs engineering confirmation.','Trenutačna revizija čeka potvrdu stručnjaka.')+'</p>'+
+      (admin?btn('approve',t('Review revision','Pregledaj reviziju'),'check'):'') )+'</section>'+
+      '<section class="panel box"><h2>'+docTitle+'</h2>'+
+      (files.length?files.map(f=>'<a class="doc" download href="/api/files/'+part(f.id)+'">'+icon('files')+'<span>'+text(f.name)+
+        '<small>'+date(f.date)+' · '+Math.ceil(f.size/1024)+' KB</small></span>'+icon('download')+'</a>').join(''):'<p>'+t('No documents yet.','Još nema dokumenata.')+'</p>')+
+      (admin?btn('upload',t('Upload PDF','Prenesi PDF'),'upload'):'')+'</section>'+
+      (admin?'<section class="panel box"><div class="kicker">'+t('Roller Technic only','Samo za Roller Technic')+'</div><dl class="private">'+
+        term(info.cost,r.cost)+term(info.internal,r.internal)+'</dl></section>':'')+'</div></div>';
+  }
+  function render() {
+    chrome();
+    if(path())details(record());
+    else if(access())users();
+    else dashboard();
+  }
+  function closeDialog() {
+    if(modal.open)modal.close();
+    modal.replaceChildren();
+  }
+  modal.oncancel=e=>{if(pending)e.preventDefault();else closeDialog();};
+  function ask(title,body,submit,handler,wide=false) {
+    modal.classList.toggle('wide',wide);
+    modal.innerHTML='<form method="dialog" autocomplete="off"><div class="spread"><h2 id="dialog-title">'+text(title)+'</h2>'+
+      '<button class="icon-only" type="button" data-action="close" aria-label="'+t('Close','Zatvori')+'">'+icon('close')+'</button></div>'+
+      '<fieldset>'+body+'</fieldset><p role="alert" id="issue"></p>'+
+      '<div class="actions">'+btn('close',t('Cancel','Odustani'))+'<button type="submit" class="primary">'+text(submit)+'</button></div></form>';
+    if (!modal.open)modal.showModal();
+    const form=modal.querySelector('form');
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      if(pending)return;
+      const payload=new FormData(form);
+      const lock=state=>{
+        pending=state;
+        form.setAttribute('aria-busy',String(state));
+        form.querySelectorAll('button,fieldset').forEach(el=>el.disabled=state);
+      };
+      lock(true);
+      $('issue').textContent='';
+      try {
+        const result=await handler(payload);
+        if(!result)return;
+        closeDialog();
+        if(result.path)history.replaceState(null,'',result.path);
+        if(!result.skip)await load();
+        if(data)toast(result.message || t('Saved.','Spremljeno.'));
+      } catch(err) {
+        if(err.auth)failed(err);
+        else if($('issue'))$('issue').textContent=err.message;
+      } finally {lock(false);}
+    };
+  }
+  const saveText=()=>t('Save','Spremi');
+  const msg=s=>'<p class="hint">'+text(s)+'</p>';
+  const field = (name,val='',attr='',type='text')=>'<label>'+fieldNames()[name]+
+    '<input name="'+name+'" type="'+type+'" '+attr+(type==='file'?'':' value="'+text(val)+'"')+'></label>';
+  const area = (name,val='')=>'<label>'+fieldNames()[name]+'<textarea maxlength="4000" rows="4" name="'+name+'"'+(name==='note'?' required':'')+'>'+text(val)+'</textarea></label>';
+  const choose = (name,options,val) => '<label>'+fieldNames()[name]+'<select required name="'+name+'">'+opts(options,val)+'</select></label>';
+  const selectCompany = () => choose('companyId',[['',t('Select company','Odaberite tvrtku')],...orgs()],company);
+  const lines = r => ['ref','machine','cover','hardness','size','diameter'].filter(k=>r[k]).map(k=>fieldNames()[k]+' · '+r[k]).join('\n');
+  const reviewNote = () => msg(t('Saving creates a new revision that needs engineering review.',
+    'Spremanjem nastaje nova revizija koju mora provjeriti stručnjak.'));
+  function edit(existing=null,imported=null) {
+    const m=existing||imported||{};
+    const title=existing?t('Edit roller','Uredi valjak'):imported?t('Review local passport','Provjerite lokalnu putovnicu'):t('New roller','Novi valjak');
+    const carry=imported?[m.cert,m.log].filter(Boolean).join('\n'):'';
+    ask(title,(imported?msg(t('Check each field. Only the form values below will be shared with the selected company.',
+      'Provjerite sva polja. S odabranom tvrtkom podijelit će se samo podaci iz obrasca.')):'')+
+      (existing?msg(client(existing.companyId)+' · Rev. '+existing.revision):selectCompany())+
+      '<div class="pair">'+['ref','machine','cover','hardness','size','diameter'].map(k=>field(k,m[k],k==='ref'?'required maxlength="90"':'maxlength="160"')).join('')+
+      choose('status',Object.entries(stages()),m.status || 'active')+field('due',m.due,'','date')+'</div>'+
+      (carry?'<details><summary>'+t('Local notes excluded from upload','Lokalne bilješke izuzete iz prijenosa')+'</summary>'+
+      msg(t('After saving, add any certificate reference or service entries separately.','Nakon spremanja zasebno dodajte oznaku certifikata ili zapise o servisu.'))+
+      '<p class="copy">'+text(carry)+'</p></details>':'')+
+      '<details><summary>'+t('Private · Roller Technic only','Privatno · samo za Roller Technic')+'</summary>'+
+      field('cost',existing?.cost,'maxlength="120"')+area('internal',existing?.internal)+'</details>'+reviewNote(),
+      existing?saveText():t('Create passport','Izradi putovnicu'),async fd=>{
+        const obj=Object.fromEntries(fd);
+        if(existing)Object.assign(obj,{companyId:existing.companyId,revision:existing.revision});
+        const result=await request(existing?'rollers/'+part(existing.id):'rollers',obj);
+        return {path:!existing&&result.id?'/r/'+part(result.id):null};
+      },true);
+  }
+  function print(r) {
+    const matrix=window.qrcode(0,'M');
+    matrix.addData(location.origin+'/r/'+part(r.id),'Byte');matrix.make();
+    const label=$('label');
+    label.innerHTML='<img class="logo" src="/logo.svg" alt="Roller Technic"><strong>'+text(r.ref)+'</strong>'+
+      matrix.createSvgTag(4,16)+'<small>'+text(location.host)+'</small>';
+    document.body.classList.add('printing');
+    try {window.print();}finally {document.body.classList.remove('printing');label.replaceChildren();}
+  }
+  function quote(r) {
+    const url='https://rollertechnic.hr/'+t('','hr/')+'contact-and-quote.html';
+    ask(t('Review quote details','Provjerite podatke za ponudu'),
+      msg(t('Copy these details and paste them into the public quote form. Review your request before sending.',
+          'Kopirajte podatke i zalijepite ih u javni obrazac za upit. Provjerite upit prije slanja.'))+
+      '<textarea rows="8" id="copy" aria-label="'+t('Quote details','Podaci za ponudu')+'">'+text(lines(r))+'</textarea>'+
+      '<a class="back" rel="noopener noreferrer" href="'+url+'" target="_blank">'+t('Open quote form','Otvori obrazac za upit')+icon('arrow')+'</a>',
+      t('Copy details','Kopiraj podatke'),async()=>{
+        try {
+          await navigator.clipboard.writeText($('copy').value);
+          $('issue').textContent=t('Copied. Open the quote form above.','Kopirano. Otvorite obrazac iznad.');
+          $('issue').classList.add('success');
+        } catch {
+          $('copy').focus();$('copy').select();
+          $('issue').textContent=t('Select and copy the text manually.','Označite i kopirajte tekst ručno.');
+        }
+      });
+  }
+  function manage(action,r) {
+    if(!data.admin)return;
+    const p=r?'rollers/'+part(r.id):'';
+    const addCompany=t('Add company','Dodaj tvrtku');
+    const grant=t('Grant access','Dodijeli pristup');
+    const noMail=memberNotice();
+    if(action.startsWith('finish-')&&r){
+      const q=r.requests[Number(action.slice(7))];
+      if(!q||q.closed)return;
+      const title=t('Close request','Zatvori upit');
+      ask(title,msg(r.ref+' · Rev. '+q.revision+' · '+fieldNames().quantity+' '+q.quantity)+
+        msg(t('Marks this request as closed for both parties. No email will be sent.',
+          'Označava upit kao zatvoren za obje strane. E-poruka se neće poslati.')),title,async()=>{
+          await request('requests/'+part(q.id)+'/close',{});return {};
+        });
+    }
+    if(action==='company')ask(addCompany,field('name','','required maxlength="120"'),addCompany,async fd=>{
+      const result=await request('companies',{name:fd.get('name')});
+      if(result.id)company=result.id;
+      return {};
+    });
+    if(action==='member')ask(grant,selectCompany()+field('email','','maxlength="254" required','email')+msg(noMail),grant,async fd=>{
+      await request('members',{...Object.fromEntries(fd),active:true});
+      return {message:t('Member added. Check Cloudflare Access.','Član dodan. Provjerite Cloudflare Access.')};
+    });
+    if(action.startsWith('member-')) {
+      const m=data.members[Number(action.slice(7))];
+      const label=m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup');
+      ask(label,msg(m.email+' · '+client(m.companyId))+(m.active?'':msg(noMail)),label,async()=>{
+        await request('members',{email:m.email,companyId:m.companyId,active:!m.active});return {};
+      });
+    }
+    if(action==='seed')ask(t('Add sample records','Dodaj ogledne zapise'),
+      msg(t('Adds two fictional companies and example passports to this workspace. Sample records stay in the database.',
+        'U ovaj prostor dodaju se dvije izmišljene tvrtke i primjeri putovnica. Ogledni zapisi ostaju u bazi.')),
+      t('Add examples','Dodaj primjere'),async()=>{await request('seed',{});company='';return {};});
+    if(action==='new')edit();
+    if(action==='edit'&&r)edit(r);
+    if(action==='import')ask(t('Open a local passport','Otvori lokalnu putovnicu'),
+      msg(t('Unlock in your browser. The file and passphrase stay on this device.','Otključajte u pregledniku. Datoteka i lozinka ostaju na uređaju.'))+
+      field('file','','accept=".rtp" required','file')+field('pw','','required autocomplete="off" maxlength="256"','password'),
+      t('Unlock and review','Otključaj i provjeri'),async fd=>{
+        modal.querySelector('[name=pw]').value='';
+        let entry;
+        try {entry=await window.openRTP(fd.get('file'),fd.get('pw'));}
+        catch {throw Error(t('Check the file and passphrase.','Provjerite datoteku i lozinku.'));}
+        finally {fd.delete('pw');fd.delete('file');}
+        edit(null,entry);
+      });
+    if(action==='approve'&&r)ask(t('Engineering approval','Tehničko odobrenje'),
+      msg(client(r.companyId)+' · Rev. '+r.revision)+'<p class="copy">'+text(lines(r))+'</p>'+
+      msg(t('Attached documents','Priloženi dokumenti')+' · '+(r.files||[]).map(f=>f.name).join(', '))+
+      '<label class="confirm"><input type="checkbox" required>'+t('I am authorised to approve this revision and have reviewed the specification and its documents.',
+        'Ovlašten sam za odobrenje ove revizije i provjerio sam specifikaciju i pripadajuće dokumente.')+'</label>'+
+      msg(data.email),t('Approve revision','Odobri reviziju'),async()=>{await request(p+'/approve',{revision:r.revision});return {};});
+    if(action==='upload'&&r)ask(t('Upload PDF','Prenesi PDF'),
+      msg(t('Visible to','Vidljivo za')+' '+client(r.companyId)+' · '+data.filesMax/1048576+' MiB max.')+
+      field('pdf','','required accept="application/pdf,.pdf"','file')+reviewNote(),t('Upload PDF','Prenesi PDF'),async fd=>{
+        const pdf=fd.get('pdf');
+        if(!pdf.size||pdf.size>data.filesMax||pdf.name.length>180||!/\.pdf$/i.test(pdf.name))
+          throw Error(t('Check the file type, size and name.','Provjerite vrstu, veličinu i naziv datoteke.'));
+        const form=new FormData();form.append('file',pdf);
+        await request(p+'/files',form);
+        return {};
+      });
+  }
+  document.addEventListener('click',e=>{
+    const action=e.target.closest('button[data-action]')?.dataset.action;
+    if(!action||pending)return;
+    const r=data && record();
+    if(action==='refresh') { if(!data)location.reload();else load();return; }
+    if(action==='close'){closeDialog();return;}
+    if(!data)return;
+    if(action==='clear'){filter='all';query=company=status='';dashboard();return;}
+    if(action==='quote'&&r){quote(r);return;}
+    if(action==='print'&&r){print(r);return;}
+    if(action==='repeat'&&r?.approvedBy){
+      ask(repeatLabel(),msg(client(r.companyId)+' · '+r.ref+' · Rev. '+r.revision)+
+        field('quantity',1,'min="1" max="9999" step="1" required','number')+
+        '<label>'+t('Note (optional)','Napomena (neobavezno)')+'<textarea name="note" maxlength="4000" rows="3"></textarea></label>'+
+        msg(t('This records a request for the approved specification in the portal only. It sends no email and places no order.',
+          'Upit za odobrenu specifikaciju sprema se samo na portalu. Ne šalje se e-poruka niti se izrađuje narudžba.')),
+        t('Record request','Spremi upit'),async fd=>{
+          await request('rollers/'+part(r.id)+'/requests',{revision:r.revision,quantity:Number(fd.get('quantity')),note:fd.get('note').trim()});
+          return {message:t('Request recorded in the portal.','Upit je spremljen na portalu.')};
+        });
+      return;
+    }
+    if(action==='service'&&r){
+      ask(t('Add service entry','Dodaj servisni zapis'),msg(r.ref+' · '+client(r.companyId))+
+        field('date',today(),'required','date')+area('note')+
+        msg(t('Shared with the company and Roller Technic. Entries cannot be edited.','Vidljivo tvrtki i Roller Technicu. Zapisi se ne mogu mijenjati.')),
+        saveText(),async fd=>{
+          await request('rollers/'+part(r.id)+'/events',{date:fd.get('date'),text:fd.get('note')});return {};
+        });
+      return;
+    }
+    manage(action,r);
+  });
+  window.addEventListener('hashchange',()=>{if(data&&!pending){closeDialog();render();}});
+  window.addEventListener('pagehide',()=>{
+    sequence++;data=null;closeDialog();view.replaceChildren();$('foot').replaceChildren();$('mast').replaceChildren();$('alerts').textContent='';
+  });
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+  window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',options);
+  options();
+  load();
+})();
