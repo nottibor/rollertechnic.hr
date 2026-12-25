@@ -333,7 +333,7 @@ def explorer(source, lang, T):
 def build():
     enquiry.publish_logo()
     for asset in ("quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
-        shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + asset)
+        shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + resources.et.public_asset(asset))
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
     original = Path("js/roller-interactive.js").read_text()

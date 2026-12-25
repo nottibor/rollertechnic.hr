@@ -1681,8 +1681,8 @@ msgstr "ili nadležnom tijelu u svojoj zemlji."
 msgid "Website terms"
 msgstr "Uvjeti korištenja stranice"
 
-msgid "Product descriptions are general information. The specifications, prices and delivery terms for a particular job are those agreed in our quotation and order confirmation."
-msgstr "Opisi proizvoda opće su informativne naravi. Za pojedini posao vrijede specifikacije, cijene i uvjeti isporuke dogovoreni u našoj ponudi i potvrdi narudžbe."
+msgid "Product descriptions are general information. The specifications and terms for a particular job are those agreed in our quotation and order confirmation."
+msgstr "Opisi proizvoda opće su informativne naravi. Za pojedini posao vrijede specifikacije i uvjeti dogovoreni u našoj ponudi i potvrdi narudžbe."
 
 msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
 msgstr "Pročitajte pravila privatnosti i uvjete korištenja stranice Roller Technic, uključujući informacije o upitima, osobnim podacima, kolačićima i kontaktima."
@@ -1717,8 +1717,8 @@ msgstr "Balansiranjem uklanjamo neuravnoteženost valjka kako bi radio u predvi�
 msgid "Core inspection & repair"
 msgstr "Pregled i popravak jezgri"
 
-msgid "Inspection and repair of existing cores, shafts and bearing locations. The repair scope and cost are agreed after reviewing the condition and required dimensions."
-msgstr "Pregled i popravak postojećih jezgri, osovina i dosjeda ležajeva. Opseg i cijenu popravka dogovaramo nakon provjere stanja i traženih dimenzija."
+msgid "Inspection and repair of existing cores, shafts and bearing locations. We agree on the scope of repairs after checking the condition and required dimensions."
+msgstr "Pregled i popravak postojećih jezgri, osovina i dosjeda ležajeva. Opseg popravka dogovaramo nakon provjere stanja i traženih dimenzija."
 
 msgid "Covering grooves & profiles"
 msgstr "Žljebljenje i profiliranje obloga"
@@ -1858,8 +1858,8 @@ msgstr "Obloge se odlikuju visokom dimenzijskom stabilnošću, ujednačenom povr
 msgid "Monkal 5 series JL"
 msgstr "Monkal 5, serija JL"
 
-msgid "Transparent neutral color, hardnesses 50, 55 and 60 Shore A. The Monkal JL series. This series of coatings is characterized by excellent mechanical properties, high cut resistance, good application and excellent price / quality ratio. Its exceptional mechanical resistance, much higher than any rubber-based coating and which does not expire significantly in contact with the paints presents on the market, allows long runs."
-msgstr "Prozirna, neutralne boje, tvrdoće 50, 55 i 60 Shore A. Obloge serije Monkal JL odlikuju se izvrsnim mehaničkim svojstvima, visokom otpornošću na rezanje, dobrim nanosom i izvrsnim omjerom cijene i kvalitete. Mehanička otpornost znatno je veća nego kod obloga na bazi gume i ostaje gotovo nepromijenjena u dodiru s uobičajenim bojama, što omogućuje duge proizvodne cikluse."
+msgid "Transparent, neutral colour, available in 50, 55 and 60 Shore A. Monkal JL coverings resist cuts and apply coatings evenly. Their mechanical strength exceeds that of rubber coverings and remains stable in contact with common paints, allowing long production runs."
+msgstr "Prozirna, neutralne boje, tvrdoće 50, 55 i 60 Shore A. Obloge serije Monkal JL odlikuju se izvrsnim mehaničkim svojstvima, visokom otpornošću na rezanje i ravnomjernim nanosom. Mehanička otpornost znatno je veća nego kod obloga na bazi gume i ostaje gotovo nepromijenjena u dodiru s uobičajenim bojama, što omogućuje duge proizvodne cikluse."
 
 msgid "Monkal 4 series JLX"
 msgstr "Monkal 4, serija JLX"
@@ -2332,8 +2332,8 @@ msgstr "- Potpuna dimenzijska stabilnost i iznimna mehanička čvrstoća"
 msgid "Thin Sleeve"
 msgstr "Thin Sleeve"
 
-msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). Furthermore, it can be used for storage of repetitive prints thanks to its competitive price."
-msgstr "Sleeve za montažu klišeja obostrano ljepljivim amortizacijskim trakama. Izrađen je od staklenih vlakana za najmanji raport tiska na trnu stroja ili nosaču. Zbog povoljne cijene prikladan je i za pohranu klišeja za ponovljeni tisak."
+msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). It can also store mounted plates for repeat print jobs."
+msgstr "Sleeve za montažu klišeja obostrano ljepljivim amortizacijskim trakama. Izrađen je od staklenih vlakana za najmanji raport tiska na trnu stroja ili nosaču. Prikladan je i za pohranu klišeja za ponovljeni tisak."
 
 msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
 msgstr "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""

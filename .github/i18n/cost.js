@@ -1,13 +1,10 @@
-// Local-only, linear annualisation. Format values at presentation, never compound
-// a rounded daily amount over the working year. A currency selection changes
-// the display denomination without performing a currency conversion.
+// Local-only estimate of annual roller changes and the hours they take.
 (() => {
   'use strict';
-  const root = document.getElementById('rt-cost');
+  const root = document.getElementById('rt-downtime');
   if (!root) return;
   const by = key => root.querySelector('#rtc-'+key);
   const fields = [...root.querySelectorAll('input')];
-  const currency = by('currency');
   const actions = root.querySelector('[data-rt-actions]');
   const code = field => field.id.slice(4);
   const describe = field => field.parentElement.firstElementChild.textContent+' · '+field.value.trim();
@@ -34,35 +31,34 @@
       summary = '';
       return;
     }
-    const money = new Intl.NumberFormat(document.documentElement.lang||'en', {
-      style:'currency',currency:currency.value,minimumFractionDigits:2,maximumFractionDigits:2
-    });
+    const lang = document.documentElement.lang || 'en';
+    const count = new Intl.NumberFormat(lang, {maximumFractionDigits:2});
+    const hours = new Intl.NumberFormat(lang, {style:'unit',unit:'hour',maximumFractionDigits:2});
     const annual = {};
     const details = [];
     for (const k of ['A','B']) {
-      const daily = (values['price'+k]+values['pause'+k]*values.loss)/values['life'+k];
-      // Compare rounded annual totals in cents, so ties agree with the display.
-      annual[k] = Math.round(daily*values.days*values.positions*100);
-      by('day'+k).textContent = money.format(daily);
-      by('year'+k).textContent = money.format(annual[k]/100);
+      const changes = values.days * values.positions / values['life'+k];
+      // Compare the two displayed totals in hundredths of an hour.
+      annual[k] = Math.round(changes * values['pause'+k] * 100);
+      by('changes'+k).textContent = count.format(changes);
+      by('year'+k).textContent = hours.format(annual[k]/100);
       details.push(k+' · '+root.dataset.year+' · '+by('year'+k).textContent,
-        by('day'+k).previousElementSibling.textContent+' · '+by('day'+k).textContent);
+        by('changes'+k).previousElementSibling.textContent+' · '+by('changes'+k).textContent);
     }
     const max = Math.max(annual.A,annual.B,1);
     for (const k of ['A','B']) by('bar'+k).style.width = Number((annual[k]/max*100).toFixed(3))+'%';
     const difference = annual.A - annual.B;
-    by('diff').textContent = money.format(Math.abs(difference)/100);
+    by('diff').textContent = hours.format(Math.abs(difference)/100);
     by('winner').textContent = difference===0 ? root.dataset.equal :
       root.dataset.lower+' · '+(difference<0?'A':'B');
     summary = [
-      by('demo').hidden?'':by('demo').textContent, describe(currency), ...fields.map(describe),
+      by('demo').hidden?'':by('demo').textContent, ...fields.map(describe),
       '', ...details, by('diff').previousElementSibling.textContent+' · '+by('diff').textContent,
       by('winner').textContent,'',by('model').textContent
     ].join('\n').trim();
   }
   by('reset').addEventListener('click',()=>{
     fields.forEach(f=>f.value=f.defaultValue);
-    currency.selectedIndex = 0;
     update();
   });
   root.addEventListener('input',update);

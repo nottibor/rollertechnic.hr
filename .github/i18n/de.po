@@ -1681,8 +1681,8 @@ msgstr "oder bei der für Sie zuständigen Aufsichtsbehörde beschweren."
 msgid "Website terms"
 msgstr "Nutzungsbedingungen"
 
-msgid "Product descriptions are general information. The specifications, prices and delivery terms for a particular job are those agreed in our quotation and order confirmation."
-msgstr "Die Produktbeschreibungen dienen der allgemeinen Information. Für den jeweiligen Auftrag gelten die Spezifikationen, Preise und Lieferbedingungen, die wir im Angebot und in der Auftragsbestätigung vereinbart haben."
+msgid "Product descriptions are general information. The specifications and terms for a particular job are those agreed in our quotation and order confirmation."
+msgstr "Die Produktbeschreibungen dienen der allgemeinen Information. Für den jeweiligen Auftrag gelten die Spezifikationen und Bedingungen, die wir im Angebot und in der Auftragsbestätigung vereinbart haben."
 
 msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
 msgstr "Datenschutzerklärung und Nutzungsbedingungen von Roller Technic mit Informationen zu Anfragen, personenbezogenen Daten, Cookies und Kontaktmöglichkeiten."
@@ -1717,8 +1717,8 @@ msgstr "Durch Auswuchten reduzieren wir die Unwucht und unterstützen den geford
 msgid "Core inspection & repair"
 msgstr "Kerne prüfen & reparieren"
 
-msgid "Inspection and repair of existing cores, shafts and bearing locations. The repair scope and cost are agreed after reviewing the condition and required dimensions."
-msgstr "Prüfung und Reparatur vorhandener Kerne, Wellen und Lagersitze. Umfang und Kosten der Reparatur stimmen wir nach Prüfung des Zustands und der Sollmaße mit Ihnen ab."
+msgid "Inspection and repair of existing cores, shafts and bearing locations. We agree on the scope of repairs after checking the condition and required dimensions."
+msgstr "Prüfung und Reparatur vorhandener Kerne, Wellen und Lagersitze. Den Umfang der Reparatur stimmen wir nach Prüfung des Zustands und der Sollmaße mit Ihnen ab."
 
 msgid "Covering grooves & profiles"
 msgstr "Nuten & Profile im Bezug"
@@ -1858,8 +1858,8 @@ msgstr "Die Bezüge sind formstabil, haben eine gleichmäßige Oberfläche und s
 msgid "Monkal 5 series JL"
 msgstr "Monkal 5, Reihe JL"
 
-msgid "Transparent neutral color, hardnesses 50, 55 and 60 Shore A. The Monkal JL series. This series of coatings is characterized by excellent mechanical properties, high cut resistance, good application and excellent price / quality ratio. Its exceptional mechanical resistance, much higher than any rubber-based coating and which does not expire significantly in contact with the paints presents on the market, allows long runs."
-msgstr "Farblos transparent, erhältlich in 50, 55 und 60 Shore A. Die Reihe Monkal JL bietet hervorragende mechanische Eigenschaften, hohe Schnittfestigkeit, einen guten Lackauftrag und ein sehr gutes Preis-Leistungs-Verhältnis. Die mechanische Belastbarkeit liegt deutlich über der von Gummibezügen und bleibt bei Kontakt mit gängigen Lacken weitgehend erhalten. Das ermöglicht lange Standzeiten."
+msgid "Transparent, neutral colour, available in 50, 55 and 60 Shore A. Monkal JL coverings resist cuts and apply coatings evenly. Their mechanical strength exceeds that of rubber coverings and remains stable in contact with common paints, allowing long production runs."
+msgstr "Farblos transparent, erhältlich in 50, 55 und 60 Shore A. Die Reihe Monkal JL bietet hervorragende mechanische Eigenschaften, hohe Schnittfestigkeit und einen gleichmäßigen Lackauftrag. Die mechanische Belastbarkeit liegt deutlich über der von Gummibezügen und bleibt bei Kontakt mit gängigen Lacken weitgehend erhalten. Das ermöglicht lange Standzeiten."
 
 msgid "Monkal 4 series JLX"
 msgstr "Monkal 4, Reihe JLX"
@@ -2332,8 +2332,8 @@ msgstr "- Absolute Formstabilität und hervorragende mechanische Festigkeit"
 msgid "Thin Sleeve"
 msgstr "Thin Sleeve"
 
-msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). Furthermore, it can be used for storage of repetitive prints thanks to its competitive price."
-msgstr "Klischee-Sleeve aus Glasfaser für doppelseitige, kompressible Klebebänder. Geeignet für den ersten Druckrapport auf einem Maschinendorn oder einem Träger. Der günstige Preis macht ihn auch für die Lagerung von Klischees für Wiederholaufträge attraktiv."
+msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). It can also store mounted plates for repeat print jobs."
+msgstr "Klischee-Sleeve aus Glasfaser für doppelseitige, kompressible Klebebänder. Geeignet für den ersten Druckrapport auf einem Maschinendorn oder einem Träger. Der Sleeve eignet sich auch zur Lagerung von Klischees für Wiederholaufträge."
 
 msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
 msgstr "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""

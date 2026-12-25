@@ -1681,8 +1681,8 @@ msgstr "o all’autorità di controllo locale."
 msgid "Website terms"
 msgstr "Condizioni d’uso del sito"
 
-msgid "Product descriptions are general information. The specifications, prices and delivery terms for a particular job are those agreed in our quotation and order confirmation."
-msgstr "Le descrizioni dei prodotti hanno carattere generale. Le specifiche, i prezzi e le condizioni di consegna di ciascuna fornitura sono quelli concordati nel preventivo e nella conferma d’ordine."
+msgid "Product descriptions are general information. The specifications and terms for a particular job are those agreed in our quotation and order confirmation."
+msgstr "Le descrizioni dei prodotti hanno carattere generale. Le specifiche e le condizioni di ciascuna fornitura sono quelle concordate nel preventivo e nella conferma d’ordine."
 
 msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
 msgstr "Leggi l’informativa sulla privacy e le condizioni d’uso del sito Roller Technic, con informazioni su richieste, dati personali, cookie e contatti."
@@ -1717,8 +1717,8 @@ msgstr "Equilibratura per correggere gli squilibri e soddisfare le condizioni di
 msgid "Core inspection & repair"
 msgstr "Controllo e riparazione delle anime"
 
-msgid "Inspection and repair of existing cores, shafts and bearing locations. The repair scope and cost are agreed after reviewing the condition and required dimensions."
-msgstr "Controllo e riparazione di anime, alberi e sedi dei cuscinetti esistenti. Concordiamo interventi e costi dopo aver verificato lo stato del componente e le dimensioni richieste."
+msgid "Inspection and repair of existing cores, shafts and bearing locations. We agree on the scope of repairs after checking the condition and required dimensions."
+msgstr "Controllo e riparazione di anime, alberi e sedi dei cuscinetti esistenti. Concordiamo gli interventi dopo aver verificato lo stato del componente e le dimensioni richieste."
 
 msgid "Covering grooves & profiles"
 msgstr "Scanalature e profili dei rivestimenti"
@@ -1858,8 +1858,8 @@ msgstr "Questi rivestimenti offrono elevata stabilità dimensionale, superficie 
 msgid "Monkal 5 series JL"
 msgstr "Monkal 5 serie JL"
 
-msgid "Transparent neutral color, hardnesses 50, 55 and 60 Shore A. The Monkal JL series. This series of coatings is characterized by excellent mechanical properties, high cut resistance, good application and excellent price / quality ratio. Its exceptional mechanical resistance, much higher than any rubber-based coating and which does not expire significantly in contact with the paints presents on the market, allows long runs."
-msgstr "Colore neutro trasparente, durezze 50, 55 e 60 Shore A. I rivestimenti della serie Monkal JL offrono ottime proprietà meccaniche, elevata resistenza al taglio, buona stesura e un eccellente rapporto qualità-prezzo. La resistenza meccanica, nettamente superiore a quella dei rivestimenti in gomma, si mantiene anche a contatto con le vernici in commercio e consente lunghe tirature."
+msgid "Transparent, neutral colour, available in 50, 55 and 60 Shore A. Monkal JL coverings resist cuts and apply coatings evenly. Their mechanical strength exceeds that of rubber coverings and remains stable in contact with common paints, allowing long production runs."
+msgstr "Colore neutro trasparente, durezze 50, 55 e 60 Shore A. I rivestimenti della serie Monkal JL offrono ottime proprietà meccaniche, elevata resistenza al taglio e una stesura uniforme. La resistenza meccanica, nettamente superiore a quella dei rivestimenti in gomma, si mantiene anche a contatto con le vernici in commercio e consente lunghe tirature."
 
 msgid "Monkal 4 series JLX"
 msgstr "Monkal 4 serie JLX"
@@ -2332,8 +2332,8 @@ msgstr "- Stabilità dimensionale assoluta e resistenza meccanica eccezionale"
 msgid "Thin Sleeve"
 msgstr "Manica sottile"
 
-msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). Furthermore, it can be used for storage of repetitive prints thanks to its competitive price."
-msgstr "Manica portacliché da utilizzare con nastri biadesivi ammortizzanti. Realizzata in fibra di vetro per il primo sviluppo di stampa, su mandrino della macchina e/o adattatore. Il prezzo competitivo ne consente anche l’uso per conservare i cliché di lavori ricorrenti."
+msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). It can also store mounted plates for repeat print jobs."
+msgstr "Manica portacliché da utilizzare con nastri biadesivi ammortizzanti. Realizzata in fibra di vetro per il primo sviluppo di stampa, su mandrino della macchina e/o adattatore. Si può usare anche per conservare i cliché di lavori ricorrenti."
 
 msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
 msgstr "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""

@@ -1681,8 +1681,8 @@ msgstr "ou à votre autorité de contrôle locale."
 msgid "Website terms"
 msgstr "Conditions d’utilisation du site"
 
-msgid "Product descriptions are general information. The specifications, prices and delivery terms for a particular job are those agreed in our quotation and order confirmation."
-msgstr "Les descriptions de produits sont fournies à titre indicatif. Pour chaque prestation, les spécifications, prix et conditions de livraison sont ceux convenus dans notre devis et notre confirmation de commande."
+msgid "Product descriptions are general information. The specifications and terms for a particular job are those agreed in our quotation and order confirmation."
+msgstr "Les descriptions de produits sont fournies à titre indicatif. Pour chaque prestation, les spécifications et les conditions sont celles convenues dans notre devis et notre confirmation de commande."
 
 msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
 msgstr "Consultez les règles de confidentialité et conditions d’utilisation de Roller Technic pour en savoir plus sur les demandes, les données personnelles, les cookies et les moyens de nous joindre."
@@ -1717,8 +1717,8 @@ msgstr "L’équilibrage corrige le balourd du rouleau pour répondre aux condit
 msgid "Core inspection & repair"
 msgstr "Contrôle et réparation des noyaux"
 
-msgid "Inspection and repair of existing cores, shafts and bearing locations. The repair scope and cost are agreed after reviewing the condition and required dimensions."
-msgstr "Contrôle et réparation des noyaux, des arbres et des portées de roulements existants. Nous convenons du périmètre et du coût de la réparation après examen de l’état et des cotes requises."
+msgid "Inspection and repair of existing cores, shafts and bearing locations. We agree on the scope of repairs after checking the condition and required dimensions."
+msgstr "Contrôle et réparation des noyaux, des arbres et des portées de roulements existants. Nous convenons du périmètre de la réparation après examen de l’état et des cotes requises."
 
 msgid "Covering grooves & profiles"
 msgstr "Rainurage et profilage des garnissages"
@@ -1858,8 +1858,8 @@ msgstr "Ces garnissages se distinguent par leur stabilité dimensionnelle, leur 
 msgid "Monkal 5 series JL"
 msgstr "Monkal 5 série JL"
 
-msgid "Transparent neutral color, hardnesses 50, 55 and 60 Shore A. The Monkal JL series. This series of coatings is characterized by excellent mechanical properties, high cut resistance, good application and excellent price / quality ratio. Its exceptional mechanical resistance, much higher than any rubber-based coating and which does not expire significantly in contact with the paints presents on the market, allows long runs."
-msgstr "Teinte neutre transparente, duretés de 50, 55 et 60 Shore A. La série Monkal JL allie d’excellentes propriétés mécaniques à une grande résistance à la coupure, une bonne qualité d’application et un excellent rapport qualité-prix. Sa résistance mécanique, supérieure à celle des garnissages à base de caoutchouc, se maintient au contact des peintures courantes et permet de longues séries."
+msgid "Transparent, neutral colour, available in 50, 55 and 60 Shore A. Monkal JL coverings resist cuts and apply coatings evenly. Their mechanical strength exceeds that of rubber coverings and remains stable in contact with common paints, allowing long production runs."
+msgstr "Teinte neutre transparente, duretés de 50, 55 et 60 Shore A. La série Monkal JL allie d’excellentes propriétés mécaniques à une grande résistance à la coupure et à une application uniforme. Sa résistance mécanique, supérieure à celle des garnissages à base de caoutchouc, se maintient au contact des peintures courantes et permet de longues séries."
 
 msgid "Monkal 4 series JLX"
 msgstr "Monkal 4 série JLX"
@@ -2332,8 +2332,8 @@ msgstr "- Stabilité dimensionnelle et résistance mécanique très élevée"
 msgid "Thin Sleeve"
 msgstr "Thin Sleeve"
 
-msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). Furthermore, it can be used for storage of repetitive prints thanks to its competitive price."
-msgstr "Manchon porte-cliché pour adhésifs amortissants double face. Sa structure en fibre de verre est conçue pour le premier développement d’impression sur mandrin de presse ou sur manchon porteur. Son prix compétitif permet aussi de conserver les montages destinés aux retirages."
+msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). It can also store mounted plates for repeat print jobs."
+msgstr "Manchon porte-cliché pour adhésifs amortissants double face. Sa structure en fibre de verre est conçue pour le premier développement d’impression sur mandrin de presse ou sur manchon porteur. Ce manchon permet aussi de conserver les montages destinés aux retirages."
 
 msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
 msgstr "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""

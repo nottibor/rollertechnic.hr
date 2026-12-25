@@ -186,10 +186,10 @@
       "Work out the available stock",
       "Take a cylindrical roller measuring 148 mm with a minimum permitted diameter of 146 mm. The difference gives 2 mm on diameter, or at most 1 mm per side for a uniform grind. A deep score, uneven wear or a required crown can consume that allowance before the surface is restored.",
       "Check the condition below the surface",
-      "Grinding removes material. It cannot restore a failed bond or rebuild lost diameter. If the covering is loose or damage extends too deep, request an assessment for a new covering. Core and journal condition can affect the repair cost.",
+      "Grinding removes material. It cannot restore a failed bond or rebuild lost diameter. If the covering is loose or damage extends too deep, request an assessment for a new covering. The condition of the core and journals can affect the scope of repairs.",
       "Supply the smallest measured diameter and its location.",
       "Confirm the machine limit, target profile and tolerance.",
-      "Ask for separate prices for regrinding and re-covering where both are feasible."
+      "If both options are feasible, compare the finished diameter and expected service life."
     ],
     "hr": [
       "Brusiti valjak ili zamijeniti gumenu oblogu?",
@@ -197,10 +197,10 @@
       "Izračunajte rezervu za brušenje",
       "Ako je promjer cilindričnog valjka 148 mm, a najmanji dopušteni promjer 146 mm, na promjeru preostaju 2 mm. Pri ravnomjernom brušenju moguće je skinuti najviše 1 mm po strani. Duboki zarez, neravnomjerno trošenje ili tražena bombiranost mogu iscrpiti tu rezervu prije obnove površine.",
       "Provjerite stanje ispod površine",
-      "Brušenjem se skida materijal. Njime se ne može obnoviti oštećeni spoj ni nadoknaditi izgubljeni promjer. Ako se obloga odvaja ili je oštećenje preduboko, zatražite procjenu za novu oblogu. Stanje jezgre i rukavaca utječe na trošak popravka.",
+      "Brušenjem se skida materijal. Njime se ne može obnoviti oštećeni spoj ni nadoknaditi izgubljeni promjer. Ako se obloga odvaja ili je oštećenje preduboko, zatražite procjenu za novu oblogu. Stanje jezgre i rukavaca može utjecati na opseg popravka.",
       "Navedite najmanji izmjereni promjer i mjesto mjerenja.",
       "Potvrdite ograničenje stroja, traženi profil i toleranciju.",
-      "Ako su izvediva oba zahvata, zatražite zasebnu cijenu za brušenje i za zamjenu obloge."
+      "Ako su oba zahvata izvediva, usporedite završni promjer i očekivani vijek trajanja."
     ],
     "de": [
       "Gummiwalze nachschleifen oder neu beziehen?",
@@ -208,10 +208,10 @@
       "Schleifreserve berechnen",
       "Eine zylindrische Walze misst 148 mm, der Mindestdurchmesser beträgt 146 mm. Die Differenz von 2 mm im Durchmesser erlaubt bei gleichmäßigem Schliff höchstens 1 mm Abtrag je Seite. Eine tiefe Riefe, ungleichmäßiger Verschleiß oder eine geforderte Balligkeit können diese Reserve aufbrauchen, bevor die Oberfläche wieder einwandfrei ist.",
       "Zustand unter der Oberfläche prüfen lassen",
-      "Schleifen trägt Material ab. Eine gelöste Haftverbindung oder ein verlorener Durchmesser lassen sich damit nicht wiederherstellen. Bei Ablösungen oder tiefen Schäden sollten Sie einen Neubezug prüfen lassen. Auch der Zustand von Kern und Zapfen beeinflusst die Kosten.",
+      "Schleifen trägt Material ab. Eine gelöste Haftverbindung oder ein verlorener Durchmesser lassen sich damit nicht wiederherstellen. Bei Ablösungen oder tiefen Schäden sollten Sie einen Neubezug prüfen lassen. Der Zustand von Kern und Zapfen kann den Reparaturumfang beeinflussen.",
       "Nennen Sie den kleinsten gemessenen Durchmesser und die Messstelle.",
       "Bestätigen Sie Maschinengrenze, Sollprofil und Toleranz.",
-      "Lassen Sie Nachschliff und Neubezug getrennt kalkulieren, wenn beides möglich ist."
+      "Wenn beides möglich ist, vergleichen Sie den Fertigdurchmesser und die erwartete Standzeit."
     ],
     "it": [
       "Rettificare il rullo o rifare la gommatura?",
@@ -219,10 +219,10 @@
       "Calcolare il margine di rettifica",
       "Prendiamo un rullo cilindrico da 148 mm con diametro minimo ammesso di 146 mm. La differenza di 2 mm sul diametro consente di asportare al massimo 1 mm per lato con rettifica uniforme. Un solco profondo, un’usura irregolare o la bombatura richiesta possono esaurire questo margine prima di ripristinare la superficie.",
       "Valutare le condizioni sotto la superficie",
-      "La rettifica asporta materiale. Non può ripristinare l’adesione compromessa o recuperare il diametro perso. Se la gomma si stacca o il danno è troppo profondo, chiedete una valutazione per un nuovo rivestimento. Lo stato dell’anima e dei perni può incidere sul costo.",
+      "La rettifica asporta materiale. Non può ripristinare l’adesione compromessa o recuperare il diametro perso. Se la gomma si stacca o il danno è troppo profondo, chiedete una valutazione per un nuovo rivestimento. Lo stato dell’anima e dei perni può incidere sull’entità della riparazione.",
       "Indicate il diametro minimo rilevato e la posizione della misura.",
       "Confermate il limite della macchina, il profilo richiesto e la tolleranza.",
-      "Se entrambe le opzioni sono praticabili, chiedete prezzi separati per rettifica e rifacimento della gommatura."
+      "Se entrambe le opzioni sono praticabili, confrontate il diametro finale e la durata prevista."
     ],
     "zh": [
       "胶辊该重磨还是重新包胶？",
@@ -230,10 +230,10 @@
       "计算可用磨削余量",
       "以一根外径为 148 mm 的圆柱形胶辊为例，若允许的最小外径为 146 mm，则直径余量为 2 mm。均匀磨削时，单边最多可去除 1 mm。深划痕、磨损不均或中高要求都可能使这部分余量不足以修复整个辊面。",
       "评估表层以下的状况",
-      "磨削会去除材料，无法修复已经失效的黏合层，也无法补回损失的直径。若包胶松脱或损伤过深，建议评估重新包胶的可行性。辊芯与轴颈状况也会影响维修费用。",
+      "磨削会去除材料，无法修复已经失效的黏合层，也无法补回损失的直径。若包胶松脱或损伤过深，建议评估重新包胶的可行性。辊芯与轴颈的状况也会影响维修范围。",
       "提供实测最小外径及其测量位置。",
       "确认设备允许的下限、目标辊形和公差。",
-      "若两种方案都可行，请分别询取重磨和重新包胶的报价。"
+      "若两种方案都可行，请比较加工后的外径和预计使用寿命。"
     ],
     "fr": [
       "Rectifier ou regarnir un rouleau en caoutchouc ?",
@@ -241,10 +241,10 @@
       "Calculer la marge de rectification",
       "Prenons un rouleau cylindrique de 148 mm dont le diamètre minimal admissible est de 146 mm. La différence de 2 mm au diamètre autorise un enlèvement uniforme de 1 mm par côté au maximum. Une rayure profonde, une usure irrégulière ou le bombé requis peuvent épuiser cette marge avant la remise en état de toute la surface.",
       "Examiner l’état sous la surface",
-      "La rectification enlève de la matière. Elle ne peut rétablir une liaison défaillante ni restituer le diamètre perdu. Si le garnissage se décolle ou si le dommage est trop profond, demandez une évaluation pour un regarnissage. L’état du noyau et des tourillons peut modifier le coût.",
+      "La rectification enlève de la matière. Elle ne peut rétablir une liaison défaillante ni restituer le diamètre perdu. Si le garnissage se décolle ou si le dommage est trop profond, demandez une évaluation pour un regarnissage. L’état du noyau et des tourillons peut influer sur l’étendue des réparations.",
       "Indiquez le plus petit diamètre mesuré et sa position.",
       "Confirmez la limite machine, le profil visé et la tolérance.",
-      "Si les deux options sont réalisables, demandez deux chiffrages distincts."
+      "Si les deux options sont possibles, comparez le diamètre final et la durée de vie prévue."
     ],
     "es": [
       "¿Rectificar o volver a recubrir el rodillo?",
@@ -252,10 +252,10 @@
       "Calcular el margen de rectificado",
       "En un rodillo cilíndrico de 148 mm con un mínimo permitido de 146 mm, la diferencia de 2 mm en el diámetro permite retirar hasta 1 mm por lado de forma uniforme. Una raya profunda, el desgaste irregular o el abombamiento requerido pueden agotar el margen antes de restaurar toda la superficie.",
       "Evaluar el estado bajo la superficie",
-      "El rectificado elimina material. No permite recuperar la adherencia perdida ni el diámetro anterior. Si el recubrimiento se desprende o el daño es demasiado profundo, solicite una evaluación para renovarlo. El estado del núcleo y de los muñones puede influir en el coste.",
+      "El rectificado elimina material. No permite recuperar la adherencia perdida ni el diámetro anterior. Si el recubrimiento se desprende o el daño es demasiado profundo, solicite una evaluación para renovarlo. El estado del núcleo y de los muñones puede influir en el alcance de la reparación.",
       "Indique el menor diámetro medido y su ubicación.",
       "Confirme el límite de la máquina, el perfil deseado y la tolerancia.",
-      "Si ambas opciones son viables, pida precios separados para el rectificado y el nuevo recubrimiento."
+      "Si ambas opciones son viables, compare el diámetro final y la vida útil prevista."
     ],
     "pl": [
       "Szlifować wałek czy wymienić gumową okładzinę?",
@@ -263,10 +263,10 @@
       "Oblicz zapas na szlifowanie",
       "Przykładowy wałek walcowy ma średnicę 148 mm, a dopuszczalne minimum wynosi 146 mm. Różnica 2 mm na średnicy pozwala przy równomiernym szlifowaniu usunąć maksymalnie 1 mm na stronę. Głęboka rysa, nierównomierne zużycie lub wymagany profil baryłkowy mogą wyczerpać ten zapas przed odtworzeniem całej powierzchni.",
       "Sprawdź stan pod powierzchnią",
-      "Szlifowanie usuwa materiał. Nie odbuduje uszkodzonego połączenia ani utraconej średnicy. Gdy okładzina się odspaja lub uszkodzenie jest zbyt głębokie, poproś o ocenę możliwości wymiany okładziny. Stan rdzenia i czopów również wpływa na koszt naprawy.",
+      "Szlifowanie usuwa materiał. Nie odbuduje uszkodzonego połączenia ani utraconej średnicy. Gdy okładzina się odspaja lub uszkodzenie jest zbyt głębokie, poproś o ocenę możliwości wymiany okładziny. Stan rdzenia i czopów może również wpływać na zakres naprawy.",
       "Podaj najmniejszą zmierzoną średnicę i miejsce pomiaru.",
       "Potwierdź ograniczenia maszyny, profil docelowy i tolerancję.",
-      "Jeśli oba warianty są możliwe, poproś o osobne wyceny szlifowania i wymiany okładziny."
+      "Jeśli oba warianty są możliwe, porównaj średnicę końcową i przewidywaną trwałość."
     ]
   },
   "rubber-vs-polyurethane": {

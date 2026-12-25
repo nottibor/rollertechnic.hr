@@ -1682,8 +1682,8 @@ msgstr "或您所在地的监管机构。"
 msgid "Website terms"
 msgstr "网站条款"
 
-msgid "Product descriptions are general information. The specifications, prices and delivery terms for a particular job are those agreed in our quotation and order confirmation."
-msgstr "产品说明仅供一般参考。具体订单的技术规格、价格和交付条件以双方在报价中商定的内容为准。"
+msgid "Product descriptions are general information. The specifications and terms for a particular job are those agreed in our quotation and order confirmation."
+msgstr "产品说明仅供一般参考。具体订单的技术规格和条款以双方在报价单和订单确认书中商定的内容为准。"
 
 msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
 msgstr "了解 Roller Technic 的隐私政策与网站条款，包括询价、个人数据、Cookie 及联系方式等信息。"
@@ -1718,8 +1718,8 @@ msgstr "通过动平衡校正减少辊筒的不平衡量，满足实际运行要
 msgid "Core inspection & repair"
 msgstr "辊芯检测与修复"
 
-msgid "Inspection and repair of existing cores, shafts and bearing locations. The repair scope and cost are agreed after reviewing the condition and required dimensions."
-msgstr "检查并修复现有辊芯、轴及轴承安装部位。我们会根据实际状况和尺寸要求，与您确定维修范围及费用。"
+msgid "Inspection and repair of existing cores, shafts and bearing locations. We agree on the scope of repairs after checking the condition and required dimensions."
+msgstr "检查并修复现有辊芯、轴及轴承安装部位。我们会根据实际状况和尺寸要求，与您确定维修范围。"
 
 msgid "Covering grooves & profiles"
 msgstr "胶层开槽与轮廓加工"
@@ -1859,8 +1859,8 @@ msgstr "该系列包胶尺寸稳定、表面均匀，耐磨、抗切割且易于
 msgid "Monkal 5 series JL"
 msgstr "Monkal 5 系列 JL"
 
-msgid "Transparent neutral color, hardnesses 50, 55 and 60 Shore A. The Monkal JL series. This series of coatings is characterized by excellent mechanical properties, high cut resistance, good application and excellent price / quality ratio. Its exceptional mechanical resistance, much higher than any rubber-based coating and which does not expire significantly in contact with the paints presents on the market, allows long runs."
-msgstr "无色透明，硬度可选邵氏 A 50、55 或 60。Monkal JL 系列包胶具有优异的力学性能和抗切割性，涂布效果好，性价比高。其机械强度远高于橡胶类包覆材料，接触市售涂料后性能也不会明显下降，适合长时间连续生产。"
+msgid "Transparent, neutral colour, available in 50, 55 and 60 Shore A. Monkal JL coverings resist cuts and apply coatings evenly. Their mechanical strength exceeds that of rubber coverings and remains stable in contact with common paints, allowing long production runs."
+msgstr "无色透明，硬度可选邵氏 A 50、55 或 60。Monkal JL 系列包胶具有优异的力学性能和抗切割性，涂布均匀。其机械强度远高于橡胶类包覆材料，接触市售涂料后性能也不会明显下降，适合长时间连续生产。"
 
 msgid "Monkal 4 series JLX"
 msgstr "Monkal 4 系列 JLX"
@@ -2333,8 +2333,8 @@ msgstr "· 尺寸稳定，机械强度出色"
 msgid "Thin Sleeve"
 msgstr "薄壁套筒"
 
-msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). Furthermore, it can be used for storage of repetitive prints thanks to its competitive price."
-msgstr "这款玻璃纤维印版套筒搭配双面缓冲贴版胶带使用，可直接安装在印刷机芯轴或过渡套筒上，实现基础印刷周长。价格经济，也适合存放日后需重复印刷的印版。"
+msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). It can also store mounted plates for repeat print jobs."
+msgstr "这款玻璃纤维印版套筒搭配双面缓冲贴版胶带使用，可直接安装在印刷机芯轴或过渡套筒上，实现基础印刷周长。也适合存放日后需重复印刷的印版。"
 
 msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
 msgstr "0.7–1.9 mm / 0.028–0.075 英寸"

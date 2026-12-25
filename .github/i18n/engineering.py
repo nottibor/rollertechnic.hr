@@ -8,85 +8,89 @@ SPEC='tools/roller-specification.html'
 MACHINE='tools/machine-explorer.html'
 DEFECT='tools/roller-defects.html'
 MATERIAL='tools/material-selector.html'
-COST='tools/lifetime-cost.html'
+DOWNTIME='tools/roller-downtime.html'
 BATCH='tools/multi-roller-quote.html'
 PASS='tools/roller-passport.html'
-ROUTES=[HUB,SPEC,MACHINE,DEFECT,MATERIAL,COST,BATCH,PASS]
+ROUTES=[HUB,SPEC,MACHINE,DEFECT,MATERIAL,DOWNTIME,BATCH,PASS]
 ASSETS=['tools.css','tools.js','machine.css','machine.js','diagnostics.css','diagnostics.js','batch.js','sheet.js','cost.js','cost.css','passport.js','qr.js']
+# Publish descriptive asset URLs without breaking source file paths.
+def public_asset(name):
+    return {'cost.css':'downtime.css', 'cost.js':'downtime.js'}.get(name,name)
+
 LANGS=['en','hr','it','de','zh','fr','es','pl']
 
 # Short navigation, heading, meta description and card text, in the same order as ROUTES.
 NAMES={
 'en': """Tools
-Engineering tools|Configure a roller, trace a repeating mark or compare lifetime costs. Print the results or include them in an enquiry.
+Engineering tools|Configure a roller, trace a repeating mark or compare changeover times. Print the results or include them in an enquiry.
 3D roller configurator|Choose a covering and groove pattern, set dimensions and download a drawing for your quote.
 Explore a production line|Follow material through five machines. Select a roller to explore its job and covering options.
 Roller defect finder|Match repeating marks to possible roller diameters and investigate common signs of surface wear.
 Material selector|Compare rubber and polyurethane options for your operating conditions, cleaning fluids and production process.
-Lifetime cost calculator|Compare two rollers or sleeves by purchase price, service life and downtime per change.
+Roller downtime calculator|Compare the service life of two rollers or sleeves and estimate how many hours a year you spend changing each one.
 Multi-roller quote|Import a spreadsheet or add individual rollers, match drawings to each line and send one enquiry.
 Digital roller passport|Keep dimensions, covering details and service history together. Save a protected QR snapshot for the next service.""",
 'hr': """Alati
-Inženjerski alati|Konfigurirajte valjak, istražite tragove koji se ponavljaju ili usporedite troškove. Ispišite rezultate ili ih priložite upitu.
+Inženjerski alati|Konfigurirajte valjak, istražite tragove koji se ponavljaju ili usporedite trajanje zastoja. Ispišite rezultate ili ih priložite upitu.
 3D konfigurator valjaka|Odaberite oblogu i uzorak utora, unesite mjere i preuzmite crtež za upit.
 Istražite proizvodnu liniju|Pratite materijal kroz pet strojeva. Odaberite valjak i saznajte njegovu ulogu i moguće obloge.
 Dijagnostika oštećenja|Povežite razmak tragova s mogućim promjerima valjaka i istražite česte znakove trošenja površine.
 Odabir materijala|Usporedite gumu i poliuretan prema uvjetima rada, sredstvima za čišćenje i proizvodnom procesu.
-Kalkulator ukupnog troška|Usporedite dva valjka ili rukavca prema cijeni, vijeku trajanja i zastoju pri zamjeni.
+Kalkulator zastoja|Usporedite vijek trajanja dvaju valjaka ili rukavaca i procijenite koliko sati godišnje odlazi na zamjene.
 Ponuda za više valjaka|Uvezite tablicu ili dodajte valjke, povežite nacrte sa stavkama i pošaljite jedan upit.
 Digitalna putovnica valjka|Zabilježite mjere, oblogu i povijest održavanja. Spremite zaštićeni zapis u QR kod za sljedeći servis.""",
 'it': """Strumenti
-Strumenti tecnici|Configura un rullo, analizza i segni ricorrenti o confronta i costi. Stampa i risultati o allegali alla richiesta.
+Strumenti tecnici|Configura un rullo, analizza i segni ricorrenti o confronta i tempi di fermo. Stampa i risultati o allegali alla richiesta.
 Configuratore 3D per rulli|Scegli il rivestimento e le scanalature, imposta le misure e scarica il disegno per il preventivo.
 Esplora la linea di produzione|Segui il materiale attraverso cinque macchine. Seleziona un rullo per scoprirne la funzione e i rivestimenti.
 Diagnosi dei difetti|Collega i segni ripetitivi ai possibili diametri dei rulli e analizza le tracce di usura superficiale.
 Selettore dei materiali|Confronta gomma e poliuretano in base a condizioni di lavoro, detergenti e processo di produzione.
-Calcolo del costo di esercizio|Confronta due rulli o maniche per prezzo, durata e fermo macchina a ogni sostituzione.
+Calcolo dei tempi di fermo|Confronta la durata di due rulli o maniche e stima le ore di fermo annue per le sostituzioni.
 Preventivo per più rulli|Importa un foglio di calcolo o inserisci i rulli, abbina i disegni e invia una sola richiesta.
 Passaporto digitale del rullo|Raccogli misure, rivestimento e storico degli interventi. Salva una copia protetta in un codice QR per la prossima manutenzione.""",
 'de': """Tools
-Technische Werkzeuge|Konfigurieren Sie eine Walze, prüfen Sie wiederkehrende Abdrücke oder vergleichen Sie Kosten. Ergebnisse lassen sich drucken oder anfragen.
+Technische Werkzeuge|Konfigurieren Sie eine Walze, prüfen Sie wiederkehrende Abdrücke oder vergleichen Sie Stillstandszeiten. Ergebnisse lassen sich drucken oder anfragen.
 3D-Walzenkonfigurator|Wählen Sie Bezug und Rillenprofil, geben Sie Maße ein und laden Sie die Zeichnung für Ihre Anfrage herunter.
 Produktionslinien erkunden|Verfolgen Sie die Bahn durch fünf Maschinen. Wählen Sie eine Walze und prüfen Sie Funktion und Bezugsoptionen.
 Walzenfehler erkennen|Vergleichen Sie den Abstand wiederkehrender Abdrücke mit Walzendurchmessern und prüfen Sie Verschleißbilder.
 Werkstoffauswahl|Vergleichen Sie Gummi und Polyurethan anhand von Betriebsbedingungen, Reinigungsmitteln und Produktionsverfahren.
-Betriebskosten berechnen|Vergleichen Sie zwei Walzen oder Sleeves nach Preis, Standzeit und Stillstand beim Wechsel.
+Stillstandszeiten berechnen|Vergleichen Sie die Standzeit zweier Walzen oder Sleeves und schätzen Sie den jährlichen Stillstand durch Wechsel.
 Anfrage für mehrere Walzen|Importieren Sie eine Tabelle oder erfassen Sie einzelne Walzen, ordnen Sie Zeichnungen zu und senden Sie eine gemeinsame Anfrage.
 Digitaler Walzenpass|Erfassen Sie Maße, Bezug und Wartungsverlauf. Speichern Sie den geschützten Stand als QR-Code für den nächsten Service.""",
 'zh': """工具
-工程工具|配置辊筒、排查周期性印痕或比较使用成本。可打印结果或随询价单发送。
+工程工具|配置辊筒、排查周期性印痕或比较停机时间。可打印结果或随询价单发送。
 辊筒三维配置器|选择包胶材料和沟槽形式，输入尺寸并下载询价图纸。
 探索生产线|跟随材料了解五类设备。选择辊筒，查看其功能和可选包胶材料。
 辊面缺陷排查|根据周期性印痕的间距推算可能的辊径，了解常见的辊面磨损现象。
 包胶材料选择|根据工况、清洗剂及生产工艺比较橡胶与聚氨酯材料。
-使用成本计算器|根据采购价、使用寿命和每次更换的停机时间比较两种辊筒或套筒。
+换辊停机时间计算器|比较两种辊筒或套筒的使用寿命，估算每年因更换而停机的小时数。
 多辊筒询价|导入电子表格或逐个添加辊筒，为各项匹配图纸并统一询价。
 辊筒数字档案|集中记录尺寸、包胶信息和维修历史。将加密快照保存为二维码，方便下次维修时查看。""",
 'fr': """Outils
-Outils techniques|Configurez un rouleau, analysez des marques répétitives ou comparez les coûts. Imprimez les résultats ou joignez-les à votre demande.
+Outils techniques|Configurez un rouleau, analysez des marques répétitives ou comparez les temps d’arrêt. Imprimez les résultats ou joignez-les à votre demande.
 Configurateur 3D de rouleaux|Choisissez un revêtement et un profil de rainures, indiquez les cotes et téléchargez le plan pour votre demande.
 Explorer une ligne de production|Suivez la matière dans cinq machines. Sélectionnez un rouleau pour découvrir son rôle et les revêtements possibles.
 Diagnostic des défauts|Comparez les marques répétitives aux diamètres possibles et examinez les signes courants d’usure de surface.
 Sélection des matériaux|Comparez caoutchouc et polyuréthane selon les conditions de service, les nettoyants et le procédé.
-Calcul du coût d’utilisation|Comparez deux rouleaux ou manchons selon le prix, la durée de vie et les arrêts à chaque remplacement.
+Calcul des temps d’arrêt|Comparez la durée de vie de deux rouleaux ou manchons et estimez le nombre annuel d’heures d’arrêt pour les remplacer.
 Devis pour plusieurs rouleaux|Importez un tableau ou ajoutez des rouleaux, associez les plans aux lignes et envoyez une seule demande.
 Passeport numérique du rouleau|Regroupez les cotes, le revêtement et l’historique des interventions. Enregistrez une copie protégée en code QR pour le prochain entretien.""",
 'es': """Herramientas
-Herramientas de ingeniería|Configure un rodillo, investigue marcas repetitivas o compare costes. Imprima los resultados o adjúntelos a su consulta.
+Herramientas de ingeniería|Configure un rodillo, investigue marcas repetitivas o compare tiempos de parada. Imprima los resultados o adjúntelos a su consulta.
 Configurador 3D de rodillos|Elija el recubrimiento y el ranurado, indique las medidas y descargue el plano para su consulta.
 Explore una línea de producción|Siga el material por cinco máquinas. Seleccione un rodillo para conocer su función y sus posibles recubrimientos.
 Diagnóstico de defectos|Compare las marcas repetitivas con posibles diámetros de rodillos y analice el desgaste de la superficie.
 Selector de materiales|Compare caucho y poliuretano según las condiciones de trabajo, los limpiadores y el proceso de producción.
-Calculadora de coste de uso|Compare dos rodillos o camisas según su precio, duración y tiempo de parada en cada cambio.
+Calculadora de tiempos de parada|Compare la vida útil de dos rodillos o camisas y estime las horas de parada al año por sustituciones.
 Presupuesto para varios rodillos|Importe una hoja de cálculo o añada rodillos, asigne los planos a cada línea y envíe una sola consulta.
 Pasaporte digital del rodillo|Reúna las medidas, el recubrimiento y el historial de mantenimiento. Guarde una copia protegida en un código QR para la próxima revisión.""",
 'pl': """Narzędzia
-Narzędzia inżynierskie|Skonfiguruj wałek, zbadaj powtarzające się ślady lub porównaj koszty. Wydrukuj wyniki lub dodaj je do zapytania.
+Narzędzia inżynierskie|Skonfiguruj wałek, zbadaj powtarzające się ślady lub porównaj czasy przestojów. Wydrukuj wyniki lub dodaj je do zapytania.
 Konfigurator wałków 3D|Wybierz powłokę i wzór rowków, wpisz wymiary i pobierz rysunek do zapytania.
 Poznaj linię produkcyjną|Prześledź drogę materiału przez pięć maszyn. Wybierz wałek, aby poznać jego zadanie i możliwe powłoki.
 Diagnostyka wad|Porównaj rozstaw śladów z możliwymi średnicami wałków i sprawdź typowe objawy zużycia powierzchni.
 Dobór materiału|Porównaj gumę i poliuretan z uwzględnieniem warunków pracy, środków czyszczących i procesu produkcji.
-Kalkulator kosztów eksploatacji|Porównaj dwa wałki lub tuleje pod względem ceny, trwałości i przestoju przy każdej wymianie.
+Kalkulator przestojów|Porównaj trwałość dwóch wałków lub tulei i oszacuj liczbę godzin przestoju w roku spowodowanych ich wymianą.
 Wycena wielu wałków|Importuj arkusz lub dodaj wałki, przypisz rysunki do pozycji i wyślij jedno zapytanie.
 Cyfrowa karta wałka|Zapisz wymiary, powłokę i historię serwisu. Zachowaj zabezpieczoną kopię w kodzie QR na potrzeby kolejnego serwisu."""
 }
@@ -137,9 +141,11 @@ def artwork(index):
         for x,y,c in [(88,90,'#193d8b'),(156,76,'#c65344'),(224,62,'#238176')]:
             shapes.append(f'<path d="M{x} {y}v16a46 14 0 0 0 92 0v-16" fill="{c}"/><ellipse cx="{x+46}" cy="{y}" rx="46" ry="14" fill="{c}"/><ellipse cx="{x+46}" cy="{y}" rx="46" ry="14" fill="#ffffff35"/><ellipse cx="{x+46}" cy="{y}" rx="22" ry="7" fill="#15255299"/>')
     elif index==5:
-        for i,y in enumerate([48,63,85,92,108]):
-            shapes.append(f'<rect x="{72+45*i}" y="{129-y}" width="29" height="{y}" rx="4" fill="url(#bar{index})"/>')
-        shapes.append('<path d="M58 102l72-31 39 4 57-38 65-8m-17-9 17 9-12 16" fill="none" stroke="#d93a32" stroke-width="4"/>')
+        shapes.append(roller(72,79,159,35))
+        shapes.append('<circle cx="241" cy="83" r="48" fill="#f7f9ff" stroke="#213f84" stroke-width="5"/>')
+        for i in range(12):
+            shapes.append(f'<path transform="rotate({30*i} 241 83)" d="M241 44v7" stroke="#213f84" stroke-width="3"/>')
+        shapes.append('<path d="M241 53v30l20 10" stroke="#d93a32" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="241" cy="83" r="4" fill="#213f84"/>')
     elif index==6:
         for i in range(3): shapes.append(roller(68+i*24,36+i*40,154,17))
     else:
@@ -164,7 +170,7 @@ def render(r,doc,file):
     from bs4 import BeautifulSoup
     lang=r.lang
     def asset(name):
-        href='/'+name.split('.')[-1]+'/'+name+'?v='+r.version(name)
+        href='/'+name.split('.')[-1]+'/'+public_asset(name)+'?v='+r.version(name)
         if name.endswith('.js'):
             doc.head.append(doc.new_tag('script',src=href,attrs={'defer':'','data-cfasync':'false'}))
         else:doc.head.append(doc.new_tag('link',rel='stylesheet',href=href))

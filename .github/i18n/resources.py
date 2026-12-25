@@ -212,7 +212,7 @@ class Resources:
                 related.append(article(EXTRA[file]))
             if file==PRODUCTS:
                 related=[SOLUTIONS,INDEX]
-            if file==REPAIR:related.extend([et.BATCH,et.COST])
+            if file==REPAIR:related.extend([et.BATCH,et.DOWNTIME])
             if file==RUBBER:related.append(et.MATERIAL)
             if file==SLEEVES:related.append(et.DEFECT)
             if file.startswith('industries/'):related.append(et.MACHINE)
@@ -259,7 +259,7 @@ class Resources:
         trail.append({
             'epdm-vs-nbr':et.MATERIAL,'rubber-vs-polyurethane':et.MATERIAL,
             'delamination':et.DEFECT,'cracking-and-swelling':et.DEFECT,
-            'printing-sleeve-life':et.COST,'regrind-or-recover':et.BATCH,
+            'printing-sleeve-life':et.DOWNTIME,'regrind-or-recover':et.BATCH,
             'shore-hardness':et.MACHINE,'measuring-a-roller':et.PASS,
         }[guide])
         copy=f'''<div class="rr-article"><article>
@@ -294,7 +294,7 @@ class Resources:
                 et.MACHINE:[TOOL,et.MATERIAL,et.DEFECT],
                 et.MATERIAL:[article('epdm-vs-nbr'),article('rubber-vs-polyurethane'),TOOL],
                 et.DEFECT:[article('cracking-and-swelling'),article('regrind-or-recover'),et.MATERIAL],
-                et.COST:[article('printing-sleeve-life'),et.BATCH,et.PASS],
+                et.DOWNTIME:[article('printing-sleeve-life'),et.BATCH,et.PASS],
                 et.BATCH:[article('measuring-a-roller'),et.PASS,TOOL],
                 et.PASS:[article('measuring-a-roller'),et.BATCH,TOOL],
             }
@@ -381,12 +381,17 @@ def proofread(d,file):
 def legacy():
     # GitHub Pages cannot configure HTTP redirects. Fixed zero-delay redirects
     # keep historical backlinks useful even when JavaScript is disabled.
-    for folder, target in [('en','/'),('en/home','/'),('products','/'+PRODUCTS)]:
-        out=Path(folder)/'index.html'
+    redirects=[('en/index.html','/','en'),('en/home/index.html','/','en'),
+               ('products/index.html','/'+PRODUCTS,'en')]
+    for lang in et.LANGS:
+        folder='' if lang=='en' else lang+'/'
+        redirects.append((folder+'tools/lifetime-cost.html','/'+folder+et.DOWNTIME,lang))
+    for source,target,lang in redirects:
+        out=Path(source)
         out.parent.mkdir(parents=True,exist_ok=True)
         if out.exists():
-            raise ValueError('Legacy page already exists: '+folder)
-        out.write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+            raise ValueError('Legacy page already exists: '+source)
+        out.write_text(f'''<!doctype html><html lang="{'zh-Hans' if lang=='zh' else lang}"><head><meta charset="utf-8">
 <title>Roller Technic</title><link rel="canonical" href="{BASE+target}">
 <meta http-equiv="refresh" content="0; url={target}"></head>
-<body><a href="{target}">Continue to Roller Technic</a></body></html>''')
+<body><a href="{target}">Roller Technic</a></body></html>''')

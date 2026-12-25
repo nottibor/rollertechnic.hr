@@ -57,6 +57,11 @@ for url in urls:
     for kind,expected in [('email',codes[lang]+'/contact-and-quote.html'),('phone','tel:+385993097267')]:
         link=d.select_one(f'body > .sticky-button.{kind}-button > a.navigation-icon-button[aria-label]')
         assert link and link['href']==expected and link.select_one('svg'),(url,kind)
+    if key=='/tools/roller-downtime.html':
+        assert d.select_one('script[src^="/js/downtime.js?v="]'),url
+        assert d.select_one('link[href^="/css/downtime.css?v="]'),url
+        assert not d.select('#rt-cost,[id^=rtc-price],#rtc-currency,#rtc-loss'),url
+        assert len(d.select('#rt-downtime input'))==6,url
     if key=='/tools/roller-passport.html':
         assert 'WebFont.load' not in str(d) and not d.select('[src*="webfont"]'),url
         assert d.select_one('meta[name=referrer]')['content']=='no-referrer'
@@ -86,4 +91,12 @@ for route,expected in [('products','/services/services.html'),('en','/'),('en/ho
     r=BeautifulSoup((Path(route)/'index.html').read_text(),'html.parser')
     assert r.find('meta',attrs={'http-equiv':'refresh'})['content']=='0; url='+expected
     assert host+expected in pages and r.a['href']==expected
-print(f'PASS {len(pages)} pages, {len(titles)} distinct titles, {len(descriptions)} distinct descriptions, {links} links and 3 legacy routes')
+for prefix in codes.values():
+    old=prefix+'/tools/lifetime-cost.html'
+    target=prefix+'/tools/roller-downtime.html'
+    assert host+target in pages and host+old not in pages
+    r=BeautifulSoup(Path(old.lstrip('/')).read_text(),'html.parser')
+    assert r.find('meta',attrs={'http-equiv':'refresh'})['content']=='0; url='+target
+    assert r.a['href']==target and r.select_one('link[rel=canonical]')['href']==host+target
+    assert not r.select('form,input,script')
+print(f'PASS {len(pages)} pages, {len(titles)} distinct titles, {len(descriptions)} distinct descriptions, {links} links and {3+len(codes)} legacy routes')
