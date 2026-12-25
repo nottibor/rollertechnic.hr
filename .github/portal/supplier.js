@@ -25,7 +25,7 @@ if(!preview)try{
  if(saved==='light'||saved==='dark')dark=saved==='dark';
 }catch{}
 const labelKey=l=>JSON.stringify([l.name,l.color]);
-const catalog=()=>[...new Map(board.cards.flatMap(c=>c.labels).map(l=>[labelKey(l),l])).values()];
+const catalog=()=>[...new Map([...(board.palette||[]),...board.cards.flatMap(c=>c.labels)].map(l=>[labelKey(l),l])).values()];
 const lists=()=>board.lists.filter(l=>!l.closed), getList=id=>board.lists.find(l=>l.id===id), getCard=id=>board.cards.find(c=>c.id===id);
 const opts=(arr,v)=>arr.map(([id,name])=>'<option value="'+esc(id)+'" '+(id===v?'selected':'')+'>'+esc(name)+'</option>').join('');
 const select=(label,id,arr,value,ico)=>'<label class="pick">'+icon(ico)+'<select id="'+id+'" aria-label="'+esc(label)+'">'+opts(arr,value)+'</select>'+icon('down')+'</label>';
@@ -82,7 +82,7 @@ const today=()=>day(new Date().toISOString());
 const dueState=c=>c.dueComplete?'done':!day(c.due)?'':day(c.due)<today()?'late':day(c.due)===today()?'today':'';
 function fmt(s,year=false){return day(s)?new Date(day(s)+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:year?'numeric':undefined}):''}
 const swatches=['blue','green','yellow','orange','red','purple','pink','sky','lime','black'];
-const tone=s=>['lime_dark','red_light','orange_light'].includes(s)?s:swatches.find(c=>s===c||s.startsWith(c+'_'))||'gray';
+const tone=s=>['lime_dark','red_light','orange_light','orange_dark','purple_dark','black_dark'].includes(s)?s:swatches.find(c=>s===c||s.startsWith(c+'_'))||'gray';
 function avatar(id){
  const i=board.members.findIndex(x=>x.id===id),name=board.members[i]?.name||'?';
  return '<span class="ava p'+(i%5)+'" title="'+esc(name)+'" aria-label="'+esc(name)+'">'+esc(name.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase())+'</span>';
@@ -179,10 +179,18 @@ function listEditor(id){
 }
 
 
-function editor(id,lane){
+function editor(id,lane,source){
  const c=getCard(id),fresh=!c,o=c||{id:uid(),title:'',ref:'',description:'',labels:[],fields:[],checklists:[],comments:[],attachments:[],due:'',start:'',dueComplete:false,memberIds:[],listId:lane||lists()[0]?.id};
  if(!lists().length)return flash('Restore or add a list first.');
 
+ // Reuse the work instructions without copying the history of an earlier order.
+ if(fresh&&source){
+  o.title=source.title;
+  o.description=source.description;
+  o.labels=structuredClone(source.labels);
+  o.fields=source.fields.filter(f=>f.name==='Dimensions').map(f=>({...f}));
+  o.checklists=source.checklists.map(l=>({id:uid(),title:l.title,items:l.items.map(i=>({id:uid(),title:i.title,done:false}))}));
+ }
  const assigned=board.members.map(m=>'<label class="tick"><input type="checkbox" name="assignee" value="'+esc(m.id)+'" '+(o.memberIds.includes(m.id)?'checked':'')+'>'+esc(m.name)+'</label>').join('');
  const input=(name,label,val,max=512,extra='')=>'<label>'+label+'<input name="'+name+'" value="'+esc(val)+'" maxlength="'+max+'" '+extra+'></label>';
  const labels=catalog(),chosen=new Set(o.labels.map(labelKey));
@@ -193,6 +201,7 @@ function editor(id,lane){
  const docs=o.attachments.length?'<section><h3>Attachment names</h3><p class="hint">Files remain in Trello.</p>'+o.attachments.map(a=>'<p>'+icon('clip')+esc(a.name)+'</p>').join('')+'</section>':'';
  const archived=c&&(c.closed||getList(c.listId).closed);
  pop(fresh?'New job':(o.ref||'Job details'),'<div class="edit-grid"><div>'+
+ (fresh?'':button('reuse','Use as template','add','bdr reuse',o.id))+
  input('title','Job title',o.title,512,'required autofocus')+
  '<label>Description<textarea rows="4" maxlength="65536" name="description">'+esc(o.description)+'</textarea></label>'+
  checklists+'<label>Add checklist steps<textarea rows="2" name="addsteps" placeholder="One step per line" maxlength="4096"></textarea></label>'+docs+
@@ -226,6 +235,10 @@ function editor(id,lane){
    }
    if(get('comment'))changes.comments.push({id:uid(),text:get('comment'),author:preview?'You':admin?'Roller Technic':'Supplier',at:new Date().toISOString()});
    return save(b=>{
+     if(admin&&get('tag') && (b.palette?.length||0)<500){
+       const last=changes.labels.at(-1);
+       if(!b.palette?.some(l=>labelKey(l)===labelKey(last)))(b.palette??=[]).push(last);
+     }
      if(fresh)b.cards.unshift(changes);else b.cards[b.cards.findIndex(x=>x.id===id)]=changes;
    },fresh?'Job created':changes.closed?'Moved to archive':archived?'Job restored':'Changes saved',fresh||archived);
  },true);
@@ -270,6 +283,11 @@ document.addEventListener('click',e=>{
  case 'board':case 'list':case 'archive':table=cmd==='list';archive=cmd==='archive';draw();break;
  case 'new':editor(null,id);break;
  case 'edit':editor(id);break;
+ case 'reuse':{
+  const source=getCard(id);
+  if(source)editor(null,undefined,source);
+  break;
+ }
  case 'people':if(admin)people();break;
  case 'lane':listEditor(id);break;
  case 'new-list':listEditor();break;

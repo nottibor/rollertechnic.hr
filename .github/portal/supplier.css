@@ -169,3 +169,9 @@ footer span,.closed,.heading h1,.card strong,.tag,.body p{overflow-wrap:anywhere
 .tag.orange_light{background:#fff0d0;color:#90520c}
 .tag.red{background:#ffdad5;color:#9d251b}
 .tag.orange{background:#ffdfb7;color:#853811}
+.tag.orange_dark{background:#954200;color:white}
+.tag.purple_dark{background:#603c99;color:white}
+.tag.black_dark{background:#384153;color:white}
+.tag.sky{background:#d5f2ff;color:#075d80}
+.tag.yellow{background:#fff0a8;color:#735405}
+button.reuse{margin-bottom:14px}

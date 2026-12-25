@@ -30,6 +30,7 @@ const ui={
   'Supplier workspace':'Radni prostor dobavljača',
   'Board members':'Članovi ploče',
   'New job':'Novi nalog',
+  'Use as template':'Upotrijebi kao predložak',
   'Add list':'Dodaj popis',
   'Search jobs':'Pretraži naloge',
   'Assignee':'Zadužena osoba',

@@ -78,8 +78,16 @@ function date(value) {
   check(typeof value==='string' && /^\d{4}-\d\d-\d\d(?:T\d\d:\d\d(?::\d\d(?:\.\d{1,6})?)?(?:Z|[+-]\d\d:\d\d)?)?$/.test(value)
     && Number.isFinite(Date.parse(value)) && new Date(value.slice(0,10)).toISOString().slice(0,10)===value.slice(0,10));
 }
+function validateLabels(items,max) {
+  for(const l of list(items,max)) {
+    shape(l,'name color'); text(l.name,512,false);
+    check(typeof l.color==='string' && /^(?:[a-z0-9_-]{1,32}|#[a-f0-9]{3,8})?$/i.test(l.color));
+  }
+}
 function validate(b) {
-  shape(b,'id title members lists cards');
+  const hasPalette=b!=null && Object.hasOwn(b,'palette');
+  shape(b,'id title members lists cards'+(hasPalette?' palette':''));
+  if(hasPalette) validateLabels(b.palette,500);
   check(validID(b.id));
   text(b.title);
   const members=unique(b.members,500,'id name');
@@ -96,10 +104,7 @@ function validate(b) {
     text(c.title); text(c.description,65536,false); text(c.ref,128,false);
     date(c.due); date(c.start);
     check(list(c.memberIds,500).every(id=>members.has(id)) && new Set(c.memberIds).size===c.memberIds.length);
-    for(const l of list(c.labels,100)) {
-      shape(l,'name color'); text(l.name,512,false);
-      check(typeof l.color==='string' && /^(?:[a-z0-9_-]{1,32}|#[a-f0-9]{3,8})?$/i.test(l.color));
-    }
+    validateLabels(c.labels,100);
     unique(c.checklists,200,'id title items');
     for(const cl of c.checklists) {
       text(cl.title);
@@ -135,6 +140,8 @@ function retained(before,after,visit) {
 // delete records, rewrite comment history or impersonate a reviewer.
 function editorChanges(previous,b,now) {
   editable(previous && b.id===previous.id && b.title===previous.title && b.members.length===previous.members.length);
+  editable(previous.palette?.length===b.palette?.length);
+  if(b.palette) editable(b.palette.every((l,i)=>l.name===previous.palette[i].name && l.color===previous.palette[i].color));
   retained(previous.members,b.members,(a,z)=>editable(a.name===z.name));
   retained(previous.lists,b.lists);
   retained(previous.cards,b.cards,(a,z)=>{

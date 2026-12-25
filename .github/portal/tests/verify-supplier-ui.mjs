@@ -238,3 +238,29 @@ test('All labels remain visible, filterable and reusable when a job is added',as
   q('.card[data-id="c1"]').click();
   assert.equal(q('dialog .source-card').href,'https://trello.com/c/Ab1cd2Ef');
 });
+
+test('Use as template leaves an archived job intact and starts a clean draft',async t=>{
+ const {q,all,act,submit,set,choose,requests}=await fixture(t);
+ const template={...inputExport.cards[0],closed:true,shortLink:'a123bc45',idShort:15,idMembers:['p1'],due:'2026-01-15',checklists:[{id:'c4',name:'Work',checkItems:[{id:'x',name:'Cut',state:'complete'}]}]};
+ await choose({...inputExport,cards:[template],labels:[{id:'extra',name:'Unassigned status',color:'sky'}],actions:[{id:'n2',type:'commentCard',data:{card:{id:'c1'},text:'Private old note'}}]});
+ await submit();
+ assert.equal(q('#labelFilter').options.length,2);
+ act('archive');q('.card').click();act('reuse');
+ assert.equal(q('[name=description]').value,template.desc);
+ assert.equal(q('[name=due]').value,'');
+ assert.equal(q('[name=ref]').value,'');
+ assert.equal(q('[name=assignee]').checked,false);
+ assert.equal(q('[name=task0-0]').checked,false);
+ assert.equal(q('.source-card'),null);
+ assert.doesNotMatch(q('dialog').textContent,/Private old note|test.pdf/);
+ set('[name=title]','New job from template');
+ await submit();
+ assert.equal(all('.card').length,1);
+ assert.equal(q('.card strong').textContent,'New job from template');
+ act('archive');
+ assert.equal(all('.card').length,1);
+ q('.card').click();
+ assert.equal(q('[name=task0-0]').checked,true);
+ assert.match(q('dialog').textContent,/Private old note/);
+ assert.deepEqual(requests,[]);
+});

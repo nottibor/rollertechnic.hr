@@ -55,6 +55,29 @@ test('Trello preview preserves ordered cards, dates, lists, labels, members, che
     items:2,comments:2,attachments:1,fields:3,bytes:Buffer.byteLength(JSON.stringify(board)),exceedsLimits:false});
   assert.match(warnings.join(' '),/Attachment names only/);
 });
+test('Board palette includes unused labels without private metadata or changes to job labels',()=>{
+  const src=sample();
+  src.labels.push({id:'unused',name:'  Čeka kupca  ',color:'GREEN_DARK',idBoard:'secret',uses:0});
+  const {board,stats}=parse(src);
+  assert.deepEqual(board.palette,[{name:'Rush',color:'red'},{name:'Čeka kupca',color:'green_dark'}]);
+  assert.equal(stats.labels,2);
+  assert.ok(board.cards.every(c=>c.labels.every(l=>l.name!=='Čeka kupca')));
+  src.labels[1].color='url(bad)';
+  assert.throws(()=>parse(src),/Invalid Trello label color/);
+  src.labels=[];
+  assert.equal(Object.hasOwn(parse(src).board,'palette'),false);
+  delete src.labels;
+  assert.equal(Object.hasOwn(parse(src).board,'palette'),false);
+});
+test('A palette above 500 remains available in preview but cannot be saved',()=>{
+  const src=sample();
+  src.labels=Array.from({length:500},(_,i)=>({id:'l'+i,name:'Label '+i,color:'blue'}));
+  assert.equal(parse(src).stats.exceedsLimits,false);
+  src.labels.push({id:'extra',name:'Extra',color:'red'});
+  const preview=parse(src);
+  assert.equal(preview.stats.exceedsLimits,true);
+  assert.equal(preview.board.palette.length,501);
+});
 test('Missing records are counted and never associated with another job',()=>{
   const src=sample();
   src.cards[2].badges={comments:7,attachments:2};

@@ -111,6 +111,45 @@ test('Admin controls imports. Supplier can edit and archive but cannot impersona
   assert.deepEqual(audit(),[[1,owner],[2,editor],[3,owner]]);
 });
 
+test('Only administrators can create, modify, reorder or remove the board palette',async t=>{
+  const {request,audit}=fixture(t);
+  const board=sample();
+  await request(owner,{revision:0,board});
+  board.palette=[];
+  await request(editor,{revision:1,board},403);
+  board.palette=[{name:'Rush',color:'red'},{name:'On hold',color:'orange_dark'}];
+  await request(owner,{revision:1,board});
+  assert.deepEqual((await request(editor)).board.palette,board.palette);
+  for(const change of [
+    b=>delete b.palette,b=>b.palette.reverse(),b=>b.palette.pop(),
+    b=>b.palette[0].name='Other',b=>b.palette[0].color='blue'
+  ]) {
+    const edited=structuredClone(board);
+    change(edited);
+    await request(editor,{revision:2,board:edited},403);
+  }
+  board.cards[0].labels.push(board.palette[1]);
+  await request(editor,{revision:2,board});
+  delete board.palette;
+  await request(owner,{revision:3,board});
+  assert.deepEqual(audit(),[[1,owner],[2,owner],[3,editor],[4,owner]]);
+});
+
+test('Palette entries use the card label schema with an independent 500-label limit',async t=>{
+  const {request}=fixture(t);
+  const labels=Array.from({length:500},(_,i)=>({name:'Label '+i,color:'blue'}));
+  for(const palette of [null,{},[null],[{name:'No colour'}],[{name:'x',color:'url(bad)'}],
+      [{name:'x'.repeat(513),color:'red'}],[{name:'x',color:'red',id:'secret'}],[...labels,labels[0]]]) {
+    await request(owner,{revision:0,board:{...sample(),palette}},400);
+  }
+  const board={...sample(),palette:labels};
+  board.cards[0].labels=labels.slice(0,101);
+  await request(owner,{revision:0,board},400);
+  board.cards[0].labels.pop();
+  await request(owner,{revision:0,board});
+  assert.deepEqual((await request(editor)).board,board);
+});
+
 test('Malformed boards and oversized or non-JSON requests leave the board unchanged',async t=>{
   const {request,audit}=fixture(t);
   await request(owner,undefined,405,{method:'DELETE'});
@@ -154,6 +193,7 @@ test('A locally normalized export can be reviewed and saved without raw membersh
   await import('../trello-import.js');
   const raw={id:'source',name:'Pilot',lists:[{id:'list1',name:'Received'}],
     members:[{id:'m1',fullName:'Operator',email:'secret@example.test'}],
+    labels:[{id:'l1',name:'QA',color:'blue'},{id:'l2',name:'Next',color:'pink'}],
     cards:[{id:'job',name:'Example',idList:'list1',idMembers:['m1'],due:'2027-02-21',
       labels:[{id:'l1',name:'QA',color:'blue'}],
       attachments:[{name:'drawing.pdf',url:'https://files.example.test/private'}]}],
@@ -164,6 +204,7 @@ test('A locally normalized export can be reviewed and saved without raw membersh
   await request(owner,{board,revision:0});
   const saved=await request(editor);
   assert.deepEqual(saved.board,board);
+  assert.deepEqual(saved.board.palette,[{name:'QA',color:'blue'},{name:'Next',color:'pink'}]);
   assert.doesNotMatch(JSON.stringify(saved.board),/secret@example|files\.example/);
   assert.equal(saved.board.cards[0].comments[0].text,'Draft');
 });

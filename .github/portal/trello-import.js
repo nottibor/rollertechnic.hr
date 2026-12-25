@@ -138,6 +138,10 @@
         return {name:text(label.name).trim() || color || 'Label',color};
       });
     }
+    if (src.labels?.length) {
+      board.palette=cardLabels({labels:src.labels});
+      if (board.palette.length>500) exceedsLimits=true;
+    }
     function cardFields(c) {
       const out=[];
       for (const entry of rows(c.customFieldItems).map(object)) {
