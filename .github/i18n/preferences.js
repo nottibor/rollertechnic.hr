@@ -86,7 +86,9 @@
   function preferred() {
     const codes = languageLinks.map(a => a.hreflang);
     return [...(navigator.languages || []),navigator.language].filter(Boolean)
-      .map(s => s.toLowerCase().split('-')[0]).find(code => codes.includes(code)) || 'en';
+      .map(s => s.toLowerCase().split('-')[0])
+      .map(code => code === 'zh' || code === 'cmn' ? 'zh-Hans' : code)
+      .find(code => codes.includes(code)) || 'en';
   }
   function target(link, explicit = true) {
     const url = new URL(link.href);

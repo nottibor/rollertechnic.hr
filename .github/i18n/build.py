@@ -51,7 +51,9 @@ def version(asset):
 
 
 host = "https://rollertechnic.hr"
-names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch"}
+names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch", "zh": "简体中文"}
+tags = {k: "zh-Hans" if k == "zh" else k for k in names}
+short = {k: "中文" if k == "zh" else k.upper() for k in names}
 prefix = {k: ("" if k == "en" else "/" + k) for k in names}
 pages = {
     p.as_posix(): p
@@ -121,7 +123,7 @@ def translate(d, T):
                 h.append(mark)
             continue
         words = title.split()
-        start = max(1, len(words) - 2)
+        start = 0 if len(words) == 1 else max(1, len(words) - 2)
         for i, word in enumerate(words):
             if i:
                 h.append(" ") if not mark or i <= start else mark.append(" ")
@@ -169,7 +171,7 @@ def links(d, lang, file, T):
 
 def metadata(d, lang, file, T):
     url = host + path(lang, file)
-    d.html["lang"] = lang
+    d.html["lang"] = tags[lang]
     d.select_one('link[rel="canonical"]')["href"] = url
     d.select_one('meta[property="og:url"]')["content"] = url
     for k in [*names, "x-default"]:
@@ -177,7 +179,7 @@ def metadata(d, lang, file, T):
             d.new_tag(
                 "link",
                 rel="alternate",
-                hreflang=k,
+                hreflang=tags.get(k, k),
                 href=host + path("en" if k == "x-default" else k, file),
             )
         )
@@ -185,7 +187,7 @@ def metadata(d, lang, file, T):
         d.new_tag(
             "meta",
             property="og:locale",
-            content={"en": "en_GB", "hr": "hr_HR", "it": "it_IT", "de": "de_DE"}[lang],
+            content={"en": "en_GB", "hr": "hr_HR", "it": "it_IT", "de": "de_DE", "zh": "zh_CN"}[lang],
         )
     )
     for sc in d.select('script[type="application/ld+json"]'):
@@ -196,7 +198,7 @@ def metadata(d, lang, file, T):
                     url=url,
                     name=d.title.get_text(),
                     description=d.select_one('meta[name="description"]')["content"],
-                    inLanguage=lang,
+                    inLanguage=tags[lang],
                 )
                 el["@id"] = url + "#webpage"
             elif el["@type"] == "BreadcrumbList":
@@ -214,7 +216,7 @@ early = """(()=>{
  root.toggleAttribute('data-night',mode==='dark'||(mode!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));
  if(location.pathname!=='/' || new URLSearchParams(location.search).get('lang')==='en')return;
  const choices=[get('rt-lang'),...(navigator.languages||[]),navigator.language];
- const chosen=choices.filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).find(x=>['en','hr','it','de'].includes(x));
+ const chosen=choices.filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).map(x=>x==='cmn'?'zh':x).find(x=>['en','hr','it','de','zh'].includes(x));
  if(chosen&&chosen!=='en')location.replace('/'+chosen+'/'+location.search+location.hash);
 })();"""
 icons = {
@@ -233,7 +235,7 @@ def preferences(d, lang, file, T):
     label = escape(T("Language"))
     theme = escape(T("Theme"))
     langs = "".join(
-        f'<a href="{path(k,file)}" lang="{k}" hreflang="{k}" title="{name}" aria-label="{name}" aria-current="{str(k==lang).lower()}"><span>{k.upper()}</span><span class="rt-language-name">{name}</span></a>'
+        f'<a href="{path(k,file)}" lang="{tags[k]}" hreflang="{tags[k]}" title="{name}" aria-label="{name}" aria-current="{str(k==lang).lower()}"><span>{short[k]}</span><span class="rt-language-name">{name}</span></a>'
         for k, name in names.items()
     )
     auto = {
@@ -241,16 +243,17 @@ def preferences(d, lang, file, T):
         "hr": "Jezik preglednika",
         "it": "Lingua del browser",
         "de": "Browsersprache",
+        "zh": "浏览器语言",
     }[lang]
-    automatic = {"en":"Automatic","hr":"Automatski","it":"Automatico","de":"Automatisch"}[lang]
+    automatic = {"en":"Automatic","hr":"Automatski","it":"Automatico","de":"Automatisch","zh":"自动"}[lang]
     def choice(mode):
         text = automatic if mode == "system" else escape(T(mode.title()))
         return f'<button type="button" data-mode="{mode}" aria-label="{text}">{icon(mode)}<span class="rt-option-name">{text}</span></button>'
     modes = ["system", "light", "dark"]
     buttons = "".join(choice(m) for m in modes)
     widget = f"""<div class="rt-prefs">
- <details class="rt-languages"><summary title="{label}" aria-label="{label} · {names[lang]}">{icon('language')}{lang.upper()}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
- <div class="rt-pop rt-language-options"><strong>{label}<span class="rt-active-language" lang="{lang}">{names[lang]}</span></strong><button type="button" hidden class="rt-auto" aria-label="{auto}" title="{auto}">{icon("language")}<span class="rt-option-name">{auto}</span></button>{langs}</div></details>
+ <details class="rt-languages"><summary title="{label}" aria-label="{label} · {names[lang]}">{icon('language')}{short[lang]}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
+ <div class="rt-pop rt-language-options"><strong>{label}<span class="rt-active-language" lang="{tags[lang]}">{names[lang]}</span></strong><button type="button" hidden class="rt-auto" aria-label="{auto}" title="{auto}">{icon("language")}<span class="rt-option-name">{auto}</span></button>{langs}</div></details>
  <details class="rt-theme"><summary title="{theme}" aria-label="{theme}">{''.join(icon(m) for m in modes)}</summary>
  <div class="rt-pop rt-theme-options"><strong>{theme}</strong>{buttons}</div></details></div>"""
     gallery = d.select_one(".gallery8_component")
@@ -273,6 +276,7 @@ def preferences(d, lang, file, T):
         "hr": "Izbornik",
         "it": "Menu",
         "de": "Menü",
+        "zh": "菜单",
     }[lang]
     d.select_one(".w-nav-brand")["aria-label"] = T("Roller Technic home")
     d.select_one(".nav-button-wrapper-4").insert(
@@ -362,6 +366,7 @@ def build():
             if page.stem == "privacy-policy":
                 note = d.new_tag("p")
                 note.string = {
+                    "zh": "当您选择语言或主题时，浏览器会在本地保存这些偏好设置（rt-lang 和 rt-theme）。您可以在页眉中更改设置，也可以在浏览器的网站数据中将其清除。",
                     "en": "When you choose a language or theme, your browser stores that preference locally (rt-lang and rt-theme). You can change it in the header or clear it in your browser’s site data.",
                     "hr": "Kada odaberete jezik ili temu, preglednik lokalno sprema vaš odabir (rt-lang i rt-theme). Odabir možete promijeniti u zaglavlju ili izbrisati u postavkama podataka web-mjesta u pregledniku.",
                     "de": "Wenn Sie eine Sprache oder ein Erscheinungsbild wählen, speichert Ihr Browser diese Einstellung lokal (rt-lang und rt-theme). Sie können sie in der Kopfzeile ändern oder über die Websitedaten Ihres Browsers löschen.",
@@ -380,9 +385,9 @@ def build():
             assert (
                 len(d.select("html")) == 1
                 and len(d.select(".rt-prefs")) == 1
-                and len(d.select("link[hreflang]")) == 5
+                and len(d.select("link[hreflang]")) == len(names) + 1
             ), file
-            assert d.html["lang"] == lang and d.title.string and d.h1, file
+            assert d.html["lang"] == tags[lang] and d.title.string and d.h1, file
             if page.stem == "contact-and-quote":
                 enquiry.render(d, lang, host + path(lang, file),
                                path(lang, "privacy-and-terms/privacy-policy.html"), version)

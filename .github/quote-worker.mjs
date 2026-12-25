@@ -36,6 +36,18 @@ const copy = {
     name: 'Nome e cognome', company: 'Azienda', email: 'Email', phone: 'Telefono',
     product: 'Prodotto o applicazione', message: 'Messaggio',
   },
+  zh: {
+    subject: '我们已收到您的询价', heading: ['询价', '已收到'],
+    preview: '请保留询价编号，方便后续沟通。',
+    intro: '感谢您联系 Roller Technic。我们会仔细查看您的需求，并通过电子邮件回复您。',
+    prompt: '需要补充信息吗？',
+    reply: '请直接回复此邮件，补充尺寸、图纸或照片等资料。',
+    ref: '询价编号', files: '附件数量', country: '克罗地亚',
+    office: '网站询价', officeTitle: ['新的', '网站询价'],
+    officePreview: '您收到了一份新询价。直接回复此邮件即可联系客户。',
+    name: '姓名', company: '公司名称', email: '电子邮箱', phone: '电话',
+    product: '产品或用途', message: '需求说明',
+  },
   de: {
     subject: 'Wir haben Ihre Anfrage erhalten', heading: ['Anfrage', 'erhalten.'],
     preview: 'Bitte bewahren Sie die Vorgangsnummer für Rückfragen auf.',
@@ -77,7 +89,7 @@ function render(lang, subject, title, preview, ref, count, contents, plain) {
   const number = 'font-family:Consolas,Menlo,"Courier New",monospace;color:#ffffff;font-size:22px;line-height:30px;font-weight:bold';
   const link = `${font};color:${navy};font-weight:600;text-decoration:none`;
   const html = `<!doctype html>
-<html lang="${lang}" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html lang="${lang === 'zh' ? 'zh-Hans' : lang}" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -168,7 +180,7 @@ function officeMail(data, ref) {
   const lang = language(data.lang);
   const t = copy[lang];
   const details = [
-    [t.name, [data.first, data.last].filter(Boolean).join(' ')],
+    [t.name, lang === 'zh' ? data.last + data.first : [data.first, data.last].filter(Boolean).join(' ')],
     [t.company, data.company], [t.email, data.email], [t.phone, data.phone],
     [t.product, data.product], [t.message, data.message],
   ].filter(([, value]) => value);
@@ -232,7 +244,7 @@ function decode(form) {
   if (data._honey || !data.first || !data.last || !data.message ||
       !EMAIL.test(data.email) || data.email.startsWith('.') || data.email.includes('..') ||
       data.email.includes('.@') || data.email.split('@')[0].length > 64 ||
-      !UUID4.test(data.requestId) || !['en','hr','it','de'].includes(data.lang)) return {error:'validation'};
+      !UUID4.test(data.requestId) || !Object.hasOwn(copy, data.lang)) return {error:'validation'};
   let total = 0;
   for (const [key, file] of form) {
     if (FIELDS.includes(key)) continue;
@@ -282,10 +294,11 @@ async function submitMail(key, id, body) {
 
 export default {
   async fetch(request,env) {
+    const url = new URL(request.url);
     const origin = request.headers.get('origin');
     const headers = {'Vary':'Origin', 'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
     const fail = (error,status=400) => Response.json({ok:false,error}, {status,headers});
-    if (new URL(request.url).pathname !== '/quote') return fail('validation',404);
+    if (url.pathname !== '/quote') return fail('validation',404);
     if (!ORIGINS.has(origin)) return fail('validation',403);
     headers['Access-Control-Allow-Origin'] = origin;
     if (request.method === 'OPTIONS') {
@@ -322,6 +335,7 @@ export default {
       } catch { return fail('validation'); }
       const data = decode(form);
       if (data.error) return fail(data.error, data.error === 'size' ? 413 : 400);
+      if (data.lang === 'en' && url.searchParams.get('locale') === 'zh') data.lang = 'zh';
       const id = data.requestId.toLowerCase();
       const reference = 'RT-' + id.replaceAll('-','').slice(0,12).toUpperCase();
       const office = await submitMail(env.RESEND_API_KEY,'rt-office/'+id, await officeBody({

@@ -26,6 +26,34 @@ ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.heic,.heif,.dxf,.dwg,.step,.stp
 
 # The old sentences are lookup keys in the original Webflow export and gettext catalogs.
 COPY = {
+    "zh": dict(
+        title="询价信息", required="必填", first="名", last="姓",
+        email="电子邮箱", phone="电话", company="公司名称", product="产品或用途",
+        example="例如辊筒、套筒、密封件", details="请描述您的需求",
+        hint="请尽量提供尺寸、材料、数量和期望交付日期。",
+        files="图纸或照片", choose="选择文件或将文件拖放至此", limit="文件总大小不超过 10 MB",
+        remove="移除", oversize="文件总大小超过 10 MB，请移除部分文件后继续。",
+        too_many="最多可上传 20 个文件，请移除部分文件后继续。",
+        missing="请填写此项。", invalid="请输入有效的电子邮箱地址。",
+        privacy="隐私政策", via="本表单使用 Cloudflare Turnstile 防范垃圾信息，邮件由 Resend 发送。",
+        send="提交询价", sending="正在提交…", sent="感谢您的询价！",
+        confirmation="我们已收到您的询价，并已发送确认邮件。我们会查看您的需求并尽快回复。",
+        pending="我们已收到您的询价，但无法确认邮件是否已发出。请保留询价编号，无需重复提交。",
+        reference="询价编号", another="再次询价",
+        fallback="请将询价信息和附件发送至",
+        alternative="您也可以发送邮件至",
+        validation="请检查必填项和电子邮箱地址，然后重试。",
+        size="最多可上传 20 个文件，总大小不超过 10 MB。",
+        file="请选择非空文件，使用较短的文件名和下方列出的文件格式。",
+        challenge="未能完成安全验证。请在浏览器中允许 Cloudflare Turnstile 运行后重试。",
+        rate="操作过于频繁，请稍等几分钟后重试。",
+        delivery="询价未能发送，您填写的内容已保留，请重试。",
+        unavailable="无法确认询价是否已送达。请检查网络连接，保持内容不变并重试。",
+        conflict="无法确认此询价的状态，请通过电子邮件联系我们。",
+        old="询价表单由 Tally 提供。",
+        notice="Cloudflare Workers 处理您的询价信息和附件。Cloudflare Turnstile 检查浏览器和网络信号以防范垃圾信息。Resend 将询价以邮件形式发送给我们，并向您发送确认邮件。详情请参阅",
+        addendum="《Cloudflare Turnstile 隐私附录》",
+    ),
     "en": dict(
         title="Your enquiry", required="Required", first="First name", last="Last name",
         email="Email", phone="Phone", company="Company", product="Product or application",
@@ -147,10 +175,11 @@ def notice(doc, lang):
     if sentence is None:
         raise ValueError("Check the quote form privacy notice for " + lang)
     before, after = sentence.split(copy["old"], 1)
+    stop = "。" if lang == "zh" else "."
     if ENDPOINT:
         link = doc.new_tag("a", href=ADDENDUM, rel="noreferrer")
         link.string = copy["addendum"]
-        sentence.replace_with(before + copy["notice"] + " ", link, "." + after)
+        sentence.replace_with(before + copy["notice"] + " ", link, stop + after)
     else:
         sentence.replace_with(before + after.lstrip())
     date = doc.select_one(".text-size-medium-4")
@@ -176,13 +205,18 @@ def render(doc, lang, destination, privacy, version):
                  maxlength="250"{hint}{' required' if required else ''}>
         </div>"""
 
+    given = field('first', 'given-name', required=True)
+    family = field('last', 'family-name', required=True)
+    name_fields = family + given if lang == 'zh' else given + family
+    stop = '。' if lang == 'zh' else '.'
+
     # Only the JS handler constructs a named payload. Without JS or a configured
     # service, show the contact email instead of posting customer data anywhere.
     block = f"""
     <div class="rt-quote">
       <div class="quote-brief" id="q-fallback">
         <h2>{copy['title']}</h2>
-        <p>{copy['fallback']} {mail}.</p>
+        <p>{copy['fallback']} {mail}{stop}</p>
       </div>
       <section class="rt-receipt quote-brief" id="sent" tabindex="-1" aria-labelledby="q-success" hidden>
         <h2 id="q-success">{copy['sent']}</h2>
@@ -203,8 +237,7 @@ def render(doc, lang, destination, privacy, version):
           <span class="rt-required">{star} {copy['required']}</span>
         </div>
         <div class="rt-fields">
-          {field('first', 'given-name', required=True)}
-          {field('last', 'family-name', required=True)}
+          {name_fields}
           {field('email', 'email', 'email', True)}
           {field('phone', 'tel', 'tel')}
           {field('company', 'organization')}
@@ -231,7 +264,7 @@ def render(doc, lang, destination, privacy, version):
         <div class="rt-notice">{copy['via']} <a href="{escape(privacy)}">{copy['privacy']}</a></div>
         <div id="q-turnstile"></div>
         <div id="q-error" role="alert" tabindex="-1" hidden>
-          <strong></strong> {copy['alternative']} {mail}.
+          <strong></strong> {copy['alternative']} {mail}{stop}
         </div>
         <button class="rt-send" type="submit" disabled><span role="status">{copy['send']}</span>
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>

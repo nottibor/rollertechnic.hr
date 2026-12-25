@@ -1,0 +1,204 @@
+// Offline integration checks for the generated Roller Technic static site.
+// Use Node 24 with jsdom 26. Run node --test .github/i18n/tests/verify-site.cjs from a generated site (or set RT_ROOT=/path/to/generated/site).
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const {JSDOM,VirtualConsole}=require('jsdom');
+const dir=process.env.RT_ROOT || process.argv[2] || process.cwd();
+const read=p=>readFileSync(join(dir,p),'utf8');
+const host='https://rollertechnic.hr';
+const zh='zh-Hans';
+const locales={en:'/',hr:'/hr/',de:'/de/',it:'/it/',[zh]:'/zh/'};
+const chinese=/\p{Script=Han}/u;
+const flush=()=>new Promise(r=>setImmediate(r));
+function page(t,path,langs=['zh-CN','en'],query='') {
+  const errors=[];
+  const console=new VirtualConsole();
+  console.on('jsdomError',e=>{if(!e.message.includes('Could not parse CSS stylesheet'))errors.push(e.detail || e)});
+  // Outside-only execution means no network loads or third-party scripts.
+  const dom=new JSDOM(read(path.endsWith('/')?path+'index.html':path),{
+    url:host+path+query,runScripts:'outside-only',virtualConsole:console
+  });
+  const w=dom.window, d=w.document, $=s=>d.querySelector(s);
+  t.after(()=>{w.close();assert.deepEqual(errors,[])});
+  const media=new Map();
+  w.matchMedia=q=>{
+    if(!media.has(q))media.set(q,Object.assign(new w.EventTarget(),{media:q,matches:false}));
+    return media.get(q);
+  };
+  const toggle=(q,v)=>{const mq=w.matchMedia(q);mq.matches=v;mq.dispatchEvent(new w.Event('change'))};
+  const lang=xs=>{
+    Object.defineProperty(w.navigator,'languages',{value:xs, configurable:true});
+    Object.defineProperty(w.navigator,'language',{value:xs[0]||'en',configurable:true});
+  };
+  lang(langs);
+  const navigations=[];
+  const loc=Object.assign(new URL(w.location.href),{
+    replace:s=>navigations.push(new URL(s,w.location.href).href),
+    assign:s=>navigations.push(new URL(s,w.location.href).href)
+  });
+  const exec=src=>w.Function('location',src)(loc);
+  const early=()=>exec([...d.head.querySelectorAll('script:not([src])')].find(x=>x.textContent.includes('rt-lang')&&x.textContent.includes('rt-theme')).textContent);
+  const run=file=>{
+    const tag=$('script[src*="/js/'+file+'.js"]');
+    assert.ok(tag,'page must include '+file);
+    exec(read(new URL(tag.src).pathname));
+  };
+  return {w,d,$,toggle,lang,navigations,early,run,loc};
+}
+
+test('first visit redirects to Simplified Chinese for Mandarin locales, preserves fragments and respects previous choices',t=>{
+  const {w,lang,navigations,early,loc,d,toggle}=page(t,'/',[],'?src=example#gallery');
+  const redir=(xs,target)=>{
+    navigations.length=0;lang(xs);early();
+    assert.deepEqual(navigations,target?[host+target+'?src=example#gallery']:[],xs.join(', '));
+  };
+  for(const tag of ['zh','zh-CN','zh-Hans','zh-Hans-CN','zh-SG','zh-TW','zh-Hant-HK','cmn','cmn-Hans-CN'])redir([tag,'en'],'/zh/');
+  redir(['fr-FR','zh-CN','en'],'/zh/');
+  redir(['de-DE','zh-CN'],'/de/');
+  redir(['en-US','zh-CN'],null);
+  redir(['ja-JP'],null);
+  w.localStorage.setItem('rt-lang','it');redir(['zh-CN'],'/it/');
+  w.localStorage.setItem('rt-lang','zh');redir(['en'],'/zh/');
+  loc.search='?lang=en';redir(['zh-CN'],null);
+  loc.pathname='/hr/';loc.search='';redir(['zh-CN'],null);
+  w.localStorage.clear();
+  toggle('(prefers-color-scheme: dark)',true);early();assert.ok(d.documentElement.hasAttribute('data-night'));
+  w.localStorage.setItem('rt-theme','light');early();assert.ok(!d.documentElement.hasAttribute('data-night'));
+});
+
+for(const [code,prefix] of Object.entries(locales))test(code+' language selector, browser preference, alternate URLs and mobile themes',async t=>{
+  const url=prefix+'contact-and-quote.html',query='?ref=test#q-title';
+  const {d,w,$,early,run,toggle,lang,navigations}=page(t,url,['cmn-Hans-CN','en'],query);
+  early();assert.equal(navigations.length,0);
+  assert.equal(d.documentElement.lang,code);
+  assert.equal($('link[rel=canonical]').href,host+url);
+  assert.equal(d.querySelectorAll('head link[hreflang]').length,6);
+  const langPanel=$('.rt-language-options'),prefs=$('.rt-prefs'),auto=$('.rt-auto');
+  assert.equal(langPanel.querySelectorAll('a[hreflang]').length,5);
+  run('preferences');
+  assert.ok(!auto.hidden);
+  assert.equal(auto.getAttribute('aria-pressed'),String(code===zh));
+  for(const [langCode,base] of Object.entries(locales)){
+    const link=langPanel.querySelector('a[hreflang="'+langCode+'"]');
+    const expected=host+base+'contact-and-quote.html';
+    assert.equal($('link[hreflang="'+langCode+'"]').href,expected);
+    assert.equal(link.href,expected+query);
+    assert.equal(link.getAttribute('aria-current'),String(langCode===code));
+  }
+  const china=langPanel.querySelector('a[hreflang="zh-Hans"]');
+  assert.match(china.textContent,chinese);
+  const ld=$('.rt-languages'),td=$('.rt-theme');
+  ld.querySelector('summary').click();assert.ok(ld.open);
+  td.querySelector('summary').click();assert.ok(td.open&&!ld.open);
+  td.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.ok(!td.open);
+  const hamburger=$('.w-nav-button');
+  toggle('(max-width: 991px)',true);
+  hamburger.setAttribute('aria-controls','test-overlay');
+  await flush();
+  assert.equal($('.nav-menu-list .rt-mobile-prefs .rt-language-options'),langPanel);
+  assert.equal(d.querySelectorAll('.rt-mobile-prefs a[hreflang]').length,5);
+  assert.ok(prefs.hidden);
+  china.addEventListener('click',e=>e.preventDefault());
+  china.click();
+  const memory=w.localStorage.getItem('rt-lang');assert.match(memory,/^zh(?:-Hans)?$/);
+  assert.equal(auto.getAttribute('aria-pressed'),'false');
+  if(code===zh)assert.ok(china.hasAttribute('data-selected'));
+  const dark=$('.rt-mobile-prefs [data-mode=dark]');
+  dark.click();
+  assert.equal(w.localStorage.getItem('rt-theme'),'dark');
+  assert.equal(dark.getAttribute('aria-pressed'),'true');
+  assert.ok(d.documentElement.hasAttribute('data-night'));
+  $('.rt-mobile-prefs [data-mode=system]').click();
+  assert.equal(w.localStorage.getItem('rt-theme'),null);
+  assert.ok(!d.documentElement.hasAttribute('data-night'));
+  toggle('(prefers-color-scheme: dark)',true);assert.ok(d.documentElement.hasAttribute('data-night'));
+  toggle('(max-width: 991px)',false);
+  assert.ok(!prefs.hidden&&!$('.rt-mobile-prefs'));assert.equal($('.rt-prefs .rt-language-options'),langPanel);
+  auto.click();
+  assert.equal(w.localStorage.getItem('rt-lang'),null);
+  assert.equal(navigations.at(-1),host+'/zh/contact-and-quote.html'+query);
+  lang(['en-GB']);w.dispatchEvent(new w.Event('languagechange'));
+  assert.equal(auto.getAttribute('aria-pressed'),String(code==='en'));
+});
+
+test('Chinese homepage keeps the explicit English override, query string and section',t=>{
+  const {d,$,run}=page(t,'/zh/',['zh-CN'],'?src=web#industries');
+  run('preferences');
+  const en=$('.rt-languages a[hreflang=en]');
+  assert.equal(en.pathname,'/');assert.equal(en.hash,'#industries');
+  assert.equal(new URL(en.href).searchParams.get('lang'),'en');
+  assert.equal(new URL(en.href).searchParams.get('src'),'web');
+  const titles=[...d.querySelectorAll('.rt-headline-line')].map(h=>h.textContent.replace(/\s/g,''));
+  assert.equal(titles.length,2);for(const line of titles)assert.match(line,chinese);
+  assert.ok($('.rt-headline-line .rt-mark svg,.rt-headline-line .rt-accent svg'));
+});
+
+for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, validation, retry, success receipt and confirmation delay',async t=>{
+  const {d,w,$,run}=page(t,prefix+'contact-and-quote.html');
+  const form=$('#rt-enquiry'),send=$('#rt-enquiry button[type=submit]'),receipt=$('#sent');
+  assert.ok(form.hidden&&!$('#q-fallback').hidden&&receipt.hidden);
+  const calls=[], widgets=[],removed=[];
+  w.turnstile={
+    render:(s,opt)=>{widgets.push(opt);return 'widget-'+widgets.length},
+    execute:()=>widgets.at(-1).callback('local-token'),
+    remove:id=>removed.push(id)
+  };
+  w.fetch=async (url,options)=>{
+    calls.push({url:new URL(url),...options});
+    const n=calls.length;
+    return {ok:n!==1,json:async()=>n===1?{ok:false,error:'delivery'}:
+      {ok:true,reference:'RT-123456ABCDEF',confirmation:n===2}};
+  };
+  run('quotes');
+  assert.ok(!form.hidden&&$('#q-fallback').hidden&&!send.disabled);
+  const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  submit();await flush();assert.equal(widgets.length,0);
+  if(code===zh){
+    for(const node of d.querySelectorAll('#rt-enquiry label,.rt-receipt h2,#q-confirmed,#q-pending,#q-another,#q-reference,#q-title,#q-fallback p,.rt-notice'))assert.match(node.textContent,chinese);
+    assert.match($('#q-first').validationMessage,chinese);
+    assert.match($('#q-message').placeholder,chinese);
+    assert.equal($('.rt-notice a').pathname,'/zh/privacy-and-terms/privacy-policy.html');
+    for(const message of Object.values(JSON.parse(form.dataset.messages)))assert.match(message,chinese);
+  }
+  const vals={first:'小明',last:'王',email:'test@example.com',company:'测试公司',message:'请提供 2 支印刷胶辊的报价。'};
+  const populate=()=>{for(const [name,value] of Object.entries(vals)){
+    const input=$('#q-'+name);input.value=value;input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  }};
+  populate();
+  const drop=file=>{
+    const ev=new w.Event('drop',{bubbles:true,cancelable:true});
+    Object.defineProperty(ev,'dataTransfer',{value:{files:[file]}});$('.rt-drop').dispatchEvent(ev);
+  };
+  if(code===zh){
+    drop(new w.File(['test'],'图纸.exe'));submit();await flush();assert.equal(widgets.length,0);
+    assert.match($('.rt-file-error').textContent,chinese);$('.rt-files button').click();
+  }
+  const attachment=new w.File(['abc'],'图纸.pdf',{type:'application/pdf'});
+  drop(attachment);submit();submit();await flush();
+  assert.equal(calls.length,1);assert.equal(widgets.length,1);assert.equal(removed.length,1);
+  const call=calls[0],body=call.body;
+  assert.equal(call.method,'POST');assert.equal(call.headers['X-Turnstile-Token'],'local-token');
+  assert.equal(call.url.pathname,'/quote');assert.equal(call.url.protocol,'https:');
+  assert.equal(widgets[0].action,'quote');assert.equal(widgets[0].language.toLowerCase(),code===zh?'zh-cn':code);
+  assert.equal(body.get('lang'),code===zh?'en':code);
+  if(code===zh)assert.equal(call.url.searchParams.get('locale'),'zh');
+  else assert.notEqual(call.url.searchParams.get('locale'),'zh');
+  for(const [name,value] of Object.entries(vals))assert.equal(body.get(name),value);
+  assert.equal(body.get('attachment').name,attachment.name);
+  assert.equal(body.get('attachment').size,attachment.size);
+  assert.ok(!form.hidden&&!$('#q-error').hidden&&!send.disabled&&receipt.hidden);
+  assert.equal($('#q-error strong').textContent,JSON.parse(form.dataset.messages).delivery);
+  submit();await flush();
+  assert.equal(calls.length,2);assert.ok(body.get('requestId'));assert.equal(calls[1].body.get('requestId'),body.get('requestId'));
+  assert.ok(form.hidden&&!receipt.hidden&&!$('#q-confirmed').hidden&&$('#q-pending').hidden);
+  assert.equal($('#q-reference strong').textContent,'RT-123456ABCDEF');
+  $('#q-another').click();assert.ok(!form.hidden&&receipt.hidden);
+  populate();submit();await flush();
+  assert.equal(calls.length,3);assert.notEqual(calls[2].body.get('requestId'),body.get('requestId'));
+  assert.ok(form.hidden&&!receipt.hidden&&$('#q-confirmed').hidden&&!$('#q-pending').hidden);
+  assert.equal(calls[2].body.get('attachment'),null);
+});
