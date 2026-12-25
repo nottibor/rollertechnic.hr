@@ -184,7 +184,7 @@ def render(r,doc,file):
         asset("diagnostics.js")
         inside=(diagnostics.material if file==MATERIAL else diagnostics.defect)(lang)
     elif file==BATCH:
-        import batch,quotes
+        import batch
         inside=batch.render(lang)
         asset("sheet.js")
         asset("batch.js")
@@ -198,8 +198,9 @@ def render(r,doc,file):
         asset('passport.js')
         inside=passport.render(lang)
         # Never send a passport reference in an outbound referrer.
+        for tag in doc.select('link[rel="preconnect"][href*="fonts.g"]'):tag.decompose()
         for tag in doc.select('script[src*="webfont"],script:not([src])'):
-            if tag.has_attr('src') or 'WebFont.load' in tag.get_text():tag.decompose()
+            if tag.has_attr('src') or 'WebFont.load' in str(tag.string or ''):tag.decompose()
         doc.head.insert(1,doc.new_tag('meta',attrs={'name':'referrer','content':'no-referrer'}))
     else:
         import costs

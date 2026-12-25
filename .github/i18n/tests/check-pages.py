@@ -39,6 +39,11 @@ for url in urls:
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url
+    if key.startswith('/tools/') and key.endswith('.html') or key=='/contact-and-quote.html':
+        assert d.select_one('.et-trail #rt-settings') and len(d.select('.et-quick .sticky-button'))==2,url
+    if key=='/tools/roller-passport.html':
+        assert 'WebFont.load' not in str(d) and not d.select('[src*="webfont"]'),url
+        assert d.select_one('meta[name=referrer]')['content']=='no-referrer'
     if key=='/services/sleeve-coverings.html':
         assert not re.search(r'1[.,]373|21[.,]569|196[.,]078|17[.,]647|137[.,]255|4[.,]72(?![0-9])',d.get_text()),url
     if d.select_one('.rt-res'):

@@ -93,3 +93,12 @@ html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:l
 .rt-res .rr-header .rr-kicker a:hover {text-decoration:underline}
 .et-batch-link {max-width:1150px;margin:0 auto 16px;display:flex;justify-content:flex-start}
 body[data-rt-inner] .rt-res .rr-header h1 .rt-mark {overflow-wrap:anywhere;white-space:normal}
+.et-trail,.et-quick {display:contents}
+@media screen and (max-width:1419px) {
+ body .et-trail {display:flex;align-items:center;justify-content:space-between;gap:10px;width:92%;max-width:1240px;margin:12px auto 0}
+ body .et-trail .site-breadcrumb.cleanup-container {width:auto;margin:0;min-width:0}
+ body .et-trail #rt-settings {position:static;flex:none;margin:0}
+ body .et-quick {display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 28px}
+ body .et-quick .sticky-button {position:static;inset:auto;margin:0;max-height:none}
+ body .et-quick .navigation-icon-button {min-height:44px;min-width:48px}
+}

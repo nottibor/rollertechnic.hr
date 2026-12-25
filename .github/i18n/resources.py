@@ -108,6 +108,20 @@ def underline(title,lang):
         a,b=b[:-4],b[-4:]
     return esc(a+sep)+'<em class="rt-mark">'+esc(b)+'''<svg aria-hidden="true" viewBox="0 0 440 14" preserveAspectRatio="none"><path d="M1 8Q52 3 112 4L100 3Q177 1 236 4C305 5 371 1 431 6L422 7L440 9L421 9L428 11C276 5 140 10 14 11L21 10L0 11Z"/></svg></em>'''
 
+def position_controls(d):
+    # The fixed corner controls would otherwise cover the editor on smaller displays.
+    settings=d.select_one('#rt-settings')
+    trail=d.select_one('.site-breadcrumb')
+    if settings and trail:
+        strip=d.new_tag('div',attrs={'class':'et-trail'})
+        trail.wrap(strip)
+        strip.append(settings.extract())
+    quick=d.new_tag('div',attrs={'class':'et-quick'})
+    for link in d.select('body > .sticky-button'):
+        quick.append(link.extract())
+    d.select_one('.uui-page-padding').insert_before(quick)
+
+
 class Resources:
     def __init__(self,lang,prefix,tags,version):
         self.lang,self.pre,self.tags,self.version=lang,prefix,tags,version
@@ -174,6 +188,7 @@ class Resources:
                     'pl':'Porównaj powłoki gumowe i poliuretanowe do druku, produkcji opakowań i transportu pod kątem twardości, materiału i wykończenia.'
                 }[self.lang]
         if file==CONTACT:
+            position_controls(d)
             d.select_one('.contact11_content').insert_before(dom('<div class="et-batch-link">'+self.button(et.BATCH)+'</div>'))
             d.head.append(d.new_tag('script',src='/js/spec.js?v='+self.version('spec.js'),attrs={'defer':''}))
         if file=='index.html':
@@ -283,6 +298,7 @@ class Resources:
         for a in d.select('a.w--current'):
             a['class'].remove('w--current')
             a.attrs.pop('aria-current',None)
+        if tool:position_controls(d)
         if file in et.ROUTES:
             nav=d.select_one('.et-nav')
             nav['class'].append('w--current')
