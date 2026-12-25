@@ -4,6 +4,7 @@ the lookup key. Keep the original HTML paths and shared media in the site root.
 """
 
 import re, json
+from copy import deepcopy
 import quotes as enquiry
 import resources
 from hashlib import sha256
@@ -340,6 +341,15 @@ def build():
     for lang, T in catalogs.items():
         explorer(original, lang, T)
     editions = {lang: resources.Resources(lang, prefix, tags, version) for lang in names}
+    # Use the products page as the source for missing contact shortcuts. Normalise
+    # its relative path before translating a copy for a page at a different depth.
+    products = load(pages[resources.PRODUCTS].read_text())
+    shortcuts = {}
+    for kind in ("email-button", "phone-button"):
+        selector = "body > .sticky-button." + kind
+        template = products.select_one(selector)
+        template.a["href"] = local("en", resources.PRODUCTS, template.a["href"])
+        shortcuts[selector] = template
     urls = []
     for file, page in sorted(pages.items()):
         source = page.read_text()
@@ -353,6 +363,12 @@ def build():
             )
         for lang, T in catalogs.items():
             d = load(source)
+            for selector, template in shortcuts.items():
+                current = d.select(selector)
+                for duplicate in current[1:]:
+                    duplicate.decompose()
+                if not current:
+                    d.select_one("#rt-settings").insert_before(deepcopy(template))
             if lang != "en":
                 translate(d, T)
             # The exported first uvex card in each range repeats an unrelated model in its body.

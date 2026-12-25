@@ -39,8 +39,17 @@ for url in urls:
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url
-    if key.startswith('/tools/') and key.endswith('.html') or key=='/contact-and-quote.html':
-        assert d.select_one('.et-trail #rt-settings') and len(d.select('.et-quick .sticky-button'))==2,url
+    # The same translated buttons should stay in their fixed corners on every route.
+    assert not d.select('.et-quick,.et-trail'),url
+    assert len(d.select('#rt-settings'))==len(d.select('#rt-consent'))==1,url
+    assert d.select_one('body > button#rt-settings[aria-controls=rt-consent][aria-label] svg'),url
+    assert d.select_one('body > #rt-consent a')['href']==codes[lang]+'/privacy-and-terms/privacy-policy.html',url
+    assert {b['value'] for b in d.select('#rt-consent button[value]')}=={'yes','no'},url
+    assert len(d.select('script[src^="/js/rt-consent.js"]'))==1,url
+    assert len(d.select('.sticky-button'))==2,url
+    for kind,expected in [('email',codes[lang]+'/contact-and-quote.html'),('phone','tel:+385993097267')]:
+        link=d.select_one(f'body > .sticky-button.{kind}-button > a.navigation-icon-button[aria-label]')
+        assert link and link['href']==expected and link.select_one('svg'),(url,kind)
     if key=='/tools/roller-passport.html':
         assert 'WebFont.load' not in str(d) and not d.select('[src*="webfont"]'),url
         assert d.select_one('meta[name=referrer]')['content']=='no-referrer'
