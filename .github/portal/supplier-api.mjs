@@ -1,5 +1,6 @@
 // Single-board pilot. The Worker authenticates the Access JWT and checks the origin
 // and CSRF header before dispatch. A board member is a display name, never a grant.
+import {containsRestricted,technicalOnly} from './operational.mjs';
 const limit = 1536 * 1024;
 const denial = 'Board access denied.';
 const stale = 'Board changed. Reload before saving.';
@@ -138,6 +139,14 @@ function retained(before,after,visit) {
 }
 // Editors may archive, move and update jobs, but cannot replace the board,
 // delete records, rewrite comment history or impersonate a reviewer.
+const source=f=>f.name==='Trello card';
+function forViewer(b,admin) {
+  if(!b || admin)return b;
+  // Only the administrator can follow a reference back to the original CRM.
+  const view=structuredClone(b);
+  for(const c of view.cards)c.fields=c.fields.filter(f=>!source(f));
+  return view;
+}
 function editorChanges(previous,b,now) {
   editable(previous && b.id===previous.id && b.title===previous.title && b.members.length===previous.members.length);
   editable(previous.palette?.length===b.palette?.length);
@@ -153,7 +162,9 @@ function editorChanges(previous,b,now) {
     const before=old.get(c.id);
     const files=before?.attachments||[];
     const comments=before?.comments||[];
-    const fields=before?.fields||[];
+    const fields=(before?.fields||[]).filter(f=>!source(f));
+    editable(!c.fields.some(source));
+    if(before)c.fields.push(...before.fields.filter(source));
     editable(files.length===c.attachments.length && files.every((v,i)=>v.name===c.attachments[i].name));
     editable(fields.every((v,i)=>v.name===c.fields[i]?.name));
     editable(comments.every((v,i)=>Object.keys(v).every(k=>v[k]===c.comments[i]?.[k])));
@@ -189,11 +200,15 @@ export async function supplierAPI(request,env,identity) {
     const current=await q('SELECT revision,payload FROM rt_supplier_board WHERE id=1 AND '+separate,email).first();
     check(current,403,denial);
     const previous=current.payload ? JSON.parse(current.payload) : null;
-    if(request.method==='GET')return json({admin,email,...(admin?{reviewOnly:!env.SUPPLIER_EMAILS}:{}),revision:current.revision,board:previous});
+    if(request.method==='GET'){
+      check(!containsRestricted(previous),422,technicalOnly);
+      return json({admin,email,...(admin?{reviewOnly:!env.SUPPLIER_EMAILS}:{}),revision:current.revision,board:forViewer(previous,admin)});
+    }
 
     const {revision,board}=await body(request);
     check(revision===current.revision,409,stale);
     validate(board);
+    check(!containsRestricted(board),422,technicalOnly);
     const now=new Date().toISOString();
     if(!admin) editorChanges(previous,board,now);
     const serialized=JSON.stringify(board);
@@ -206,7 +221,7 @@ export async function supplierAPI(request,env,identity) {
       q('INSERT INTO rt_supplier_audit SELECT revision,?,? FROM rt_supplier_board WHERE id=1 AND marker=?',email,now,marker)
     ]);
     check(write.meta.changes===1,409,stale);
-    return json({admin,email,...(admin?{reviewOnly:!env.SUPPLIER_EMAILS}:{}),revision:revision+1,board});
+    return json({admin,email,...(admin?{reviewOnly:!env.SUPPLIER_EMAILS}:{}),revision:revision+1,board:forViewer(board,admin)});
   } catch(e) {
     if(e instanceof BoardError) return json({error:e.message},e.status);
     return json({error:'Board unavailable.'},503);

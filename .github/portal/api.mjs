@@ -1,12 +1,13 @@
 // Identity and same-origin checks are enforced by the Worker before calling api().
 // D1 is authoritative for memberships, revisions and private document access.
+import {containsRestricted,restrictedText,technicalOnly} from './operational.mjs';
 import {isSupplier,supplierAPI} from './supplier-api.mjs';
 const schema = [
   'CREATE TABLE IF NOT EXISTS rt_companies (id TEXT PRIMARY KEY, name TEXT NOT NULL, nameKey TEXT UNIQUE NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rt_members (email TEXT PRIMARY KEY, companyId TEXT NOT NULL REFERENCES rt_companies, active INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rt_grants (email TEXT NOT NULL, companyId TEXT NOT NULL, active INTEGER NOT NULL, changedBy TEXT NOT NULL, changedAt TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rt_rollers (id TEXT PRIMARY KEY, companyId TEXT NOT NULL REFERENCES rt_companies, refKey TEXT NOT NULL, revision INTEGER NOT NULL, marker TEXT NOT NULL, UNIQUE(companyId,refKey))',
-  'CREATE TABLE IF NOT EXISTS rt_specs (rollerId TEXT NOT NULL REFERENCES rt_rollers, revision INTEGER NOT NULL, spec TEXT NOT NULL, cost TEXT NOT NULL, internal TEXT NOT NULL, changedBy TEXT NOT NULL, changedAt TEXT NOT NULL, PRIMARY KEY(rollerId,revision))',
+  'CREATE TABLE IF NOT EXISTS rt_specs (rollerId TEXT NOT NULL REFERENCES rt_rollers, revision INTEGER NOT NULL, spec TEXT NOT NULL, internal TEXT NOT NULL, changedBy TEXT NOT NULL, changedAt TEXT NOT NULL, PRIMARY KEY(rollerId,revision))',
   'CREATE TABLE IF NOT EXISTS rt_approvals (rollerId TEXT NOT NULL, revision INTEGER NOT NULL, approvedBy TEXT NOT NULL, approvedAt TEXT NOT NULL, PRIMARY KEY(rollerId,revision), FOREIGN KEY(rollerId,revision) REFERENCES rt_specs)',
   'CREATE TABLE IF NOT EXISTS rt_events (id TEXT PRIMARY KEY, rollerId TEXT NOT NULL REFERENCES rt_rollers, date TEXT NOT NULL, text TEXT NOT NULL, actor TEXT NOT NULL, staff INTEGER NOT NULL, createdAt TEXT NOT NULL, UNIQUE(rollerId,date,text))',
   'CREATE TABLE IF NOT EXISTS rt_files (id TEXT PRIMARY KEY, rollerId TEXT NOT NULL, revision INTEGER NOT NULL, name TEXT NOT NULL, date TEXT NOT NULL, size INTEGER NOT NULL, store TEXT NOT NULL, digest TEXT NOT NULL, UNIQUE(rollerId,digest), FOREIGN KEY(rollerId,revision) REFERENCES rt_specs)',
@@ -96,6 +97,7 @@ async function documentInput(request,max) {
   const f=form?.get('file');
   check(f && typeof f.arrayBuffer==='function' && [...form].length===1);
   const name=field(f.name,180,true);
+  check(!restrictedText(name),422,technicalOnly);
   check(f.size<=max,413,'PDF exceeds the file limit.');
   check(/^[^\\/:]+\.pdf$/i.test(name) && f.type==='application/pdf',415,'Use a PDF attachment.');
   const bytes=await f.arrayBuffer();
@@ -115,14 +117,14 @@ async function initialize(db,admin) {
 // revision in one transactional D1 batch. Stale writes can create no snapshots.
 function saveSpec(q,id,companyId,body,email,create) {
   const item=spec(body), marker=uuid();
-  const cost=field(body.cost,120), internal=field(body.internal,4000,false,true);
+  const internal=field(body.internal,4000,false,true);
   return [
     create ? q('INSERT OR IGNORE INTO rt_rollers SELECT ?,id,?,1,? FROM rt_companies WHERE id=?',
         id,nameKey(item.ref),marker,companyId)
       : q('UPDATE OR IGNORE rt_rollers SET refKey=?,revision=revision+1,marker=? WHERE id=? AND companyId=? AND revision=?',
         nameKey(item.ref),marker,id,companyId,revision(body.revision)),
-    q('INSERT INTO rt_specs SELECT id,revision,?,?,?,?,? FROM rt_rollers WHERE id=? AND marker=?',
-      JSON.stringify(item),cost,internal,email,now(),id,marker)
+    q('INSERT INTO rt_specs(rollerId,revision,spec,internal,changedBy,changedAt) SELECT id,revision,?,?,?,? FROM rt_rollers WHERE id=? AND marker=?',
+      JSON.stringify(item),internal,email,now(),id,marker)
   ];
 }
 async function seed(db,q,email) {
@@ -147,12 +149,18 @@ async function seed(db,q,email) {
   return done();
 }
 
+// Only explicitly supported technical fields can leave a specification.
+function readSpec(raw) {
+  const item=JSON.parse(raw);
+  return Object.fromEntries(['ref','machine','cover','hardness','size','diameter','status','due']
+    .map(k=>[k,typeof item[k]==='string'&&!restrictedText(item[k])?item[k]:'']));
+}
 async function state(ctx) {
   const {db,q,admin,email,scope,args,env}=ctx;
   const queries=[
     q('SELECT id,name FROM rt_companies WHERE '+scope('id')+' ORDER BY nameKey',...args),
     q('SELECT r.id,r.companyId,r.revision,s.spec,'+
-      (admin?'s.cost,s.internal,a.approvedBy':'CASE WHEN a.approvedBy IS NOT NULL THEN \'Roller Technic\' END AS approvedBy')+
+      (admin?'s.internal,a.approvedBy':'CASE WHEN a.approvedBy IS NOT NULL THEN \'Roller Technic\' END AS approvedBy')+
       ',a.approvedAt FROM rt_rollers r JOIN rt_specs s ON s.rollerId=r.id AND s.revision=r.revision '+
       'LEFT JOIN rt_approvals a ON a.rollerId=r.id AND a.revision=r.revision WHERE '+scope('r.companyId')+' ORDER BY r.refKey',...args),
     q('SELECT e.id,e.rollerId,e.date,e.text,'+
@@ -170,12 +178,13 @@ async function state(ctx) {
   const [companies,specs,events,files,requests,members]=(await db.batch(queries)).map(r=>r.results);
   check(admin || companies.length,403,denied);
   const rollers=specs.map(({spec,approvedBy,approvedAt,...r})=>({
-    ...r,...JSON.parse(spec),approvedBy:approvedBy || '',approvedAt:approvedAt?.slice(0,10)||'',events:[],files:[],requests:[]
+    ...r,...readSpec(spec),approvedBy:approvedBy || '',approvedAt:approvedAt?.slice(0,10)||'',events:[],files:[],requests:[]
   }));
+  if(admin)for(const r of rollers)if(restrictedText(r.internal))r.internal='';
   const index=new Map(rollers.map(r=>[r.id,r]));
-  for (const {rollerId,author,...e} of events) index.get(rollerId)?.events.push({...e,by:author});
-  for (const {rollerId,...f} of files) index.get(rollerId)?.files.push(f);
-  for (const {rollerId,author,closed,...x} of requests) index.get(rollerId)?.requests.push({...x,by:author,closed:!!closed});
+  for (const {rollerId,author,...e} of events) if(!restrictedText(e.text)) index.get(rollerId)?.events.push({...e,by:author});
+  for (const {rollerId,...f} of files) if(!restrictedText(f.name)) index.get(rollerId)?.files.push(f);
+  for (const {rollerId,author,closed,...x} of requests) index.get(rollerId)?.requests.push({...x,note:restrictedText(x.note)?'':x.note,by:author,closed:!!closed});
   const out={email,admin,companies,rollers,filesMax:pdfMax(env)};
   if(admin) out.members=members.map(m=>({...m,active:!!m.active}));
   return json(out);
@@ -204,7 +213,7 @@ async function appendFile(ctx,id,request) {
   const jobs=[
     q('UPDATE rt_rollers SET revision=revision+1,marker=? WHERE id=? AND revision=? '+
       'AND NOT EXISTS (SELECT 1 FROM rt_files WHERE rollerId=? AND digest=?)',fileId,id,curr.revision,id,digest),
-    q('INSERT INTO rt_specs SELECT r.id,r.revision,s.spec,s.cost,s.internal,?,? FROM rt_rollers r JOIN rt_specs s '+
+    q('INSERT INTO rt_specs(rollerId,revision,spec,internal,changedBy,changedAt) SELECT r.id,r.revision,s.spec,s.internal,?,? FROM rt_rollers r JOIN rt_specs s '+
       'ON s.rollerId=r.id AND s.revision=r.revision-1 WHERE r.id=? AND r.marker=?',email,stamp,id,fileId),
     q('INSERT INTO rt_files SELECT ?,id,revision,?,?,?,?,? FROM rt_rollers WHERE id=? AND marker=?',
       fileId,name,stamp.slice(0,10),bytes.byteLength,store,digest,id,fileId)
@@ -225,7 +234,7 @@ async function download(ctx,id) {
   const {env,q,scope,args}=ctx;
   const f=await q('SELECT f.name,f.size,f.store FROM rt_files f JOIN rt_rollers r ON r.id=f.rollerId '+
     'WHERE f.id=? AND '+scope('r.companyId'),id,...args).first();
-  check(f,404,missing);
+  check(f && !restrictedText(f.name),404,missing);
   let body;
   if (f.store==='r2') body=(await env.FILES?.get('roller-docs/'+id))?.body;
   else {
@@ -249,6 +258,11 @@ async function post(ctx,path,request) {
   check(admin || op==='events' || op==='requests',403,'Administrator access required.');
   if (op==='files') return appendFile(ctx,id,request);
   const body=await input(request);
+  // Access identities aren't free text. Reject stale forms before any writes.
+  if(path!=='/api/members'){
+    check(!containsRestricted(body) && !Object.keys(body).some(k=>restrictedText(k)||
+      /price|cost|profit|margin|markup|discount|invoice|currency|amount|ratePer|unitRate|subtotal/i.test(k)),422,technicalOnly);
+  }
   if (path==='/api/seed') return seed(db,q,email);
   if (path==='/api/companies') {
     const name=field(body.name,120,true), company=uuid();

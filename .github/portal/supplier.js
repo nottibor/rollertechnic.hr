@@ -40,7 +40,7 @@ function pop(t,html,submit,fn,wide=false){
 const toastError=m=>modal.open?$('error').textContent=m:flash(m);
 async function api(data){
  const r=await fetch('/api/supplier',{method:data?'POST':'GET',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-RT-Request':'portal'},body:data&&JSON.stringify(data)});
- if(!r.ok)throw Error(({403:'Supplier board access required.',409:'A newer version exists. Refresh before editing again.',413:'Board exceeds the 1.5 MiB pilot limit.',400:'Check the board data and field lengths.'})[r.status]||'The board could not be saved or loaded.');
+ if(!r.ok)throw Error(({403:'Supplier board access required.',409:'A newer version exists. Refresh before editing again.',413:'Board exceeds the 1.5 MiB pilot limit.',400:'Check the board data and field lengths.',422:'Keep jobs technical. Send other details by email.'})[r.status]||'The board could not be saved or loaded.');
  return r.json();
 }
 function accept(data){({board,admin,email,revision,reviewOnly}=data)}
@@ -301,7 +301,7 @@ document.addEventListener('click',e=>{
  case 'paste':
   if(admin&&!board)pop('Paste board JSON','<label>Paste board JSON<textarea required name="raw" rows="8" autocomplete="off" spellcheck="false"></textarea></label>','Review JSON',fd=>readImport(fd.get('raw')));break;
  case 'import':
-  if(admin)pop('Import from Trello','<p>Open the supplier board in Trello. In the board menu, choose <b>Print, export, and share</b>, then <b>Export as JSON</b>.</p><p>Choose one board file to review it locally. Keep pricing, customer notes and private data out of supplier jobs.</p><p class="hint">This is a one-time copy. Changes won’t sync with Trello. Attachment files and automations stay in Trello.</p>','Choose JSON file',()=>{modal.close();$('json').click()});break;
+  if(admin)pop('Import from Trello','<p>Open the supplier board in Trello. In the board menu, choose <b>Print, export, and share</b>, then <b>Export as JSON</b>.</p><p>Choose one board file to review it locally. Include only workshop and delivery details.</p><p class="hint">This is a one-time copy. Changes won’t sync with Trello. Attachment files and automations stay in Trello.</p>','Choose JSON file',()=>{modal.close();$('json').click()});break;
  case 'reset':
   if(preview)pop(memoryImport?'Return to demo?':'Reset demo?', '<p>'+(memoryImport?'This discards the in-memory import and its edits. Your demo is preserved.':'This restores the ten original fictional jobs and removes your local edits.')+'</p>','Continue',()=>{
    if(!memoryImport)try{localStorage.removeItem(sampleKey)}catch{}

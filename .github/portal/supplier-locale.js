@@ -10,6 +10,7 @@ const ui={
   'Supplier board access required.':'Potreban je pristup ploči dobavljača.',
   'A newer version exists. Refresh before editing again.':'Postoji novija verzija. Osvježite ploču prije ponovnog uređivanja.',
   'Board exceeds the 1.5 MiB pilot limit.':'Ploča premašuje ograničenje od 1,5 MiB.',
+  'Keep jobs technical. Send other details by email.':'Unesite samo tehničke podatke. Ostale detalje pošaljite e-poštom.',
   'Check the board data and field lengths.':'Provjerite podatke na ploči i duljinu teksta u poljima.',
   'The board could not be saved or loaded.':'Ploču nije moguće spremiti ili učitati.',
   'Try again':'Pokušaj ponovno',
@@ -198,7 +199,7 @@ const fragments={
   'Archived list · ':'Arhivirani popis · ',
   'Open the supplier board in Trello. In the board menu, choose ':'Otvorite ploču dobavljača u Trellu. U izborniku ploče odaberite ',
   '</b>, then <b>':'</b>, a zatim <b>',
-  'Choose one board file to review it locally. Keep pricing, customer notes and private data out of supplier jobs.':'Odaberite datoteku jedne ploče za lokalni pregled. Iz naloga za dobavljača izostavite cijene, bilješke o kupcima i privatne podatke.',
+  'Choose one board file to review it locally. Include only workshop and delivery details.':'Odaberite datoteku jedne ploče za lokalni pregled. Uključite samo podatke o proizvodnji i isporuci.',
   'This is a one-time copy. Changes won’t sync with Trello. Attachment files and automations stay in Trello.':'Ovo je jednokratna kopija. Izmjene se neće sinkronizirati s Trellom. Datoteke i automatizacije ostaju u Trellu.'
 };
 const colors=['Plava','Zelena','Žuta','Narančasta','Crvena','Ljubičasta','Ružičasta','Nebesko plava','Svijetlozelena','Crna'];

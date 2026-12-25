@@ -112,7 +112,7 @@ test('Customers cannot write admin endpoints or append history to another compan
 test('No duplicate records, stale approvals, tenant moves or private field leaks',async t=>{
   const f=fixture(t);
   const {companyId,other}=await pilot(f);
-  const body={companyId,ref:'Line A',size:'125 × 1600',internal:'Private supplier info',cost:'450 EUR',status:'repair',bypass:'secret text'};
+  const body={companyId,ref:'Line A',size:'125 × 1600',internal:'Private supplier info',status:'repair',bypass:'secret text'};
   const {id}=await f.admin('rollers',body);
   await f.admin('rollers',{...body,ref:' line  A '},409);
   await f.admin('rollers',{...body,companyId:other});
@@ -135,7 +135,7 @@ test('No duplicate records, stale approvals, tenant moves or private field leaks
   assert.equal(next.diameter,'124.2');
   assert.equal(next.revision,2);
   assert.equal(next.approvedBy,'');
-  assert.equal(next.cost,'450 EUR');
+  assert.equal('cost' in next,false);
   assert.equal(f.db.prepare('SELECT * FROM rt_specs WHERE rollerId=?').all(id).length,2);
   assert.equal(f.db.prepare('SELECT * FROM rt_approvals WHERE rollerId=?').all(id).length,1);
 });
@@ -229,4 +229,27 @@ test('A v1 database gains the requests queue without resetting earlier records',
   assert.equal(state.rollers.length,4);
   assert.deepEqual(state.rollers.find(x=>x.id===r.id).requests,[]);
   assert.equal((await f.read(a)).rollers.length,2);
+});
+
+test('Technical passports exclude commercial inputs, historical extra keys, notes and document names',async t=>{
+  const f=fixture(t);
+  const {companyId,r}=await pilot(f);
+  const path='rollers/'+r.id;
+  assert.ok(!f.db.prepare('PRAGMA table_info(rt_specs)').all().some(c=>c.name==='cost'));
+  for (const field of ['cost','price','currency','margin','profit','discount','invoice','unitPrice','purchaseCost']) {
+    await f.admin('rollers',{companyId,ref:'Test roller',[field]:'10'},422);
+  }
+  await f.admin('rollers',{companyId,ref:'Test roller',internal:'nabavna cijena 12'},422);
+  await f.admin(path+'/events',{text:'Recoat for €90',date:'2026-12-20'},422);
+  await f.read(a,path+'/events',{text:'Unit price',date:'2026-12-20'},422);
+  await f.admin(path+'/approve',{revision:1});
+  await f.read(a,path+'/requests',{revision:1,quantity:2,note:'discount 7%'},422);
+  await f.admin(path+'/files',attachment(pdf,'Invoice-2026.pdf'),422);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM rt_files').get().n,0);
+  f.db.prepare("UPDATE rt_specs SET spec=json_set(spec,'$.cost','legacy','$.markup',5,'$.cover','25 EUR'), internal='Margin 10%' WHERE rollerId=?").run(r.id);
+  for(const view of [await f.admin(),await f.read(a)]){
+    const current=view.rollers.find(x=>x.id===r.id);
+    assert.equal(current.cover,'');
+    assert.doesNotMatch(JSON.stringify(current),/legacy|markup|25 EUR|Margin|cost/);
+  }
 });

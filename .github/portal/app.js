@@ -37,7 +37,7 @@
     cover:t('Covering / compound','Obloga / smjesa'),hardness:t('Shore hardness and scale','Tvrdoća i ljestvica Shore'),
     size:t('Original dimensions (mm)','Izvorne dimenzije (mm)'),diameter:t('Current diameter (mm)','Trenutačni promjer (mm)'),
     status:'Status',due:t('Next service','Sljedeći servis'),companyId:t('Company','Tvrtka'),
-    cost:t('Cost and currency','Trošak i valuta'),internal:t('Internal notes','Interne bilješke'),
+    internal:t('Internal technical notes','Interne tehničke bilješke'),
     quantity:t('Quantity','Količina'),
     name:t('Company name','Naziv tvrtke'),email:t('Work email','Poslovna e-adresa'),date:t('Service date','Datum servisa'),
     note:t('Work performed or observation','Obavljeni radovi ili zapažanja'),file:t('Local passport (.rtp)','Lokalna putovnica (.rtp)'),
@@ -107,6 +107,8 @@
       err.auth=true;throw err;
     }
     const answer=await res.json().catch(()=>null);
+    if(res.status===422)throw Error(t('Keep this record technical. Send other details by email.',
+      'Unesite samo tehničke podatke. Ostale detalje pošaljite e-poštom.'));
     if(res.status===409)throw Error(t('This entry already exists or has changed. Refresh and check the latest version.',
       'Ovaj zapis već postoji ili je izmijenjen. Osvježite stranicu i provjerite zadnju verziju.'));
     if(!res.ok || !answer || (payload && answer.ok!==true))throw Error(answer?.error || t('Unable to complete this request.','Zahtjev nije moguće izvršiti.'));
@@ -239,7 +241,7 @@
         '<small>'+date(f.date)+' · '+Math.ceil(f.size/1024)+' KB</small></span>'+icon('download')+'</a>').join(''):'<p>'+t('No documents yet.','Još nema dokumenata.')+'</p>')+
       (admin?btn('upload',t('Upload PDF','Prenesi PDF'),'upload'):'')+'</section>'+
       (admin?'<section class="panel box"><div class="kicker">'+t('Roller Technic only','Samo za Roller Technic')+'</div><dl class="private">'+
-        term(info.cost,r.cost)+term(info.internal,r.internal)+'</dl></section>':'')+'</div></div>';
+        term(info.internal,r.internal)+'</dl></section>':'')+'</div></div>';
   }
   function render() {
     chrome();
@@ -251,6 +253,9 @@
     if(modal.open)modal.close();
     modal.replaceChildren();
   }
+  modal.addEventListener('change',e=>{
+    if(e.target.name==='pdf')modal.querySelector('[name=reviewed]').checked=false;
+  });
   modal.oncancel=e=>{if(pending)e.preventDefault();else closeDialog();};
   function ask(title,body,submit,handler,wide=false) {
     modal.classList.toggle('wide',wide);
@@ -307,7 +312,7 @@
       msg(t('After saving, add any certificate reference or service entries separately.','Nakon spremanja zasebno dodajte oznaku certifikata ili zapise o servisu.'))+
       '<p class="copy">'+text(carry)+'</p></details>':'')+
       '<details><summary>'+t('Private · Roller Technic only','Privatno · samo za Roller Technic')+'</summary>'+
-      field('cost',existing?.cost,'maxlength="120"')+area('internal',existing?.internal)+'</details>'+reviewNote(),
+      area('internal',existing?.internal)+'</details>'+reviewNote(),
       existing?saveText():t('Create passport','Izradi putovnicu'),async fd=>{
         const obj=Object.fromEntries(fd);
         if(existing)Object.assign(obj,{companyId:existing.companyId,revision:existing.revision});
@@ -399,7 +404,11 @@
       msg(data.email),t('Approve revision','Odobri reviziju'),async()=>{await request(p+'/approve',{revision:r.revision});return {};});
     if(action==='upload'&&r)ask(t('Upload PDF','Prenesi PDF'),
       msg(t('Visible to','Vidljivo za')+' '+client(r.companyId)+' · '+data.filesMax/1048576+' MiB max.')+
-      field('pdf','','required accept="application/pdf,.pdf"','file')+reviewNote(),t('Upload PDF','Prenesi PDF'),async fd=>{
+      field('pdf','','required accept="application/pdf,.pdf"','file')+
+      '<label class="confirm"><input type="checkbox" name="reviewed" required>'+t(
+        'I checked this file. It contains only a certificate or technical drawing for this customer.',
+        'Provjerio sam datoteku. Sadrži samo certifikat ili tehnički crtež za ovog kupca.')+'</label>'+
+      reviewNote(),t('Upload PDF','Prenesi PDF'),async fd=>{
         const pdf=fd.get('pdf');
         if(!pdf.size||pdf.size>data.filesMax||pdf.name.length>180||!/\.pdf$/i.test(pdf.name))
           throw Error(t('Check the file type, size and name.','Provjerite vrstu, veličinu i naziv datoteke.'));

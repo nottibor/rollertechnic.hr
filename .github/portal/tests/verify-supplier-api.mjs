@@ -208,3 +208,38 @@ test('A locally normalized export can be reviewed and saved without raw membersh
   assert.doesNotMatch(JSON.stringify(saved.board),/secret@example|files\.example/);
   assert.equal(saved.board.cards[0].comments[0].text,'Draft');
 });
+
+test('Commercial text is refused on first import, new edits and stale reads, including archived jobs',async t=>{
+ const {request,db}=fixture(t);
+ const hidden=sample();
+ hidden.cards[0].closed=true;
+ hidden.cards[0].comments[0].text='Nabavna cijena 55';
+ await request(owner,{revision:0,board:hidden},422);
+ await request(owner, first());
+ for(const who of [owner,editor]){
+   for(const field of [{description:'Unit price 100'},{fields:[{name:'Margin',value:'15%'}]},{title:'iznos 200€'},{attachments:[{name:'Ponuda-2025.pdf'}]}]) {
+     const board=sample();
+     Object.assign(board.cards[0],field);
+     await request(who,{revision:1,board},422);
+   }
+ }
+ assert.equal((await request(owner)).revision,1);
+ db.prepare('UPDATE rt_supplier_board SET payload=?').run(JSON.stringify(hidden));
+ await request(editor,undefined,422);
+ await request(owner,undefined,422);
+});
+
+test('Supplier responses omit source links, edits retain them for administrators only',async t=>{
+ const {request}=fixture(t);
+ const initial=first(), card=initial.board.cards[0];
+ card.fields.push({name:'Trello card',value:'AB123456'});
+ await request(owner,initial);
+ const {revision,board}=await request(editor);
+ assert.doesNotMatch(JSON.stringify(board),/AB123456|Trello card/);
+ board.cards[0].description='Measured on incoming inspection';
+ const saved=await request(editor,{revision,board});
+ assert.doesNotMatch(JSON.stringify(saved),/AB123456|Trello card/);
+ const original=await request(owner);
+ assert.equal(original.board.cards[0].fields.at(-1).value,'AB123456');
+ assert.equal(original.board.cards[0].description,board.cards[0].description);
+});

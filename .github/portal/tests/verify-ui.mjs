@@ -186,3 +186,21 @@ test('Membership explicitly requires a separate Cloudflare Access allowlist in E
   act('member');
   assert.match(q('dialog').textContent,/Pozivnica se ne šalje.*Cloudflare Access/);
 });
+
+test('The administrator has technical notes and no monetary field',async t=>{
+  const {q,act}=await fixture(t,'/r/abc-123');
+  assert.doesNotMatch(q('main').textContent,/Hidden cost|Cost and currency/);
+  act('edit');
+  assert.equal(q('[name=cost]'),null);
+  assert.ok(q('[name=internal]'));
+});
+
+test('Changing a selected customer PDF clears the technical file confirmation',async t=>{
+  const {q,act,w}=await fixture(t,'/r/abc-123');
+  act('upload');
+  const reviewed=q('dialog [name=reviewed]');
+  assert.ok(reviewed.required);
+  reviewed.checked=true;
+  q('dialog [name=pdf]').dispatchEvent(new w.Event('change',{bubbles:true}));
+  assert.equal(reviewed.checked,false);
+});
