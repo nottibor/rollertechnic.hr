@@ -334,9 +334,17 @@ def diagram(index, name):
     </svg>'''
 
 
-def render(lang):
+def layout(lang):
+    """Use the exact same names and position order in the repeat finder."""
     ui,processes,*positions=[list(map(escape,s.split('|'))) for s in COPY[lang].strip().splitlines()]
     assert len(processes)==len(ROLLS)==len(SERVICE) and len(positions)==sum(map(len,ROLLS))
+    return ui, processes, positions
+
+
+def render(lang):
+    from diagnostics import DEFECT
+    ui,processes,positions=layout(lang)
+    trace=DEFECT[lang].split('|')[0]
     label,hint,pause,play,position,checks,service,caution=ui
     prefix='' if lang=='en' else '/'+lang
     pages=[]
@@ -348,7 +356,7 @@ def render(lang):
             which=f'{n:02d}'
             pin_label=f'{which} · {heading}'
             title_id=f'rm-title-{i}-{n}'
-            pins.append(f'''<button type="button" class="rm-pin" data-rm-pin="{n}" aria-label="{pin_label}"
+            pins.append(f'''<button type="button" class="rm-pin" id="line-{i+1}-{n}" data-rm-pin="{n}" aria-label="{pin_label}"
                 style="left:{x/6.2:.3f}%;top:{y/3.56:.3f}%">{which}</button>''')
             options.append(f'''<button type="button" class="rm-option" data-rm-pin="{n}">
               <span>{which}</span>{heading}</button>''')
@@ -364,7 +372,10 @@ def render(lang):
             </div>
             <div class="rm-details">
               <div aria-live="polite" aria-atomic="true">{''.join(descriptions)}</div>
-              <a href="{prefix}/services/{slug}.html">{service}<span aria-hidden="true">↗</span></a>
+              <div class="rm-links">
+                <a href="{prefix}/services/{slug}.html">{service}<span aria-hidden="true">↗</span></a>
+                <a class="rm-trace" href="{prefix}/tools/roller-defects.html#line-{i+1}-{preferred}" data-line="{i+1}">{trace}<span aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </section>''')
     buttons=''.join(f'<button type="button" data-rm-line="{i}">{name}</button>' for i,name in enumerate(processes))

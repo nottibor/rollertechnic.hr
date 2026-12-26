@@ -5,6 +5,8 @@ import json
 from bs4 import BeautifulSoup
 import spec
 import seo
+import workshop
+import reference
 import engineering as et
 
 HERE = Path(__file__).parent
@@ -124,7 +126,7 @@ class Resources:
     def __init__(self,lang,prefix,tags,version,translate):
         self.translate=translate
         self.lang,self.pre,self.tags,self.version=lang,prefix,tags,version
-        self.ui=UI[lang]
+        self.ui=reference.titles(lang)+UI[lang][2:]
         self.pages={INDEX:self.ui[:2],SOLUTIONS:self.ui[2:4],TOOL:self.ui[4:6]}
         self.short,tools=et.labels(lang)
         self.pages.update(tools)
@@ -302,7 +304,13 @@ class Resources:
             }
             content=et.render(self,d,file)+self.related(next_steps[file]+([et.HUB] if tool else []))
         elif index:
-            content=self.listing(GUIDES if guide else TOPICS)+self.related([et.HUB,TOOL,SOLUTIONS if guide else INDEX])
+            if guide:
+                d.head.append(d.new_tag('link',rel='stylesheet',href='/css/reference.css?v='+self.version('reference.css')))
+                d.head.append(d.new_tag('script',src='/js/reference.js?v='+self.version('reference.js'),attrs={'defer':'','data-cfasync':'false'}))
+                content=reference.centre(self)
+            else:
+                content=self.listing(TOPICS)
+            content+=self.related([et.HUB,TOOL,SOLUTIONS if guide else INDEX])
             pic='grooved' if guide else 'finished'
         else:
             content,pic=self.detail(file)
@@ -355,6 +363,8 @@ class Resources:
         script.string=json.dumps(graph,ensure_ascii=False).replace('</','<\\/')
         out=Path(self.pre[lang].lstrip('/'))/file
         out.parent.mkdir(exist_ok=True,parents=True)
+        if file in et.ROUTES or guide:
+            workshop.setup(d,self,file==et.HUB)
         seo.publish(d,file,self.translate,pic,article=guide and not index)
         out.write_text(str(d))
         return url

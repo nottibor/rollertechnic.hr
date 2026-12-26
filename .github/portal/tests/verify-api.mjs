@@ -367,3 +367,25 @@ test('Email delivery failures stay visible, explicit resend and admin-only previ
   assert.equal((await f.admin()).members.length,2);
   await f.admin('invitations/test',{language:'hr'},429);
 });
+test('Twin measurements are revisioned, optional and scoped to one company',async t=>{
+  const f=fixture(t);
+  const {companyId}=await pilot(f);
+  const body={companyId,ref:'Sample 602',construction:'sleeve',size:'Ø120 × 800',diameter:'119.7',innerDiameter:'94,65'};
+  for(const invalid of [{construction:'tube'},{construction:''},{innerDiameter:'-2'},{innerDiameter:'0'},{innerDiameter:'119,7'},
+    {innerDiameter:'123'},{innerDiameter:'NaN'},{innerDiameter:'random'},{innerDiameter:92}])
+    await f.admin('rollers',{...body,...invalid},400);
+  const {id}=await f.admin('rollers',body);
+  const path='rollers/'+id;
+  const visible=async email=>(await f.read(email)).rollers.find(item=>item.id===id);
+  assert.equal((await visible(a)).innerDiameter,'94,65');
+  assert.equal(await visible(b),undefined);
+  await f.read(a,path,{...body,revision:1},403);
+  await f.admin(path+'/approve',{revision:1});
+  await f.admin(path,{...body,revision:1,construction:'roller',innerDiameter:'108'});
+  assert.equal((await visible(a)).revision,2);
+  assert.equal((await visible(a)).construction,'roller');
+  assert.equal((await visible(a)).approvedBy,'');
+  assert.equal(await visible(b),undefined);
+  await f.admin('members',{companyId,email:a,active:false});
+  await f.read(a,'state',undefined,403);
+});

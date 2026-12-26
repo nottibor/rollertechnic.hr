@@ -84,11 +84,69 @@ WORDS.update({
 })
 
 
+WORDS.update({
+    'section':'Groove section|Presjek utora|Nutquerschnitt|Sezione della scanalatura|槽截面|Section de la rainure|Sección de la ranura|Przekrój rowka',
+    'square':'Flat bottom|Ravno dno|Flachgrund|Fondo piatto|平底|Fond plat|Fondo plano|Płaskie dno',
+    'round':'U-shaped|U-profil|U-Profil|Profilo a U|U 形|Profil en U|Perfil en U|Profil U',
+    'vee':'V-shaped|V-profil|V-Profil|Profilo a V|V 形|Profil en V|Perfil en V|Profil V',
+    'starts':'Starts per helix direction|Broj početaka po smjeru|Gänge je Richtung|Principi per direzione|各方向螺旋头数|Filets par sens|Entradas por sentido|Liczba zwojów na kierunek',
+    'hand':'Spiral direction|Smjer spirale|Spiralrichtung|Direzione spirale|螺旋方向|Sens de la spirale|Sentido de la espiral|Kierunek spirali',
+    'left':'Left-hand|Lijevi|Links|Sinistrorsa|左旋|À gauche|Izquierda|Lewy',
+    'right':'Right-hand|Desni|Rechts|Destrorsa|右旋|À droite|Derecha|Prawy',
+    'wall':'Cover below groove|Obloga ispod utora|Belag unter der Nut|Rivestimento sotto la scanalatura|槽底胶层厚度|Revêtement sous la rainure|Revestimiento bajo la ranura|Powłoka pod rowkiem',
+    'lead':'Axial advance per turn|Aksijalni pomak po okretaju|Vorschub pro Umdrehung|Avanzamento per giro|每转轴向进给量|Avance par tour|Avance por vuelta|Posuw na obrót',
+    'open':'Open a CAD file|Otvori CAD datoteku|CAD-Datei öffnen|Apri file CAD|打开 CAD 文件|Ouvrir un fichier CAO|Abrir archivo CAD|Otwórz plik CAD',
+    'privacy':'Local preview only. No file is sent or attached to your quote. STEP and IGES need a 7 MB reader on first use.|Lokalni pregled. Datoteka se ne šalje niti prilaže upitu. Za STEP i IGES pri prvoj uporabi preuzima se čitač od 7 MB.|Lokale Vorschau. Die Datei wird weder versandt noch angehängt. Für STEP und IGES wird beim ersten Mal ein 7-MB-Modul geladen.|Anteprima locale. Il file non viene inviato né allegato al preventivo. Al primo utilizzo STEP e IGES richiedono un lettore da 7 MB.|仅供本地预览。文件不会上传或附加到询价中。首次打开 STEP 或 IGES 时需下载 7 MB 的读取模块。|Aperçu local. Le fichier n’est ni envoyé ni joint au devis. STEP et IGES nécessitent un lecteur de 7 Mo à la première utilisation.|Vista local. No se envía ni adjunta el archivo a la solicitud. STEP e IGES requieren un lector de 7 MB al primer uso.|Podgląd lokalny. Plik nie jest wysyłany ani dołączany do zapytania. Pierwsze użycie STEP i IGES wymaga pobrania czytnika 7 MB.',
+    'loading':'Reading model…|Učitavanje modela…|Modell wird eingelesen…|Lettura del modello…|正在读取模型…|Lecture du modèle…|Leyendo el modelo…|Wczytywanie modelu…',
+    'unsupported':'Could not open this model. Check the format, complexity and connection.|Nije moguće otvoriti model. Provjerite format, složenost i vezu.|Modell konnte nicht geöffnet werden. Format, Komplexität und Verbindung prüfen.|Impossibile aprire il modello. Verifica formato, complessità e connessione.|无法打开模型。请检查格式、复杂度和网络连接。|Impossible d’ouvrir le modèle. Vérifiez le format, la complexité et la connexion.|No se pudo abrir el modelo. Compruebe el formato, la complejidad y la conexión.|Nie można otworzyć modelu. Sprawdź format, złożoność i połączenie.',
+    'limit':'Supported formats up to 10 MB|Podržani formati do 10 MB|Unterstützte Formate bis 10 MB|Formati supportati fino a 10 MB|支持的格式，最大 10 MB|Formats acceptés jusqu’à 10 Mo|Formatos compatibles hasta 10 MB|Obsługiwane formaty do 10 MB',
+    'remove':'Clear file|Ukloni datoteku|Datei entfernen|Rimuovi file|清除文件|Retirer le fichier|Quitar archivo|Usuń plik',
+    'bounds':'Approx. extents|Približne vanjske mjere|Ungefähre Außenmaße|Ingombro approssimativo|近似外形尺寸|Encombrement approximatif|Dimensiones aprox.|Przybliżone wymiary',
+    'unitless':'STL units|STL jedinice|STL-Einheiten|Unità STL|STL 单位|Unités STL|Unidades STL|Jednostki STL',
+    'zoom':'Zoom|Povećanje|Zoom|Zoom|缩放|Zoom|Zoom|Powiększenie',
+    'orbit':'Drag to rotate or use arrow keys|Povucite za okretanje ili koristite strelice|Zum Drehen ziehen oder Pfeiltasten verwenden|Trascina per ruotare o usa le frecce|拖动或使用方向键旋转|Faites glisser ou utilisez les flèches pour pivoter|Arrastre o use las flechas para girar|Przeciągnij lub użyj strzałek, aby obrócić',
+    'source':'Source code|Izvorni kod|Quellcode|Codice sorgente|源代码|Code source|Código fuente|Kod źródłowy',
+})
+
+
+# Unmodified, same-origin CAD reader. Pin both version and npm integrity and
+# publish both license notices. Only the CAD worker loads the reader on demand.
+from functools import lru_cache
+from pathlib import Path
+import hashlib
+import io
+import tarfile
+from urllib.request import urlopen
+
+@lru_cache(maxsize=1)
+def cad_assets():
+    worker = Path(__file__).with_name('cad-worker.js').read_bytes()
+    target = Path('js/rt-cad-0.0.23')
+    target.mkdir(exist_ok=True, parents=True)
+    Path('js/cad-worker.js').write_bytes(worker)
+    source = 'https://registry.npmjs.org/occt-import-js/-/occt-import-js-0.0.23.tgz'
+    digest = '4457d84176055f90b5981d40cb09b44a17142b35ceaff5734e797384148324e47a60200fb751d80b37975a0d6fc308e7fdc531c2a44d861b5fd5d95ec2865809'
+    for attempt in range(3):
+        try:
+            with urlopen(source, timeout=25) as res:
+                data=res.read(6000000)
+            break
+        except OSError:
+            if attempt==2:
+                raise
+    if hashlib.sha512(data).hexdigest()!=digest:
+        raise ValueError('Unexpected CAD reader package')
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+        for name in ['occt-import-js.wasm','occt-import-js.js','license.occt-import-js.txt','license.occt.txt']:
+            (target/name).write_bytes(archive.extractfile('package/dist/'+name).read())
+    return hashlib.sha256(worker).hexdigest()[:12]
+
+
 def render(lang):
     i = LANGS.index(lang)
     t = {k: escape(v.split('|')[i], quote=True) for k, v in WORDS.items()}
     attrs = ' '.join(f'data-{k}="{t[k]}"' for k in ('title','positive','diameter','length','count','shore','empty','thickness',
-        'extensions','zero','checkwidth','checkdepth','nts','sketch','reference','pattern'))
+        'extensions','zero','checkwidth','checkdepth','nts','sketch','reference','pattern','wall','lead','section'))
     pins = ''.join(
         f'<button class="rs-pin" type="button" data-pin="{k}" aria-label="{k} · {t[k]}" aria-controls="rs-{k}">{k}</button>'
         for k in 'ABCD'
@@ -130,6 +188,7 @@ def render(lang):
           <div class="rs-modes" role="group" aria-label="{t['sketch']}">
             <button type="button" data-view="model" aria-pressed="true">{t['model']}</button>
             <button type="button" data-view="sketch" aria-pressed="false">{t['drawing']}</button>
+            <button type="button" data-view="cad" aria-pressed="false">CAD</button>
           </div>
           <div role="group" aria-label="{t['units']}" class="rs-units">
             <button type="button" data-switch="mm" aria-pressed="true">mm</button>
@@ -148,12 +207,41 @@ def render(lang):
           <div class="rs-sketch"><div id="rs-diagram"></div>{pins}</div>
           <div class="rs-caption">{t['hint']}</div>
         </div>
+        <div id="rs-cad" hidden data-worker="/js/cad-worker.js?v={cad_assets()}" data-loading="{t['loading']}" data-unsupported="{t['unsupported']}" data-limit="{t['limit']}" data-bounds="{t['bounds']}" data-unitless="{t['unitless']}">
+          <div class="rs-stage" id="rs-cad-stage" hidden>
+            <canvas width="960" height="620" id="rs-part" tabindex="0" aria-label="{t['orbit']}"></canvas>
+          </div>
+          <div id="rs-orbit" hidden>
+            <div class="rs-caption">{t['orbit']}</div>
+            <div class="rs-slide"><label for="rs-zoom">{t['zoom']}</label>
+              <input id="rs-zoom" type="range" min="50" max="350" step="5" value="100"/>
+              <button type="button" id="rs-fit">{t['reset']}</button>
+            </div>
+          </div>
+          <div id="rs-cad-status" role="status"></div>
+          <div class="rs-file-actions">
+            <button type="button" id="rs-open">{t['open']} ↗</button>
+            <button type="button" id="rs-remove" hidden>{t['remove']}</button>
+            <input type="file" id="rs-file" accept=".step,.stp,.stl,.igs,.iges" hidden/>
+          </div>
+          <div class="rs-note">{t['limit']} · STL / STEP / IGES</div>
+          <div class="rs-note">{t['privacy']}</div>
+          <small>occt-import-js 0.0.23 · <a href="/js/rt-cad-0.0.23/license.occt-import-js.txt" target="_blank" rel="noopener">LGPL 2.1</a> · <a href="/js/rt-cad-0.0.23/license.occt.txt" target="_blank" rel="noopener">OCCT</a> · <a href="https://github.com/kovacsv/occt-import-js/tree/c2148e54b456b571238d35cac037d304053d64b2" rel="noopener noreferrer" target="_blank">{t['source']}</a></small>
+        </div>
         <div class="rs-patterns" role="group" aria-label="{t['pattern']}">{patterns}</div>
         <div class="rs-slide" id="rs-pitch-slider" hidden>
           <label for="rs-spacing">{t['pitchdemo']}</label>
           <input id="rs-spacing" type="range" min="1" max="60" step="0.1" value="24"/>
           <output id="rs-preview-pitch" for="rs-spacing"></output>
         </div>
+          <div class="rs-grid" id="rs-groove-fields" hidden>
+            {dropdown('pattern',('chevron','spiral','diamond','rings','custom'))}
+            {field('pitch')}{field('width')}{field('depth')}
+            {dropdown('section',('square','round','vee'))}
+            {dropdown('starts',('1','2','3','4','6','8','10','12','16','20','24'))}
+            {dropdown('hand',('left','right'))}
+          </div>
+        <div id="rs-section-view" hidden></div>
         <div class="rs-calc">
           <div>{t['thickness']} <small>(A − B) / 2</small></div>
           <output id="rs-thickness" for="rs-A rs-B" aria-live="polite"></output>
@@ -177,10 +265,6 @@ def render(lang):
             {dropdown('finish',('ground','fine','polished','custom'))}
             {dropdown('profile',('plain','crown','grooves','custom'))}
             {field('quantity')}
-          </div>
-          <div class="rs-grid" id="rs-groove-fields" hidden>
-            {dropdown('pattern',('chevron','spiral','diamond','rings','custom'))}
-            {field('pitch')}{field('width')}{field('depth')}
           </div>
         </fieldset>
         <div class="rs-note">{t['transfer']}</div>

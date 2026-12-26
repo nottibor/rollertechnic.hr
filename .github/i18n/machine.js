@@ -18,6 +18,8 @@
     lines.forEach((line, i) => line.setAttribute('aria-pressed', String(i === index)));
   }
   function select(page, number) {
+    const trace = page.querySelector('.rm-trace');
+    trace.hash = 'line-' + trace.dataset.line + '-' + number;
     page.querySelectorAll('[data-rm-pin]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.rmPin === number));
     });
@@ -40,7 +42,17 @@
     });
     select(page, page.dataset.rmStart);
   });
+  // A fragment contains a process number and a position only, never customer measurements.
+  function followLine() {
+    const [,line,number] = /^#line-([1-5])-([1-5])$/.exec(location.hash) || [];
+    const page = pages[Number(line)-1];
+    if (!page?.querySelector('[data-rm-role="'+number+'"]')) return;
+    setLine(Number(line)-1);
+    select(page,number);
+  }
   setLine(0);
+  followLine();
+  window.addEventListener('hashchange',followLine);
   root.classList.add('rm-live');
   window.rtTools?.attach(root, () => {
     const page = pages[active];

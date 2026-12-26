@@ -157,3 +157,31 @@
   #rs-builder #rs-values {padding:2mm 0;margin:3mm 0;font:10pt/1.35 Inter,Arial,sans-serif;color:#14234a;white-space:pre-wrap;overflow:visible;background:white;border:0}
   #rs-builder .rs-sheet small {font-size:10pt;color:#56637c}
 }
+
+/* Keep groove edits beside the finished surface. */
+#rs-builder #rs-groove-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));margin:8px 0 14px;gap:10px}
+#rs-builder #rs-groove-fields input,#rs-builder #rs-groove-fields select{font-size:15px}
+#rs-section-view{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px;border-radius:12px;background:var(--rs-wash);padding:13px 16px;font:500 13px/1.6 Inter,Arial,sans-serif;color:var(--rs-muted)}
+#rs-section-view b{color:var(--rs-ink);white-space:nowrap}
+#rs-section-view svg{width:100%;color:var(--rs-ink)}
+.rs-profile-print{display:block;width:78mm;margin:0 auto 3mm}
+@media(max-height:1070px){#rs-builder .rs-plate:has(#rs-groove-fields:not([hidden])){position:static}}
+@container(max-width:460px){
+  #rs-section-view {grid-template-columns:1fr;padding:12px}
+  #rs-builder #rs-groove-fields{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){#rs-builder #rs-groove-fields input,#rs-builder #rs-groove-fields select{font-size:16px}}
+/* Local-file review is intentionally separate from quote submission. */
+#rs-builder[data-view=cad]{scroll-margin-top:98px;grid-template-columns:minmax(0,1fr);max-width:940px}
+#rs-builder[data-view=cad] :is(.rs-controls,.rs-units,.rs-patterns,.rs-calc,#rs-groove-fields,#rs-pitch-slider,#rs-section-view),
+#rs-builder[data-view=cad] .rs-plate>.rs-caption{display:none!important}
+#rs-builder[data-view=cad] .rs-plate{position:static}
+#rs-cad .rs-stage{max-width:745px;margin:14px auto 10px}
+#rs-cad canvas{transform:none;aspect-ratio:960/620;touch-action:none}
+#rs-cad-status:not(:empty){margin:15px 0;color:var(--rs-ink);font-weight:600}
+#rs-cad .rs-file-actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 12px}
+#rs-builder #rs-open{background:var(--rs-blue);color:white}
+#rs-cad .rs-note{margin:5px 0}
+#rs-cad small{display:block;font-size:12px;margin-top:14px;color:var(--rs-muted)}
+#rs-cad a{color:var(--rs-ink);text-decoration:underline}
+@media print{#rs-builder[data-view=cad] .rs-sheet{display:none!important}#rs-builder[data-view=cad] .rs-plate{display:block!important}#rs-builder[data-view=cad] :is(.rs-row,#rs-orbit,.rs-file-actions,.rs-note,small){display:none!important}}

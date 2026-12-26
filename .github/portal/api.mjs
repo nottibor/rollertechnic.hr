@@ -58,6 +58,19 @@ function date(value,required=false) {
 function spec(body) {
   const out = {ref:field(body.ref,90,true)};
   for (const k of ['machine','cover','hardness','size','diameter']) out[k]=field(body[k],160);
+  // Optional measurements live inside the existing immutable specification.
+  // They cannot change without creating a new revision for engineering review.
+  out.construction=field(body.construction,6);
+  check(['','roller','sleeve'].includes(out.construction));
+  out.innerDiameter=field(body.innerDiameter,11);
+  if(out.innerDiameter){
+    const inner=Number(out.innerDiameter.replace(',','.'));
+    check(out.construction && /^\d{1,6}(?:[.,]\d{1,4})?$/.test(out.innerDiameter) && inner>0);
+    // Keep unstructured legacy dimension strings. Compare only explicit diameters.
+    const original=out.size.match(/^[Øø⌀]\s*(\d+(?:[.,]\d+)?)\s*(?:mm)?\s*(?:[x×]\s*\d+(?:[.,]\d+)?\s*(?:mm)?)?$/i);
+    const current=out.diameter.match(/^[Øø⌀]?\s*(\d+(?:[.,]\d+)?)\s*(?:mm)?$/i);
+    for(const match of [original,current])if(match)check(inner<Number(match[1].replace(',','.')));
+  }
   out.status=body.status===undefined?'active':body.status;
   check(['active','inspection','repair','ready','retired'].includes(out.status));
   out.due=date(body.due);
@@ -133,8 +146,14 @@ function saveSpec(q,id,companyId,body,email,create) {
 // Only explicitly supported technical fields can leave a specification.
 function readSpec(raw) {
   const item=JSON.parse(raw);
-  return Object.fromEntries(['ref','machine','cover','hardness','size','diameter','status','due']
+  const safe=Object.fromEntries(['ref','machine','cover','hardness','size','diameter','status','due']
     .map(k=>[k,typeof item[k]==='string'&&!restrictedText(item[k])?item[k]:'']));
+  if(['roller','sleeve'].includes(item.construction)){
+    safe.construction=item.construction;
+    if(typeof item.innerDiameter==='string'&&/^\d{1,6}(?:[.,]\d{1,4})?$/.test(item.innerDiameter))
+      safe.innerDiameter=item.innerDiameter;
+  }
+  return safe;
 }
 const inviteEnabled=env=>typeof env.RESEND_API_KEY==='string' && !!env.RESEND_API_KEY.trim();
 const visibleCompany='NOT IN (SELECT companyId FROM rt_trash)';

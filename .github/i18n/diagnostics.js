@@ -43,11 +43,17 @@
     const format = digits => new Intl.NumberFormat(lang, {maximumFractionDigits:digits,useGrouping:false});
     const inch = format(4), metric = format(2), exact = format(8);
     const unit = by('units'), pitch = by('pitch'), count = by('count');
-    const letters = ['A','B','C'];
+    const letters = ['A','B','C','D','E'];
     const known = letters.map(k => by('known-'+k)), fields = [pitch,...known];
     const signs = all('#dg-signs input');
     const error = by('error'), actions = $('[data-rt-actions]');
-    let summary = '';
+    const slider = by('slide'), process = by('line'), pages = all('.dg-process');
+    const alt = JSON.parse(words.translation), labels = JSON.parse(words.labels);
+    const motion = by('motion'), reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const example = by('example'), explore = by('explore'), exploreText = explore.textContent;
+    const ref = pages.map(page => [...page.querySelectorAll('.dg-pin')]);
+    const entries = new Map();
+    let summary = '', line = -1, chosen = false;
     // Remember the metric value, not a rounded display string.
     const mm = new Map();
     const scale = () => unit.value === 'mm' ? 1 : 25.4;
@@ -61,9 +67,10 @@
       field.setAttribute('aria-invalid',String(!valid && !optional));
     }
     function switchUnit() {
-      if (fields.some(f => Number.isNaN(mm.get(f)) && f.value.trim())) {
+      const invalid = fields.find(f => Number.isNaN(mm.get(f)) && f.value.trim());
+      if (invalid) {
         unit.value = unit.value === 'mm' ? 'in' : 'mm';
-        fields.find(f => Number.isNaN(mm.get(f)) && f.value.trim()).focus();
+        invalid.focus();
         return;
       }
       fields.forEach(f => {
@@ -71,6 +78,83 @@
         if (Number.isFinite(v)) f.value = exact.format(v / scale());
       });
       all('[data-dg-unit]').forEach(el => el.textContent = unit.value);
+    }
+    function select(i) {
+      explore.hash='line-'+(line+1)+'-'+(i+1);
+      explore.textContent=exploreText+' · '+ref[line][i].dataset.name;
+      ref[line].forEach((pin,j)=>{
+        pin.setAttribute('aria-pressed',String(i===j));
+        by('row-'+letters[j]).classList.toggle('dg-focus',i===j);
+      });
+    }
+    function switchLine(next, index) {
+      chosen = index!==undefined;
+      if (next!==line) {
+        // Never transfer one machine's diameters to the same letters on another.
+        if (line>=0) entries.set(line,known.map(f=>({v:mm.get(f),raw:f.value,unit:unit.value})));
+        const stored=entries.get(next);
+        pages.forEach((page,i)=>page.hidden=i!==next);
+        process.selectedIndex=next;
+        by('process-name').textContent=process.options[next].textContent;
+        known.forEach((input,i)=>{
+          const pin=ref[next][i], k=letters[i], saved=stored?.[i];
+          by('row-'+k).hidden=!pin;
+          by('name-'+k).textContent=pin?.dataset.name || '';
+          if (line>=0) {
+            input.value = saved?.unit===unit.value ? saved.raw :
+              Number.isFinite(saved?.v) ? exact.format(saved.v/scale()) : '';
+            measure(input);
+            if (Number.isFinite(saved?.v)) mm.set(input,saved.v);
+          }
+        });
+        line=next;
+      }
+      select(index ?? 0);
+    }
+    function followLine() {
+      const [,a,b]=/^#line-([1-5])-([1-5])$/.exec(location.hash)||[];
+      if (ref[a-1]?.[b-1]) switchLine(a-1,b-1);
+      else if (line<0) switchLine(process.selectedIndex);
+    }
+    function run(playing) {
+      root.classList.toggle('dg-playing',playing);
+      motion.textContent=playing?motion.dataset.pause:motion.dataset.play;
+    }
+    run(!reduced?.matches);
+    motion.onclick=()=>run(!root.classList.contains('dg-playing'));
+    reduced?.addEventListener?.('change',e=>run(!e.matches));
+    function sample(s) {
+      const ok=Number.isFinite(s);
+      if (document.activeElement!==slider) slider.max=String(Math.max(1600,Math.ceil(s||0)));
+      if (ok) slider.value=String(s);
+      slider.setAttribute('aria-valuetext',by('readout').textContent);
+      const half=Math.max(22,Math.min(211,s*210/1600)), a=230-half,b=230+half;
+      by('sample-marks').setAttribute('d',ok?[a,b].map(x=>'M'+x+' 5l5 10 -3 22 -4 2 -3 -14Z').join(''):'');
+      by('sample-span').setAttribute('d',ok?'M'+a+' 44v30m0-12H'+b+'M'+b+' 44v30M'+(a+10)+' 57l-10 5 10 5M'+(b-10)+' 57l10 5-10 5':'');
+    }
+    function setPitch(value, demo) {
+      mm.set(pitch,value);
+      pitch.value=exact.format(value/scale());
+      pitch.setCustomValidity('');
+      pitch.setAttribute('aria-invalid','false');
+      example.hidden=!demo;
+      if (demo) count.value='1';
+      update();
+    }
+    all('[data-pitch]').forEach(b=>b.onclick=()=>setPitch(Number(b.dataset.pitch),true));
+    known.forEach((input,i)=>input.addEventListener('focus',()=>{
+      chosen=true;
+      select(i);
+    }));
+    ref.forEach(pins=>pins.forEach((pin,i)=>pin.onclick=()=>{
+      select(i);
+      known[i].focus();
+    }));
+    function show(current,translation) {
+      summary=current ? current+'\n\n'+translation : '';
+      actions.hidden=by('preview').hidden=!summary;
+      by('brief').textContent=current;
+      by('alt').textContent=translation;
     }
     function update() {
       const inspectOnly = by('none').checked;
@@ -82,18 +166,18 @@
       const other = by('signs').querySelector('summary').textContent;
       const advice = all('.dg-advice').filter((_, i)=>signs[i].checked)
         .map(el=>el.querySelector('p').textContent);
+      const altChecks=selected.map(s=>11+2*signs.indexOf(s));
+      const altAdvice=altChecks.map(k=>alt.fields[k]+' · '+alt.fields[k+1]);
       if (inspectOnly) {
-        summary = observed ? join([other,by('none').nextElementSibling.textContent,observed,...advice]) : '';
-        actions.hidden = !summary;
+        show(observed ? join([other,by('none').nextElementSibling.textContent,observed,...advice]) : '',
+             observed ? join([alt.fields[10],alt.no_pitch,...altAdvice]) : '');
         return;
       }
-      const s = mm.get(pitch);
-      const n = Number(count.value);
+      const s = mm.get(pitch), n = Number(count.value), pins=ref[line];
       const diameter = n * s / Math.PI;
       const ok = Number.isFinite(diameter);
       const valid = ok && !known.some(k => Number.isNaN(mm.get(k)));
       error.hidden = valid;
-      actions.hidden = !valid;
       const fmt = value => {
         const v = value / scale();
         const [approx, threshold] = unit.value==='mm' ? [metric,.01] : [inch,.0001];
@@ -105,34 +189,100 @@
       by('formula').textContent = ok ? 'Ø ≈ '+by('readout').textContent+' × '+n+' ÷ π' : '';
       $('.dg-drawing').style.visibility = ok ? 'visible' : 'hidden';
       if (ok) diagram(s,n);
-      const entered = [];
-      known.forEach((input,i) => {
-        const v = mm.get(input);
-        const k = letters[i];
-        by('gap-'+k).textContent = ok && Number.isFinite(v) ? fmt(Math.abs(v-diameter)) : '—';
-        if (Number.isFinite(v)) entered.push(k+' '+exact.format(v / scale())+' '+unit.value);
+      sample(s);
+      all('[data-pitch]').forEach(b=>b.textContent=dim(Number(b.dataset.pitch)));
+      // Example dimensions are placeholders only. They never enter the quote.
+      const demo=!example.hidden && valid && known.every(f=>mm.get(f)===null);
+      const sizes=[100,150,200,280,320];
+      by('demo').hidden=!demo;
+      const entered=[], translated=[], hits=[], otherHits=[];
+      pins.forEach((pin,i)=>{
+        const input=known[i], k=letters[i];
+        const v=demo?sizes[i]:mm.get(input);
+        const delta=ok && Number.isFinite(v)?Math.abs(v-diameter):NaN;
+        const hit=valid && delta<=1;
+        const title=k+' · '+pin.dataset.name, otherTitle=k+' · '+alt.rolls[pin.dataset.order];
+        by('gap-'+k).textContent=Number.isFinite(delta)?fmt(delta):'—';
+        input.placeholder=demo?fmt(v):'';
+        pin.classList.toggle('dg-hit',hit);
+        by('row-'+k).classList.toggle('dg-hit',hit);
+        pages[line].querySelector('[data-rm-ring="'+(i+1)+'"]').classList.toggle('dg-hit',hit);
+        if (hit) {hits.push(title);otherHits.push(otherTitle);}
+        if (!demo && Number.isFinite(v)) {
+          const value=k+' '+exact.format(v / scale())+' '+unit.value+' · ';
+          entered.push(value+pin.dataset.name);
+          translated.push(value+alt.rolls[pin.dataset.order]);
+        }
       });
-      const demo = by('example').hidden ? '' : by('example').textContent;
-      summary = !valid ? '' : join([
-        demo+words.heading,
+      if (!chosen && hits.length) select(pins.findIndex(pin=>pin.classList.contains('dg-hit')));
+      const result=(list,t)=>list.length?t[2]+' · '+list.join(' / '):t[3];
+      const verdict=by('verdict');
+      verdict.hidden=!valid;
+      verdict.textContent=!demo && !entered.length?labels[6]:(demo?example.textContent:'')+result(hits,labels);
+      const marker=example.hidden?'':example.textContent;
+      const current=join([
+        marker+words.heading+' · '+by('process-name').textContent,
         caption(pitch)+' · '+pitch.value.trim()+' '+unit.value, describe(count),
         $('.dg-result h2').textContent+' · '+by('diameter').textContent,
-        entered.length && words.known+' · '+entered.join(' / '), observed && other+' · '+observed,
-        ...advice, $('.dg-explanation p').textContent
+        entered.length && words.known+' · '+entered.join(' / '), entered.length && result(hits,labels),
+        observed && other+' · '+observed,...advice, $('.dg-explanation p').textContent
       ]);
+      const translatedBrief=join([
+        (example.hidden?'':alt.sample+' · ')+alt.fields[0]+' · '+alt.lines[line],
+        alt.fields[1]+' · '+by('readout').textContent,alt.fields[3]+' · '+n,
+        alt.fields[6]+' · '+by('diameter').textContent,
+        translated.length && alt.fields[18]+' · '+translated.join(' / '),
+        translated.length && result(otherHits,alt.notes),...altAdvice,alt.fields[8]+' '+alt.notes[4]
+      ]);
+      show(valid?current:'',valid?translatedBrief:'');
     }
+    // Keep the bilingual printout useful away from the machine. Duplicate only
+    // the selected drawing with fresh SVG IDs and non-interactive letter keys.
+    function printLine() {
+      const area=document.querySelector('body.et-printing > .et-print');
+      if (!area || !summary || by('none').checked || area.querySelector('.dg-print')) return;
+      const svg=pages[line].querySelector('svg').cloneNode(true);
+      svg.querySelectorAll('[id]').forEach(el=>el.id='print-'+el.id);
+      svg.querySelectorAll('[href]').forEach(el=>el.setAttribute('href','#print-'+el.getAttribute('href').slice(1)));
+      svg.querySelectorAll('[fill^="url(#"]').forEach(el=>el.setAttribute('fill',el.getAttribute('fill').replace('url(#','url(#print-')));
+      svg.querySelectorAll('[data-rm-ring]').forEach((ring,i)=>{
+        const ns=svg.namespaceURI;
+        const circle=document.createElementNS(ns,'circle'), key=document.createElementNS(ns,'text');
+        circle.setAttribute('cx',ring.getAttribute('cx'));
+        circle.setAttribute('cy',ring.getAttribute('cy'));
+        circle.setAttribute('r','19');
+        circle.setAttribute('fill',ring.classList.contains('dg-hit')?'#bd302b':'#112762');
+        key.setAttribute('x',ring.getAttribute('cx'));
+        key.setAttribute('y',Number(ring.getAttribute('cy'))+7);
+        key.setAttribute('text-anchor','middle');
+        key.setAttribute('font-size','20');
+        key.setAttribute('font-weight','bold');
+        key.setAttribute('fill','white');
+        key.textContent=letters[i];
+        svg.append(circle,key);
+      });
+      svg.classList.add('dg-print');
+      const pre=area.querySelector('pre');
+      pre.before(svg);
+    }
+    window.addEventListener('beforeprint',printLine);
     fields.forEach(measure);
-    root.addEventListener('input', e => {
+    followLine();
+    window.addEventListener('hashchange',()=>{followLine();update()});
+    function handle(e) {
+      if (e.target===unit) {
+        if (e.type==='input') return;
+        switchUnit();
+      }
+      if (e.target===slider) {setPitch(Number(slider.value),false);return}
+      if (e.target===process && process.selectedIndex!==line) switchLine(process.selectedIndex);
       if (fields.includes(e.target)) measure(e.target);
-      if (e.target===pitch) by('example').hidden = true;
-      if (e.target!==unit) update();
-    });
-    root.addEventListener('change', e => {
-      if (fields.includes(e.target)) measure(e.target);
-      if (e.target===unit) switchUnit();
+      if (e.target===pitch) example.hidden = true;
       if (e.target===by('none') && e.target.checked) by('signs').open = true;
       update();
-    });
+    }
+    root.addEventListener('input',handle);
+    root.addEventListener('change',handle);
     update();
     window.addEventListener('pageshow', () => {
       fields.forEach(measure);

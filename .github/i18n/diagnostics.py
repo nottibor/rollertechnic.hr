@@ -94,19 +94,62 @@ _WHEEL = """
 </svg>"""
 
 
+TRACE = {
+'en':'Printed sample|Tap a roller to enter its diameter.|Within 1 mm of the estimate|No comparison within 1 mm|The highlight uses a 1 mm window for illustration only. Check the actual operating diameters and surface speeds.|Preview enquiry|Enter a diameter for each position you want to compare.|Explore this position',
+'hr':'Uzorak otiska|Dodirnite valjak za unos promjera.|Odstupanje do 1 mm od procjene|Nema podudaranja unutar 1 mm|Prag od 1 mm služi samo za prikaz. Provjerite stvarne radne promjere i obodne brzine.|Pregled upita|Unesite promjer za svaku poziciju koju želite usporediti.|Istražite ovu poziciju',
+'it':'Campione stampato|Selezioni un rullo per inserire il diametro.|Entro 1 mm dalla stima|Nessun riscontro entro 1 mm|La soglia di 1 mm è solo indicativa. Verifichi i diametri effettivi di lavoro e le velocità periferiche.|Anteprima della richiesta|Inserisca il diametro di ogni posizione che intende confrontare.|Esplori questa posizione',
+'de':'Druckmuster|Auf eine Walze tippen und Durchmesser eingeben.|Abweichung vom Schätzwert bis 1 mm|Keine Übereinstimmung innerhalb von 1 mm|Die Schwelle von 1 mm dient nur zur Veranschaulichung. Prüfen Sie die tatsächlichen Arbeitsdurchmesser und Umfangsgeschwindigkeiten.|Anfragevorschau|Geben Sie für jede zu vergleichende Position einen Durchmesser ein.|Diese Position ansehen',
+'fr':'Échantillon imprimé|Touchez un rouleau pour saisir son diamètre.|Écart maximal de 1 mm par rapport à l’estimation|Aucune correspondance à 1 mm près|Le seuil de 1 mm est donné à titre illustratif. Vérifiez les diamètres réels en service et les vitesses périphériques.|Aperçu de la demande|Saisissez le diamètre de chaque position à comparer.|Explorer cette position',
+'es':'Muestra impresa|Toque un rodillo para introducir el diámetro.|Diferencia de hasta 1 mm respecto a la estimación|Sin coincidencias a 1 mm o menos|El umbral de 1 mm es ilustrativo. Compruebe los diámetros reales de trabajo y las velocidades periféricas.|Vista previa de la consulta|Introduzca el diámetro de cada posición que desee comparar.|Explorar esta posición',
+'pl':'Próbka wydruku|Dotknij wałka, aby wpisać średnicę.|Różnica do 1 mm względem szacunku|Brak dopasowania w granicach 1 mm|Próg 1 mm służy jedynie do ilustracji. Sprawdź rzeczywiste średnice robocze i prędkości obwodowe.|Podgląd zapytania|Podaj średnicę każdej pozycji, którą chcesz porównać.|Zobacz tę pozycję',
+'zh':'印刷样张|点选辊筒以输入直径。|与估算值相差不超过 1 毫米|没有相差 1 毫米以内的匹配项|1 毫米阈值仅用于演示。请核对实际工作直径和辊面线速度。|预览询价|请为需要比较的每个位置输入直径。|查看此位置'
+}
+
+
+def _translation(lang):
+    # Retain a second set of labels for a bilingual shop floor / engineering handoff.
+    import machine
+    _,processes,positions=machine.layout(lang)
+    return dict(fields=DEFECT[lang].split('|'), lines=processes,
+                rolls=[row[0] for row in positions], sample=MORE[lang].split('|')[5],
+                notes=TRACE[lang].split('|'), no_pitch=MORE[lang].split('|')[6])
+
+
 def defect(lang):
+    from html import escape
+    import json
+    import machine
+    ui,processes,positions=machine.layout(lang)
+    tr=TRACE[lang].split('|')
+    secondary='hr' if lang=='en' else 'en'
+    labels=escape(json.dumps(_translation(secondary),ensure_ascii=False))
+    prefix='' if lang=='en' else '/'+lang
+    lines=_choice('line',ui[0],list(enumerate(processes)))
+    stages=[]
+    order=0
+    for i,name in enumerate(processes):
+        pins=[]
+        for n,(x,y,*_) in enumerate(machine.ROLLS[i]):
+            key='ABCDE'[n]
+            title=positions[order][0]
+            pins.append(f'''<button type="button" class="dg-pin" id="line-{i+1}-{n+1}" data-letter="{key}" data-name="{title}" data-order="{order}"
+              aria-label="{key} · {title}" aria-controls="dg-known-{key}" style="left:{x/6.2:.3f}%;top:{y/3.56:.3f}%">{key}</button>''')
+            order+=1
+        stages.append(f'<div class="dg-process" hidden>{machine.diagram(i,name)}{"".join(pins)}</div>')
     p=DEFECT[lang].split('|')
     m=MORE[lang].split('|')
     assert len(p)==19 and len(m)==8
     units=_choice('units',p[2],[('mm','mm'),('in','in')])
     count=_choice('count',p[3],[(n,n) for n in range(1,9)])
     examples='628.32' if lang in ('en','zh') else '628,32'
-    known=''.join(_number('known-'+k,'Ø '+k) for k in 'ABC')
-    deltas=''.join(f'<span id="dg-gap-{k}">—</span>' for k in 'ABC')
+    known=''.join(f'''<div class="dg-row" id="dg-row-{k}">
+        <label for="dg-known-{k}"><b>{k}</b><span id="dg-name-{k}"></span></label>
+        <input inputmode="decimal" id="dg-known-{k}" aria-labelledby="dg-name-{k} dg-dim-title" maxlength="18" aria-describedby="dg-error" autocomplete="off">
+        <span id="dg-gap-{k}">—</span></div>''' for k in 'ABCDE')
     symptoms=''.join(f'''<label class="dg-check"><input type="checkbox" value="{p[k]}">
       <span>{p[k]}</span></label>''' for k in [11,13,15])
     advice=''.join(f'<div class="dg-advice"><h3>{p[k]}</h3><p>{p[k+1]}</p></div>' for k in [11,13,15])
-    return f'''<section class="rt-dg" id="dg-defect" data-heading="{p[0]}" data-known="{p[18]}">
+    return f'''<section class="rt-dg" id="dg-defect" data-heading="{p[0]}" data-known="{p[18]}" data-translation="{labels}" data-alt="{secondary}" data-labels="{escape(json.dumps(tr,ensure_ascii=False))}">
     <div class="dg-wrap">
     <div class="dg-card dg-stack">
      <h2>{p[0]}</h2>
@@ -114,12 +157,29 @@ def defect(lang):
      <div class="dg-stack" id="dg-measure">
       <div class="dg-pitch">{_number('pitch',p[1],examples)}{units}</div>
       <div class="dg-hint"><span id="dg-example">{m[5]} · </span>{p[17]}</div>
+      <div id="dg-sample">
+       <div class="dg-key"><span>{tr[0]} →</span><b id="dg-readout"></b></div>
+       <svg viewBox="0 0 460 77" aria-hidden="true">
+        <defs><pattern id="dg-swatch" width="51" height="44" patternUnits="userSpaceOnUse">
+          <rect width="51" height="44" fill="#e5ebf8"/>
+          <path fill="#b4c5e6" d="M6 11h11L9 25H-2zm15 0h21L34 25H13z"/>
+          <path d="M5 31h29" stroke="#819ed1" stroke-width="3"/>
+          <path d="M47 6V39" stroke="#abb7d0" stroke-dasharray="2 3"/>
+        </pattern></defs>
+        <rect width="460" height="44" fill="url(#dg-swatch)" rx="5"/>
+        <path id="dg-sample-marks" fill="#d03832"/>
+        <path id="dg-sample-span" stroke="#d03832" fill="none" stroke-width="2"/>
+       </svg>
+       <input id="dg-slide" type="range" min="1" max="1600" step="1" aria-label="{p[1]}" />
+      </div>
+      <div class="dg-presets"><span>{m[5]}</span><button type="button" class="et-btn" data-pitch="314.16"></button><button type="button" class="et-btn" data-pitch="628.32"></button><button type="button" class="et-btn" data-pitch="879.65"></button></div>
       {count}
+      {lines}
       <div class="dg-compare">
        <h3>{p[4]}</h3>
-       <div class="dg-cols">{known}</div>
-       <div class="dg-meta">{p[5]} · <span data-dg-unit>mm</span></div>
-       <div class="dg-cols dg-gaps" aria-live="polite">{deltas}</div>
+       <div class="dg-meta">{p[5]} · Δ <b id="dg-demo">{m[5]}</b></div>
+       <div class="dg-row dg-label"><span>{ui[4]}</span><span id="dg-dim-title">Ø <span data-dg-unit>mm</span></span><span>Δ <span data-dg-unit>mm</span></span></div>
+       {known}
       </div>
       <div id="dg-error" role="alert" hidden>{p[9]}</div>
      </div>
@@ -129,12 +189,18 @@ def defect(lang):
     <div class="dg-card dg-stack">
      <div class="dg-stack" id="dg-estimate">
       <div class="dg-result" aria-live="polite"><h2>{p[6]}</h2><output id="dg-diameter">—</output></div>
-      <div class="dg-stage">{_WHEEL}
-       <div class="dg-key"><span>{m[7]} <b id="dg-readout"></b></span><span>{p[7]}</span></div>
+      <div class="dg-stage">
+        <div class="dg-machine-bar"><b id="dg-process-name"></b><button class="et-btn" type="button" id="dg-motion" data-play="{ui[3]}" data-pause="{ui[2]}">{ui[3]}</button></div>
+        {''.join(stages)}
+        <div class="dg-key"><span>{tr[1]}</span><span>{p[7]}</span></div>
       </div>
-      <div class="dg-explanation"><b id="dg-formula"></b><p>{p[8]}</p></div>
+      <div class="dg-verdict" role="status" id="dg-verdict"></div>
+      <a id="dg-explore" href="{prefix}/tools/machine-explorer.html">{tr[7]} ↗</a>
+      <div class="dg-explanation"><p>{p[8]} {tr[4]}</p></div>
+      <details class="dg-notes"><summary>{m[7]} <b id="dg-formula"></b></summary>{_WHEEL}</details>
      </div>
      <div class="dg-stack" id="dg-checks"><h2>{p[10]}</h2>{advice}</div>
+     <details id="dg-preview" class="dg-notes"><summary>{tr[5]} · {lang.upper()} / {secondary.upper()}</summary><div id="dg-brief"></div><div id="dg-alt" lang="{secondary}"></div></details>
      <div data-rt-actions></div>
     </div>
     </div></section>'''

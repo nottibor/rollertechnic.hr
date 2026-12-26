@@ -410,3 +410,68 @@ test('Mobile passport cards distinguish sleeves and support common dimension for
   assert.equal(q('.row[href]'),null);
   assert.deepEqual(posts,[]);
 });
+test('Twin geometry uses explicit diameters, supports Croatian decimal notation and never exposes internal details',async t=>{
+  const item={...record,construction:'sleeve',size:'Ø120,0 × 850 mm',diameter:'119.7',innerDiameter:'90'};
+  const {q,posts,set,w}=await fixture(t,'/r/abc-123',{admin:false,rollers:[item]});
+  assert.match(q('#geometry').textContent,/850 mm.*119.7 mm/);
+  assert.match(q('.twin').textContent,/Sleeve.*Change in Ø -0.3 mm/);
+  q('[data-twin=end]').click();
+  assert.equal(q('[data-twin=end]').getAttribute('aria-pressed'),'true');
+  assert.match(q('#geometry').textContent,/Bore Ø · 90 mm/);
+  assert.ok(Math.abs(Number(q('#geometry [fill="url(#rt-bore)"]').getAttribute('ry'))-77*90/119.7)<.001);
+  assert.doesNotMatch(q('main').textContent,/Private notes|Hidden cost/);
+  set('#language','hr');
+  assert.match(q('.twin').textContent,/Trenutačno · Ø 119,7 mm/);
+  assert.equal(posts.length,0);
+  assert.doesNotMatch(JSON.stringify(w.localStorage),/119|abc-123|sleeve/);
+});
+test('A drawing code or compound tolerance cannot become a measurement',async t=>{
+  const item={...record,size:'Ø190 × Ø80 × 500',diameter:'Ø190 ± 2 mm',ref:'Sleeve Ø190'};
+  const {q}=await fixture(t,'/r/abc-123',{rollers:[item]});
+  assert.match(q('#geometry').textContent,/L —.*Ø —/);
+  assert.doesNotMatch(q('.twin').textContent,/Change in Ø|190/);
+  assert.match(q('.twin').textContent,/Illustrative/);
+});
+test('Only a tenant-visible record gets a scannable label and the label is cleared on exit',async t=>{
+  const id='ee112233-aaaa-4455-9999-111111111111';
+  const {w,q,act,posts}=await fixture(t,'/r/'+id,{admin:false,rollers:[{...record,id}]});
+  w.eval(get('../i18n/qr.js'));
+  const urls=[],original=w.qrcode;
+  w.qrcode=(...args)=>{
+    const matrix=original(...args),add=matrix.addData;
+    matrix.addData=(s,mode)=>{urls.push(s);return add(s,mode);};
+    return matrix;
+  };
+  q('#language').dispatchEvent(new w.Event('change'));
+  const preview=q('.code svg').outerHTML;
+  assert.match(q('.identification').textContent,/RT-EE112233/);
+  w.print=()=>{
+    assert.equal(q('#label svg').outerHTML,preview);
+    assert.doesNotMatch(q('#label').textContent,/Demo A|R-007|notes|EPDM|72/);
+  };
+  act('print');
+  assert.deepEqual(urls,Array(2).fill('https://portal.example.test/r/'+id));
+  assert.equal(q('#label').childElementCount,0);
+  assert.equal(posts.length,0);
+  w.dispatchEvent(new w.Event('pagehide'));
+  assert.equal(q('main').textContent,'');
+  assert.doesNotMatch(w.document.title,/R-007/);
+  const other=await fixture(t,'/r/'+id,{admin:false});
+  assert.equal(other.q('.identification,.twin,[data-action=print]'),null);
+});
+test('The label identifier also finds the matching passport in the directory',async t=>{
+  const {q,set}=await fixture(t,'/',{admin:false,rollers:[{...record,id:'ee112233-aaaa-4455-9999-111111111111'},record]});
+  set('#search','RT-EE112233');
+  assert.equal(q('.row[href]').pathname,'/r/ee112233-aaaa-4455-9999-111111111111');
+  assert.equal(q('.row[href] + .row[href]'),null);
+});
+test('Refreshing a revoked passport drops the twin, QR, title and customer identity',async t=>{
+  const {w,q,act}=await fixture(t,'/r/abc-123',{admin:false});
+  assert.ok(q('.twin'));
+  w.fetch=async()=>Response.json({error:'Denied'},{status:403});
+  act('refresh');
+  await tick();
+  assert.equal(q('h1').textContent,'Access required');
+  assert.equal(q('.twin,.identification'),null);
+  assert.doesNotMatch(w.document.documentElement.textContent,/R-007|pilot@example.test|EPDM/);
+});

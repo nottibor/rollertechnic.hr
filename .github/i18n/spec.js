@@ -26,8 +26,9 @@
   const get = id => byId('rs-' + id);
   const bodyDimensions = [...'ABCDEFGH'];
   const grooveDimensions = ['pitch','width','depth'];
+  const grooveOptions = ['pattern','section','starts','hand'];
   const dimensions = [...bodyDimensions,...grooveDimensions];
-  const keys = [...bodyDimensions,'material','hardness','colour','finish','profile','pattern',...grooveDimensions,'quantity'];
+  const keys = [...bodyDimensions,'material','hardness','colour','finish','profile',...grooveOptions,...grooveDimensions,'quantity'];
   const numeric = [...dimensions,'hardness','quantity'];
   const pins = [...form.querySelectorAll('[data-pin]')];
   const units = [...form.querySelectorAll('[data-switch]')];
@@ -36,7 +37,7 @@
   const decimal = new Intl.NumberFormat(lang).format(1.1).includes(',') ? ',' : '.';
   const grooved = () => get('profile').value === 'grooves';
   const activePattern = () => grooved() ? get('pattern').value : get('profile').value === 'plain' ? 'smooth' : '';
-  const isGrooveSetting = id => grooveDimensions.includes(id) || id === 'pattern';
+  const isGrooveSetting = id => grooveDimensions.includes(id) || grooveOptions.includes(id);
   const isExtension = id => id === 'G' || id === 'H';
   const clamp = (lo,x,hi) => Math.min(hi,Math.max(lo,x));
   let unit = 'mm';
@@ -101,7 +102,7 @@
   function entries(blanks) {
     const list = [];
     for (const id of keys) {
-      if (isGrooveSetting(id) && !grooved()) continue;
+      if (isGrooveSetting(id) && get(id).disabled) continue;
       const el = get(id);
       const label = (bodyDimensions.includes(id) ? id+' · ' : '') + el.dataset.label;
       const suffix = dimensions.includes(id) ? ' '+unit : id === 'hardness' ? ' Shore A' : '';
@@ -110,7 +111,49 @@
       if (value || blanks) list.push([label,value || '________________']);
       if (id === 'D' && thickness) list.push([t.thickness,thickness]);
     }
+    if(grooved()){
+      const {wall,lead}=grooveInfo();
+      if(wall!=='—')list.push([t.wall,wall]);
+      if(lead!=='—')list.push([t.lead,lead]);
+    }
     return list;
+  }
+
+  const lengthValue=n=>Number.isFinite(n) && n>0 ? fmt(n/factor())+' '+unit : '—';
+  function grooveInfo() {
+    const wall=thickness && metric.depth>0 && !get('depth').validationMessage ?
+      lengthValue((metric.A-metric.B)/2-metric.depth) : '—';
+    const lead=!get('starts').disabled && get('starts').value && !get('pitch').validationMessage ?
+      lengthValue(metric.pitch*Number(get('starts').value)) : '—';
+    return {wall,lead};
+  }
+  // Enlarged axial section. Unspecified geometry stays schematic on screen and
+  // is excluded from the customer drawing until a profile is selected.
+  function sectionDiagram(m){
+    const w=m.width||m.pitch*.28;
+    const cut=clamp(12,92*w/m.pitch,84);
+    const h=clamp(6,cut*(m.depth||w*.42)/w,31);
+    const valley=x=>{
+      const l=x-cut/2,r=x+cut/2;
+      if(m.section==='round')return 'H'+l+'a'+cut/2+' '+h+' 0 0 0 '+cut+' 0';
+      if(m.section==='vee')return 'H'+l+'L'+x+' '+(17+h)+'L'+r+' 17';
+      return 'H'+l+'v'+h+'H'+r+'V17';
+    };
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 78" role="img" aria-label="${escape(t.section)}">
+      <path d="M2 17${valley(60)}${valley(155)}${valley(250)}H308V59H2Z" fill="#708edc" stroke="#163e9e" stroke-width="1.5"/>
+      <path d="M2 61H308" stroke="#ce433e" stroke-width="2"/><path d="M2 68H308" stroke="#a6b5cb" stroke-width="10"/>
+      <path d="M60 13V2M155 13V2M60 7H155M66 4L60 7L66 10M149 4L155 7L149 10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+    </svg>`;
+  }
+  function showSection(m){
+    const out=get('section-view');
+    out.hidden=!grooved();
+    if(out.hidden)return;
+    const {wall,lead}=grooveInfo();
+    const under=get('section').value?get('section').selectedOptions[0].textContent:'—';
+    out.innerHTML=sectionDiagram(m)+
+      `<div>${escape(t.section)} <b>${escape(under)}</b><br>${escape(t.wall)} <b>${wall}</b>`+
+      (get('starts').disabled?'':'<br>'+escape(t.lead)+' <b>'+lead+'</b>')+'</div>';
   }
 
   // Dimension reference for the drawing tab, printed page and standalone SVG.
@@ -133,7 +176,9 @@
       lrad:clamp(4,designValue('E',diameter*.18)*scale/2,65),
       rrad:clamp(4,designValue('F',diameter*.18)*scale/2,65),
       colour:get('colour').value, finish:get('finish').value, profile:get('profile').value,
-      pattern:activePattern(), pitch:designValue('pitch',24), width:designValue('width',null), depth:designValue('depth',null)
+      pattern:activePattern(), section:get('section').value, starts:Number(get('starts').value),
+      hand:get('hand').disabled?'':get('hand').value,
+      pitch:designValue('pitch',24), width:designValue('width',null), depth:designValue('depth',null)
     };
   }
   function escape(text) {
@@ -182,8 +227,10 @@
   function download() {
     if (!valid()) return;
     const rows = entries(true);
-    const height = 510+rows.length*31;
-    const names = rows.map(([k,v],i)=>`<g transform="translate(36 ${463+i*31})">
+    const inset=grooved() && get('section').value ? sectionDiagram(model()) : '';
+    const top=inset?578:463;
+    const height = top+47+rows.length*31;
+    const names = rows.map(([k,v],i)=>`<g transform="translate(36 ${top+i*31})">
       <text fill="#243358">${escape(k)}</text><text x="728" text-anchor="end" fill="#092371">${escape(v)}</text>
       <path d="M0 8H728" stroke="#dce4f2"/></g>`).join('');
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="${height}" viewBox="0 0 800 ${height}" font-family="Arial,sans-serif" font-size="16" xml:lang="${lang}">
@@ -192,6 +239,7 @@
       <path stroke="#d33a32" stroke-width="4" d="M36 55h130"/>
       <g transform="translate(20 64)">${diagram(model(),true).replace('<svg ','<svg width="760" height="342" ')}</g>
       <text x="400" y="423" fill="#516488" text-anchor="middle">${escape(t.nts)}</text>
+      ${inset?'<g transform="translate(207 438)">'+inset.replace('<svg ','<svg width="386" height="98" ')+'</g>':''}
       ${names}<text x="36" y="${height-23}" fill="#516488">rollertechnic.hr · info@rollertechnic.hr</text></svg>`;
     const link=document.createElement('a');
     const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
@@ -248,7 +296,10 @@
     const steel=(i,l)=>set(i,l*.96,l,l*1.055);
     // Scale minor details up to the display resolution, not the exported dimensions.
     const pitch=clamp(3.8/scale,m.pitch*m.scale,2*L);
-    const slope=pitch*Math.max(1,Math.round(2*Math.PI*R*.63/pitch))/(2*Math.PI);
+    // On the unwrapped cylinder a complete turn advances pitch × starts.
+    // Keep the auto-preview visually distinct until the visitor specifies starts.
+    const starts=m.starts||Math.max(1,Math.round(2*Math.PI*R*.63/pitch));
+    const slope=(m.hand==='left'?-1:1)*pitch*starts/(2*Math.PI);
     const cut=clamp(.57/scale,(m.width==null?pitch*.15:m.width*m.scale)/2,pitch*.45);
     const shadow=clamp(.18,(m.depth==null ? .69 : m.depth*m.scale/Math.max(cut,1)*.72),.88);
     const step=.82/scale;
@@ -301,7 +352,11 @@
                 if(Math.abs(other)<Math.abs(d))d=-other;
               }
               if(Math.abs(d)<cut+step*2){
-                tone=1-shadow*clamp(0,(cut-Math.abs(d))/step+.5,1);
+                const u=clamp(-1,d/cut,1);
+                const recess=m.section==='vee'?1-Math.abs(u):m.section==='round'?Math.sqrt(1-u*u):1;
+                const tilt=m.section==='vee'?Math.sign(u):m.section==='round'?u:0;
+                const inside=clamp(0,(cut-Math.abs(d))/step+.5,1);
+                tone=1-shadow*inside*(.27+.73*recess+.18*tilt);
                 lip=shadow*(65*glow(d+cut-.13,step)+11*glow(d-.2,step)-10*glow(d-cut+step,step));
               }
             }
@@ -347,13 +402,114 @@
       view.setAttribute('aria-pressed',String(visible));
       get(view.dataset.view).hidden=!visible;
     }
+    form.dataset.view=name;
     if(name==='model')showRender();
+    if(name!=='cad' && location.hash==='#cad'){
+      try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+    }
   }
   for(const view of views)view.addEventListener('click',()=>setView(view.dataset.view));
   if(!ctx){
     views[0].hidden=true;
     setView('sketch');
   }
+  // The file input has no name, never enters entries() and is held in memory
+  // only as long as the preview is open. Geometry stays in a disposable worker.
+  function setupCAD(){
+    const panel=get('cad'),labels=panel.dataset,input=get('file'),status=get('cad-status');
+    const view=get('part'),zoom=get('zoom'),handle=view.getContext('2d');
+    let worker=null,timer=0,yaw=0,pitch=0,ready=false,busy=false,pending=null,pointer;
+    function close(msg=''){
+      clearTimeout(timer);
+      if(worker)worker.terminate();
+      worker=null;ready=busy=false;pending=pointer=null;
+      get('cad-stage').hidden=get('orbit').hidden=get('remove').hidden=true;
+      input.value='';view.width=960;status.textContent=msg;
+    }
+    function fail(){close(labels.unsupported)}
+    function request(fast=false){
+      if(!ready)return;
+      if(busy){pending=fast;return}
+      busy=true;
+      worker.postMessage({yaw,pitch,zoom:Number(zoom.value)/100,fast});
+    }
+    function fit(){
+      yaw=.54;pitch=.45;zoom.value='100';request();
+    }
+    function select(){
+      const file=input.files[0];
+      if(!file)return;
+      close();
+      if(!/\.(stl|stp|step|igs|iges)$/i.test(file.name)||!file.size||file.size>10000000){
+        status.textContent=labels.limit+' · STL / STEP / IGES';return;
+      }
+      status.textContent=labels.loading;get('remove').hidden=false;
+      try{
+        const current=new Worker(labels.worker);
+        worker=current;
+        timer=setTimeout(fail,40000);
+        current.onerror=()=>{if(worker===current)fail()};
+        current.onmessage=({data})=>{
+          if(worker!==current)return;
+          if(data.error){fail();return}
+          if(data.sizes){
+            status.textContent=file.name+' · '+labels.bounds+' (X × Y × Z) ≈ '+
+              data.sizes.map(v=>v.toLocaleString(lang,{maximumSignificantDigits:6})).join(' × ')+
+              ' '+(data.stl?labels.unitless:'mm');
+            ready=true;fit();return;
+          }
+          clearTimeout(timer);
+          view.width=data.width;view.height=data.height;
+          handle.putImageData(new ImageData(data.p,data.width,data.height),0,0);
+          get('cad-stage').hidden=get('orbit').hidden=false;
+          busy=false;
+          if(pending!==null){const fast=pending;pending=null;request(fast)}
+        };
+        current.postMessage({file});
+      }catch{fail()}
+    }
+    get('open').onclick=()=>input.click();
+    input.onchange=select;
+    get('fit').onclick=fit;
+    get('remove').onclick=()=>{close();get('open').focus()};
+    zoom.oninput=()=>request(true);
+    zoom.onchange=()=>request();
+    view.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      view.setPointerCapture(e.pointerId);
+      pointer={x:e.clientX,y:e.clientY,yaw,pitch};
+    });
+    view.addEventListener('pointermove',e=>{
+      if(!pointer||!view.hasPointerCapture(e.pointerId))return;
+      yaw=pointer.yaw+(e.clientX-pointer.x)*5/view.clientWidth;
+      pitch=pointer.pitch-(e.clientY-pointer.y)*4/view.clientHeight;
+      request(true);
+    });
+    view.addEventListener('lostpointercapture',()=>{pointer=null;request()});
+    view.addEventListener('keydown',e=>{
+      if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;
+      e.preventDefault();
+      if(e.key==='ArrowRight')yaw+=.12;
+      if(e.key==='ArrowLeft')yaw-=.12;
+      if(e.key==='ArrowUp')pitch+=.12;
+      if(e.key==='ArrowDown')pitch-=.12;
+      request();
+    });
+    panel.oninput=panel.onchange=e=>e.stopPropagation();
+    form.addEventListener('reset',()=>close());
+    window.addEventListener('pagehide',()=>close());
+  }
+  const cadAvailable=typeof Worker!=='undefined' && ctx;
+  if(cadAvailable)setupCAD();
+  else views.find(v=>v.dataset.view==='cad').hidden=true;
+  function openCAD(){
+    if(cadAvailable && location.hash==='#cad'){
+      setView('cad');
+      form.scrollIntoView({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',openCAD);
+
   let drag;
   canvas.addEventListener('pointerdown',e=>{
     if(e.button!==0 || !e.isPrimary)return;
@@ -378,7 +534,11 @@
     get('groove-fields').hidden=!grooved();
     get('pitch-slider').hidden=!grooved();
     for(const button of patterns)button.setAttribute('aria-pressed',String(button.dataset.pattern===pattern));
-    for(const field of [...grooveDimensions,'pattern'])get(field).disabled=!grooved();
+    for(const field of [...grooveDimensions,...grooveOptions])get(field).disabled=!grooved();
+    for(const id of ['hand','starts']){
+      const available=id==='hand'?pattern==='spiral':['diamond','spiral','chevron'].includes(pattern);
+      get(id).closest('.rs-field').hidden=get(id).disabled=!available;
+    }
     const invalid=validate();
     const m=model();
     spacing.min=String(Math.min(1,m.pitch));
@@ -388,7 +548,9 @@
     get('preview-pitch').value=label;
     spacing.setAttribute('aria-valuetext',label);
     get('diagram').innerHTML=diagram(m,false);
-    get('print-diagram').innerHTML=diagram(m,true);
+    showSection(m);
+    get('print-diagram').innerHTML=diagram(m,true)+
+      (grooved()&&m.section?sectionDiagram(m).replace('<svg ','<svg class="rs-profile-print" '):'');
     get('values').textContent=invalid ? get(invalid).validationMessage : summary(false);
     canvas.setAttribute('aria-label',[t.sketch,...['colour','profile','pattern'].filter(id=>!get(id).disabled&&get(id).value)
       .map(id=>get(id).selectedOptions[0].textContent)].join(' · '));
@@ -472,7 +634,7 @@
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!valid()) return;
+    if(form.dataset.view==='cad'||!valid())return;
     if (!keys.some(k => k !== 'quantity' && !get(k).disabled && get(k).value.trim())) {
       get('error').textContent = t.empty;
       get('A').focus();
@@ -492,4 +654,5 @@
   });
   update();
   form.hidden = false;
+  openCAD();
 })();

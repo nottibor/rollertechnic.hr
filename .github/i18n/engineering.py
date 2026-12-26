@@ -23,7 +23,7 @@ LANGS=['en','hr','it','de','zh','fr','es','pl']
 NAMES={
 'en': """Tools
 Engineering tools|Configure a roller, trace a repeating mark or compare changeover times. Print the results or include them in an enquiry.
-3D roller configurator|Choose a covering and groove pattern, set dimensions and download a drawing for your quote.
+3D roller configurator|Design a grooved roller, export a drawing or view a local STEP, IGES or STL model.
 Explore a production line|Follow material through five machines. Select a roller to explore its job and covering options.
 Roller defect finder|Match repeating marks to possible roller diameters and investigate common signs of surface wear.
 Material selector|Compare rubber and polyurethane options for your operating conditions, cleaning fluids and production process.
@@ -32,7 +32,7 @@ Multi-roller quote|Import a spreadsheet or add individual rollers, match drawing
 Digital roller passport|Keep dimensions, covering details and service history together. Save a protected QR snapshot for the next service.""",
 'hr': """Alati
 Inženjerski alati|Konfigurirajte valjak, istražite tragove koji se ponavljaju ili usporedite trajanje zastoja. Ispišite rezultate ili ih priložite upitu.
-3D konfigurator valjaka|Odaberite oblogu i uzorak utora, unesite mjere i preuzmite crtež za upit.
+3D konfigurator valjaka|Oblikujte utore na valjku, preuzmite crtež ili otvorite lokalni 3D model u formatu STEP, IGES ili STL.
 Istražite proizvodnu liniju|Pratite materijal kroz pet strojeva. Odaberite valjak i saznajte njegovu ulogu i moguće obloge.
 Dijagnostika oštećenja|Povežite razmak tragova s mogućim promjerima valjaka i istražite česte znakove trošenja površine.
 Odabir materijala|Usporedite gumu i poliuretan prema uvjetima rada, sredstvima za čišćenje i proizvodnom procesu.
@@ -41,7 +41,7 @@ Ponuda za više valjaka|Uvezite tablicu ili dodajte valjke, povežite nacrte sa 
 Digitalna putovnica valjka|Zabilježite mjere, oblogu i povijest održavanja. Spremite zaštićeni zapis u QR kod za sljedeći servis.""",
 'it': """Strumenti
 Strumenti tecnici|Configura un rullo, analizza i segni ricorrenti o confronta i tempi di fermo. Stampa i risultati o allegali alla richiesta.
-Configuratore 3D per rulli|Scegli il rivestimento e le scanalature, imposta le misure e scarica il disegno per il preventivo.
+Configuratore 3D per rulli|Progetta le scanalature, esporta un disegno o visualizza un modello STEP, IGES o STL dal dispositivo.
 Esplora la linea di produzione|Segui il materiale attraverso cinque macchine. Seleziona un rullo per scoprirne la funzione e i rivestimenti.
 Diagnosi dei difetti|Collega i segni ripetitivi ai possibili diametri dei rulli e analizza le tracce di usura superficiale.
 Selettore dei materiali|Confronta gomma e poliuretano in base a condizioni di lavoro, detergenti e processo di produzione.
@@ -50,7 +50,7 @@ Preventivo per più rulli|Importa un foglio di calcolo o inserisci i rulli, abbi
 Passaporto digitale del rullo|Raccogli misure, rivestimento e storico degli interventi. Salva una copia protetta in un codice QR per la prossima manutenzione.""",
 'de': """Tools
 Technische Werkzeuge|Konfigurieren Sie eine Walze, prüfen Sie wiederkehrende Abdrücke oder vergleichen Sie Stillstandszeiten. Ergebnisse lassen sich drucken oder anfragen.
-3D-Walzenkonfigurator|Wählen Sie Bezug und Rillenprofil, geben Sie Maße ein und laden Sie die Zeichnung für Ihre Anfrage herunter.
+3D-Walzenkonfigurator|Rillen gestalten, eine Zeichnung exportieren oder ein lokales STEP-, IGES- oder STL-Modell ansehen.
 Produktionslinien erkunden|Verfolgen Sie die Bahn durch fünf Maschinen. Wählen Sie eine Walze und prüfen Sie Funktion und Bezugsoptionen.
 Walzenfehler erkennen|Vergleichen Sie den Abstand wiederkehrender Abdrücke mit Walzendurchmessern und prüfen Sie Verschleißbilder.
 Werkstoffauswahl|Vergleichen Sie Gummi und Polyurethan anhand von Betriebsbedingungen, Reinigungsmitteln und Produktionsverfahren.
@@ -59,7 +59,7 @@ Anfrage für mehrere Walzen|Importieren Sie eine Tabelle oder erfassen Sie einze
 Digitaler Walzenpass|Erfassen Sie Maße, Bezug und Wartungsverlauf. Speichern Sie den geschützten Stand als QR-Code für den nächsten Service.""",
 'zh': """工具
 工程工具|配置辊筒、排查周期性印痕或比较停机时间。可打印结果或随询价单发送。
-辊筒三维配置器|选择包胶材料和沟槽形式，输入尺寸并下载询价图纸。
+辊筒三维配置器|设计辊面沟槽，导出图纸，或在本地查看 STEP、IGES 和 STL 模型。
 探索生产线|跟随材料了解五类设备。选择辊筒，查看其功能和可选包胶材料。
 辊面缺陷排查|根据周期性印痕的间距推算可能的辊径，了解常见的辊面磨损现象。
 包胶材料选择|根据工况、清洗剂及生产工艺比较橡胶与聚氨酯材料。
@@ -68,7 +68,7 @@ Digitaler Walzenpass|Erfassen Sie Maße, Bezug und Wartungsverlauf. Speichern Si
 辊筒数字档案|集中记录尺寸、包胶信息和维修历史。将加密快照保存为二维码，方便下次维修时查看。""",
 'fr': """Outils
 Outils techniques|Configurez un rouleau, analysez des marques répétitives ou comparez les temps d’arrêt. Imprimez les résultats ou joignez-les à votre demande.
-Configurateur 3D de rouleaux|Choisissez un revêtement et un profil de rainures, indiquez les cotes et téléchargez le plan pour votre demande.
+Configurateur 3D de rouleaux|Concevez les rainures, exportez un plan ou ouvrez un modèle STEP, IGES ou STL sur votre appareil.
 Explorer une ligne de production|Suivez la matière dans cinq machines. Sélectionnez un rouleau pour découvrir son rôle et les revêtements possibles.
 Diagnostic des défauts|Comparez les marques répétitives aux diamètres possibles et examinez les signes courants d’usure de surface.
 Sélection des matériaux|Comparez caoutchouc et polyuréthane selon les conditions de service, les nettoyants et le procédé.
@@ -77,7 +77,7 @@ Devis pour plusieurs rouleaux|Importez un tableau ou ajoutez des rouleaux, assoc
 Passeport numérique du rouleau|Regroupez les cotes, le revêtement et l’historique des interventions. Enregistrez une copie protégée en code QR pour le prochain entretien.""",
 'es': """Herramientas
 Herramientas de ingeniería|Configure un rodillo, investigue marcas repetitivas o compare tiempos de parada. Imprima los resultados o adjúntelos a su consulta.
-Configurador 3D de rodillos|Elija el recubrimiento y el ranurado, indique las medidas y descargue el plano para su consulta.
+Configurador 3D de rodillos|Diseña ranuras, exporta un plano o visualiza un modelo STEP, IGES o STL de tu dispositivo.
 Explore una línea de producción|Siga el material por cinco máquinas. Seleccione un rodillo para conocer su función y sus posibles recubrimientos.
 Diagnóstico de defectos|Compare las marcas repetitivas con posibles diámetros de rodillos y analice el desgaste de la superficie.
 Selector de materiales|Compare caucho y poliuretano según las condiciones de trabajo, los limpiadores y el proceso de producción.
@@ -86,7 +86,7 @@ Presupuesto para varios rodillos|Importe una hoja de cálculo o añada rodillos,
 Pasaporte digital del rodillo|Reúna las medidas, el recubrimiento y el historial de mantenimiento. Guarde una copia protegida en un código QR para la próxima revisión.""",
 'pl': """Narzędzia
 Narzędzia inżynierskie|Skonfiguruj wałek, zbadaj powtarzające się ślady lub porównaj czasy przestojów. Wydrukuj wyniki lub dodaj je do zapytania.
-Konfigurator wałków 3D|Wybierz powłokę i wzór rowków, wpisz wymiary i pobierz rysunek do zapytania.
+Konfigurator wałków 3D|Zaprojektuj rowki, wyeksportuj rysunek lub otwórz lokalny model STEP, IGES albo STL.
 Poznaj linię produkcyjną|Prześledź drogę materiału przez pięć maszyn. Wybierz wałek, aby poznać jego zadanie i możliwe powłoki.
 Diagnostyka wad|Porównaj rozstaw śladów z możliwymi średnicami wałków i sprawdź typowe objawy zużycia powierzchni.
 Dobór materiału|Porównaj gumę i poliuretan z uwzględnieniem warunków pracy, środków czyszczących i procesu produkcji.

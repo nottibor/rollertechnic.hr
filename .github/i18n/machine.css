@@ -48,7 +48,7 @@
 #rt-machine .rm-ring {fill:none;stroke:none}
 #rt-machine .rm-ring.rm-current {stroke:#fff;stroke-width:2.5}
 #rt-machine .rm-stage .rm-pin {
-  position:absolute; transform:translate(-50%,-50%); width:clamp(25px,8.4%,36px); min-height:0; aspect-ratio:1;
+  scroll-margin-top:36vh;position:absolute; transform:translate(-50%,-50%); width:clamp(25px,8.4%,36px); min-height:0; aspect-ratio:1;
   padding:0; color:white; background:#102677; font-size:clamp(11px,2.4vw,14px);
   border:2px solid #fff; border-radius:50%;box-shadow:0 2px 5px #11205260;
 }
@@ -91,3 +91,5 @@
   #rt-machine .rm-page {break-inside:avoid}
   #rt-machine .rm-pin {print-color-adjust:exact}
 }
+#rt-machine .rm-details .rm-links {display:grid;gap:10px;justify-items:start;margin-top:auto}
+#rt-machine .rm-details .rm-trace {padding:8px 14px;background:var(--rm-blue);color:white;border-radius:10px;line-height:1.3}

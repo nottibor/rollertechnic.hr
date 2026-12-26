@@ -1,0 +1,86 @@
+"""A multilingual index of the existing library, applications, tools and drawing vocabulary."""
+from html import escape as esc
+from functools import lru_cache
+from pathlib import Path
+import json
+
+# Language order follows the controls, not locale codes sorted alphabetically.
+LANGS='en hr it de zh fr es pl'.split()
+UI=[
+'Engineering knowledge centre|Search guides, tools and technical terms in any of eight languages. Open a term to compare translations on a drawing.|All|Guides|Tools|Applications|Glossary|Search in any language|No matches. Try a shorter term or another language.|Clear|Results',
+'Centar tehničkog znanja|Pretražite vodiče, alate i stručne pojmove na bilo kojem od osam jezika. Otvorite pojam za usporedbu naziva na crtežu.|Sve|Vodiči|Alati|Primjene|Pojmovnik|Pretražite na bilo kojem jeziku|Nema rezultata. Pokušajte s kraćim pojmom ili drugim jezikom.|Očisti|Rezultati',
+'Centro di documentazione tecnica|Cerca guide, strumenti e termini tecnici in otto lingue. Apri una voce per confrontare i termini usati nei disegni.|Tutto|Guide|Strumenti|Applicazioni|Glossario|Cerca in qualsiasi lingua|Nessun risultato. Prova un termine più breve o un’altra lingua.|Cancella|Risultati',
+'Technisches Wissenszentrum|Durchsuchen Sie Leitfäden, Werkzeuge und Fachbegriffe in acht Sprachen. Öffnen Sie einen Begriff, um Bezeichnungen auf Zeichnungen zu vergleichen.|Alle|Leitfäden|Werkzeuge|Anwendungen|Glossar|In allen Sprachen suchen|Keine Treffer. Versuchen Sie einen kürzeren Begriff oder eine andere Sprache.|Löschen|Ergebnisse',
+'辊筒工程知识中心|用八种语言查找指南、工具和技术术语。展开术语即可对照图纸上的各语言名称。|全部|指南|工具|应用|术语表|多语言搜索|没有匹配项。请尝试更短的词或其他语言。|清除|结果',
+'Centre de ressources techniques|Recherchez des guides, outils et termes techniques en huit langues. Ouvrez un terme pour comparer les traductions sur les plans.|Tout|Guides|Outils|Applications|Glossaire|Rechercher dans toutes les langues|Aucun résultat. Essayez un terme plus court ou une autre langue.|Effacer|Résultats',
+'Centro de conocimiento técnico|Busca guías, herramientas y términos técnicos en ocho idiomas. Abre un término para comparar las traducciones de un plano.|Todo|Guías|Herramientas|Aplicaciones|Glosario|Busca en cualquier idioma|Sin resultados. Prueba un término más corto u otro idioma.|Borrar|Resultados',
+'Centrum wiedzy technicznej|Przeszukaj poradniki, narzędzia i terminy techniczne w ośmiu językach. Otwórz hasło, aby porównać nazwy stosowane na rysunkach.|Wszystko|Poradniki|Narzędzia|Zastosowania|Słownik|Szukaj w dowolnym języku|Brak wyników. Spróbuj krótszego hasła lub innego języka.|Wyczyść|Wyniki'
+]
+# Link each definition to its technical context rather than an automatic recommendation.
+TERMS=[
+('measuring-a-roller','Face length|Radna duljina|Lunghezza utile|Ballenlänge|辊面长度|Longueur utile|Longitud útil|Długość robocza',
+'Length of the working surface, excluding journals.|Duljina radne površine bez rukavaca.|Lunghezza della superficie di lavoro, esclusi i perni.|Länge der Arbeitsfläche ohne Zapfen.|工作表面的轴向长度，不含轴颈。|Longueur de la surface de travail hors tourillons.|Longitud de la superficie de trabajo sin los muñones.|Długość powierzchni roboczej bez czopów.'),
+('measuring-a-roller','Journal|Rukavac|Perno|Zapfen|轴颈|Tourillon|Muñón|Czop',
+'The end of the shaft supported by a bearing.|Dio osovine koji leži u ležaju.|Parte terminale dell’albero sostenuta da un cuscinetto.|Das im Lager abgestützte Wellenende.|轴承支承的轴端部分。|Extrémité de l’arbre portée par un palier.|Extremo del eje apoyado en un cojinete.|Część wału podparta w łożysku.'),
+('regrind-or-recover','Finished diameter|Završni promjer|Diametro finito|Fertigdurchmesser|成品直径|Diamètre fini|Diámetro final|Średnica końcowa',
+'Required outside diameter after finishing. Record the worn size separately.|Potreban vanjski promjer nakon obrade. Istrošeni promjer zapišite zasebno.|Diametro esterno richiesto dopo la finitura. Annota a parte quello usurato.|Geforderter Außendurchmesser nach der Bearbeitung. Verschleißmaß separat angeben.|精加工后要求的外径。磨损后的实测直径需另行记录。|Diamètre extérieur demandé après finition. Notez séparément la dimension usée.|Diámetro exterior tras el acabado. Anota por separado el diámetro desgastado.|Wymagana średnica zewnętrzna po obróbce. Wymiar zużyty podaj oddzielnie.'),
+('shore-hardness','Shore hardness|Tvrdoća po Shoreu|Durezza Shore|Shore-Härte|邵氏硬度|Dureté Shore|Dureza Shore|Twardość Shore’a',
+'Indentation hardness. Specify the scale alongside the value, e.g. 70 Shore A.|Tvrdoća mjerena utiskivanjem. Uz broj navedite ljestvicu, npr. 70 Shore A.|Durezza misurata per penetrazione. Indica anche la scala, ad esempio 70 Shore A.|Eindringhärte. Messwert mit Skala angeben, z. B. 70 Shore A.|压入硬度。数值应附标尺，例如 70 Shore A。|Dureté par pénétration. Indiquez la valeur et l’échelle, par exemple 70 Shore A.|Dureza por penetración. Indica también la escala, por ejemplo 70 Shore A.|Twardość mierzona przez wgłębienie. Podaj wartość wraz ze skalą, np. 70 Shore A.'),
+('delamination','Delamination|Odvajanje obloge|Delaminazione|Ablösung|脱层|Délaminage|Delaminación|Rozwarstwienie',
+'Separation between bonded layers. Record where it begins.|Razdvajanje spojenih slojeva. Zabilježite gdje počinje.|Distacco tra strati incollati. Annota dove inizia.|Trennung verbundener Schichten. Beginn der Ablösung dokumentieren.|粘接层之间发生分离。记录起始位置。|Séparation de couches collées. Repérez son point de départ.|Separación entre capas adheridas. Registra dónde comienza.|Rozdzielenie połączonych warstw. Zapisz, gdzie się zaczyna.'),
+('printing-sleeve-life','Mandrel|Trn|Mandrino|Trägerdorn|芯轴|Mandrin|Mandril|Trzpień',
+'The shaft that carries the sleeve. Identify its interface on the machine drawing.|Osovina na koju se postavlja sleeve. Provjerite dosjed na crtežu stroja.|Albero su cui si monta la manica. Verifica l’accoppiamento sul disegno.|Welle zur Aufnahme der Hülse. Passung der Maschinenzeichnung entnehmen.|安装套筒的轴。请根据设备图纸确认配合面。|Arbre portant le manchon. Vérifiez la portée sur le plan machine.|Eje que sostiene la camisa. Identifica el ajuste en el plano de la máquina.|Wał do mocowania tulei. Sprawdź pasowanie na rysunku maszyny.'),
+('printing-sleeve-life','Bore diameter|Promjer provrta|Diametro interno|Bohrungsdurchmesser|内孔直径|Diamètre d’alésage|Diámetro interior|Średnica otworu',
+'Inside diameter of the sleeve, distinct from its working diameter.|Unutarnji promjer sleevea, različit od radnog promjera.|Diametro interno della manica, distinto da quello di lavoro.|Innendurchmesser der Hülse, vom Arbeitsdurchmesser zu unterscheiden.|套筒的内径，与工作外径不同。|Diamètre intérieur du manchon, distinct du diamètre de travail.|Diámetro interno de la camisa, distinto del diámetro de trabajo.|Średnica wewnętrzna tulei, inna niż jej średnica robocza.'),
+('regrind-or-recover','Regrinding|Ponovno brušenje|Rettifica|Nachschleifen|重新研磨|Rectification|Rectificado|Ponowne szlifowanie',
+'Removing material from an existing cover to restore its profile. Check the minimum diameter first.|Skidanje materijala s postojeće obloge radi obnove profila. Prvo provjerite najmanji dopušteni promjer.|Asportazione di materiale dal rivestimento per ripristinare il profilo. Verifica il diametro minimo.|Materialabtrag am vorhandenen Bezug zur Wiederherstellung des Profils. Erst Mindestdurchmesser prüfen.|从现有包胶层去除材料以恢复辊面轮廓。先确认最小允许直径。|Enlèvement de matière pour rétablir le profil du revêtement. Vérifiez le diamètre minimal.|Eliminación de material para recuperar el perfil del recubrimiento. Comprueba el diámetro mínimo.|Usunięcie materiału z powłoki w celu odtworzenia profilu. Sprawdź średnicę minimalną.'),
+('rubber-vs-polyurethane','Roller covering|Obloga valjka|Rivestimento del rullo|Walzenbezug|辊面包胶|Revêtement de rouleau|Recubrimiento del rodillo|Powłoka wałka',
+'Outer working layer that contacts the material or another roller.|Vanjski radni sloj u dodiru s materijalom ili drugim valjkom.|Strato esterno a contatto con il materiale o un altro rullo.|Äußere Arbeitsschicht in Kontakt mit der Bahn oder Gegenwalze.|与材料或另一根辊接触的外部工作层。|Couche extérieure en contact avec la matière ou un autre rouleau.|Capa exterior en contacto con el material u otro rodillo.|Zewnętrzna warstwa stykająca się z materiałem lub innym wałkiem.'),
+('epdm-vs-nbr','EPDM|EPDM|EPDM|EPDM|EPDM|EPDM|EPDM|EPDM',
+'Ethylene propylene diene rubber. Identify the exact compound on the specification.|Etilen-propilen-dienska guma. Navedite točnu oznaku smjese.|Gomma etilene-propilene-diene. Specifica la mescola esatta.|Ethylen-Propylen-Dien-Kautschuk. Genaue Mischung angeben.|三元乙丙橡胶。请在规格中注明具体胶料。|Caoutchouc éthylène-propylène-diène. Précisez le mélange exact.|Caucho de etileno, propileno y dieno. Identifica el compuesto exacto.|Kauczuk etylenowo-propylenowo-dienowy. Podaj dokładną mieszankę.'),
+('epdm-vs-nbr','NBR|NBR|NBR|NBR|NBR|NBR|NBR|NBR',
+'Nitrile rubber. Include the cleaning fluid and its concentration in the enquiry.|Nitrilna guma. U upitu navedite sredstvo za čišćenje i koncentraciju.|Gomma nitrilica. Indica il detergente e la sua concentrazione.|Nitrilkautschuk. Reiniger und Konzentration in der Anfrage nennen.|丁腈橡胶。询价时请注明清洗液及其浓度。|Caoutchouc nitrile. Précisez le produit de nettoyage et sa concentration.|Caucho de nitrilo. Indica el limpiador y su concentración.|Kauczuk nitrylowy. Podaj środek czyszczący i jego stężenie.'),
+('roller-defects','Repeat distance|Razmak između tragova|Passo di ripetizione|Wiederholabstand|重复间距|Pas de répétition|Distancia de repetición|Odstęp powtórzeń',
+'Distance along the web between matching points on successive marks.|Udaljenost između istih točaka uzastopnih tragova u smjeru trake.|Distanza lungo il nastro tra punti corrispondenti di due segni successivi.|Abstand gleicher Punkte aufeinanderfolgender Markierungen in Bahnlaufrichtung.|沿走料方向两个连续印痕对应点之间的距离。|Distance entre points homologues de marques successives dans le sens de défilement.|Distancia entre puntos equivalentes de marcas sucesivas en el sentido de avance.|Odległość między odpowiadającymi sobie punktami kolejnych śladów wzdłuż wstęgi.')
+]
+
+@lru_cache(maxsize=2)
+def entries(file):
+    return json.loads((Path(__file__).parent/file).read_text())
+
+def titles(lang):
+    return UI[LANGS.index(lang)].split('|')[:2]
+
+def centre(r):
+    import engineering as et
+    from resources import GUIDES,TOPICS,article
+    idx=LANGS.index(r.lang)
+    ui=UI[idx].split('|')
+    out=['<div class="rt-library"><div class="lib-controls" hidden>',
+         f'<label><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input type="search" maxlength="120" autocomplete="off" aria-label="{esc(ui[7])}" placeholder="{esc(ui[7])}"/></label>',
+         '<div class="lib-tabs">']
+    for i,word in enumerate(ui[2:7]):
+        out.append(f'<button type="button" aria-pressed="{str(i==0).lower()}">{esc(word)}</button>')
+    out.append(f'</div><div class="lib-info" role="status">{esc(ui[10])} <output></output></div></div>')
+    for n,keys in enumerate([GUIDES,et.ROUTES[1:],TOPICS,TERMS],1):
+        out.append(f'<section class="lib-group"><h2>{esc(ui[n+2])}</h2><div class="lib-list">')
+        for i,key in enumerate(keys):
+            if n==4:
+                link,names,abstract=key
+                rows=names.split('|')
+                assert len(rows)==len(abstract.split('|'))==len(LANGS)
+                file=et.DEFECT if link=='roller-defects' else article(link)
+                words=''.join(f'<div><dt>{code.upper()}</dt><dd lang="{r.tags[code]}">{esc(word)}</dd></div>' for code,word in zip(LANGS,rows))
+                out.append(f'<details><summary>{esc(rows[idx])}</summary><p>{esc(abstract.split("|")[idx])}</p><dl>{words}</dl><a href="{r.url(file)}">{esc(r.pages[file][0])} ↗</a></details>')
+            else:
+                if n==2:
+                    file=key
+                    variants=[et.labels(code)[1][file][0] for code in LANGS]
+                else:
+                    file=article(key)
+                    variants=[v[0] for v in entries('guides.json' if n==1 else 'topics.json')[key].values()]
+                name,desc=r.pages[file][:2]
+                cls='rr-card' if n==1 else 'lib-link'
+                out.append(f'<a href="{r.url(file)}" class="{cls}" data-terms="{esc(" ".join(variants))}"><span class="lib-counter" aria-hidden="true">{i+1:02} <b>↗</b></span><h3>{esc(name)}</h3><p>{esc(desc)}</p></a>')
+        out.append('</div></section>')
+    return ''.join(out)+f'<p class="lib-empty" hidden>{esc(ui[8])} <button type="button">{esc(ui[9])}</button></p></div>'

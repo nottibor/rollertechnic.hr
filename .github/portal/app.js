@@ -38,6 +38,7 @@
     ref:t('Roller reference','Oznaka valjka'),machine:t('Machine and position','Stroj i položaj'),
     cover:t('Covering / compound','Obloga / smjesa'),hardness:t('Shore hardness and scale','Tvrdoća i ljestvica Shore'),
     size:t('Original dimensions (mm)','Izvorne dimenzije (mm)'),diameter:t('Current diameter (mm)','Trenutačni promjer (mm)'),
+    construction:t('Construction','Konstrukcija'),innerDiameter:t('Core or bore Ø (mm)','Ø jezgre ili provrta (mm)'),
     status:'Status',due:t('Next service','Sljedeći servis'),companyId:t('Company','Tvrtka'),
     internal:t('Internal technical notes','Interne tehničke bilješke'),
     quantity:t('Quantity','Količina'),language:t('Invitation language','Jezik pozivnice'),
@@ -126,6 +127,7 @@
     toastTimer=setTimeout(()=>$('alerts').textContent='',4200);
   }
   function notice(title,msg,retry=true) {
+    document.title='My Roller Technic';
     view.innerHTML='<section class="panel center"><h1>'+text(title)+'</h1><p>'+text(msg)+'</p>'+
       (retry?btn('refresh',t('Try again','Pokušaj ponovno'),'refresh'):'<a class="btn" href="/">'+t('All passports','Sve putovnice')+'</a>')+'</section>';
   }
@@ -164,6 +166,7 @@
   }
   function failed(e) {
     data=null;closeDialog();chrome();
+    $('label').replaceChildren();$('alerts').textContent='';
     notice(e.auth?t('Access required','Potreban je pristup'):t('Portal unavailable','Portal nije dostupan'), e.message);
   }
   async function load() {
@@ -185,11 +188,96 @@
     return '<div class="heading"><div class="kicker">'+text(eyebrow||'My Roller Technic')+'</div><h1>'+titleMark(title)+'</h1>'+
       '<div class="actions">'+actions+'</div></div>';
   }
-  function roller(ref='',small=false) {
-    const sleeve=/\b(?:sle+v(?:es?)?|tuljac|tuljci|navlak[aeu])\b/i.test(ref);
+  // Keep legacy free text intact. Never interpret a tolerance, drawing reference,
+  // service note, or sequence of unspecified dimensions as an exact measurement.
+  const sleeveShape = r => r.construction ? r.construction==='sleeve' :
+    /\b(?:sle+v(?:es?)?|tuljac|tuljci|navlak[aeu])\b/i.test(r.ref);
+  const formName = sleeve => sleeve?t('Sleeve','Navlaka'):t('Roller','Valjak');
+  const innerName = sleeve => sleeve?t('Bore Ø','Promjer provrta'):t('Core Ø','Promjer jezgre');
+  const measure = s => {
+    const raw=String(s||'').trim();
+    if(!/^\d{1,6}(?:[.,]\d{1,4})?$/.test(raw))return null;
+    return Number(raw.replace(',','.'))||null;
+  };
+  const decimal = n => n.toLocaleString(t('en-GB','hr-HR'),{useGrouping:false,maximumFractionDigits:4});
+  const mm = n => n ? decimal(n)+' mm' : '—';
+  function dimensions(r) {
+    const current=measure(String(r.diameter||'').replace(/^\s*[Øø⌀]\s*/,'').replace(/mm\s*$/i,''));
+    const size=String(r.size||'').trim().match(/^[Øø⌀]\s*([\d.,]+)\s*(?:mm)?\s*(?:[x×]\s*([\d.,]+)\s*(?:mm)?)?$/i);
+    const original=measure(size?.[1]), length=original&&measure(size?.[2]);
+    const inside=r.construction?measure(r.innerDiameter):null;
+    const outer=current||original;
+    const inner=inside&&inside<outer?inside:null;
+    return {current,original,length,outer,inner};
+  }
+  // The axial view uses a compressed length to keep the ends legible on a phone.
+  // The end view preserves the recorded ratio of inner and outer diameters.
+  function twinDiagram(r,end) {
+    const {current,outer,length,inner}=dimensions(r),sleeve=sleeveShape(r);
+    const radius=end?77:outer&&length?Math.max(41,Math.min(75,162*outer/length)):58;
+    const ry=radius, rx=end?ry:ry*.39;
+    const ratio=inner ? inner/outer : sleeve ? .63 : .76;
+    const left=sleeve?77:112, right=sleeve?434:392, cx=end?260:right;
+    const ring=(x,k,fill,stroke='none')=>'<ellipse cx="'+x+'" rx="'+(rx*k)+'" ry="'+(ry*k)+'" fill="'+fill+'" stroke="'+stroke+'"/>';
+    const endFace=ring(cx,1,'#143986','#86a9ff')+ring(cx,.947,'#203f90')+
+      (sleeve ? ring(cx,ratio,'url(#rt-bore)','#a8b6d0') :
+        ring(cx,ratio,'url(#metal)','#e2e9f8')+ring(cx,ratio*.89,'none','#566d964f')+ring(cx,ratio*.84,'none','#fafcff82'));
+    const value=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+text(s)+'</text>';
+    const outerText=outer?'Ø '+mm(outer):'Ø —';
+    const longText=end?innerName(sleeve)+' · '+mm(inner):'L '+mm(length);
+    const hub=ratio*.29;
+    const shaft=!sleeve&&!end?'<g><rect x="35" y="'+(-ry*hub)+'" width="95" height="'+(2*ry*hub)+'" fill="url(#metal)"/>'+ring(35,hub,'#9eb2ca')+'</g>':'';
+    const journal=sleeve?'':end?ring(cx,hub,'url(#metal)','#687c9c')+ring(cx,hub*.52,'#495779'):
+      '<rect x="'+right+'" y="'+(-ry*hub)+'" width="87" height="'+(2*ry*hub)+'" fill="url(#metal)"/>'+
+      ring(right+87,hub,'#9bafc6','#c6d2df')+ring(right+87,hub*.44,'#4a5876');
+    const body=end?'':shaft+'<path d="M'+left+' '+(-ry)+'H'+right+'v'+2*ry+'H'+left+'a'+rx+' '+ry+' 0 0 1 0 '+(-2*ry)+'" fill="url(#coat)"/>'+
+      '<path d="M'+left+' '+(-ry*.78)+'H'+right+'" stroke="#bde1ff" opacity=".4"/>';
+    const top=end?'M'+(cx-ry*ratio)+' -92h'+(ry*2*ratio)+'m0 -6v12M'+(cx-ry*ratio)+' -98v12':
+      'M'+left+' -92H'+right+'m0 -6v12M'+left+' -98v12';
+    const marker=end?cx+radius+33:25;
+    const diameter='M'+marker+' '+(-ry)+'v'+(2*ry)+'m-6 0h12M'+(marker-6)+' '+(-ry)+'h12';
+    return '<svg class="rt-twin" role="img" aria-label="'+text([formName(sleeve),outerText,longText].join(', '))+'" viewBox="0 0 520 257">'+
+      '<defs><linearGradient id="rt-bore" x2=".2" y2="1"><stop stop-color="#070f2c"/><stop offset=".68" stop-color="#142656"/><stop offset="1" stop-color="#455d99"/></linearGradient></defs>'+
+      '<g transform="translate(0 135)">'+body+endFace+journal+
+      '<path d="'+top+' '+diameter+'" stroke="var(--red)" stroke-width="2" fill="none"/>'+
+      value(260,-107,longText)+value(260,111,(current?t('Current','Trenutačno'):outer?t('Original','Izvorno'):t('Unknown','Nepoznato'))+' · '+outerText)+
+      '</g></svg>';
+  }
+  function twin(r) {
+    const {current,original,inner,length,outer}=dimensions(r),sleeve=sleeveShape(r);
+    const change=current&&original?Math.round((current-original)*10000)/10000:null;
+    const mode=(id,label)=>'<button type="button" data-twin="'+id+'" aria-pressed="'+(id==='side')+'">'+label+'</button>';
+    return '<div class="twin"><div class="spread"><strong>'+t('Digital twin','Digitalni blizanac')+'</strong>'+
+      '<div class="twin-switch" role="group" aria-label="'+t('View','Prikaz')+'">'+
+      mode('side',t('Side','Bočno'))+mode('end',t('Section','Presjek'))+'</div></div>'+
+      '<div id="geometry">'+twinDiagram(r,false)+'</div>'+
+      '<div class="spread"><strong>'+formName(sleeve)+(r.construction?'':' · '+t('Illustrative','Ilustrativno'))+'</strong>'+
+      (change!==null?'<span class="revision">'+t('Change in Ø','Promjena Ø')+' '+(change>0?'+':'')+decimal(change)+' mm</span>':'')+'</div>'+
+      '<small>'+t('Schematic only.','Shematski prikaz.')+
+      (!outer||!length||!inner?' '+t('A dash indicates a missing or unrecognised dimension.',
+        'Crtica označava nepoznatu ili neprepoznatu mjeru.'):'')+
+      (!inner?' '+t('Internal geometry is illustrative.','Unutarnja geometrija prikazana je okvirno.'):'')+'</small></div>';
+  }
+  // Generate the same permanent QR for the screen and the printed label.
+  // Never serialize a project name, reference, dimension, token or revision.
+  function code(r) {
+    if(typeof window.qrcode!=='function')return '';
+    const matrix=window.qrcode(0,'M');
+    matrix.addData(location.origin+'/r/'+part(r.id),'Byte');
+    matrix.make();
+    return matrix.createSvgTag(4,16);
+  }
+  const shortId=r=>'RT-'+r.id.slice(0,8).toUpperCase();
+  function identification(r) {
+    return '<section class="panel box identification"><div><h2>'+t('QR label','QR oznaka')+'</h2>'+
+      '<p>'+t('Scan to open the latest revision. Only authorised users can view this passport.',
+      'Skenirajte za najnoviju reviziju. Putovnica je dostupna samo ovlaštenim korisnicima.')+'</p>'+
+      '<strong>'+text(shortId(r))+'</strong></div><span class="code" role="img" aria-label="'+t('Passport QR code','QR kod putovnice')+'">'+
+      code(r)+'</span></section>';
+  }
+  function roller(r={}) {
     return '<svg class="roller" aria-hidden="true" viewBox="0 0 350 150">'+
-      '<use href="#rt-'+(sleeve?'sleeve':'roller')+'"/>'+
-      (small?'':'<path d="'+(sleeve?'M55 25V12m0 7h242m0 6V12M14 39h14m-7 0v80m-7 0h14':'M83 25V12m0 7h189m0 6V12M23 34h14m-7 0v90m-7 0h14')+'" fill="none" stroke="var(--red)" stroke-width="1.8"/>')+'</svg>';
+      '<use href="#rt-'+(sleeveShape(r)?'sleeve':'roller')+'"/></svg>';
   }
   const openCount = r => (r.requests||[]).filter(q=>!q.closed).length;
   const repeatLabel = () => t('Request repeat quote','Ponovi upit za ponudu');
@@ -230,7 +318,7 @@
     $('show-filters').setAttribute('aria-label',t('Filters','Filtri')+(active?' · '+active:''));
     const needle=rollerSearch(query.trim());
     const items=data.rollers.filter(r=>(!company||r.companyId===company)&&(!status||r.status===status)&&
-      (!needle||rollerSearch([r.ref,r.machine,r.cover,r.size,r.diameter,r.hardness,client(r.companyId)].join(' ')).includes(needle)));
+      (!needle||rollerSearch([shortId(r),r.ref,r.machine,r.cover,r.size,r.diameter,r.innerDiameter,r.hardness,client(r.companyId)].join(' ')).includes(needle)));
     const sets={all:items,quotes:items.filter(openCount),due:items.filter(due),review:items.filter(r=>!r.approvedBy&&r.status!=='retired')};
     for(const tab of view.querySelectorAll('[data-filter]')) {
       tab.setAttribute('aria-pressed',String(filter===tab.dataset.filter));
@@ -248,7 +336,7 @@
     }
     $('rows').innerHTML='<div class="row legend"><span>'+t('Roller / machine','Valjak / stroj')+'</span><span>'+t('Covering','Obloga')+'</span><span>Status</span>'+
       '<span>'+fieldNames().due+'</span><span>'+t('Specification','Specifikacija')+'</span></div>'+
-      sets[filter].map(r=>'<a class="row" href="/r/'+part(r.id)+'"><span class="identity"><span class="thumb">'+roller(r.ref,true)+'</span><span><strong>'+text(r.ref)+'</strong>'+
+      sets[filter].map(r=>'<a class="row" href="/r/'+part(r.id)+'"><span class="identity"><span class="thumb">'+roller(r)+'</span><span><strong>'+text(r.ref)+'</strong>'+
       (data.admin&&openCount(r)?'<small class="late">'+t('Open requests','Otvoreni upiti')+' · '+openCount(r)+'</small>':'')+
       (data.admin?'<small class="owner">'+text(client(r.companyId))+'</small>':'')+
       (r.machine?'<small>'+text(r.machine)+'</small>':'')+'</span></span>'+
@@ -362,14 +450,16 @@
     const eligible=r.approvedBy;
     const docTitle=t('Certificates & drawings','Certifikati i crteži');
     const reviewer=who=>who==='Customer'?t('Customer','Korisnik'):text(who);
-    view.innerHTML='<a href="/" class="back">'+icon('back')+t('All passports','Sve putovnice')+'</a>'+
+    view.innerHTML='<div class="spread passport-nav"><a href="/" class="back">'+icon('back')+t('All passports','Sve putovnice')+'</a>'+
+      btn('refresh',t('Refresh','Osvježi'),'refresh')+'</div>'+
       heading(r.ref,btn('print',t('Print QR label','Ispiši QR oznaku'),'qr')+
       (admin?btn('edit',t('Edit roller','Uredi valjak'),'edit'):'')+
       btn('quote',eligible?t('New specification','Nova specifikacija'):t('Request a quote','Zatraži ponudu'),'arrow',eligible?'':'primary')+
       (eligible?btn('repeat',repeatLabel(),'plus','primary'):''),client(r.companyId))+
-      '<div class="columns"><div class="stack"><section class="panel"><div class="visual">'+roller(r.ref)+
-      '<div><div class="kicker">'+info.machine+'</div><h2>'+text(r.machine||'—')+'</h2>'+state(r)+'</div></div>'+
-      '<div class="box"><dl>'+['cover','hardness','size','diameter'].map(k=>term(info[k],r[k])).join('')+'</dl>'+
+      '<div class="columns"><div class="stack"><section class="panel">'+twin(r)+
+      '<div class="box"><div class="spread"><div><div class="kicker">'+info.machine+'</div><h2>'+text(r.machine||'—')+'</h2></div>'+state(r)+'</div>'+
+      '<dl class="ruled">'+['cover','hardness','size','diameter'].map(k=>term(info[k],r[k])).join('')+
+      (r.innerDiameter?term(innerName(sleeveShape(r))+' (mm)',r.innerDiameter):'')+'</dl>'+
       '<div class="spread ruled"><strong>'+info.due+'</strong>'+next(r)+'</div></div></section>'+
       (requests.length?'<section class="panel box"><h2>'+t('Repeat quote requests','Ponovljeni upiti za ponudu')+'</h2>'+
         requests.map((q,i)=>'<article class="entry"><div class="spread"><strong>'+date(q.date)+' · Rev. '+text(q.revision)+
@@ -384,12 +474,18 @@
       '<p>'+approved(r)+'</p>'+(r.approvedBy?'<p>'+reviewer(r.approvedBy)+' · '+date(r.approvedAt)+'</p>':
       '<p>'+t('The current revision needs engineering confirmation.','Trenutačna revizija čeka potvrdu stručnjaka.')+'</p>'+
       (admin?btn('approve',t('Review revision','Pregledaj reviziju'),'check'):'') )+'</section>'+
+      identification(r)+
       '<section class="panel box"><h2>'+docTitle+'</h2>'+
       (files.length?files.map(f=>'<a class="doc" download href="/api/files/'+part(f.id)+'">'+icon('files')+'<span>'+text(f.name)+
         '<small>'+date(f.date)+' · '+Math.ceil(f.size/1024)+' KB</small></span>'+icon('download')+'</a>').join(''):'<p>'+t('No documents yet.','Još nema dokumenata.')+'</p>')+
       (admin?btn('upload',t('Upload PDF','Prenesi PDF'),'upload'):'')+'</section>'+
       (admin?'<section class="panel box"><div class="kicker">'+t('Roller Technic only','Samo za Roller Technic')+'</div><dl class="private">'+
         term(info.internal,r.internal)+'</dl></section>':'')+'</div></div>';
+    const modes=view.querySelectorAll('[data-twin]');
+    for(const mode of modes)mode.onclick=()=>{
+      for(const button of modes)button.setAttribute('aria-pressed',String(button===mode));
+      $('geometry').innerHTML=twinDiagram(r,mode.dataset.twin==='end');
+    };
   }
   function render() {
     chrome();
@@ -452,7 +548,8 @@
   const area = (name,val='')=>'<label>'+fieldNames()[name]+'<textarea maxlength="4000" rows="4" name="'+name+'"'+(name==='note'?' required':'')+'>'+text(val)+'</textarea></label>';
   const choose = (name,options,val) => '<label>'+fieldNames()[name]+'<select required name="'+name+'">'+opts(options,val)+'</select></label>';
   const selectCompany = () => choose('companyId',[['',t('Select company','Odaberite tvrtku')],...orgs()],company);
-  const lines = r => ['ref','machine','cover','hardness','size','diameter'].filter(k=>r[k]).map(k=>fieldNames()[k]+' · '+r[k]).join('\n');
+  const lines = r => ['ref','machine','construction','cover','hardness','size','diameter','innerDiameter'].filter(k=>r[k])
+    .map(k=>fieldNames()[k]+' · '+(k==='construction'?formName(sleeveShape(r)):r[k])).join('\n');
   const reviewNote = () => msg(t('Saving creates a new revision that needs engineering review.',
     'Spremanjem nastaje nova revizija koju mora provjeriti stručnjak.'));
   function edit(existing=null,imported=null,selected=null) {
@@ -464,6 +561,11 @@
       (existing?msg(client(existing.companyId)+' · Rev. '+existing.revision):selected?msg(selected.name):selectCompany())+
       '<div class="pair">'+['ref','machine','cover','hardness','size','diameter'].map(k=>field(k,m[k],k==='ref'?'required maxlength="90"':'maxlength="160"')).join('')+
       choose('status',Object.entries(stages()),m.status || 'active')+field('due',m.due,'','date')+'</div>'+
+      '<div class="pair"><label>'+fieldNames().construction+'<select name="construction">'+
+      opts([['',t('Unspecified','Nije određeno')],['roller',formName(false)],['sleeve',formName(true)]],m.construction)+'</select></label>'+
+      field('innerDiameter',m.innerDiameter,'inputmode="decimal" maxlength="11"')+'</div>'+
+      msg(t('Optional twin details. Use Ø120 × 1100 for original diameter × face length. For rollers enter core diameter, for sleeves enter bore diameter. Leave unknown dimensions blank.',
+        'Neobavezni podaci za prikaz. Unesite izvorni promjer × radnu duljinu u obliku Ø120 × 1100. Za valjak unesite promjer jezgre, a za navlaku promjer provrta. Nepoznate mjere ostavite prazne.'))+
       (carry?'<details><summary>'+t('Local notes excluded from upload','Lokalne bilješke izuzete iz prijenosa')+'</summary>'+
       msg(t('After saving, add any certificate reference or service entries separately.','Nakon spremanja zasebno dodajte oznaku certifikata ili zapise o servisu.'))+
       '<p class="copy">'+text(carry)+'</p></details>':'')+
@@ -471,6 +573,13 @@
       area('internal',existing?.internal)+'</details>'+reviewNote(),
       existing?saveText():t('Create passport','Izradi putovnicu'),async fd=>{
         const obj=Object.fromEntries(fd);
+        if(obj.innerDiameter.trim()){
+          const d=dimensions(obj);
+          if(!obj.construction || !measure(obj.innerDiameter) || (d.outer&&!d.inner) ||
+              (d.original&&measure(obj.innerDiameter)>=d.original))
+            throw Error(t('Choose a construction and enter a positive core or bore diameter smaller than the outside diameter.',
+              'Odaberite konstrukciju i unesite pozitivan promjer jezgre ili provrta manji od vanjskog promjera.'));
+        }
         if(selected)obj.companyId=selected.id;
         if(existing)Object.assign(obj,{companyId:existing.companyId,revision:existing.revision});
         const result=await request(existing?'rollers/'+part(existing.id):'rollers',obj);
@@ -478,11 +587,11 @@
       },true);
   }
   function print(r) {
-    const matrix=window.qrcode(0,'M');
-    matrix.addData(location.origin+'/r/'+part(r.id),'Byte');matrix.make();
+    const qr=code(r);
+    if(!qr)return toast(t('Refresh to load the QR label.','Osvježite stranicu za učitavanje QR oznake.'));
     const label=$('label');
-    label.innerHTML='<img class="logo" src="/logo.svg" alt="Roller Technic"><strong>'+text(r.ref)+'</strong>'+
-      matrix.createSvgTag(4,16)+'<small>'+text(location.host)+'</small>';
+    label.innerHTML='<img class="logo" src="/logo.svg" alt="Roller Technic"><strong>'+text(shortId(r))+'</strong>'+
+      qr+'<small>'+text(location.host)+'</small>';
     document.body.classList.add('printing');
     try {window.print();}finally {document.body.classList.remove('printing');label.replaceChildren();}
   }
@@ -692,6 +801,7 @@
   });
   window.addEventListener('hashchange',()=>{if(data&&!pending){closeDialog();render();}});
   window.addEventListener('pagehide',()=>{
+    document.title='My Roller Technic';$('label').replaceChildren();
     sequence++;data=null;directoryQuery=expanded='';closeDialog();view.replaceChildren();$('foot').replaceChildren();$('mast').replaceChildren();$('alerts').textContent='';
   });
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
