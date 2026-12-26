@@ -2,17 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <title>My Roller Technic</title>
-  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/webclip.png">
+  <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="color-scheme" content="light dark">
   <link rel="stylesheet" href="/style.css">
   <script src="/qr.js" defer></script>
   <script src="/import.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <!-- Same engineering illustrations and gradients as the public tools directory. -->
+  <svg class="symbols" aria-hidden="true" focusable="false" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="coat" x2="0" y2="1"><stop stop-color="#163473"/><stop offset=".16" stop-color="#6685d4"/><stop offset=".4" stop-color="#3059b9"/><stop offset=".78" stop-color="#112765"/><stop offset="1" stop-color="#486abd"/></linearGradient>
+      <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#7789a9"/><stop offset=".29" stop-color="#f5f8ff"/><stop offset=".61" stop-color="#879ab5"/><stop offset=".9" stop-color="#dbe5f4"/><stop offset="1" stop-color="#92a3be"/></linearGradient>
+      <symbol id="rt-roller" viewBox="0 0 350 150">
+        <g transform="translate(83 79)">
+          <rect x="-45" y="-9.9" width="279" height="19.8" rx="3" fill="url(#metal)"/>
+          <path d="M0 -45h189v90H0A18.9 45 0 0 1 0 -45" fill="url(#coat)"/>
+          <ellipse cx="189" rx="18.9" ry="45" fill="#193c8e" stroke="#86a7e6"/>
+          <ellipse cx="189" rx="14.85" ry="36" fill="url(#metal)" stroke="#db554b" stroke-width="1.5"/>
+          <path d="M189 -10.8h45v21.6h-45" fill="url(#metal)"/>
+          <ellipse cx="234" rx="4.725" ry="10.8" fill="#9aaac1"/><ellipse cx="234" rx="2.34" ry="5.85" fill="#414e70"/>
+        </g>
+      </symbol>
+      <symbol id="rt-sleeve" viewBox="0 0 350 150">
+        <path d="M55 39h242v80H55a17 40 0 0 1 0-80" fill="url(#coat)"/>
+        <ellipse cx="297" cy="79" rx="17" ry="40" fill="#193c8e" stroke="#86a7e6"/>
+        <ellipse cx="297" cy="79" rx="14" ry="33" fill="url(#metal)" stroke="#db554b" stroke-width="1.5"/>
+        <ellipse cx="297" cy="79" rx="10.5" ry="26" fill="#101d45" stroke="#97acd7"/>
+        <ellipse cx="295" cy="79" rx="8.5" ry="23" fill="#233765"/>
+      </symbol>
+    </defs>
+  </svg>
   <header id="mast"></header>
   <main class="wrap" id="view" tabindex="-1">
     <div class="center panel"><img class="logo" src="/logo.svg" alt="Roller Technic">

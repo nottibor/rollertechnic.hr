@@ -12,7 +12,7 @@ const policies={
   'Cross-Origin-Resource-Policy':'same-origin',
   'X-Frame-Options':'DENY',
   'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()',
-  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'"
+  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'"
 };
 function protect(response) {
   const headers=new Headers(response.headers);
@@ -77,8 +77,10 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
               '<a href="/logout">Odjava / Sign out</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
           }
         }
-        const [type,body]=assets[file];
-        return protect(new Response(request.method==='HEAD'?null:body,{headers:{'Content-Type':type+'; charset=utf-8'}}));
+        const [type,body,encoding]=assets[file];
+        const binary=encoding==='base64';
+        const payload=request.method==='HEAD'?null:binary?Uint8Array.from(atob(body),c=>c.charCodeAt(0)):body;
+        return protect(new Response(payload,{headers:{'Content-Type':binary?type:type+'; charset=utf-8'}}));
       } catch {return reject(503);}
     }
   };

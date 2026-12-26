@@ -10,7 +10,15 @@ const {RT_ACCESS_TEAM:team,RT_ACCESS_AUD:audience,RT_ADMIN_EMAIL:administrator}=
 if(!/^[a-z0-9-]+$/.test(team||'')||!/^[0-9a-f]{64}$/.test(audience||'')||
    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(administrator||''))throw Error('Set RT_ACCESS_TEAM, RT_ACCESS_AUD and RT_ADMIN_EMAIL');
 const min=async (src,loader='js')=>(await transform(src,{loader,minify:true,target:'es2022',legalComments:'inline'})).code;
+// Serve licensed Inter and site icons from the same authenticated origin.
+const font='node_modules/@fontsource-variable/inter/';
+const binary=async (path,type)=>[type,(await readFile(resolve(here,path))).toString('base64'),'base64'];
 const assets={
+  '/inter-latin.woff2':await binary(font+'files/inter-latin-wght-normal.woff2','font/woff2'),
+  '/inter-latin-ext.woff2':await binary(font+'files/inter-latin-ext-wght-normal.woff2','font/woff2'),
+  '/inter-license.txt':['text/plain',await read(font+'LICENSE')],
+  '/images/favicon.png':await binary(resolve(repo,'images/favicon.png'),'image/png'),
+  '/images/webclip.png':await binary(resolve(repo,'images/webclip.png'),'image/png'),
   '/index.html':['text/html',(await read('index.html')).replaceAll('<script src=', '<script data-cfasync="false" src=')],
   '/app.js':['text/javascript',await min(await read('app.js'))],
   '/import.js':['text/javascript',await min(await read('import.js'))],

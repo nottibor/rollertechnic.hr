@@ -5,7 +5,7 @@ import {application} from '../worker.mjs';
 const origin='https://portal.example.test';
 const issuer='https://pilot.cloudflareaccess.com';
 const audience='0'.repeat(64), administrator='office@example.test';
-const assets={'/index.html':['text/html','pilot'], '/style.css':['text/css','main{}']};
+const assets={'/font.woff2':['font/woff2','AP8B','base64'], '/index.html':['text/html','pilot'], '/style.css':['text/css','main{}']};
 const cfg={origin,issuer,audience,administrator,assets};
 const {publicKey,privateKey}=await generateKeyPair('RS256');
 const epoch=Math.floor(Date.now()/1000);
@@ -95,4 +95,14 @@ test('Access PIN by itself cannot open the application or its assets',async()=>{
  assert.equal((await check('/')).status,200);
  active=false;
  assert.equal((await check('/r/10101010-aaaa-4455-9999-111111111111')).status,403);
+});
+
+test('Bundled mobile assets are byte accurate and keep the portal access controls',async()=>{
+  const {load}=fixture();
+  assert.equal((await load('/font.woff2','')).status,401);
+  const res=await load('/font.woff2');
+  assert.equal(res.headers.get('content-type'),'font/woff2');
+  assert.match(res.headers.get('content-security-policy'),/font-src 'self'/);
+  assert.deepEqual([...new Uint8Array(await res.arrayBuffer())],[0,255,1]);
+  assert.equal((await load('/font.woff2',token,{method:'HEAD'})).body,null);
 });

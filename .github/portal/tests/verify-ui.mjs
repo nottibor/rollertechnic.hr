@@ -378,3 +378,35 @@ test('A test invitation always uses the signed-in administrator and sends only t
   assert.deepEqual(posts,[['/api/invitations/test',{language:'hr'}]]);
   assert.equal(q('#alerts').textContent,'Test invitation sent.');
 });
+
+test('Mobile navigation stays open through link focus, closes on Escape and preserves preferences',async t=>{
+  const {w,q,set,posts}=await fixture(t);
+  const menu=()=>q('#menu-toggle');
+  menu().querySelector('svg').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  q('#mast nav a[href="/#access"]').focus();
+  assert.equal(menu().getAttribute('aria-expanded'),'true');
+  set('#language','hr');
+  assert.equal(menu().getAttribute('aria-expanded'),'true');
+  w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));
+  assert.equal(menu().getAttribute('aria-expanded'),'false');
+  assert.equal(w.document.activeElement,menu());
+  menu().click();
+  q('#search').focus();
+  assert.equal(menu().getAttribute('aria-expanded'),'false');
+  assert.equal(q('#language').value,'hr');
+  assert.deepEqual(posts,[]);
+});
+test('Mobile passport cards distinguish sleeves and support common dimension formats',async t=>{
+  const {q,set,posts}=await fixture(t,'/',{rollers:[record,{...record,id:'def',ref:'Tlačni sleeve Ø160 × 1250'}]});
+  assert.equal(q('.thumb use').getAttribute('href'),'#rt-roller');
+  q('#show-filters').click();
+  assert.equal(q('#show-filters').getAttribute('aria-expanded'),'true');
+  for(const query of ['tlacni','160x1250','⌀ 160 × 1250']){
+    set('#search',query);
+    assert.equal(q('.thumb use').getAttribute('href'),'#rt-sleeve');
+  }
+  set('#status','repair');
+  assert.equal(q('#show-filters span').textContent,'1');
+  assert.equal(q('.row[href]'),null);
+  assert.deepEqual(posts,[]);
+});
