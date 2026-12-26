@@ -52,3 +52,26 @@ test('Cross-language lookup finds a Croatian term in every locale and resets fro
     w.close();
   }
 });
+test('After a release, saved pages still load exact older script revisions without intercepting private requests',async()=>{
+  const handlers={};
+  const vm=require('node:vm');
+  const origin='https://example.test';
+  const oldUrl='/js/spec.js?v=previous';
+  const cached=new Map([['/rt-offline-complete','saved'],[oldUrl,'previous script']]);
+  const ctx={
+    URL,location:{origin},
+    self:{addEventListener:(type,fn)=>handlers[type]=fn},
+    fetch:async()=>{throw Error('offline')},
+    caches:{keys:async()=>['rt-workshop-v1-en-old'],open:async()=>({match:key=>cached.get(key)})}
+  };
+  vm.runInNewContext(read('rt-offline.js'),ctx);
+  function get(path,method='GET'){
+    let response;
+    handlers.fetch({request:new Request(origin+path,{method}),respondWith:p=>response=p});
+    return response;
+  }
+  assert.equal(await get(oldUrl),'previous script');
+  await assert.rejects(get('/js/spec.js?v=unknown'),/offline/);
+  for(const path of ['/contact-and-quote.html','/api/companies','/r/test','/cdn-cgi/access/login'])assert.equal(get(path),undefined);
+  assert.equal(get('/tools/','POST'),undefined);
+});

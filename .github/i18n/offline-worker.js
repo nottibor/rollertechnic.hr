@@ -3,6 +3,9 @@
 const prefix='rt-workshop-v1-';
 const pages=new Set(Object.values(workshop.packs).flat());
 const assets=new Set(workshop.assets);
+// A saved language may still use earlier revision queries until its next refresh.
+// Look up that exact cache key only, never mix script versions across releases.
+const assetPaths=new Set(workshop.assets.map(url=>url.split('?')[0]));
 const readyKey='/rt-offline-complete';
 const pending=new Map();
 const nameFor=lang=>prefix+lang+'-'+workshop.rev;
@@ -75,5 +78,5 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);
   if(u.origin!==location.origin)return;
   const key=pages.has(u.pathname)?u.pathname:u.pathname+u.search;
-  if(pages.has(key)||assets.has(key))e.respondWith(offline(r,key));
+  if(pages.has(key)||assetPaths.has(u.pathname))e.respondWith(offline(r,key));
 });

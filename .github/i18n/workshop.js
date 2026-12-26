@@ -54,7 +54,7 @@
         save.disabled=remove.disabled=false;
         if(msg.error){state.textContent=t[7];return}
         save.textContent=msg.saved?t[10]:t[2];remove.hidden=!msg.saved;
-        state.textContent=msg.saved?t[5]:'';
+        state.textContent=msg.stale?t[5]+' · '+t[10]:msg.saved?t[5]:'';
       }
       channel.port1.onmessage=({data})=>{
         if(data.progress)state.textContent=t[4]+' '+data.progress;
