@@ -78,6 +78,8 @@ body #rt-consent button[value] {height:auto;white-space:normal;overflow-wrap:any
  body .section_gallery8 .gallery-caption {min-height:56px}
 }
 @media(max-width:500px) {
+ /* Keep the underlined “EVERY LAYER.” inside the hero on narrow screens. */
+ html[lang=en] .rt-hero-headline {font-size:min(12vw,48px)}
  html:not([lang=en]) #rt-consent:not([hidden]) {grid-template-columns:1fr}
  body .rt-figure {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  body .rt-figure .rt-explode-toggle {line-height:1.25}
@@ -303,11 +305,21 @@ html[data-night] body :is(#rt-settings,.navigation-icon-button):is(:hover,:focus
 /* Separate the automatic option from the language buttons. */
 .rt-mobile-prefs .rt-auto {grid-column:1/-1}
 .rt-prefs .rt-pop {max-height:calc(100dvh - 94px);overflow-y:auto}
-.rt-suggestion {display:flex;align-items:center;justify-content:center;gap:10px;background:var(--pref-on);color:var(--pref-ink);font:650 15px/1.4 Inter,Arial,sans-serif;position:relative;z-index:2}
-.rt-suggestion a,.rt-suggestion button {padding:12px;color:inherit;text-decoration:none;min-height:44px}
-.rt-suggestion a:hover {text-decoration:underline}
-.rt-suggestion button {font-size:22px;line-height:1;background:transparent;min-width:44px}
-.rt-suggestion :focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+/* Keep the suggested language and its dismiss action independently tappable. */
+.rt-suggestion {
+ display:flex;position:relative;z-index:2;width:90%;max-width:640px;margin:min(5vw,24px) auto;
+ border-radius:11px;box-shadow:0 2px 5px #0107361a;background:var(--pref-ink);color:var(--pref-bg);
+ font:650 15px/1.4 Inter,Arial,sans-serif
+}
+.rt-suggestion :is(a,button) {
+ display:flex;align-items:center;justify-content:center;min-height:48px;border:0;
+ background:transparent;color:inherit;text-decoration:none;cursor:pointer
+}
+.rt-suggestion a {flex:1;min-width:0;padding:10px 12px;border-radius:11px 0 0 11px;text-align:center;overflow-wrap:anywhere}
+.rt-suggestion button {flex:0 0 48px;padding:0;border-radius:0 11px 11px 0;position:relative;font:500 23px/1 Inter,Arial,sans-serif}
+.rt-suggestion button::before {content:"";position:absolute;left:0;height:50%;border-left:1px solid;opacity:.3}
+.rt-suggestion :is(a,button):hover {background:#8597d933}
+html body .rt-suggestion :focus-visible {outline:2px solid currentColor!important;outline-offset:-4px}
 html:lang(zh) .rt-mobile-prefs :is(.rt-auto,[data-mode=system])::before {content:"自动"}
 html:lang(zh) body {--face:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-family:var(--face)}
 html:lang(zh) body[data-rt-inner] h1 {line-height:1.32!important;letter-spacing:normal!important}

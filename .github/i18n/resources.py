@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 from bs4 import BeautifulSoup
 import spec
+import seo
 import engineering as et
 
 HERE = Path(__file__).parent
@@ -120,7 +121,8 @@ def underline(title,lang):
     return esc(a+sep)+'<em class="rt-mark">'+esc(b)+'''<svg aria-hidden="true" viewBox="0 0 440 14" preserveAspectRatio="none"><path d="M1 8Q52 3 112 4L100 3Q177 1 236 4C305 5 371 1 431 6L422 7L440 9L421 9L428 11C276 5 140 10 14 11L21 10L0 11Z"/></svg></em>'''
 
 class Resources:
-    def __init__(self,lang,prefix,tags,version):
+    def __init__(self,lang,prefix,tags,version,translate):
+        self.translate=translate
         self.lang,self.pre,self.tags,self.version=lang,prefix,tags,version
         self.ui=UI[lang]
         self.pages={INDEX:self.ui[:2],SOLUTIONS:self.ui[2:4],TOOL:self.ui[4:6]}
@@ -326,10 +328,7 @@ class Resources:
         for a in d.select('link[hreflang],a[hreflang]'):
             dest=self.url(file,tags[a['hreflang']])
             a['href']=BASE+dest if a.name=='link' else dest
-        img=BASE+'/images/rt-'+pic+'.webp'
-        for attr,value in [('description',desc),('og:title',head),('twitter:title',head),('og:description',desc),('twitter:description',desc),('og:url',url),('og:image',img),('twitter:image',img),('og:type','article' if guide and not index else 'website')]:
-            for tag in d.select(f'meta[property="{attr}"],meta[name="{attr}"]'):
-                tag['content']=value
+        d.select_one('meta[name="description"]')['content']=desc
         crumbs=d.select_one('.site-breadcrumb ol')
         home=crumbs.a.get_text(strip=True)
         crumbs.clear()
@@ -349,13 +348,14 @@ class Resources:
         graph=json.loads(script.string)
         for item in graph['@graph']:
             if item['@type']=='WebPage':
-                item.update({'@id':url+'#webpage','url':url,'name':head,'description':desc,'image':img})
+                item.update({'@id':url+'#webpage','url':url,'name':head,'description':desc})
                 if index:item['@type']='CollectionPage'
                 if guide and not index:item['@type']='TechArticle'
             if item['@type']=='BreadcrumbList':item['itemListElement']=trail
         script.string=json.dumps(graph,ensure_ascii=False).replace('</','<\\/')
         out=Path(self.pre[lang].lstrip('/'))/file
         out.parent.mkdir(exist_ok=True,parents=True)
+        seo.publish(d,file,self.translate,pic,article=guide and not index)
         out.write_text(str(d))
         return url
 

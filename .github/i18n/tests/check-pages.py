@@ -14,12 +14,40 @@ assert len(urls)==len(pages)==len(codes)*51
 titles=set()
 descriptions=set()
 links=0
+cards=set()
+navigation={url:set() for url in urls}
+by_lang={lang:set() for lang in codes}
+
+def check_preview(d,url,title,desc):
+    def meta(key):
+        attr='property' if key.startswith('og:') else 'name'
+        tags=d.head.find_all('meta',attrs={attr:key})
+        assert len(tags)==1 and tags[0].get('content'),(url,key)
+        return tags[0]['content']
+    assert not d.head.select('meta[property^="twitter:"]'),url
+    assert meta('twitter:card')=='summary_large_image',url
+    assert meta('og:title')==meta('twitter:title')==title,url
+    assert meta('og:description')==meta('twitter:description')==desc,url
+    assert meta('og:image:type')=='image/jpeg',url
+    assert meta('og:image:width')=='1200' and meta('og:image:height')=='630',url
+    assert meta('og:image:alt')==meta('twitter:image:alt'),url
+    image=meta('og:image')
+    assert image==meta('twitter:image') and image.startswith(host+'/images/social/'),url
+    if image not in cards:
+        data=Path(urlsplit(image).path[1:]).read_bytes()
+        # Baseline or progressive JPEG. SOF contains precision, height and width.
+        assert data.startswith(b'\xff\xd8') and data.endswith(b'\xff\xd9'),image
+        assert re.search(rb'\xff[\xc0\xc2]..\x08\x02\x76\x04\xb0',data,re.S),image
+        cards.add(image)
+    return image
+
 for url in urls:
     name=urlsplit(url).path
     file=Path(name[1:]+('index.html' if name.endswith('/') else ''))
     d=BeautifulSoup(file.read_bytes(),'html.parser')
     lang=d.html['lang']
     assert name.startswith(codes[lang]+'/')
+    by_lang[lang].add(url)
     key=name[len(codes[lang]):]
     assert d.select_one('link[rel=canonical]')['href']==url,url
     assert d.select_one('meta[property="og:url"]')['content']==url
@@ -27,6 +55,15 @@ for url in urls:
     desc=d.select_one('meta[name="description"]')['content']
     assert title and title not in titles,(url,title)
     assert desc and desc not in descriptions,(url,desc)
+    image=check_preview(d,url,title,desc)
+    ids=[el['id'] for el in d.find_all(id=True)]
+    assert len(ids)==len(set(ids)),url
+    if key=='/':
+        assert image.endswith('/industrial-rollers.jpg'),url
+    if key=='/services/sleeve-coverings.html':
+        assert image.endswith('/printing-sleeves.jpg'),url
+    if key.startswith('/uvex-safety-equipment/'):
+        assert image.rsplit('/',1)[1] in {'safety-glasses.jpg','sports-eyewear.jpg','ski-goggles.jpg','sunglasses.jpg'},url
     titles.add(title)
     descriptions.add(desc)
     alternates={el['hreflang']:el['href'] for el in d.select('head link[hreflang]')}
@@ -76,7 +113,13 @@ for url in urls:
         for entity in json.loads(sc.string)['@graph']:
             if entity['@type'] in ('WebPage','TechArticle','CollectionPage'):
                 assert entity['url']==url and entity['inLanguage']==lang
+                assert entity['image']['url']==image and entity['image']['@id']==url+'#primaryimage',url
+                if entity['@type']=='TechArticle':
+                    assert entity['headline'] and entity['mainEntityOfPage']==url,url
+                else:
+                    assert entity['primaryImageOfPage']['@id']==entity['image']['@id'],url
             if entity['@type']=='BreadcrumbList':
+                assert len(entity['itemListElement'])>=2 and entity['@id']==url+'#breadcrumb',url
                 assert entity['itemListElement'][-1]['item']==url
     for a in d.select('a[href]'):
         dest=urlsplit(urljoin(url,a['href']))
@@ -85,8 +128,22 @@ for url in urls:
         assert host+dest.path in pages,(url,dest.path)
         if a.has_attr('hreflang'):
             assert host+dest.path==alternates[a['hreflang']]
-        elif lang!='en':
-            assert dest.path.startswith(codes[lang]+'/'),(url,dest.path)
+        else:
+            navigation[url].add(host+dest.path)
+            if lang!='en':
+                assert dest.path.startswith(codes[lang]+'/'),(url,dest.path)
+# Crawl page links from each homepage without relying on the language picker.
+for lang,prefix in codes.items():
+    start=host+prefix+'/'
+    reached={start}
+    queue=[start]
+    while queue:
+        for target in navigation[queue.pop()] - reached:
+            assert target in by_lang[lang],(lang,target)
+            reached.add(target)
+            queue.append(target)
+    assert reached==by_lang[lang],sorted(by_lang[lang]-reached)
+print(f'PASS {len(cards)} JPEG cards and {len(pages)} reachable pages')
 for route,expected in [('products','/services/services.html'),('en','/'),('en/home','/')]:
     r=BeautifulSoup((Path(route)/'index.html').read_text(),'html.parser')
     assert r.find('meta',attrs={'http-equiv':'refresh'})['content']=='0; url='+expected

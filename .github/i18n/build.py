@@ -7,6 +7,7 @@ import re, json
 from copy import deepcopy
 import quotes as enquiry
 import resources
+import seo
 from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
 from pathlib import Path
@@ -175,7 +176,6 @@ def metadata(d, lang, file, T):
     url = host + path(lang, file)
     d.html["lang"] = tags[lang]
     d.select_one('link[rel="canonical"]')["href"] = url
-    d.select_one('meta[property="og:url"]')["content"] = url
     for k in [*names, "x-default"]:
         d.head.append(
             d.new_tag(
@@ -340,7 +340,7 @@ def build():
     catalogs = {lang: catalog(lang) for lang in names}
     for lang, T in catalogs.items():
         explorer(original, lang, T)
-    editions = {lang: resources.Resources(lang, prefix, tags, version) for lang in names}
+    editions = {lang: resources.Resources(lang, prefix, tags, version, catalogs[lang]) for lang in names}
     # Use the products page as the source for missing contact shortcuts. Normalise
     # its relative path before translating a copy for a page at a different depth.
     products = load(pages[resources.PRODUCTS].read_text())
@@ -440,6 +440,15 @@ def build():
             if page.stem == "privacy-policy":
                 enquiry.notice(d, lang)
             editions[lang].augment(d, file)
+            # Remove the unused, hidden Webflow template logo.
+            for logo in d.select('img.uui-logo_image[src="/images/untitled-ui-logo.png"]'):
+                logo.decompose()
+            # Webflow reuses the same clip ID for every card arrow.
+            for i, clip in enumerate(d.select('svg [id="clip0_165_174"]'), 1):
+                clip["id"] = f"rt-clip-{i}"
+                for g in clip.find_parent("svg").select('[clip-path="url(#clip0_165_174)"]'):
+                    g["clip-path"] = f"url(#rt-clip-{i})"
+            seo.publish(d, file, T)
             dest.write_text(str(d))
             urls.append(host + path(lang, file))
     for edition in editions.values():
