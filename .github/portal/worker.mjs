@@ -1,5 +1,5 @@
 import {createRemoteJWKSet, jwtVerify} from 'jose';
-import {api} from './api.mjs';
+import {api,activeCompany} from './api.mjs';
 
 // All assets are bundled by build.mjs. Never read the application identity
 // from an email header or use a request-controlled host as the issuer.
@@ -51,7 +51,8 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
       } catch { return reject(401); }
 
       try {
-        const bindings={DB:env.DB,FILES:env.FILES,ADMIN_EMAIL:administrator};
+        const bindings={DB:env.DB,FILES:env.FILES,ADMIN_EMAIL:administrator,
+          RESEND_API_KEY:env.RESEND_API_KEY,MANUAL_ACCESS:env.AUTO_ACCESS!=='enabled'};
         if(path==='/api/seed'||path==='/api/supplier')return reject(404);
         if (path.startsWith('/api/')) {
           if (request.method==='HEAD')return reject(405);
@@ -63,6 +64,19 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
         if(path==='/supplier'||path==='/supplier/')return protect(Response.redirect(origin+'/',302));
         const file=path==='/'||/^\/r\/[0-9a-f-]{36}$/.test(path)?'/index.html':path;
         if(!Object.hasOwn(assets,file))return reject(404);
+        // A valid Access session proves the address only. Never serve the
+        // customer application to an unassigned, revoked or deleted identity.
+        if(email!==administrator.trim().toLowerCase()){
+          if(!bindings.DB)return reject(503);
+          if(!await bindings.DB.prepare(activeCompany).bind(email).first()){
+            if(file!=='/index.html')return reject(403);
+            return protect(new Response(request.method==='HEAD'?null:
+              '<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+              '<title>My Roller Technic</title><main><h1>My Roller Technic</h1><p>Za ovu adresu nije odobren pristup. Prijavite se adresom na koju ste primili pozivnicu.</p>'+
+              '<p lang="en">Access is unavailable. Sign in with the email address that received your invitation.</p>'+
+              '<a href="/logout">Odjava / Sign out</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
+          }
+        }
         const [type,body]=assets[file];
         return protect(new Response(request.method==='HEAD'?null:body,{headers:{'Content-Type':type+'; charset=utf-8'}}));
       } catch {return reject(503);}

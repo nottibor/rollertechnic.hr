@@ -4,14 +4,17 @@ The portal runs as its own Cloudflare Worker. The public Webflow export, offline
 
 ## Customer directory
 
-- Sign in at https://portal.rollertechnic.hr using the address approved by Roller Technic. The Access team domain may use another brand. Check the sign-in hostname before entering a code.
+- Sign in at https://portal.rollertechnic.hr using the address approved by Roller Technic. Enter the approved email address at the Cloudflare Access prompt and use the one-time PIN delivered to that mailbox. A valid session can be reused until sign-out or expiry.
 - Adding a company in **Companies & access** saves its name only. A company with no approved members is visible only to the administrator. The directory is searchable by company or member email. Keep customer lists in the private database and out of the repository.
 - Add a company before creating or importing a roller. For an existing offline passport, download the encrypted .rtp file from the original tool, unlock it locally and review the selected fields. Archive the original file and its passphrase separately. Re-enter certificate references and service notes only if they should be shared.
 - Print a new QR from the saved record. The label contains a permanent link. Access checks still apply to each scan. Old offline codes are snapshots and do not sync.
-- Only approved company members can read their company records. Each email belongs to one company. To onboard someone, verify their identity and company, assign their email in **Companies & access**, then explicitly allow that same address in this application's Cloudflare Access policy. The one-time PIN is sent when they request a login. Portal membership alone sends no email and does not override Access. To revoke access, disable membership, remove the individual Access grant and revoke their Access session.
+- Cloudflare Access verifies the email. The Worker checks the signed JWT and requires an active company membership on every customer request. The only administrator is the configured address. Each email belongs to a single company.
+- To onboard a customer, verify the recipient and company, open that company in **Companies & access**, select **Send invitation**, choose Croatian or English and confirm the recipient. The email links to the portal and contains no sign-in token. The recipient requests a one-time code during sign-in.
+- Changing an active address revokes the old membership and sends an invitation to the replacement. Changing an inactive address keeps it inactive. Disabling access stops future requests immediately. Mail status records provider acceptance, not inbox delivery. If sending fails, access remains saved. Resend or revoke it in the same row. The test button sends only to the signed-in administrator.
+- **Delete company** requires the exact name. It moves the company into **Trash**, revokes every membership and hides its records. Restoring brings back the records without granting access or sending emails. Names remain reserved while in Trash.
 - Use the portal only for engineering and delivery details. Keep commercial correspondence in email. Checks on typed text and filenames reduce mistakes but cannot verify arbitrary documents or unmarked numbers. Service entries are visible to the customer. Uploaded PDFs are customer-visible, restricted to 10 MiB each and delivered as downloads. The portal checks basic format, not malware. Only upload reviewed files.
 - Confirm engineering suitability before approving a specification. Edits and new documents require fresh review. Approval is attributed to the signed-in address, so use individually assigned identities for accountable sign-off before production use.
-- Repeat requests are recorded in the portal and require the current approved revision. Check the open requests filter to follow up and mark them closed. They are not purchase orders. No automated reminders, email invitations or order notifications are sent.
+- Repeat requests are recorded in the portal and require the current approved revision. Check the open requests filter to follow up and mark them closed. They are not purchase orders. The portal does not send automatic reminders or order notifications.
 
 ## Build and verification
 
@@ -24,6 +27,12 @@ Set these deployment inputs in the build environment, keeping generated code out
 - `RT_ADMIN_EMAIL` is the approved administrator email.
 
 Run `npm run build` from this folder. The script includes the original logo and the QR library from this repository. The result is `dist/worker.mjs`, a single ES module for the portal Worker. Deploy with bindings named `DB` (an EU D1 database) and `FILES` (a private EU R2 Standard bucket). Do not expose the bucket or deploy the compiled module to GitHub Pages. Keep the Access hostname and origin in build.mjs aligned. Review the access policy before connecting DNS.
+
+For runtime configuration, store a Resend sending-only key restricted to the verified mail domain in the Worker secret `RESEND_API_KEY`. Without it, the invitation control is disabled. The delivery code never sends customer names or addresses to the public site. Do not include credentials in the bundle.
+
+Access policies must allow the intended users to authenticate by PIN. Leave `AUTO_ACCESS` unset for a separate Cloudflare allowlist, and manage it before inviting each customer. Only set `AUTO_ACCESS=enabled` after configuring the portal application to accept verified PIN logins and confirming that membership checks are deployed. This setting controls the instructions shown to administrators. It cannot grant entry or change a Cloudflare policy. Never use a bypass policy. Do not roll back to an older Worker without restoring the narrower policy first.
+
+The first administrator API request creates the trash and invitation history tables in a single additive migration. No existing member receives an invitation on migration.
 
 Older deployments must remove the legacy empty column from rt_specs before using the revised write path. Check all revisions and use a verified recovery point.
 

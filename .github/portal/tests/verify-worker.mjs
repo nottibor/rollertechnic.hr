@@ -79,3 +79,20 @@ test('Retired links lead home and obsolete settings cannot enable a board or dem
   }
   assert.equal(calls.length,0);
 });
+
+test('Access PIN by itself cannot open the application or its assets',async()=>{
+ const {load}=fixture(),email='customer@example.test',jwt=await sign({email});
+ let active=false;
+ const DB={prepare:sql=>{
+   assert.match(sql,/rt_members.+active=1.+rt_trash/);
+   return {bind:user=>({first:()=>active&&user===email?{companyId:'company'}:null})};
+ }};
+ const check=path=>load(path,jwt,{},{...env,DB});
+ assert.equal((await check('/')).status,403);
+ assert.equal((await check('/style.css')).status,403);
+ assert.equal((await check('/logout')).status,302);
+ active=true;
+ assert.equal((await check('/')).status,200);
+ active=false;
+ assert.equal((await check('/r/10101010-aaaa-4455-9999-111111111111')).status,403);
+});

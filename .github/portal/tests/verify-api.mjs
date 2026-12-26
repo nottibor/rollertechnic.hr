@@ -26,7 +26,9 @@ function fixture(t) {
       return results;
     } catch(e) { db.exec('ROLLBACK'); throw e; }
   }
-  const env={ADMIN_EMAIL:'owner@example.test',DB:{prepare,batch}};
+  const mail=[];
+  const env={ADMIN_EMAIL:'owner@example.test',DB:{prepare,batch},RESEND_API_KEY:'mock-for-tests',
+    mailTransport:async (url,opts)=>{mail.push(JSON.parse(opts.body));return Response.json({id:'mock'});}};
   const call=(who,path='state',data)=>{
     const opts=data===undefined?{}:{method:'POST',body:data instanceof FormData?data:JSON.stringify(data)};
     if(data!==undefined && !(data instanceof FormData)) opts.headers={'Content-Type':'application/json'};
@@ -41,7 +43,7 @@ function fixture(t) {
     return json;
   };
   const admin=(...args)=>read(env.ADMIN_EMAIL,...args);
-  return {db,env,call,read,admin};
+  return {db,env,call,read,admin,mail};
 }
 const a='first@example.test',b='second@example.test';
 async function pilot(f) {
@@ -54,8 +56,8 @@ async function pilot(f) {
   }
   const {companies,rollers}=await f.admin();
   const companyId=companies[0].id, other=companies[1].id;
-  await f.admin('members',{companyId,email:a,active:true});
-  await f.admin('members',{companyId:other,email:b,active:true});
+  await f.admin('members',{companyId,email:a,active:true,invite:true,language:'hr'});
+  await f.admin('members',{companyId:other,email:b,active:true,invite:true,language:'hr'});
   return {companyId,other,r:rollers.find(r=>r.companyId===companyId),s:rollers.find(r=>r.companyId===other)};
 }
 
@@ -89,13 +91,13 @@ test('Seeding unavailable, memberships scoped, disabled access immediately lost'
   assert.equal('members' in first,false);
   assert.equal(JSON.stringify(first).includes(other),false);
   assert.equal(JSON.stringify(first).includes(f.env.ADMIN_EMAIL),false);
-  await f.admin('members',{companyId:other,email:a,active:true},409);
+  await f.admin('members',{companyId:other,email:a,active:true,invite:true,language:'hr'},409);
   await f.admin('members',{companyId,email:a,active:false});
   await f.read(a,'state',undefined,403);
   await f.read(a,'rollers/'+r.id+'/events',{date:'2026-08-20',text:'Rejected'},403);
-  await f.admin('members',{companyId,email:a,active:true});
+  await f.admin('members',{companyId,email:a,active:true,invite:true,language:'hr'});
   assert.equal((await f.read(a)).rollers.length,2);
-  await f.admin('members',{companyId,email:f.env.ADMIN_EMAIL,active:true},400);
+  await f.admin('members',{companyId,email:f.env.ADMIN_EMAIL,active:true,invite:true,language:'hr'},400);
 });
 test('Customers cannot write admin endpoints or append history to another company',async t=>{
   const f=fixture(t);
@@ -274,4 +276,94 @@ test('A directory of companies has no memberships, history or invitations by def
     await f.admin(path,undefined,404);
     await f.admin(path,{},404);
   }
+});
+
+test('Only the admin grants access and a new active email receives one invitation',async t=>{
+  const f=fixture(t);
+  const {id:companyId}=await f.admin('companies',{name:'One mill'});
+  const details={companyId,email:a,active:true,language:'hr'};
+  await f.admin('members',details,400);
+  assert.equal(f.mail.length,0);
+  const invite={...details,invite:true};
+  const key=f.env.RESEND_API_KEY;
+  f.env.RESEND_API_KEY='';
+  await f.admin('members',invite,503);
+  assert.deepEqual((await f.admin()).members,[]);
+  f.env.RESEND_API_KEY=key;
+  const response=await f.admin('members',invite);
+  assert.equal(response.delivery,'sent');
+  assert.deepEqual(f.mail[0].to,[a]);
+  await f.admin('members',invite,409);
+  await f.admin('members/resend',details,429);
+  for(const path of ['members/change','members/resend','invitations/test','companies/'+companyId+'/delete'])
+    await f.read(a,path,{...details,name:'One mill',newEmail:b},403);
+  assert.equal(f.mail.length,1);
+  const switched=await f.admin('members/change',{...details,newEmail:b,language:'en'});
+  assert.equal(switched.delivery,'sent');
+  assert.deepEqual(f.mail[1].to,[b]);
+  await f.read(a,'state',undefined,403);
+  assert.equal((await f.read(b)).companies[0].id,companyId);
+  const status=await f.admin();
+  assert.equal(status.members[0].email,b);
+  assert.equal(status.members[0].language,'en');
+  assert.equal(status.members[0].delivery,'sent');
+  assert.equal(JSON.stringify(status).includes(key),false);
+  const {id:second}=await f.admin('companies',{name:'Two mills'});
+  await f.admin('members',{...invite,companyId:second},409);
+  await f.admin('members/change',{...details,newEmail:'third@example.test'},409);
+  await f.admin('members',{companyId,email:b,active:false});
+  await f.admin('members/change',{companyId,email:b,newEmail:a,active:false});
+  await f.read(a,'state',undefined,403);
+  assert.equal(f.mail.length,2);
+});
+
+test('Trash hides records and never reactivates old grants, even after recovery',async t=>{
+  const f=fixture(t);
+  const {companyId,other,r}=await pilot(f);
+  const dest='companies/'+companyId, del=dest+'/delete',restore=dest+'/restore';
+  const body={name:'Factory A'};
+  await f.admin(del,{name:'Factory B'},409);
+  assert.equal((await f.read(a)).rollers.length,2);
+  await f.admin(del,body);
+  await f.admin(del,body,409);
+  await f.read(a,'state',undefined,403);
+  const hidden=await f.admin();
+  assert.deepEqual(hidden.companies.map(c=>c.id),[other]);
+  assert.equal(hidden.deletedCompanies[0].name,body.name);
+  assert.equal(hidden.rollers.length,2);
+  assert.deepEqual(hidden.members.map(m=>m.email),[b]);
+  const customer=await f.read(b);
+  assert.equal('deletedCompanies' in customer,false);
+  assert.equal('invitations' in customer,false);
+  assert.equal(customer.rollers.length,2);
+  await f.admin('members',{companyId,email:a,active:true,invite:true,language:'en'},409);
+  await f.admin('rollers',{companyId,ref:'Secret'},409);
+  await f.admin('rollers/'+r.id+'/approve',{revision:1},409);
+  await f.admin('rollers/'+r.id+'/events',{date:'2026-01-01',text:'Old page'},404);
+  await f.admin(restore,body);
+  await f.read(a,'state',undefined,403);
+  const restored=await f.admin();
+  assert.equal(restored.rollers.length,4);
+  assert.equal(restored.deletedCompanies.length,0);
+  assert.equal(restored.members.find(x=>x.email===a).active,false);
+  assert.equal(f.mail.length,2);
+});
+
+test('Email delivery failures stay visible, explicit resend and admin-only preview are scoped',async t=>{
+  const f=fixture(t);
+  const {companyId}=await pilot(f);
+  const send=f.env.mailTransport;
+  f.env.mailTransport=async()=>{throw Error('Provider failed');};
+  const body={companyId,email:a,newEmail:'old@example.test',active:true,language:'hr'};
+  assert.equal((await f.admin('members/change',body)).delivery,'failed');
+  assert.equal((await f.admin()).members.find(m=>m.email===body.newEmail).delivery,'failed');
+  await f.read(a,'state',undefined,403);
+  f.env.mailTransport=send;
+  await f.admin('members/resend',{companyId,email:body.newEmail,language:'hr'});
+  assert.deepEqual(f.mail.at(-1).to,[body.newEmail]);
+  assert.equal((await f.admin()).members.find(m=>m.email===body.newEmail).delivery,'sent');
+  await f.admin('invitations/test',{language:'hr',email:b});
+  assert.deepEqual(f.mail.at(-1).to,[f.env.ADMIN_EMAIL]);
+  assert.equal((await f.admin()).members.length,2);
+  await f.admin('invitations/test',{language:'hr'},429);
 });

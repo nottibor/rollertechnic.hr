@@ -10,20 +10,20 @@ const record = {
   due:'2020-03-14',status:'active',revision:2,events:[{text:'<i>Sample</i>',date:'2020-01-01'}],
   files:[{id:'doc-1',name:'Report.pdf',date:'2020-01-01',size:2112}],cost:'Hidden cost',internal:'Private notes'
 };
-async function fixture(t,path='/',options={},denied=false) {
+async function fixture(t,path='/',options={},denied=false,delivery='sent') {
   const virtualConsole=new VirtualConsole();
   let errors=[];
   virtualConsole.on('jsdomError',e=>errors.push(e.message));
   const {window:w}=new JSDOM(get('index.html'),{virtualConsole,runScripts:'outside-only',url:'https://portal.example.test'+path});
   t.after(()=>{w.close();assert.deepEqual(errors,[]);});
-  const state={admin:true,email:'pilot@example.test',members:[],companies:[{id:'company-a',name:'Demo A'}],rollers:[record],filesMax:1572864,...options};
+  const state={admin:true,invitations:true,deletedCompanies:[],email:'pilot@example.test',members:[],companies:[{id:'company-a',name:'Demo A'}],rollers:[record],filesMax:1572864,...options};
   const posts=[];
   w.fetch=async (url,init)=>{
     if (url==='/api/state')return Response.json(denied?{error:'Denied'}:state,{status:denied?403:200});
     assert.equal(init.headers['X-RT-Request'],'portal');
     assert.equal(init.method,'POST');
     posts.push([url,typeof init.body==='string'?JSON.parse(init.body):init.body]);
-    return Response.json({ok:true});
+    return Response.json({ok:true,delivery});
   };
   const dialog=w.document.getElementById('modal');
   dialog.showModal=()=>dialog.open=true;
@@ -85,7 +85,7 @@ test('Client can add service notes, see files and review a quote without exposin
   assert.equal(q('dialog a').href,'https://rollertechnic.hr/contact-and-quote.html');
   assert.equal(posts.length,1);
 });
-test('Manual grants require explicit confirmation for one company',async t=>{
+test('Manual invitations require explicit confirmation for one company',async t=>{
   const {q,act,posts,submit,set}=await fixture(t,'/#access');
   act('grant-0');
   assert.equal(q('dialog strong').textContent,'Demo A');
@@ -95,7 +95,8 @@ test('Manual grants require explicit confirmation for one company',async t=>{
   assert.equal(posts.length,0);
   q('dialog [type=checkbox]').checked=true;
   await submit();
-  assert.deepEqual(posts[0],['/api/members',{email:'client@example.test',companyId:'company-a',active:true}]);
+  assert.deepEqual(posts[0],['/api/members',{email:'client@example.test',companyId:'company-a',active:true,language:'en',invite:true}]);
+  assert.equal(q('#alerts').textContent,'Invitation sent.');
 });
 test('Empty workspace cannot add sample records or reach a partner board',async t=>{
   const {q,posts}=await fixture(t,'/',{companies:[],rollers:[]});
@@ -181,14 +182,20 @@ test('Admin counts open quotes per request and closes a selected request only af
   await submit();
   assert.deepEqual(posts,[['/api/requests/req1/close',{}]]);
 });
-test('Membership explicitly requires a separate Cloudflare Access allowlist in EN and HR',async t=>{
+test('Invitations explain passwordless login and only mention manual access when required',async t=>{
   const {act,q,set}=await fixture(t,'/#access');
   act('grant-0');
-  assert.match(q('dialog').textContent,/No invitation.*Cloudflare Access/);
+  assert.match(q('dialog').textContent,/one-time code/);
+  assert.doesNotMatch(q('dialog').textContent,/Cloudflare Access/);
   act('close');
   set('#language','hr');
   act('grant-0');
-  assert.match(q('dialog').textContent,/Pozivnica se ne šalje.*Cloudflare Access/);
+  assert.match(q('dialog').textContent,/jednokratni kod/);
+  assert.equal(q('dialog [name=language]').value,'hr');
+  assert.doesNotMatch(q('dialog').textContent,/Cloudflare Access/);
+  const manual=await fixture(t,'/#access',{manualAccess:true});
+  manual.act('grant-0');
+  assert.match(manual.q('dialog').textContent,/Cloudflare Access/);
 });
 
 test('The administrator has technical notes and no monetary field',async t=>{
@@ -274,4 +281,100 @@ test('A roller created from a company row stays scoped to the selected company',
   await submit();
   assert.equal(posts[0][1].companyId,'company-c');
   assert.equal(posts.length,1);
+});
+
+test('Delete requires an exact company name and never sends email',async t=>{
+  const {q,act,set,submit,posts}=await fixture(t,'/#access',directory);
+  act('delete-0');
+  assert.ok(q('dialog button.danger'));
+  assert.match(q('dialog').textContent,/hides its passports/);
+  assert.equal(q('dialog strong b'),null);
+  set('[name=name]','Example B');
+  await submit();
+  assert.match(q('#issue').textContent,/does not match/);
+  assert.deepEqual(posts,[]);
+  set('[name=name]',directory.companies[0].name);
+  await submit();
+  assert.deepEqual(posts,[['/api/companies/company-a/delete',{name:directory.companies[0].name}]]);
+  assert.match(q('#alerts').textContent,/Trash/);
+});
+test('Trash remains available when there are no active companies and restore does not invite',async t=>{
+  const {q,act,posts,submit}=await fixture(t,'/',{companies:[],rollers:[],
+    deletedCompanies:[{id:'company-a',name:'<i>Retired</i>',deletedAt:'2026-12-23T12:00:00Z'}]});
+  assert.match(q('[data-action=trash]').textContent,/Trash \(1\)/);
+  act('trash');
+  assert.equal(q('.bin-row i'),null);
+  assert.equal(q('[data-action^=grant]'),null);
+  act('restore-0');
+  assert.match(q('dialog').textContent,/Access stays disabled/);
+  await submit();
+  assert.deepEqual(posts,[['/api/companies/company-a/restore',{name:'<i>Retired</i>'}]]);
+  assert.match(q('#alerts').textContent,/Access remains disabled/);
+});
+test('Active address changes require a new email, confirmation and a selected invitation language',async t=>{
+  const {q,w,act,posts,submit,set}=await fixture(t,'/#access',directory);
+  act('change-0');
+  assert.match(q('dialog').textContent,/a@example.test.*old address/);
+  set('[name=newEmail]','A@example.test');
+  q('[type=checkbox]').checked=true;
+  await submit();
+  assert.match(q('#issue').textContent,/different email/);
+  assert.deepEqual(posts,[]);
+  set('[name=newEmail]','new@example.test');
+  q('[name=newEmail]').dispatchEvent(new w.Event('input',{bubbles:true}));
+  assert.equal(q('[type=checkbox]').checked,false);
+  q('[type=checkbox]').checked=true;
+  set('[name=language]','hr');
+  await submit();
+  assert.deepEqual(posts,[['/api/members/change',{companyId:'company-a',email:'a@example.test',newEmail:'new@example.test',active:true,language:'hr'}]]);
+});
+test('Disabling and correcting an inactive address remain possible when email delivery is unavailable',async t=>{
+  const {q,act,posts,submit,set}=await fixture(t,'/#access',{...directory,invitations:false});
+  for(const action of ['grant-0','resend-0','change-0','member-1'])assert.equal(q('[data-action='+action+']').disabled,true);
+  assert.equal(q('[data-action=test-invitation]'),null);
+  act('member-0');
+  await submit();
+  act('change-1');
+  assert.equal(q('dialog [name=language]'),null);
+  set('[name=newEmail]','new@example.test');
+  await submit();
+  assert.deepEqual(posts,[
+    ['/api/members',{companyId:'company-a',email:'a@example.test',active:false}],
+    ['/api/members/change',{companyId:'company-a',email:'b@example.test',newEmail:'new@example.test',active:false,language:'en'}]
+  ]);
+});
+test('Failed and pending invitation status, resend and reactivation are company specific',async t=>{
+  const {q,act,posts,submit}=await fixture(t,'/#access',{...directory,members:[
+    {...directory.members[0],delivery:'failed',language:'hr',invitedAt:'2026-12-26'},
+    directory.members[1],{...directory.members[2],active:true,delivery:'pending'}
+  ]},false,'failed');
+  assert.match(q('main').textContent,/Invitation failed/);
+  assert.match(q('main').textContent,/Sending invitation/);
+  assert.equal(q('[data-action=resend-1]'),null);
+  act('resend-0');
+  assert.equal(q('dialog [name=email]'),null);
+  assert.equal(q('dialog [name=language]').value,'hr');
+  q('dialog [type=checkbox]').checked=true;
+  await submit();
+  assert.match(q('#alerts').textContent,/Sending failed/);
+  act('member-1');
+  await submit();
+  assert.equal(posts.length,1);
+  q('dialog [type=checkbox]').checked=true;
+  await submit();
+  assert.deepEqual(posts,[
+    ['/api/members/resend',{companyId:'company-a',email:'a@example.test',language:'hr'}],
+    ['/api/members',{companyId:'company-a',email:'b@example.test',language:'en',active:true,invite:true}]
+  ]);
+});
+test('A test invitation always uses the signed-in administrator and sends only the language',async t=>{
+  const {q,act,set,submit,posts}=await fixture(t,'/#access');
+  act('test-invitation');
+  assert.equal(q('dialog strong').textContent,'pilot@example.test');
+  assert.equal(q('dialog input'),null);
+  assert.equal(posts.length,0);
+  set('[name=language]','hr');
+  await submit();
+  assert.deepEqual(posts,[['/api/invitations/test',{language:'hr'}]]);
+  assert.equal(q('#alerts').textContent,'Test invitation sent.');
 });

@@ -18,7 +18,7 @@
   const path = () => location.pathname.match(/^\/r\/([a-zA-Z0-9_-]+)\/?$/)?.[1];
   const record = () => data.rollers.find(r => r.id===path());
   const access = () => !path() && data.admin &&
-    (location.hash==='#access' || (!location.hash && data.companies.length>0 && !data.rollers.length));
+    (location.hash==='#access' || (!location.hash && (data.companies.length || data.deletedCompanies?.length) && !data.rollers.length));
   const client = id => data.companies.find(c=>c.id===id)?.name || '—';
   const today = () => {
     const d = new Date();
@@ -40,12 +40,15 @@
     size:t('Original dimensions (mm)','Izvorne dimenzije (mm)'),diameter:t('Current diameter (mm)','Trenutačni promjer (mm)'),
     status:'Status',due:t('Next service','Sljedeći servis'),companyId:t('Company','Tvrtka'),
     internal:t('Internal technical notes','Interne tehničke bilješke'),
-    quantity:t('Quantity','Količina'),
+    quantity:t('Quantity','Količina'),language:t('Invitation language','Jezik pozivnice'),
+    newEmail:t('New work email','Nova poslovna e-adresa'),
     name:t('Company name','Naziv tvrtke'),email:t('Work email','Poslovna e-adresa'),date:t('Service date','Datum servisa'),
     note:t('Work performed or observation','Obavljeni radovi ili zapažanja'),file:t('Local passport (.rtp)','Lokalna putovnica (.rtp)'),
     pw:t('Passport passphrase','Lozinka putovnice'),pdf:t('PDF document','PDF dokument')
   });
   const paths = {
+    trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+    mail:'M3 5h18v14H3zM3 5l9 8 9-8',
     plus:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18L18 6', arrow:'M4 12h16m-6-6 6 6-6 6',
     exit:'M10 4H4v16h6m5-13 5 5-5 5m-6-5h11', back:'M20 12H4m6-6-6 6 6 6',
     files:'M6 2h8l5 5v15H6zM14 2v6h5M9 13h7m-7 4h5', search:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
@@ -54,7 +57,7 @@
     qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3m4-3v7h-4', edit:'M15 5l4 4m-16 12 5-1L21 7l-4-4L4 16z'
   };
   const icon = k => '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>';
-  const btn = (action,label,k='',cls='') => '<button type="button" class="'+cls+'" data-action="'+action+'">'+(k?icon(k):'')+text(label)+'</button>';
+  const btn = (action,label,k='',cls='',disabled=false) => '<button type="button"'+(disabled?' disabled':'')+' class="'+cls+'" data-action="'+action+'">'+(k?icon(k):'')+text(label)+'</button>';
   const opts = (entries,val) => entries.map(([id,name])=>'<option value="'+text(id)+'"'+(val===id?' selected':'')+'>'+text(name)+'</option>').join('');
   const orgs = () => data.companies.map(c=>[c.id,c.name]);
   const noCompany = () => t('Add a company first','Najprije dodajte tvrtku');
@@ -111,6 +114,15 @@
     const answer=await res.json().catch(()=>null);
     if(res.status===422)throw Error(t('Keep this record technical. Send other details by email.',
       'Unesite samo tehničke podatke. Ostale detalje pošaljite e-poštom.'));
+    if(res.status===400 && url.startsWith('members'))throw Error(t('Check the work email and use a customer address.',
+      'Provjerite poslovnu e-adresu i unesite adresu kupca.'));
+    if(res.status===409 && url.startsWith('members'))throw Error(t(
+      'Check whether this email is already registered. Refresh the company before retrying.',
+      'Provjerite je li adresa već registrirana. Osvježite podatke o tvrtki prije ponovnog pokušaja.'));
+    if(res.status===429)throw Error(t('Please wait a minute before trying again.',
+      'Pričekajte trenutak pa pokušajte ponovno.'));
+    if(res.status===503)throw Error(t('Service temporarily unavailable. Refresh to check the status before retrying.',
+      'Usluga je privremeno nedostupna. Osvježite stranicu i provjerite stanje prije ponovnog pokušaja.'));
     if(res.status===409)throw Error(t('This entry already exists or has changed. Refresh and check the latest version.',
       'Ovaj zapis već postoji ili je izmijenjen. Osvježite stranicu i provjerite zadnju verziju.'));
     if(!res.ok || !answer || (payload && answer.ok!==true))throw Error(answer?.error || t('Unable to complete this request.','Zahtjev nije moguće izvršiti.'));
@@ -145,8 +157,6 @@
   }
   const openCount = r => (r.requests||[]).filter(q=>!q.closed).length;
   const repeatLabel = () => t('Request repeat quote','Ponovi upit za ponudu');
-  const memberNotice = () => t('No invitation is sent. Allow this email in Cloudflare Access separately before the customer can sign in.',
-    'Pozivnica se ne šalje. Prije prijave kupca zasebno odobrite ovu e-adresu u sustavu Cloudflare Access.');
   function dashboard() {
     const admin=data.admin;
     const intro=heading(t('Roller passports','Putovnice valjaka'),
@@ -197,9 +207,44 @@
       '<span>'+state(r)+'</span><span><small class="mobile">'+fieldNames().due+'</small>'+next(r)+'</span><span>'+approved(r)+'</span>'+icon('arrow')+'</a>').join('');
   }
   const fold = s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-  const directoryIntro = ()=>t('Adding a company saves its name only. Access is granted manually. No invitation is sent.',
-    'Dodavanjem tvrtke spremate samo njezin naziv. Pristup odobravate ručno. Pozivnica se ne šalje.');
+  const directoryIntro = ()=>t('Adding a company saves its name only. Invite users individually from the company’s row.',
+    'Prilikom dodavanja tvrtke spremate samo naziv. Korisnike možete pozvati pojedinačno u retku tvrtke.');
+  const inviteText = ()=>t('Send invitation','Pošalji pozivnicu');
+  const testText = ()=>t('Test invitation','Probna pozivnica');
+  const changeText = ()=>t('Change email','Promijeni e-adresu');
+  const resendText = ()=>t('Resend invitation','Ponovno pošalji pozivnicu');
+  const deleteText = ()=>t('Delete company','Izbriši tvrtku');
+  const restoreText = ()=>t('Restore company','Vrati tvrtku');
+  function memberRow(m) {
+    const delivery={
+      sent:t('Invitation sent','Pozivnica poslana'),
+      failed:t('Invitation failed','Slanje nije uspjelo'),
+      pending:t('Sending invitation','Slanje u tijeku')
+    }[m.delivery];
+    const status=m.active?t('Access granted','Pristup odobren'):t('Access disabled','Pristup onemogućen');
+    const note=m.active&&delivery?' · '+delivery+(m.invitedAt?' · '+date(m.invitedAt):''):'';
+    return '<div class="spread firm-user"><span>'+text(m.email)+'<small>'+text(status+note)+'</small></span><div class="actions">'+
+      (m.active?btn('resend-'+m.i,resendText(),'mail','',!data.invitations):'')+
+      btn('change-'+m.i,changeText(),'edit','',m.active&&!data.invitations)+
+      btn('member-'+m.i,m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup'),'','',!m.active&&!data.invitations)+
+      '</div></div>';
+  }
   function users() {
+    const deleted=data.deletedCompanies||[], inTrash=directoryFilter==='trash';
+    const trashLabel=t('Trash','Koš')+' ('+deleted.length+')';
+    const headingHtml=heading(t('Companies & access','Tvrtke i pristup'),
+      btn('refresh',t('Refresh','Osvježi'),'refresh')+
+      '<button type="button" class="trash" data-action="trash" aria-pressed="'+inTrash+'">'+icon('trash')+trashLabel+'</button>'+
+      (inTrash?btn('reset-directory',t('All companies','Sve tvrtke'),'back'):btn('company',t('Add company','Dodaj tvrtku'),'plus','primary')));
+    if(inTrash){
+      view.innerHTML=headingHtml+'<section class="panel library directory">'+
+        (deleted.length?deleted.map((c,i)=>'<div class="spread bin-row"><span><strong>'+text(c.name)+'</strong><small>'+
+          t('Deleted','Izbrisano')+' · '+date(c.deletedAt)+'</small></span>'+btn('restore-'+i,restoreText(),'back')+'</div>').join(''):
+          '<div class="empty center">'+t('Trash is empty.','Koš je prazan.')+'</div>')+
+        '</section><p class="directory-caption">'+t('Restoring a company keeps access disabled.',
+          'Nakon vraćanja tvrtke pristup ostaje onemogućen.')+'</p>';
+      return;
+    }
     const list=data.members || [];
     const directory=data.companies.map((c,i)=>({...c,i,people:[],count:0,active:0}));
     const byId=new Map(directory.map(c=>[c.id,c]));
@@ -213,14 +258,15 @@
     const tabs=[['all',t('All companies','Sve tvrtke'),n],['off',t('No access','Bez pristupa'),n-enabled],
       ['on',t('Access granted','Odobren pristup'),enabled]];
     const prompt=t('Search by company or email','Traži po tvrtki ili e-adresi');
-    view.innerHTML=heading(t('Companies & access','Tvrtke i pristup'),
-      btn('refresh',t('Refresh','Osvježi'),'refresh')+btn('company',t('Add company','Dodaj tvrtku'),'plus','primary'))+
+    view.innerHTML=headingHtml+
       '<div class="panel stats directory-stats">'+tabs.map(([key,label,count])=>
         '<button type="button" data-directory="'+key+'"><span>'+label+'</span><strong>'+count+'</strong></button>').join('')+'</div>'+
       '<section class="panel library directory"><div class="directory-tools"><label class="find">'+icon('search')+
       '<input id="directory-search" type="search" autocomplete="off" value="'+text(directoryQuery)+'" aria-label="'+prompt+'" placeholder="'+prompt+'"></label>'+
       '<span role="status" id="directory-count"></span></div><div id="directory-rows"></div></section>'+
-      '<p class="directory-caption">'+directoryIntro()+'</p>';
+      '<div class="directory-caption"><span>'+(data.invitations?directoryIntro():
+        t('Invitation service unavailable. You can still disable access.','Slanje pozivnica nije dostupno. I dalje možete onemogućiti pristup.'))+
+      '</span>'+(data.invitations?btn('test-invitation',testText(),'mail','test-invitation'):'')+'</div>';
     function refresh(){
       const needle=fold(directoryQuery.trim());
       const rows=directory.filter(c=>(directoryFilter==='all'||(directoryFilter==='on')===(c.active>0))&&
@@ -232,16 +278,15 @@
         t('Passports','Putovnice')+'</span><span>'+t('Active users','Aktivni korisnici')+'</span><span>'+
         t('Portal access','Pristup portalu')+'</span></div>'+rows.map(c=>{
           const state=c.active?t('Granted','Odobren'):c.people.length?t('Disabled','Onemogućen'):t('No access','Bez pristupa');
-          const users=c.people.map(m=>'<div class="spread firm-user"><span>'+text(m.email)+'<small>'+
-            (m.active?t('Access granted','Pristup odobren'):t('Access disabled','Pristup onemogućen'))+'</small></span>'+
-            btn('member-'+m.i,m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup'))+'</div>').join('');
+          const users=c.people.map(memberRow).join('');
           return '<details class="firm" data-index="'+c.i+'"'+(expanded===c.id?' open':'')+'><summary class="firm-grid">'+
             '<strong>'+text(c.name)+'</strong><span><span class="mobile">'+t('Passports','Putovnice')+'</span>'+c.count+
             '</span><span><span class="mobile">'+t('Active users','Aktivni korisnici')+'</span>'+c.active+
             '</span><span><span class="flag '+(c.active?'ok':c.people.length?'wait':'')+'">'+state+'</span></span>'+icon('arrow')+'</summary>'+
             '<div class="firm-body">'+(users||'<p class="hint">'+t('No users have been added to this company.','Ovoj tvrtki još nisu dodani korisnici.')+'</p>')+
             '<div class="actions">'+(c.count?btn('passports-'+c.i,t('View passports','Prikaži putovnice'),'files'):
-              btn('roller-'+c.i,t('New roller','Novi valjak'),'plus'))+btn('grant-'+c.i,t('Grant access','Dodijeli pristup'),'plus')+'</div></div></details>';
+              btn('roller-'+c.i,t('New roller','Novi valjak'),'plus'))+btn('grant-'+c.i,inviteText(),'mail','primary',!data.invitations)+
+              btn('delete-'+c.i,deleteText(),'trash','danger')+'</div></div></details>';
         }).join(''):
         '<div class="empty center"><h2>'+(n?t('No matching companies','Nema odgovarajućih tvrtki'):noCompany())+'</h2>'+
         (n?btn('reset-directory',t('Clear filters','Očisti filtre')):'')+'</div>';
@@ -307,16 +352,23 @@
     if(modal.open)modal.close();
     modal.replaceChildren();
   }
+  // Changing the recipient invalidates consent given for the previous address.
+  modal.addEventListener('input',e=>{
+    if(e.target.type==='email'){
+      const consent=modal.querySelector('input[name="inviteConsent"]');
+      if(consent)consent.checked=false;
+    }
+  });
   modal.addEventListener('change',e=>{
     if(e.target.name==='pdf')modal.querySelector('[name=reviewed]').checked=false;
   });
   modal.oncancel=e=>{if(pending)e.preventDefault();else closeDialog();};
-  function ask(title,body,submit,handler,wide=false) {
+  function ask(title,body,submit,handler,wide=false,danger=false) {
     modal.classList.toggle('wide',wide);
     modal.innerHTML='<form method="dialog" autocomplete="off"><div class="spread"><h2 id="dialog-title">'+text(title)+'</h2>'+
       '<button class="icon-only" type="button" data-action="close" aria-label="'+t('Close','Zatvori')+'">'+icon('close')+'</button></div>'+
       '<fieldset>'+body+'</fieldset><p role="alert" id="issue"></p>'+
-      '<div class="actions">'+btn('close',t('Cancel','Odustani'))+'<button type="submit" class="primary">'+text(submit)+'</button></div></form>';
+      '<div class="actions">'+btn('close',t('Cancel','Odustani'))+'<button type="submit" class="primary'+(danger?' danger':'')+'">'+text(submit)+'</button></div></form>';
     if (!modal.open)modal.showModal();
     const form=modal.querySelector('form');
     form.onsubmit=async e=>{
@@ -402,12 +454,82 @@
         }
       });
   }
+  const inviteLanguage=preferred=>choose('language',[['hr','Hrvatski'],['en','English']],preferred||lang);
+  const loginInfo=()=>msg(t(
+    'The recipient will sign in with this address and a one-time code sent by email. No password is needed.',
+    'Za prijavu je dovoljna ova adresa i jednokratni kod koji stiže e-poštom. Lozinka nije potrebna.'))+
+    (data.manualAccess?msg(t('Also approve this address in Cloudflare Access before inviting.',
+      'Prije slanja pozivnice odobrite ovu adresu i u sustavu Cloudflare Access.')):'');
+  function deliveryNotice(result,test=false) {
+    if(result.delivery==='sent')return {message:test?t('Test invitation sent.','Probna pozivnica je poslana.'):
+      t('Invitation sent.','Pozivnica je poslana.')};
+    if(result.delivery==='failed')return {message:test?t('Test invitation failed. Try again.','Slanje probne pozivnice nije uspjelo. Pokušajte ponovno.'):
+      t('Access saved. Sending failed. Resend the invitation.','Pristup je spremljen. Slanje nije uspjelo. Ponovno pošaljite pozivnicu.')};
+    return {message:t('Sending invitation. Refresh to check its status.','Slanje pozivnice je u tijeku. Osvježite stranicu za provjeru.')};
+  }
+  function testInvitation() {
+    if(!data.invitations)return;
+    ask(testText(),'<strong>'+text(data.email)+'</strong>'+
+      msg(t('Only your administrator address will receive this preview. Customer access stays unchanged.',
+        'Probnu pozivnicu primit ćete samo na svoju administratorsku adresu. Pristup kupaca ostaje nepromijenjen.'))+
+      inviteLanguage(),t('Send test','Pošalji probu'),async fd=>
+        deliveryNotice(await request('invitations/test',{language:fd.get('language')}),true));
+  }
+  function manageMember(action,c,m) {
+    const target='<strong>'+text(c.name)+'</strong>'+(m?msg(m.email):'');
+    const base={companyId:c.id,email:m?.email};
+    if(action==='member'&&m.active){
+      const label=t('Disable access','Onemogući pristup');
+      ask(label,target+msg(t('This person will lose access immediately. No email will be sent.',
+        'Korisnik će odmah izgubiti pristup. Ne šalje se e-poruka.')),label,async()=>{
+          await request('members',{...base,active:false});return {};
+        });
+      return;
+    }
+    const change=action==='change',resend=action==='resend',mail=!change||m?.active;
+    if(mail&&!data.invitations)return;
+    const title=change?changeText():resend?resendText():m?t('Restore access','Vrati pristup'):inviteText();
+    const fieldHtml=(change||!m)?field(change?'newEmail':'email','','maxlength="254" required autocomplete="off"','email'):'';
+    const changeInfo=change?msg(m.active?t('The old address will lose access immediately. We will invite the new address.',
+      'Stara adresa odmah gubi pristup. Pozivnicu šaljemo na novu adresu.'):
+      t('Access stays disabled. No invitation will be sent.','Pristup ostaje onemogućen. Pozivnica se neće poslati.')):'';
+    const confirmation='<label class="confirm"><input type="checkbox" required name="inviteConsent">'+t(
+      'I authorise this recipient to view this company’s passports and documents.',
+      'Odobravam ovoj osobi pregled putovnica i dokumenata ove tvrtke.')+'</label>';
+    ask(title,target+fieldHtml+changeInfo+(mail?inviteLanguage(m?.language)+loginInfo()+confirmation:''),
+      mail?(change?t('Change and invite','Promijeni i pozovi'):inviteText()):saveText(),async fd=>{
+        const language=fd.get('language')||m?.language||lang;
+        let result;
+        if(change){
+          const newEmail=fd.get('newEmail').trim();
+          if(newEmail.toLowerCase()===m.email.toLowerCase())throw Error(t('Enter a different email address.','Unesite drugu e-adresu.'));
+          result=await request('members/change',{...base,newEmail,active:m.active,language});
+        }else if(resend)result=await request('members/resend',{...base,language});
+        else result=await request('members',{companyId:c.id,email:m?m.email:fd.get('email').trim(),active:true,language,invite:true});
+        directoryFilter='all';directoryQuery='';expanded=c.id;
+        return mail?deliveryNotice(result):{};
+      });
+  }
+  function manageCompany(c,restore) {
+    const title=restore?restoreText():deleteText();
+    const note=restore?t('The company and its passports will be visible again. Access stays disabled until you invite each user.',
+      'Tvrtka i putovnice ponovno će biti vidljive. Pristup korisnika ostaje onemogućen dok im ne pošaljete nove pozivnice.'):
+      t('This immediately disables access for everyone at this company and hides its passports. You can restore it from Trash. Restoring does not reactivate access.',
+        'Svi korisnici ove tvrtke odmah gube pristup, a putovnice se skrivaju. Tvrtku možete vratiti iz koša. Pristup se ne vraća automatski.');
+    ask(title,'<strong>'+text(c.name)+'</strong>'+msg(note)+(restore?'':msg(t('Type the exact company name to confirm.',
+      'Za potvrdu upišite točan naziv tvrtke.'))+field('name','','required maxlength="120" autocomplete="off"')),title,async fd=>{
+      if(!restore&&fd.get('name').trim()!==c.name)throw Error(t('The company name does not match.','Naziv tvrtke se ne podudara.'));
+      await request('companies/'+part(c.id)+(restore?'/restore':'/delete'),{name:c.name});
+      if(company===c.id)company='';
+      directoryFilter='all';directoryQuery='';expanded=restore?c.id:'';
+      return {message:restore?t('Company restored. Access remains disabled.','Tvrtka je vraćena. Pristup ostaje onemogućen.'):
+        t('Company moved to Trash. Access disabled.','Tvrtka je premještena u koš. Pristup je onemogućen.')};
+    },false,!restore);
+  }
   function manage(action,r) {
     if(!data.admin)return;
     const p=r?'rollers/'+part(r.id):'';
     const addCompany=t('Add company','Dodaj tvrtku');
-    const grant=t('Grant access','Dodijeli pristup');
-    const noMail=memberNotice();
     if(action.startsWith('finish-')&&r){
       const q=r.requests[Number(action.slice(7))];
       if(!q||q.closed)return;
@@ -423,30 +545,33 @@
       if(result.id){company=expanded=result.id;directoryFilter='all';directoryQuery='';}
       return {};
     });
-    if(action==='reset-directory'){directoryQuery='';directoryFilter='all';users();$('directory-search').focus();return;}
-    const match=action.match(/^(grant|passports|roller)-(\d+)$/);
-    if(match && access()){
-      const selected=data.companies[Number(match[2])];
-      if(!selected)return;
-      expanded=selected.id;
-      if(match[1]==='passports'){
-        company=selected.id;filter='all';query=status='';
-        location.hash='passports';
-      }else if(match[1]==='roller')edit(null,null,selected);
-      else ask(grant,'<strong>'+text(selected.name)+'</strong>'+field('email','','maxlength="254" required autocomplete="off"','email')+
-        msg(noMail)+'<label class="confirm"><input type="checkbox" required>'+t('Allow this person to view this company’s passports and documents.',
-          'Odobravam ovoj osobi pregled putovnica i dokumenata ove tvrtke.')+'</label>',grant,async fd=>{
-          await request('members',{companyId:selected.id,email:fd.get('email'),active:true});
-          return {message:t('Access granted. Check Cloudflare Access.','Pristup je odobren. Provjerite Cloudflare Access.')};
-        });
-      return;
-    }
-    if(action.startsWith('member-')) {
-      const m=data.members[Number(action.slice(7))];
-      const label=m.active?t('Disable access','Onemogući pristup'):t('Restore access','Vrati pristup');
-      ask(label,msg(m.email+' · '+client(m.companyId))+(m.active?'':msg(noMail)),label,async()=>{
-        await request('members',{email:m.email,companyId:m.companyId,active:!m.active});return {};
-      });
+    if(access()){
+      if(action==='reset-directory'||action==='trash'){
+        directoryQuery='';directoryFilter=action==='trash'&&directoryFilter!=='trash'?'trash':'all';
+        users();$('directory-search')?.focus();return;
+      }
+      if(action==='test-invitation')return testInvitation();
+      const match=action.match(/^(grant|passports|roller|delete|restore|member|change|resend)-(\d+)$/);
+      if(match){
+        const [,op,index]=match;
+        if(op==='restore'){
+          const c=data.deletedCompanies?.[index];
+          if(c)manageCompany(c,true);
+          return;
+        }
+        const person=['member','change','resend'].includes(op);
+        const m=person?data.members[index]:null;
+        const c=person?data.companies.find(x=>x.id===m?.companyId):data.companies[index];
+        if(!c)return;
+        expanded=c.id;
+        if(op==='passports'){
+          company=c.id;filter='all';query=status='';
+          location.hash='passports';
+        }else if(op==='roller')edit(null,null,c);
+        else if(op==='delete')manageCompany(c,false);
+        else manageMember(op,c,m);
+        return;
+      }
     }
     if(action==='new')edit();
     if(action==='edit'&&r)edit(r);

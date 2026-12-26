@@ -1,0 +1,146 @@
+// An invitation points to the portal only. Login codes are issued separately at sign-in.
+const portal = 'https://portal.rollertechnic.hr/';
+const logo = 'https://rollertechnic.hr/images/rt-mail-logo.png';
+const office = 'info@rollertechnic.hr';
+const copy = {
+  hr: {
+    subject: 'Pozivnica za portal My Roller Technic',
+    preview: 'Za prijavu su vam potrebni samo adresa e-pošte i jednokratni kod.',
+    welcome: 'Dobro došli na portal',
+    intro: 'Pozivamo vas da pregledate putovnice valjaka, povijest servisa i certifikate za tvrtku',
+    first: 'Otvorite portal i unesite ovu adresu e-pošte.',
+    second: 'Pri svakoj prijavi na tu adresu šaljemo jednokratni kod. Unesite ga na portalu. Lozinka vam nije potrebna.',
+    action: 'Otvori portal',
+    advice: 'Kod nemojte dijeliti ni s kim. Ako niste očekivali ovu pozivnicu, javite nam se odgovorom na ovu poruku.',
+    country: 'Hrvatska',
+  },
+  en: {
+    subject: 'Your invitation to My Roller Technic',
+    preview: 'Sign in with your email address and a one-time code. No password needed.',
+    welcome: 'Welcome to',
+    intro: 'You’re invited to view roller passports, service history and certificates for',
+    first: 'Open the portal and enter this email address.',
+    second: 'Each time you sign in, we’ll email you a one-time code. Enter it in the portal. No password is required.',
+    action: 'Open portal',
+    advice: 'Never share your code. If you weren’t expecting this invitation, please let us know by replying to this email.',
+    country: 'Croatia',
+  },
+};
+
+const escape = s => s.replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+})[c]);
+const table = 'role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"';
+const font = 'font-family:Arial,Helvetica,sans-serif';
+const wrap = 'overflow-wrap:anywhere;word-break:break-word;word-wrap:break-word';
+
+function invitation(to, company, language) {
+  const t = copy[language];
+  const address = 'Motovunska 9a, 52440 Poreč, ' + t.country;
+  const intro = name => t.intro + ' ' + name + (company.endsWith('.') ? '' : '.');
+  const text = [
+    t.welcome + ' My Roller Technic',
+    intro(company),
+    '1. ' + t.first + '\n' + to,
+    '2. ' + t.second,
+    t.action + '\n' + portal,
+    t.advice,
+    ['Roller Technic d.o.o.', address, office].join('\n'),
+  ].join('\n\n');
+
+  const html = `<!doctype html>
+<html lang="${language}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>${t.subject}</title>
+<style>
+  :root{color-scheme:light dark;supported-color-schemes:light dark}
+  table{mso-table-lspace:0pt;mso-table-rspace:0pt}
+  body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+  @media only screen and (max-width:540px){
+    .page{padding:12px 8px!important}
+    .inset{padding-left:20px!important;padding-right:20px!important}
+    .title{font-size:26px!important;line-height:35px!important;letter-spacing:-.8px!important}
+    .step{padding-left:14px!important;padding-right:10px!important}
+    .logo{width:174px!important;height:auto!important}
+  }
+  @media (prefers-color-scheme:dark){
+    .canvas{background-color:#010736!important}
+    .paper{background-color:#1a1d46!important;border-color:#323967!important}
+    .title,.strong{color:#fff!important}
+    .body{color:#e2e7fa!important}
+    .muted{color:#c1cbe4!important}
+    .link{color:#bdceff!important}
+    .steps{background-color:#101538!important}
+    .button{background-color:#3257bd!important}
+    .rule{border-color:#39416e!important}
+  }
+</style>
+</head>
+<body class="canvas" style="margin:0;padding:0;background-color:#eff1f6;${font}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">${t.preview}</div>
+<table ${table} class="canvas" bgcolor="#eff1f6"><tr><td align="center" class="page" style="padding:32px 12px">
+<!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600"><tr><td><![endif]-->
+<table ${table} align="center" class="paper" bgcolor="#ffffff" style="table-layout:fixed;max-width:600px;border:1px solid #e1e5f0;border-radius:18px">
+<tr><td class="inset" style="padding:34px 40px 0">
+<img class="logo strong" src="${logo}" alt="Roller Technic" width="200" height="30" style="display:block;width:200px;max-width:100%;height:auto;border:0;color:#0b2275;${font};font-size:20px;font-weight:bold">
+<h1 class="title" style="margin:28px 0 18px;${font};font-size:36px;letter-spacing:-1.3px;line-height:46px;color:#0b2275">${t.welcome}<br><em style="border-bottom:3px solid #da3932;font-style:italic">My Roller Technic</em></h1>
+<p class="body" style="margin:0;${font};font-size:17px;line-height:26px;color:#343d5a;${wrap}">${intro('<strong class="strong" style="color:#1a1d46">' + escape(company) + '</strong>')}</p>
+</td></tr>
+<tr><td class="inset" style="padding:22px 40px">
+<table ${table} class="steps" bgcolor="#f2f5fc" style="table-layout:fixed;border-radius:12px">
+<tr><td class="step link" width="24" valign="top" style="padding:18px 12px 14px 20px;${font};color:#0b2275;font-size:16px;line-height:24px;font-weight:bold">01</td>
+<td class="body" style="padding:18px 18px 14px 0;${font};font-size:16px;line-height:24px;color:#343d5a;${wrap}">${t.first}<br><strong class="link" style="color:#0b2275;word-break:break-all">${escape(to)}</strong></td></tr>
+<tr><td class="step link" width="24" valign="top" style="padding:0 12px 18px 20px;${font};color:#0b2275;font-size:16px;line-height:24px;font-weight:bold">02</td>
+<td class="body" style="padding:0 18px 18px 0;${font};font-size:16px;line-height:24px;color:#343d5a">${t.second}</td></tr>
+</table></td></tr>
+<tr><td class="inset" style="padding:0 40px 26px">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td class="button" bgcolor="#0b2275" style="border-radius:10px;mso-padding-alt:11px 22px">
+<a href="${portal}" style="display:inline-block;padding:11px 22px;${font};font-size:16px;line-height:22px;color:#fff;font-weight:bold;text-decoration:none">${t.action}</a>
+</td></tr></table>
+<p class="muted" style="margin:15px 0 0;${font};font-size:14px;line-height:21px;color:#58637c">${t.advice}</p>
+</td></tr>
+<tr><td class="inset" style="padding:0 40px 28px">
+<div class="rule muted" style="padding-top:18px;border-top:1px solid #e1e5f0;${font};font-size:14px;line-height:22px;color:#58637c">
+<strong class="strong" style="color:#1a1d46">Roller Technic d.o.o.</strong><br>${address}<br>
+<a class="link" href="mailto:${office}" style="font-weight:bold;text-decoration:none;color:#0b2275">${office}</a>
+</div></td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
+</body></html>`;
+  return {from:'My Roller Technic <portal@mail.rollertechnic.hr>', to:[to], reply_to:office, subject:t.subject, text, html};
+}
+
+const mailbox = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
+
+// Use the same server-generated key for every attempt at one invitation. An
+// explicit resend is a separate invitation with a fresh key.
+export async function sendInvitation({to, company, language, idempotencyKey, apiKey}, send=fetch) {
+  if (typeof to !== 'string' || to.length>254 || !mailbox.test(to) || to.startsWith('.') ||
+      to.includes('..') || to.includes('.@') ||
+      typeof company !== 'string' || !company.trim() || company.length>120 ||
+      /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(company) ||
+      !['en','hr'].includes(language) ||
+      typeof idempotencyKey !== 'string' || !/^[a-z0-9._:/-]{1,256}$/i.test(idempotencyKey) ||
+      typeof apiKey !== 'string' || !/^[\x21-\x7e]+$/.test(apiKey)) {
+    throw new Error('Invalid invitation configuration.');
+  }
+  try {
+    const result = await send('https://api.resend.com/emails', {
+      method:'POST', redirect:'error', signal:AbortSignal.timeout(10000),
+      headers:{Authorization:'Bearer '+apiKey, 'Content-Type':'application/json', 'Idempotency-Key':idempotencyKey},
+      body:JSON.stringify(invitation(to, company, language)),
+    });
+    if (result.ok) {
+      const {id} = await result.json();
+      if (typeof id==='string' && /^[a-z0-9_-]{1,128}$/i.test(id)) return {id};
+    }
+  } catch { /* Suppress provider diagnostics, credentials and recipient data. */ }
+  throw new Error('Invitation delivery could not be confirmed.');
+}
