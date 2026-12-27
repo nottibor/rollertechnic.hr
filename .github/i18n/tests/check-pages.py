@@ -81,14 +81,19 @@ for url in urls:
     portal='https://portal.rollertechnic.hr/'
     login=d.select_one('.navbar .nav-menu-list > a.rr-login')
     footer=d.select_one('.uui-footer04_link-list > a.rr-login')
-    assert login and footer and login['href']==footer['href']==portal,url
-    assert len(d.select(f'a[href="{portal}"]'))==(3 if key=='/tools/roller-passport.html' else 2),url
-    assert login['aria-label']==login['title']==login.select_one('.rr-login-full').get_text(strip=True)==footer.get_text(strip=True),url
-    assert login.select_one('svg[aria-hidden=true]') and login.select_one('.rr-login-short').get_text(strip=True),url
+    floating=d.select('body > a.navigation-icon-button.rr-login-float')
+    assert len(floating)==1 and login and footer,url
+    assert len(d.select(f'a[href="{portal}"]'))==(4 if key=='/tools/roller-passport.html' else 3),url
+    for link in (login,floating[0],footer):
+        assert link['href']==portal and link['referrerpolicy']=='no-referrer',url
+        assert link.get_text(strip=True),url
+    for link in (login,floating[0]):
+        assert link.select_one('svg[aria-hidden=true]'),url
+        assert link['aria-label']==link['title']==login.get_text(strip=True)==footer.get_text(strip=True),url
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url
-    # Settings sit next to the local privacy link. Only the contact shortcuts float.
+    # Settings sit next to the local privacy link. Only the login shortcut floats.
     assert not d.select('.et-quick,.et-trail'),url
     assert len(d.select('#rt-settings'))==len(d.select('#rt-consent'))==1,url
     settings=d.select_one('.uui-footer04_legal-list > .uui-footer04_legal-link + button#rt-settings.uui-footer04_link[type=button][aria-controls=rt-consent][aria-label]')
@@ -100,10 +105,13 @@ for url in urls:
     assert {b['value'] for b in d.select('#rt-consent button[value]')}=={'yes','no'},url
     assert len(d.select('script[src^="/js/rt-consent.js"]'))==1,url
     assert d.select_one('script[src^="/js/rt-consent.js"][defer]')['src']==consent_src,url
-    assert len(d.select('.sticky-button'))==2,url
-    for kind,expected in [('email',codes[lang]+'/contact-and-quote.html'),('phone','tel:+385993097267')]:
-        link=d.select_one(f'body > .sticky-button.{kind}-button > a.navigation-icon-button[aria-label]')
-        assert link and link['href']==expected and link.select_one('svg'),(url,kind)
+    assert not d.select('.sticky-button,.email-button,.phone-button'),url
+    contacts=d.select('.uui-footer04_top-wrapper + .rr-footer-contact')
+    assert len(contacts)==1,url
+    assert [(a['href'],a.get_text(strip=True)) for a in contacts[0].select('a')]==[
+        ('mailto:info@rollertechnic.hr','info@rollertechnic.hr'),('tel:+385993097267','+385 99 309 7267')],url
+    if key=='/contact-and-quote.html':
+        assert {a['href'] for a in d.select('.contact11_contact-list a[href^="tel:"]')}=={'tel:+385993097267','tel:+61429505900'},url
     if key=='/tools/roller-downtime.html':
         assert d.select_one('script[src^="/js/downtime.js?v="]'),url
         assert d.select_one('link[href^="/css/downtime.css?v="]'),url

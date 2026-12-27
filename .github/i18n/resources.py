@@ -156,22 +156,21 @@ class Resources:
         shortcut=d.new_tag('a',href=self.url(et.HUB),attrs={'class':'nav-link-4 w-nav-link et-nav'})
         shortcut.string=self.short
         d.select('.nav-menu-list > a.nav-link-4')[-1].insert_before(shortcut)
-        # Webflow moves this menu into the mobile overlay. Use one link and
-        # keep its complete accessible name even when only the icon fits.
+        # Webflow moves the mobile menu into its own overlay. Keep the floating
+        # link independent so it remains available when the menu is closed.
         short,full=PORTAL_LABELS[self.lang]
-        login=d.new_tag('a',href=PORTAL,attrs={
-            'class':'nav-link-4 w-nav-link rr-login', 'aria-label':full,
-            'title':full, 'referrerpolicy':'no-referrer'
-        })
-        login.append(dom('''<svg width="19" height="19" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            aria-hidden="true"><circle cx="12" cy="7.5" r="4"/>
-            <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>''').svg)
-        for key,text in [('short',short),('full',full)]:
-            label=d.new_tag('span',attrs={'class':'rr-login-'+key})
-            label.string=text
-            login.append(label)
-        d.select_one('.navbar .nav-menu-list').append(login)
+        def login_link(classes,label):
+            link=d.new_tag('a',href=PORTAL,attrs={
+                'class':classes, 'aria-label':full, 'title':full, 'referrerpolicy':'no-referrer'
+            })
+            link.append(dom('''<svg width="19" height="19" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                aria-hidden="true"><circle cx="12" cy="7.5" r="4"/>
+                <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>''').svg)
+            link.append(label)
+            return link
+        d.select_one('.navbar .nav-menu-list').append(login_link('nav-link-4 w-nav-link rr-login',full))
+        d.select_one('#rt-consent').insert_before(login_link('navigation-icon-button rr-login rr-login-float',short))
         for dest in [SOLUTIONS,INDEX,TOOL]:
             a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
             a.string=self.pages[dest][0]
@@ -238,6 +237,19 @@ class Resources:
                 portal.string=full
                 foot.append(portal)
                 break
+        d.select_one('.uui-footer04_top-wrapper').insert_after(dom('''
+          <address class="rr-footer-contact">
+            <a class="uui-footer04_link" href="mailto:info@rollertechnic.hr">
+              <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none"
+                stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+              </svg>info@rollertechnic.hr</a>
+            <a class="uui-footer04_link" href="tel:+385993097267">
+              <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none"
+                stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4.5 6.5 2l4 5-2.3 2.6a14 14 0 0 0 6.2 6.2L17 13.5l5 4-2.5 3.5C12 22 2 12 3 4.5Z"/>
+              </svg>+385 99 309 7267</a>
+          </address>''').address)
 
     def listing(self,keys):
         cards=[]

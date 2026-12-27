@@ -93,27 +93,39 @@ html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:l
  .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:clamp(5px, .72vw, 11px)}
 }
 .navbar .et-nav[aria-current],.rt-res .rr-header .rr-kicker a {color:var(--pref-accent)}
-.navbar .rr-login {gap:6px;color:var(--pref-ink)}
-.navbar .rr-login svg {flex:none}
-.rr-login:focus-visible {outline:2px solid var(--pref-ink);outline-offset:3px}
+.navbar .rr-login {gap:9px;color:var(--pref-ink)}
+.rr-login svg,.rr-footer-contact svg {flex:none}
+.rr-login:focus-visible,.rr-footer-contact a:focus-visible {outline:2px solid var(--pref-ink);outline-offset:3px}
 .uui-footer04_link-list .rr-login {text-align:center;white-space:normal;overflow-wrap:anywhere}
+.rr-login-float.navigation-icon-button {
+ position:fixed;z-index:900;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+ padding-inline:1rem;min-height:44px;font:650 15px/1.3 Inter,Arial,sans-serif;color:var(--pref-ink);text-decoration:none
+}
+.rr-login-float:is(:hover,:focus-visible) {background:var(--pref-on)}
+.rr-footer-contact {display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25rem;margin-top:1.25rem;font-style:normal}
+.rr-footer-contact .uui-footer04_link {min-height:44px;font-size:.9375rem;font-weight:500;color:var(--pref-ink)}
+.rr-footer-contact a:hover {text-decoration:underline;text-underline-offset:.2em}
 @media(min-width:992px) {
- .navbar .rr-login-full {display:none}
+ .navbar .nav-menu-list > .rr-login {display:none}
 }
 @media(min-width:992px) and (max-width:1139px) {
- .navbar .rr-login-short {display:none}
- .navbar .rr-login {min-width:44px;justify-content:center}
  .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:5px}
 }
 @media(max-width:991px) {
- .navbar .rr-login-short {display:none}
- .navbar .rr-login {gap:9px}
+ .rr-login-float.navigation-icon-button {padding-inline:.75rem;gap:6px;font-size:14px}
+ body:has(.w-nav-button.w--open) .rr-login-float {display:none}
+}
+@media(max-width:767px) {
+ body:has(#rt-consent:not([hidden])) .rr-login-float {display:none}
+}
+@media print {
+ .rr-login-float.navigation-icon-button {display:none}
 }
 .rt-res .rr-header .rr-kicker a {text-decoration:none}
 .rt-res .rr-header .rr-kicker a:hover {text-decoration:underline}
 .et-batch-link {max-width:1150px;margin:0 auto 16px;display:flex;justify-content:flex-start}
 body[data-rt-inner] .rt-res .rr-header h1 .rt-mark {overflow-wrap:anywhere;white-space:normal}
-/* Leave space for the standard fixed shortcuts when focusing a field or jumping to a row. */
+/* Leave space for the floating login when focusing a field or jumping to a row. */
 @media screen {
  html:has(.et-app,#rs-builder,#rt-enquiry) {scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
 }
