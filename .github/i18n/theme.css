@@ -123,7 +123,11 @@ body .nav-button.product-page,body .nav-button.cleanup-cta {display:inline-flex;
 /* The same controls live in popovers on desktop and in the menu below 992px. */
 .rt-prefs[hidden],.rt-pop button[hidden],.rt-prefs .rt-active-language {display:none!important}
 .rt-prefs .rt-auto {margin-bottom:4px}
-.rt-prefs .rt-auto + a {border-top:1px solid var(--pref-line)}
+.rt-prefs .rt-auto + a {
+ border-top:1px solid var(--pref-line);
+ border-top-left-radius:0;
+ border-top-right-radius:0;
+}
 .rt-prefs .rt-pop {min-width:190px}
 .rt-prefs .rt-pop a .rt-language-name {font:inherit;color:inherit}
 .rt-prefs .rt-pop button svg {flex-shrink:0}
