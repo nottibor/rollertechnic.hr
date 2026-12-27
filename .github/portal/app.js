@@ -33,12 +33,13 @@
   const access = () => !path() && data.admin &&
     (location.hash==='#access' || (!location.hash && (data.companies.length || data.deletedCompanies?.length) && !data.rollers.length));
   const client = id => data.companies.find(c=>c.id===id)?.name || '—';
-  const workDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const workDateFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'});
+  const workDay=()=>workDateFormat.format(new Date());
   const today = () => {
     const d = new Date();
     return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   };
-  const due = r => Boolean(r.due && r.status!=='retired' && r.due<=today());
+  const due = r => Boolean(r.due && r.status!=='retired' && r.due<=workDay());
   const date = s => {
     if (!s) return '—';
     const d = new Date(String(s).slice(0,10)+'T12:00:00');
@@ -64,6 +65,7 @@
     pw:t('Passport passphrase','Lozinka putovnice'),pdf:t('PDF document','PDF dokument')
   });
   const paths = {
+    fleet:'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',
     collapse:'M14.5 6l-6 6 6 6',
     companies:'M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2m-2 4h2',
     person:'M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M5 20v-2a7 5 0 0 1 14 0v2',
@@ -94,7 +96,7 @@
   const jobKind = k=>k==='production'?t('Manufacture','Izrada'):t('Service','Servis');
   const openJob = r=>(r.jobs||[]).find(j=>!j.received);
   const approved = r => '<span class="flag '+(r.approvedBy?'ok':'wait')+'">'+shortApproval(r)+'</span>';
-  const state = r => openJob(r)?'<span class="flag wait">'+jobKind(openJob(r).kind)+' · '+t('Open','Otvoreno')+'</span>':'<span class="flag '+(r.status==='active'||r.status==='ready'?'ok':r.status==='repair'?'wait':'')+'">'+text(stages()[r.status])+'</span>';
+  const state = r => openJob(r)?'<span class="flag wait">'+jobKind(openJob(r).kind)+' · '+t('Open','Otvoreno')+'</span>':'<span class="flag '+(r.status==='active'||r.status==='ready'?'ok':r.status==='repair'?'wait':'')+'">'+text(r.fleet?.spare&&r.status==='active'?fleet.spareLabel():stages()[r.status])+'</span>';
   const next = r => '<span class="'+(due(r)?'late':'')+'">'+date(r.due)+(due(r)?' · '+t('Due','Dospjelo'):'')+'</span>';
   const options = () => {
     document.documentElement.lang = tag(lang);
@@ -306,7 +308,7 @@
     tip.addEventListener('pointerleave',hide);
     $('mast').querySelector('.bar').onscroll=()=>{hide();positionPref();};
     $('mast').onkeydown=e=>{if(e.key==='Escape'){hide();finish(true);}};
-    for(const item of $('site-menu').querySelectorAll('a,.pref,.profile')){
+    for(const item of $('site-menu').querySelectorAll('a,.pref,.profile,.mail-pref')){
       function show(){
         if(!document.body.classList.contains('rail-compact')||drag||activePref())return;
         clearTimeout(hideTimer);
@@ -339,12 +341,13 @@
       '<div class="bar"><a class="brand" href="/" aria-label="Roller Technic"><img class="logo" width="220" height="33" src="/logo.svg" alt="Roller Technic">'+monogram+'</a>'+
       '<button type="button" id="menu-toggle" aria-controls="site-menu" aria-expanded="false"></button>'+
       '<div id="site-menu">'+(admin?'<nav aria-label="'+t('Main navigation','Glavni izbornik')+'">'+
-      '<a href="/#passports" '+(!access()&&!reporting()?'aria-current="page"':'')+'>'+icon('files')+label(t('Passports','Putovnice'))+'</a>'+
-      '<a href="/#turnaround" '+(reporting()?'aria-current="page"':'')+'>'+icon('calendar')+label(reportName())+'</a>'+
+      '<a href="/#passports" '+(!access()&&!reporting()&&!fleet.active()?'aria-current="page"':'')+'>'+icon('files')+label(t('Passports','Putovnice'))+'</a>'+
+      fleet.nav()+'<a href="/#turnaround" '+(reporting()?'aria-current="page"':'')+'>'+icon('calendar')+label(reportName())+'</a>'+
       '<a href="/#access" '+(access()?'aria-current="page"':'')+'>'+icon('companies')+label(t('Companies & access','Tvrtke i pristup'))+'</a></nav>':
-      data?'<div class="client-links"><a href="/#passports" aria-current="page">'+icon('files')+label(t('Passports','Putovnice'))+'</a></div>':'')+
+      data?'<div class="client-links"><a href="/#passports" '+(!fleet.active()?'aria-current="page"':'')+'>'+icon('files')+label(t('Passports','Putovnice'))+'</a>'+fleet.nav()+'</div>':'')+
       '<div class="settings">'+
       (data?'<div class="profile">'+icon('person')+'<span class="rail-name">'+text(data.email)+'<small>'+role+'</small></span></div>':'')+
+      (data?.notifications?'<button class="mail-pref" type="button" data-action="alerts">'+icon('mail')+label(notifyLabel())+'</button>':'')+
       preference('language',language,[['auto',t('Browser language','Jezik preglednika')],...languages],languageMode)+
       preference('theme',appearance,[['auto',t('Automatic','Automatski')],['light',t('Light','Svijetla')],['dark',t('Dark','Tamna')]],theme)+
       '<a href="/logout" class="logout" aria-label="'+signOut+'">'+icon('exit')+label(signOut)+'</a></div></div></div>'+
@@ -385,10 +388,13 @@
       err.auth=true;throw err;
     }
     const answer=await res.json().catch(()=>null);
+    if(res.status===409&&url.endsWith('/fleet'))throw Error(fleet.conflict());
     if(res.status===422)throw Error(t('Keep this record technical. Send other details by email.',
       'Unesite samo tehničke podatke. Ostale detalje pošaljite e-poštom.'));
     if(res.status===400 && url.startsWith('members'))throw Error(t('Check the work email and use a customer address.',
       'Provjerite poslovnu e-adresu i unesite adresu kupca.'));
+    if(res.status===409 && url.endsWith('/requests'))throw Error(t('Check for an open matching request or a changed revision before trying again.',
+      'Prije ponovnog pokušaja provjerite postoji li isti otvoreni upit ili novija revizija.'));
     if(res.status===409 && url==='rollers')throw Error(t('A roller with this reference already exists. Check the passport list first.',
       'Valjak s tom oznakom već postoji. Provjerite popis putovnica.'));
     if(/(^|\/)jobs(\/|$)/.test(url)){
@@ -528,21 +534,54 @@
   }
   const openCount = r => (r.requests||[]).filter(q=>!q.closed).length;
   const repeatLabel = () => t('Request repeat quote','Ponovi upit za ponudu');
+  const scheduleLabel=()=>t('Returns & service','Povrati i servis');
+  const activityLabel=()=>t('Recent activity','Nedavne aktivnosti');
+  const upcoming=(r,horizon)=>r.status!=='retired'&&r.due&&!openJob(r)&&Date.parse(r.due)<=horizon;
+  function highlights(rollers,horizon) {
+    const schedule=[],activity=[],current=workDay(),names=phaseNames();
+    for(const r of rollers){
+      const job=openJob(r);
+      if(job?.progress?.expected)schedule.push({r,date:job.progress.expected,label:etaLabel()});
+      if(upcoming(r,horizon))schedule.push({r,date:r.due,label:fieldNames().due});
+      const log=(when,label)=>{if(when)activity.push({r,date:when.slice(0,10),label});};
+      for(const j of r.jobs||[])datesFor(j).forEach((when,i)=>log(when,jobKind(j.kind)+' · '+names[i]));
+      for(const e of r.events||[])log(e.date,services());
+      for(const f of r.files||[])log(f.date,t('Certificates & drawings','Certifikati i crteži'));
+      for(const req of r.requests||[])log(req.date,t('Quote requests','Upiti za ponudu'));
+      log(r.approvedAt,t('Approved','Odobreno'));
+    }
+    const links=(entries,isPlan)=>entries.slice(0,3).map(entry=>{
+      const {r,label}=entry;
+      const late=isPlan&&entry.date<current;
+      return '<a href="/r/'+part(r.id)+'"><span><strong>'+text(r.ref)+'</strong><small>'+
+        (data.admin?text(client(r.companyId))+' · ':'')+text(label)+'</small></span><time datetime="'+text(entry.date)+'"'+(late?' class="late"':'')+'>'+
+        (late?t('Overdue','Kasni')+' · ':'')+date(entry.date)+'</time>'+icon('arrow')+'</a>';
+    }).join('');
+    const list=(label,entries,isPlan)=>entries.length?'<section><h2>'+label+'</h2>'+links(entries,isPlan)+'</section>':'';
+    const panel=$('highlights');
+    panel.hidden=!schedule.length&&!activity.length;
+    panel.querySelector('div').innerHTML=
+      list(scheduleLabel(),schedule.sort((a,b)=>a.date.localeCompare(b.date)),true)+
+      list(activityLabel(),activity.sort((a,b)=>b.date.localeCompare(a.date)),false);
+  }
   function dashboard() {
     const admin=data.admin;
-    if(filter==='work'&&!data.rollers.some(openJob))filter='all';
     const intro=heading(t('Roller passports','Putovnice valjaka'),
       btn('refresh',t('Refresh','Osvježi'),'refresh')+
       (data.companies.length?btn('import',t('Import .rtp','Uvezi .rtp'),'upload')+
       btn('new',t('New roller','Novi valjak'),'plus','primary'):admin?btn('company',t('Add company','Dodaj tvrtku'),'plus','primary'):''),
       admin?'My Roller Technic':data.companies.map(c=>c.name).join(' · '));
-    const names=[[ 'all',t('All rollers','Svi valjci')],['due',t('Service due','Za servis')],['review',t('Awaiting review','Čeka provjeru')]];
-    if(data.rollers.some(openJob))names.push(['work',t('Work in progress','Otvoreni nalozi')]);
-    if(admin)names.push(['quotes',t('Open quote requests','Otvoreni upiti')]);
-    const compact={work:lang==='it'?'Aperte':t('Open','Nalozi'),all:t('All','Svi'),due:t('Service','Servis'),review:t('Review','Provjera'),quotes:t('Requests','Upiti')};
+    const names=[
+      ['all',t('All rollers','Svi valjci'),'files'],['production',jobKind('production'),'companies'],
+      ['service',jobKind('service'),'edit'],['review',t('Awaiting review','Čeka provjeru'),'check'],
+      ['due',t('Service within 30 days or overdue','Servis u 30 dana ili kasni'),'calendar'],
+      ['quotes',t('Open quote requests','Otvoreni upiti'),'mail']
+    ];
     const filters=t('Filters','Filtri');
-    view.innerHTML=intro+'<div class="panel stats">'+names.map(([id,name])=>'<button type="button" data-filter="'+id+'">'+
-      '<span class="long">'+name+'</span><span class="brief" aria-hidden="true">'+compact[id]+'</span><strong></strong></button>').join('')+'</div><section class="library passports"><div class="filters">'+
+    view.innerHTML=intro+'<div class="overview">'+names.map(([id,name,k])=>'<button type="button" data-filter="'+id+'" aria-controls="rows">'+
+      icon(k)+'<strong></strong><span>'+name+'</span></button>').join('')+'</div>'+
+      '<details id="highlights" class="panel" '+(window.innerWidth>767?'open':'')+'><summary>'+scheduleLabel()+' · '+activityLabel()+
+      '</summary><div></div></details><section class="library passports"><div class="filters">'+
       '<label class="find">'+icon('search')+'<input id="search" type="search" value="'+text(query)+'" aria-label="'+t('Search rollers','Traži valjke')+
       '" placeholder="'+t('Find rollers or sleeves','Traži valjke i navlake')+'"></label>'+
       '<button type="button" id="show-filters" aria-label="'+filters+'" aria-controls="filter-fields" aria-expanded="'+Boolean(company||status)+'">'+icon('filter')+'<span></span></button>'+
@@ -567,8 +606,11 @@
     $('show-filters').setAttribute('aria-label',t('Filters','Filtri')+(active?' · '+active:''));
     const needle=rollerSearch(query.trim());
     const items=data.rollers.filter(r=>(!company||r.companyId===company)&&(!status||(openJob(r)?'work':r.status)===status)&&
-      (!needle||rollerSearch([shortId(r),r.ref,r.machine,r.cover,r.size,r.diameter,r.innerDiameter,r.hardness,client(r.companyId)].join(' ')).includes(needle)));
-    const sets={work:items.filter(openJob),all:items,quotes:items.filter(openCount),due:items.filter(due),review:items.filter(r=>!r.approvedBy&&r.status!=='retired')};
+      (!needle||rollerSearch([shortId(r),r.ref,r.machine,r.cover,r.size,r.diameter,r.innerDiameter,r.hardness,r.fleet?.plant,r.fleet?.line,r.fleet?.machine,r.fleet?.station,client(r.companyId)].join(' ')).includes(needle)));
+    const horizon=Date.parse(workDay())+30*86400000;
+    const sets={production:items.filter(r=>openJob(r)?.kind==='production'),service:items.filter(r=>openJob(r)?.kind==='service'),
+      all:items,quotes:items.filter(openCount),due:items.filter(r=>upcoming(r,horizon)).sort((a,b)=>a.due.localeCompare(b.due)),review:items.filter(r=>!r.approvedBy&&r.status!=='retired')};
+    highlights(sets[filter],horizon);
     for(const tab of view.querySelectorAll('[data-filter]')) {
       tab.setAttribute('aria-pressed',String(filter===tab.dataset.filter));
       tab.querySelector('strong').textContent=tab.dataset.filter==='quotes' ?
@@ -586,8 +628,8 @@
     $('rows').innerHTML='<div class="row legend"><span>'+t('Roller / machine','Valjak / stroj')+'</span><span>'+t('Covering','Obloga')+'</span><span>'+fieldNames().status+'</span>'+
       '<span>'+fieldNames().due+'</span><span>'+t('Specification','Specifikacija')+'</span></div>'+
       sets[filter].map(r=>'<a class="row" href="/r/'+part(r.id)+'"><span class="identity"><span class="thumb">'+roller(r)+'</span><span><strong>'+text(r.ref)+'</strong>'+
-      (openJob(r)?'<small class="job-progress">'+date(openJob(r).sent)+' · '+daysLabel(days(openJob(r)))+'</small>':'')+
-      (data.admin&&openCount(r)?'<small class="late">'+t('Open requests','Otvoreni upiti')+' · '+openCount(r)+'</small>':'')+
+      (openJob(r)?'<small class="job-progress">'+phaseNames()[latestStage(openJob(r))]+' · '+daysLabel(days(openJob(r)))+'</small>':'')+
+      (openCount(r)?'<small class="late">'+t('Open requests','Otvoreni upiti')+' · '+openCount(r)+'</small>':'')+
       (data.admin?'<small class="owner">'+text(client(r.companyId))+'</small>':'')+
       (r.machine?'<small>'+text(r.machine)+'</small>':'')+'</span></span>'+
       '<span class="cover'+(!r.cover&&!r.hardness&&!r.diameter?' blank':'')+'">'+text(r.cover||'—')+'<small>'+text([r.hardness,r.diameter?'Ø\u00a0'+r.diameter+'\u00a0mm':''].filter(Boolean).join(' · '))+'</small></span>'+
@@ -717,6 +759,71 @@
     return field('supplier',initial,'list="known-vendors" maxlength="100" autocomplete="off"')+
       '<datalist id="known-vendors">'+vendors().map(([,v])=>'<option value="'+text(v)+'"></option>').join('')+'</datalist>';
   }
+  const notifyLabel=()=>t('Email alerts','Obavijesti e-poštom');
+  function alertSettings(){
+    const prefs=data.notifications;
+    const categories={
+      stage:t('Workshop milestones','Faze obrade'),
+      shipping:t('Shipping updates','Obavijesti o otpremi'),
+      docs:t('Certificates & drawings','Certifikati i crteži'),
+      service:t('Service due within 7 days','Servis u idućih 7 dana')
+    };
+    setMenu(false);
+    ask(notifyLabel(),msg(data.email)+
+      (data.notificationsEnabled===false?msg(t('Email delivery is currently unavailable. You can still save your preferences.',
+        'Slanje e-pošte trenutačno nije dostupno. I dalje možete spremiti svoj izbor.')):'')+
+      '<label>'+t('Email language','Jezik e-pošte')+'<select name="language">'+opts(languages,supported(prefs.language)?prefs.language:lang)+'</select></label>'+
+      Object.entries(categories).map(([id,title])=>'<label class="confirm"><input type="checkbox" name="'+id+'"'+(prefs[id]?' checked':'')+'>'+title+'</label>').join('')+
+      msg(t('These choices do not affect enquiries or sign-in codes.','Ovaj izbor ne utječe na upite ni kodove za prijavu.')),
+      saveText(),async fd=>{
+        const prefs={language:fd.get('language')};
+        for(const id of Object.keys(categories))prefs[id]=fd.has(id);
+        await request('notifications',prefs);
+        return {};
+      });
+  }
+  const etaLabel=()=>t('Expected return','Očekivani povrat');
+  const updateStage=()=>t('Update progress','Ažuriraj tijek');
+  const milestones=()=>({
+    arrival:t('At workshop','U radionici'),processing:t('Processing','Obrada'),
+    quality:t('Quality check','Kontrola kvalitete'),shipped:t('Shipped','Otpremljeno')
+  });
+  const etaField=(j={})=>'<label>'+etaLabel()+'<input type="date" name="expected" value="'+text(j.progress?.expected)+'" min="'+text(j.sent)+'"></label>';
+  const datesFor=j=>[j.sent,...Object.keys(milestones()).map(k=>j.progress?.[k]),j.received];
+  const latestStage=j=>datesFor(j).findLastIndex(Boolean);
+  const phaseNames=()=>[t('Sent','Poslano'),...Object.values(milestones()),t('Received','Zaprimljeno')];
+  function tracking(j){
+    const dates=datesFor(j),current=latestStage(j),eta=j.progress?.expected;
+    return '<div class="tracker"><ol>'+phaseNames().map((name,i)=>{
+      const live=i===current;
+      return '<li'+(live?' aria-current="step"':'')+' class="'+(dates[i]?'done':'')+'"><span>'+
+        (dates[i]?icon('check'):String(i+1))+'</span><div><strong>'+name+'</strong><small>'+date(dates[i])+'</small></div></li>';
+    }).join('')+'</ol>'+
+      (eta?'<div class="arrival'+(!j.received&&eta<workDay()?' late':'')+'">'+icon('calendar')+'<span>'+etaLabel()+'</span><strong>'+date(eta)+'</strong>'+
+        (!j.received&&eta<workDay()?'<b>'+t('Overdue','Kasni')+'</b>':'')+'</div>':'')+'</div>';
+  }
+  function progressDialog(r,j){
+    const now=workDay(),prev=j.progress||{};
+    const choices=Object.entries(milestones()).slice(latestStage(j));
+    const onlyEta=t('Expected return only','Samo očekivani povrat');
+    const min=datesFor(j)[latestStage(j)]||j.sent;
+    ask(updateStage(),msg(r.ref+' · '+phaseNames()[latestStage(j)]+' · '+date(min))+
+      '<label>'+t('Next milestone','Sljedeća faza')+'<select name="stage">'+opts([['',onlyEta],...choices],'')+'</select></label>'+
+      '<label hidden id="phase-day">'+t('Actual date','Stvarni datum')+'<input name="date" type="date" disabled required min="'+text(min)+'" max="'+now+'" value="'+now+'"></label>'+
+      etaField(j)+(prev.promised?msg(promiseLabel()+' · '+date(prev.promised)):'')+
+      msg(t('Record completed milestones only. Saved dates cannot be changed.','Unesite samo ostvarene faze. Spremljene datume faza nije moguće mijenjati.')),
+      saveText(),async fd=>{
+        const payload={version:prev.version||0};
+        if(fd.get('stage'))Object.assign(payload,{stage:fd.get('stage'),date:fd.get('date')});
+        if(fd.get('expected')!==(prev.expected||''))payload.expected=fd.get('expected');
+        if(!payload.stage&&!('expected' in payload))throw Error(t('Select a milestone or change the return date.','Odaberite fazu ili promijenite datum povrata.'));
+        await request('jobs/'+part(j.id)+'/progress',payload);
+        return {};
+      });
+    modal.querySelector('[name=stage]').onchange=e=>{
+      $('phase-day').hidden=modal.querySelector('[name=date]').disabled=!e.target.value;
+    };
+  }
   function workHistory(r){
     const jobs=r.jobs||[],active=openJob(r);
     return '<section class="panel box work-history"><div class="spread"><h2>'+t('Service & manufacture','Servis i izrada')+'</h2>'+
@@ -728,10 +835,14 @@
           '<dl class="job-dates"><div><dt>'+t('Sent','Poslano')+'</dt><dd>'+date(j.sent)+'</dd><small>'+who(j.by)+'</small></div>'+
           '<div><dt>'+t('Received by customer','Primljeno kod kupca')+'</dt><dd>'+date(j.received)+'</dd>'+
           (closed?'<small>'+who(j.closedBy)+'</small>':'')+'</div></dl>'+
+          (!closed?tracking(j):j.progress&&Object.values(j.progress).some(s=>typeof s==='string'&&s)?
+            '<details class="history-steps"><summary>'+t('Workshop milestones','Faze obrade')+'</summary>'+tracking(j)+'</details>':'')+
           (j.note?'<p>'+text(j.note)+'</p>':'')+
           (data.admin?'<div class="vendor-row spread"><div><small>'+fieldNames().supplier+'</small><strong>'+text(j.supplier||missingVendor())+'</strong></div>'+
             btn('job-supplier-'+i,j.supplier?t('Change','Promijeni'):t('Assign supplier','Dodijeli dobavljača'),'edit')+'</div>':'')+
-          (closed?'':btn('job-receive-'+i,receivedLabel(),'check','primary receive'))+'</article>';
+          (closed?'':'<div class="actions job-steps">'+
+            (data.admin?btn('job-progress-'+i,updateStage(),'edit','primary'):'')+
+            btn('job-receive-'+i,receivedLabel(),'check',data.admin?'':'primary')+'</div>')+'</article>';
       }).join(''):msg(t('Open a job when the roller leaves. Confirm its receipt when it arrives at the customer.',
         'Otvorite nalog kad pošaljete valjak. Kad ga kupac primi, potvrdite datum primitka.')))+'</section>';
   }
@@ -741,12 +852,13 @@
     ask(newWork(),msg(client(r.companyId)+' · '+r.ref)+
       '<div class="pair">'+choose('kind',workKinds(),'service')+
       field('sent',now,'required max="'+now+'"'+(last?' min="'+text(last)+'"':''),'date')+'</div>'+
-      vendorField()+'<label>'+t('Note for both parties (optional)','Bilješka vidljiva objema stranama (neobavezno)')+
+      vendorField()+(data.admin?etaField():'')+'<label>'+t('Note for both parties (optional)','Bilješka vidljiva objema stranama (neobavezno)')+
       '<textarea name="note" maxlength="4000" rows="3"></textarea></label>'+
       msg(t('This job stays open until you or the other party confirm the date the customer received the roller.',
         'Nalog ostaje otvoren dok kupac ili Roller Technic ne potvrdi datum primitka valjka.')),
       newWork(),async fd=>{
         const payload=Object.fromEntries(fd);
+        if(!payload.expected)delete payload.expected;
         await request('rollers/'+part(r.id)+'/jobs',payload);
         return {message:t('Job opened.','Nalog je otvoren.')};
       });
@@ -755,7 +867,7 @@
     const now=workDay();
     ask(receivedLabel(),msg(client(r.companyId)+' · '+r.ref+' · '+jobKind(j.kind))+
       msg(fieldNames().sent+' · '+date(j.sent))+
-      field('received',now,'required min="'+text(j.sent)+'" max="'+now+'"','date')+
+      field('received',now,'required min="'+text(datesFor(j)[latestStage(j)]||j.sent)+'" max="'+now+'"','date')+
       '<strong id="elapsed"></strong>'+
       msg(t('Use the actual receipt date. Confirming closes this job for both parties.',
         'Upišite stvarni datum kada je kupac primio valjak. Potvrda zatvara nalog za obje strane.')),
@@ -781,20 +893,58 @@
   const averageLabel=()=>t('Average days','Prosjek (dani)');
   const openLabel=()=>lang==='it'?'Aperte':t('Open','Otvoreno');
   const finishedLabel=()=>lang==='it'?'Chiuse':t('Closed','Zatvoreno');
+  // A missing workshop stamp is unknown, never a zero-day interval.
+  const measures=()=>({
+    outward:t('To workshop','Do radionice'),workshop:t('At workshop','U radionici'),
+    back:t('To customer','Do kupca'),transit:t('Total transport','Ukupni prijevoz'),
+    onTime:t('On time','Na vrijeme')
+  });
+  const promiseLabel=()=>t('Original return date','Prvi najavljeni povrat');
+  function intervals(j){
+    const p=j.progress||{};
+    const period=(sent,received)=>j.received&&sent&&received&&sent<=received?days({sent,received}):null;
+    const outward=period(j.sent,p.arrival),back=period(p.shipped,j.received);
+    return {outward,workshop:period(p.arrival,p.shipped),back,
+      transit:outward!==null&&back!==null?outward+back:null,
+      onTime:j.received&&p.promised?(j.received<=p.promised?100:0):null};
+  }
+  function supplierMetricsFor(rows){
+    const metrics=Object.fromEntries(Object.keys(measures()).map(k=>[k,{sum:0,n:0,mean:null}]));
+    for(const {j} of rows){
+      for(const [key,value] of Object.entries(intervals(j))){
+        if(!Number.isFinite(value))continue;
+        const metric=metrics[key];
+        metric.sum+=value;
+        metric.n++;
+        metric.mean=metric.sum/metric.n;
+      }
+    }
+    return metrics;
+  }
+  function supplierBreakdown(groups,names){
+    const labels=measures();
+    return '<section class="panel box performance"><h2>'+t('Workshop & transport','Radionica i prijevoz')+'</h2>'+
+      msg(t('Average days per stage. The count shows usable records out of closed jobs. On-time delivery uses the first expected return date.',
+        'Prosjek dana po fazi. Broj ispod prosjeka pokazuje koliko zatvorenih naloga ima potrebne datume. Točnost isporuke računa se prema prvom najavljenom povratu.'))+
+      groups.map(g=>'<div class="performance-row"><strong>'+text(names.get(g.id)||missingVendor())+'</strong><dl>'+
+        Object.entries(g.metrics).map(([id,m])=>'<div data-duration="'+id+'"><dt>'+labels[id]+'</dt><dd>'+
+          meanText(m.mean)+(id==='onTime'&&m.n?'%':'')+'<small>'+m.n+' / '+g.closed+'</small></dd></div>').join('')+
+        '</dl></div>').join('')+'</section>';
+  }
   function jobStats(rows) {
     const completed=rows.filter(({j})=>!!j.received);
     const mean=completed.length?completed.reduce((sum,{j})=>sum+days(j),0)/completed.length:null;
     return {closed:completed.length,open:rows.length-completed.length,mean};
   }
   const meanText=n=>n===null?'—':n.toLocaleString(locale(),{maximumFractionDigits:1,useGrouping:false});
-  function groupsFor(rows,key) {
+  function groupsFor(rows,key,detailed=false) {
     const index=new Map();
     for(const row of rows){
       const id=key(row);
       if(!index.has(id))index.set(id,[]);
       index.get(id).push(row);
     }
-    return [...index].map(([id,items])=>({id,...jobStats(items)}))
+    return [...index].map(([id,items])=>({id,...jobStats(items),metrics:detailed?supplierMetricsFor(items):null}))
       .sort((a,b)=>(a.mean??Infinity)-(b.mean??Infinity)||b.closed-a.closed||b.open-a.open);
   }
   const jobFilter=(id,label,options)=>'<label>'+label+'<select id="rep-'+id+'">'+opts(options,reportingFilters[id]||'')+'</select></label>';
@@ -821,7 +971,7 @@
       const rows=jobs.filter(({r,j})=>(!company||r.companyId===company)&&(!kind||kind===j.kind)&&
         (!supplier||supplier===(j.supplier?'v'+vendorKey(j.supplier):'-'))&&(!year||j.sent.startsWith(year+'-')));
       const group=jobStats(rows);
-      const byVendor=groupsFor(rows,({j})=>vendorKey(j.supplier));
+      const byVendor=groupsFor(rows,({j})=>vendorKey(j.supplier),true);
       const byCompany=groupsFor(rows,({r})=>r.companyId);
       const byRoller=groupsFor(rows,({r})=>r.id);
       const companies=new Map(orgs()),suppliers=new Map(names);
@@ -834,7 +984,7 @@
         metric(averageLabel(),meanText(group.mean))+metric(t('Rollers','Valjci'),byRoller.length)+'</dl>';
       const note=msg(t('Calendar days from dispatch to customer receipt, including transport. Only closed jobs count towards averages. Open jobs show elapsed days.',
         'Kalendarski dani od slanja do primitka kod kupca, uključujući prijevoz. U prosjek ulaze samo zatvoreni nalozi. Za otvorene se prikazuju dosad protekli dani.'));
-      const body=rows.length?'<div class="report-tables">'+
+      const body=rows.length?supplierBreakdown(byVendor,suppliers)+'<div class="report-tables">'+
         describe(byVendor,suppliers,'supplier',supplierLabel())+describe(byCompany,companies,'company',t('Customer','Kupac'))+'</div>'+
         '<section class="panel box job-list"><h2>'+t('Jobs','Nalozi')+'</h2>'+
         rows.map(({r,j})=>'<a class="report-line" href="/r/'+part(r.id)+'"><div><strong>'+text(r.ref)+'</strong><small>'+text(companies.get(r.companyId))+'</small></div>'+
@@ -867,17 +1017,27 @@
     const byType=(kind,key)=>map(groupsFor(rows.filter(({j})=>j.kind===kind),key));
     const manufacture=byType('production',({r})=>r.companyId);
     const service=byType('service',({r})=>r.companyId);
+    const supplierMetrics=new Map(byVendor.map(g=>[g.id,g]));
+    const measuresList=Object.entries(measures()).map(([key,label])=>label+' ('+(key==='onTime'?'%':t('days','dana'))+')');
+    function metricValues(j){
+      const group=supplierMetrics.get(vendorKey(j.supplier));
+      const {arrival,processing,quality,shipped,promised,expected}=j.progress||{};
+      return [arrival,processing,quality,shipped,promised,expected,...Object.values(intervals(j)),
+        group.closed,...Object.values(group.metrics).flatMap(m=>[m.n?meanText(m.mean):'',m.n])];
+    }
     const columns=[t('Customer','Kupac'),fieldNames().ref,t('Roller ID','ID valjka'),fieldNames().machine,
       fieldNames().kind,supplierLabel(),t('Job status','Status naloga'),fieldNames().sent,fieldNames().received,
       t('Turnaround (days)','Trajanje zatvorenog naloga (dani)'),t('Days open','Otvoreno (dani)'),
       t('Customer average (days)','Prosjek kupca (dani)'),t('Supplier average (days)','Prosjek dobavljača (dani)'),
       t('Roller average (days)','Prosjek valjka (dani)'),t('Report date','Datum izvještaja'),
+      ...Object.values(milestones()),promiseLabel(),etaLabel(),...measuresList,supplierLabel()+' · '+finishedLabel(),
+      ...measuresList.flatMap(name=>[supplierLabel()+' · '+t('Average','Prosjek')+' · '+name,supplierLabel()+' · n · '+name]),
       t('Customer manufacture average (days)','Prosjek izrade za kupca (dani)'),
       t('Customer service average (days)','Prosjek servisa za kupca (dani)')];
     const stamp=workDay();
     const values=rows.map(({r,j})=>[names.get(r.companyId),r.ref,shortId(r),r.machine,jobKind(j.kind),j.supplier||'',
       closedState(j),j.sent,j.received||'',j.received?days(j):'',j.received?'':days(j),companyMean.get(r.companyId),
-      j.supplier?vendorMean.get(vendorKey(j.supplier)):'',rollerMean.get(r.id),stamp,manufacture.get(r.companyId),service.get(r.companyId)]);
+      j.supplier?vendorMean.get(vendorKey(j.supplier)):'',rollerMean.get(r.id),stamp,...metricValues(j),manufacture.get(r.companyId),service.get(r.companyId)]);
     const cell=value=>{
       let s=String(value??'').replace(/[\n\r\t]/g,' ');
       if(/^[\s\p{Cf}]*[=+@\-＝＋＠－]/u.test(s))s="'"+s;
@@ -913,14 +1073,16 @@
       (admin?btn('edit',t('Edit roller','Uredi valjak'),'edit'):'')+
       btn('quote',eligible?t('New specification','Nova specifikacija'):t('Request a quote','Zatraži ponudu'),'arrow',eligible?'':'primary')+
       (eligible?btn('repeat',repeatLabel(),'plus','primary'):''),client(r.companyId))+
-      '<div class="columns"><div class="stack"><section class="panel">'+twin(r)+
+      '<div class="columns"><div class="stack">'+
+      (data.jobsReady!==false&&openJob(r)?workHistory(r):'')+
+      '<section class="panel">'+twin(r)+
       '<div class="box"><div class="spread"><div><div class="kicker">'+info.machine+'</div><h2>'+text(r.machine||'—')+'</h2></div>'+state(r)+'</div>'+
       '<dl class="ruled">'+['cover','hardness','size','diameter'].map(k=>term(info[k],r[k])).join('')+
       (r.innerDiameter?term(innerName(sleeveShape(r))+' (mm)',r.innerDiameter):'')+'</dl>'+
       '<div class="spread ruled"><strong>'+info.due+'</strong>'+next(r)+'</div></div></section>'+
-      (data.jobsReady===false?'':workHistory(r))+
-      (requests.length?'<section class="panel box"><h2>'+t('Repeat quote requests','Ponovljeni upiti za ponudu')+'</h2>'+
-        requests.map((q,i)=>'<article class="entry"><div class="spread"><strong>'+date(q.date)+' · '+revisionLabel()+text(q.revision)+
+      (data.jobsReady===false||openJob(r)?'':workHistory(r))+
+      (requests.length?'<section class="panel box"><h2>'+t('Quote requests','Upiti za ponudu')+'</h2>'+
+        requests.map((q,i)=>'<article class="entry"><small>'+(q.kind==='spec'?t('New specification','Nova specifikacija'):repeatLabel())+'</small><div class="spread"><strong>'+date(q.date)+' · '+revisionLabel()+text(q.revision)+
           ' · '+info.quantity+' '+text(q.quantity)+'</strong><span class="flag '+(q.closed?'':'wait')+'">'+
           (q.closed?t('Closed','Zatvoreno'):t('Open','Otvoreno'))+'</span></div>'+
           (q.by?'<small>'+reviewer(q.by)+'</small>':'')+(q.note?'<p>'+text(q.note)+'</p>':'')+
@@ -932,7 +1094,7 @@
       '<p>'+approved(r)+'</p>'+(r.approvedBy?'<p>'+reviewer(r.approvedBy)+' · '+date(r.approvedAt)+'</p>':
       '<p>'+t('The current revision needs engineering confirmation.','Trenutačna revizija čeka potvrdu stručnjaka.')+'</p>'+
       (admin?btn('approve',t('Review revision','Pregledaj reviziju'),'check'):'') )+'</section>'+
-      identification(r,qr)+
+      fleet.address(r)+identification(r,qr)+
       '<section class="panel box"><h2>'+docTitle+'</h2>'+
       (files.length?files.map(f=>'<a class="doc" download href="/api/files/'+part(f.id)+'">'+icon('files')+'<span>'+text(f.name)+
         '<small>'+date(f.date)+' · '+Math.ceil(f.size/1024)+' KB</small></span>'+icon('download')+'</a>').join(''):'<p>'+t('No documents yet.','Još nema dokumenata.')+'</p>')+
@@ -950,6 +1112,7 @@
   function render() {
     chrome();
     if(path())details(record());
+    else if(fleet.active())fleet.show();
     else if(reporting())report();
     else if(newLink()){
       history.replaceState(null,'','/#passports');
@@ -1039,7 +1202,9 @@
       msg(t('After saving, add any certificate reference or service entries separately.','Nakon spremanja zasebno dodajte oznaku certifikata ili zapise o servisu.'))+
       '<p class="copy">'+text(carry)+'</p></details>':'')+
       (data.admin?'<details><summary>'+t('Private · Roller Technic only','Privatno · samo za Roller Technic')+'</summary>'+
-      area('internal',existing?.internal)+'</details>':'')+reviewNote(),
+      area('internal',existing?.internal)+'</details>':'')+
+      (existing?msg(t('Changing only the status or next service date keeps the current approval. Technical changes require review.',
+        'Promjena samog statusa ili datuma servisa čuva odobrenje. Tehničke promjene zahtijevaju provjeru.')):reviewNote()),
       existing?saveText():t('Create passport','Izradi putovnicu'),async fd=>{
         const obj=Object.fromEntries(fd);
         if(obj.innerDiameter.trim()){
@@ -1050,7 +1215,7 @@
               'Odaberite konstrukciju i unesite pozitivan promjer jezgre ili provrta manji od vanjskog promjera.'));
         }
         if(selected)obj.companyId=selected.id;
-        if(existing)Object.assign(obj,{companyId:existing.companyId,revision:existing.revision});
+        if(existing)Object.assign(obj,{companyId:existing.companyId,revision:existing.revision,opsVersion:existing.opsVersion||0});
         const result=await request(existing?'rollers/'+part(existing.id):'rollers',obj);
         return {path:!existing&&result.id?'/r/'+part(result.id):null};
       },true);
@@ -1063,22 +1228,28 @@
       return toast(t('Refresh to load the QR label.','Osvježite stranicu za učitavanje QR oznake.'));
     window.print();
   }
-  function quote(r) {
-    const url=siteRoot()+'contact-and-quote.html';
-    ask(t('Review quote details','Provjerite podatke za ponudu'),
-      msg(t('Copy these details and paste them into the public quote form. Review your request before sending.',
-          'Kopirajte podatke i zalijepite ih u javni obrazac za upit. Provjerite upit prije slanja.'))+
-      '<textarea rows="8" id="copy" aria-label="'+t('Quote details','Podaci za ponudu')+'">'+text(lines(r))+'</textarea>'+
-      '<a class="back" rel="noopener noreferrer" href="'+url+'" target="_blank">'+t('Open quote form','Otvori obrazac za upit')+icon('arrow')+'</a>',
-      t('Copy details','Kopiraj podatke'),async()=>{
-        try {
-          await navigator.clipboard.writeText($('copy').value);
-          $('issue').textContent=t('Copied. Open the quote form above.','Kopirano. Otvorite obrazac iznad.');
-          $('issue').classList.add('success');
-        } catch {
-          $('copy').focus();$('copy').select();
-          $('issue').textContent=t('Select and copy the text manually.','Označite i kopirajte tekst ručno.');
-        }
+  function quote(r,repeat=false) {
+    if(repeat&&!r.approvedBy)return;
+    const heading=repeat?repeatLabel():r.approvedBy?t('New specification','Nova specifikacija'):t('Request a quote','Zatraži ponudu');
+    ask(heading,msg(client(r.companyId)+' · '+r.ref+' · '+revisionLabel()+r.revision)+
+      '<details class="quote-spec" open><summary>'+t('Specification','Specifikacija')+'</summary>'+
+      '<p class="copy">'+text(lines(r))+'</p></details>'+
+      field('quantity',1,'min="1" max="9999" step="1" required','number')+
+      '<label>'+(repeat?t('Note (optional)','Napomena (neobavezno)'):t('Technical requirements or changes','Tehnički zahtjevi ili izmjene'))+
+      '<textarea name="note" maxlength="4000" rows="3"'+(!repeat&&r.approvedBy?' required':'')+'></textarea></label>'+
+      msg(t('This enquiry does not place an order or change the passport.','Ovaj upit ne stvara narudžbu i ne mijenja putovnicu.'))+
+      msg(data.notificationsEnabled===false?t('Email is unavailable. You can still record an enquiry here.','E-pošta nije dostupna. Upit i dalje možete spremiti u portalu.'):
+        data.admin?t('Only the administrator will be notified.','Obavijest dobiva samo administrator.'):
+        t('Roller Technic will receive the request. Confirmation goes to','Roller Technic primit će upit. Potvrdu šaljemo na')+' '+data.email),
+      t('Send enquiry','Pošalji upit'),async fd=>{
+        const note=fd.get('note').trim();
+        if(!repeat&&r.approvedBy&&!note)throw Error(t('Describe the requested changes.','Opišite tražene izmjene.'));
+        const result=await request('rollers/'+part(r.id)+'/requests',{
+          revision:r.revision,quantity:Number(fd.get('quantity')),note,kind:repeat?'repeat':'spec',language:lang
+        });
+        return {message:result.delivery==='queued'?
+          t('Request saved. Email queued.','Upit je spremljen. E-poruka čeka slanje.'):
+          t('Request saved. Email unavailable. Do not resubmit.','Upit je spremljen. E-pošta nije dostupna. Nemojte ponavljati upit.')};
       });
   }
   const inviteLanguage=preferred=>choose('language',languages,supported(preferred)?preferred:lang);
@@ -1244,28 +1415,20 @@
         finally {fd.delete('pw');fd.delete('file');}
         edit(null,entry);
       });
+    if(action==='alerts'&&data.notifications)return alertSettings();
     if(action==='job-new'&&r&&!openJob(r))return startJob(r);
     if(action.startsWith('job-')&&r){
       const [,mode,i]=action.split('-'),j=r.jobs?.[Number(i)];
+      if(mode==='progress'&&j&&!j.received&&data.admin)return progressDialog(r,j);
       if(mode==='receive'&&j&&!j.received)return receiveJob(r,j);
       if(mode==='supplier'&&j&&data.admin)return assignSupplier(r,j);
       return;
     }
     if(action==='clear'){filter='all';query=company=status='';dashboard();return;}
+    if(action==='locate'&&r)return fleet.edit(r);
     if(action==='quote'&&r){quote(r);return;}
     if(action==='print'&&r){print(r);return;}
-    if(action==='repeat'&&r?.approvedBy){
-      ask(repeatLabel(),msg(client(r.companyId)+' · '+r.ref+' · '+revisionLabel()+r.revision)+
-        field('quantity',1,'min="1" max="9999" step="1" required','number')+
-        '<label>'+t('Note (optional)','Napomena (neobavezno)')+'<textarea name="note" maxlength="4000" rows="3"></textarea></label>'+
-        msg(t('This records a request for the approved specification in the portal only. It sends no email and places no order.',
-          'Upit za odobrenu specifikaciju sprema se samo na portalu. Ne šalje se e-poruka niti se izrađuje narudžba.')),
-        t('Record request','Spremi upit'),async fd=>{
-          await request('rollers/'+part(r.id)+'/requests',{revision:r.revision,quantity:Number(fd.get('quantity')),note:fd.get('note').trim()});
-          return {message:t('Request recorded in the portal.','Upit je spremljen na portalu.')};
-        });
-      return;
-    }
+    if(action==='repeat'&&r?.approvedBy)return quote(r,true);
     if(action==='service'&&r){
       ask(t('Add service entry','Dodaj servisni zapis'),msg(r.ref+' · '+client(r.companyId))+
         field('date',today(),'required','date')+area('note')+
@@ -1284,6 +1447,7 @@
   });
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',options);
+  const fleet=makeFleet({text,icon,heading,ask,request,openJob,workDay,sleeveShape,saveText,btn,context:()=>({data,lang,company:t('Company','Tvrtka')})});
   options();
   load();
 })();

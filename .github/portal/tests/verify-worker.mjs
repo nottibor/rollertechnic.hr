@@ -108,3 +108,21 @@ test('Bundled mobile assets are byte accurate and keep the portal access control
   assert.deepEqual([...new Uint8Array(await res.arrayBuffer())],[0,255,1]);
   assert.equal((await load('/font.woff2',token,{method:'HEAD'})).body,null);
 });
+
+test('Cron handles mail internally and browser actions have no mail dispatch route',async()=>{
+  const worker=application(cfg,publicKey);
+  let job;
+  await worker.scheduled({}, {}, {waitUntil(p){job=p;}});
+  assert.ok(job instanceof Promise);
+  await job;
+  const res=await worker.fetch(new Request(origin+'/api/scheduled'),env);
+  assert.equal(res.status,401);
+  let forwarded;
+  const withContext=application(cfg,publicKey,async (_req,_bindings,_user,ctx)=>{
+    forwarded=ctx;
+    return Response.json({ok:true});
+  });
+  const ctx={waitUntil(){}};
+  await withContext.fetch(new Request(origin+'/api/state',{headers:{'Cf-Access-Jwt-Assertion':token}}),env,ctx);
+  assert.equal(forwarded,ctx);
+});

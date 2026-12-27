@@ -48,7 +48,7 @@ async function fixture(t,path='/',options={},denied=false,delivery='sent',browse
     Object.defineProperty(w.navigator,'languages',{value:browserLanguages});
     Object.defineProperty(w.navigator,'language',{value:browserLanguages[0]});
   }
-  w.eval(get('locales.js')+'\n'+get('app.js'));
+  w.eval(get('locales.js')+'\n'+get('fleet-ui.js')+'\n'+get('app.js'));
   await tick();
   return {w,q,act,submit,set,posts,state};
 }
@@ -89,10 +89,14 @@ test('Client can add service notes, see files and review a quote without exposin
   await submit();
   assert.deepEqual(posts[0],['/api/rollers/abc-123/events',{date:'2026-12-25',text:'Inspection only'}]);
   act('quote');
-  assert.match(q('#copy').value,/EPDM/);
-  assert.doesNotMatch(q('#copy').value,/Demo A|Private notes|Hidden cost|Sample|Report/);
-  assert.equal(q('dialog a').href,'https://rollertechnic.hr/contact-and-quote.html');
+  assert.match(q('dialog .copy').textContent,/EPDM/);
+  assert.doesNotMatch(q('dialog .copy').textContent,/Demo A|Private notes|Hidden cost|Sample|Report/);
+  assert.equal(q('dialog a'),null);
   assert.equal(posts.length,1);
+  set('[name=quantity]','3');
+  set('[name=note]','With bearings');
+  await submit();
+  assert.deepEqual(posts[1],['/api/rollers/abc-123/requests',{revision:2,quantity:3,note:'With bearings',kind:'spec',language:'en'}]);
 });
 test('Manual invitations require explicit confirmation for one company',async t=>{
   const {q,act,posts,submit,set}=await fixture(t,'/#access');
@@ -127,6 +131,7 @@ test('Approval, edit and permanent QR label are revision- and identity-aware',as
   assert.equal(posts[1][1].cover,'PU');
   assert.equal(posts[1][1].companyId,'company-a');
   assert.equal(posts[1][1].revision,2);
+  assert.equal(posts[1][1].opsVersion,0);
   let url,printed=false;
   w.qrcode=()=>({addData:v=>url=v,make(){},createSvgTag:()=>'<svg></svg>'});
   w.print=()=>{printed=true;assert.ok(q('#label svg'));assert.doesNotMatch(q('#label').textContent,/Private notes/);};
@@ -161,7 +166,7 @@ const approvedRoller={...record,approvedBy:'Roller Technic',approvedAt:'2026-12-
   {id:'req2',revision:2,quantity:5,note:'',closed:false,date:'2026-12-24'},
   {id:'req3',revision:2,quantity:5,note:'',closed:true,date:'2026-12-25'}
 ]};
-test('Repeat quotes require current approval, valid quantity and an explicit portal-only submission',async t=>{
+test('Repeat quotes require current approval, valid quantity and an explicit in-portal submission',async t=>{
   const draft=await fixture(t,'/r/abc-123');
   assert.equal(draft.q('[data-action=repeat]'),null);
   const {q,act,submit,posts,set}=await fixture(t,'/r/abc-123',{admin:false,rollers:[approvedRoller]});
@@ -170,14 +175,14 @@ test('Repeat quotes require current approval, valid quantity and an explicit por
   assert.match(q('main').textContent,/Plant A/);
   assert.ok(q('[data-action=quote]'));
   act('repeat');
-  assert.match(q('dialog').textContent,/no email and places no order/);
+  assert.match(q('dialog').textContent,/does not place an order/);
   set('[name=quantity]','10000');
   await submit();
   assert.equal(posts.length,0);
   set('[name=quantity]','4');
   set('textarea[name=note]',' Pilot ');
   await submit();
-  assert.deepEqual(posts,[['/api/rollers/abc-123/requests',{revision:2,quantity:4,note:'Pilot'}]]);
+  assert.deepEqual(posts,[['/api/rollers/abc-123/requests',{revision:2,quantity:4,note:'Pilot',kind:'repeat',language:'en'}]]);
 });
 test('Admin counts open quotes per request and closes a selected request only after confirmation',async t=>{
   const home=await fixture(t,'/',{rollers:[approvedRoller,{...record,id:'different'}]});
@@ -864,4 +869,170 @@ test('Serbian Cyrillic search, local measurements and elapsed days preserve sour
   assert.match(preview.q('.work-history').textContent,/11 дана/);
   assert.match(preview.q('.work-history').textContent,/јан/);
   assert.equal(posts.length+preview.posts.length,0);
+});
+
+test('Changed specifications require explicit changes and use the preferred confirmation language',async t=>{
+  const {q,act,set,submit,posts}=await fixture(t,'/r/abc-123',{admin:false,rollers:[approvedRoller]});
+  set('#language','sr');
+  act('quote');
+  await submit();
+  assert.equal(posts.length,0);
+  set('[name=note]','Ø 90 mm');
+  await submit();
+  assert.deepEqual(posts[0][1],{kind:'spec',revision:2,language:'sr',quantity:1,note:'Ø 90 mm'});
+  assert.match(q('#alerts').textContent,/Упит/);
+});
+
+test('Only the admin advances work. Customer sees dated progress and confirms receipt after the latest step',async t=>{
+  const job={id:'j7',kind:'service',sent:'2024-02-10',supplier:'Workshop A',progress:{arrival:'2024-02-12',expected:'2024-03-01',version:3}};
+  const rollers=[{...record,jobs:[job]}];
+  const admin=await fixture(t,'/r/abc-123',{rollers});
+  assert.equal(admin.q('.tracker [aria-current] strong').textContent,'At workshop');
+  admin.act('job-progress-0');
+  assert.equal(admin.q('[name=stage] [value=arrival]'),null);
+  admin.set('[name=stage]','processing');
+  admin.set('[name=date]','2024-02-11');
+  await admin.submit();
+  assert.equal(admin.posts.length,0);
+  admin.set('[name=date]','2024-02-16');
+  await admin.submit();
+  assert.deepEqual(admin.posts[0],['/api/jobs/j7/progress',{version:3,stage:'processing',date:'2024-02-16'}]);
+  admin.act('job-progress-0');
+  admin.set('[name=expected]','2024-03-02');
+  await admin.submit();
+  assert.deepEqual(admin.posts[1],['/api/jobs/j7/progress',{version:3,expected:'2024-03-02'}]);
+  const c=await fixture(t,'/r/abc-123',{admin:false,rollers});
+  assert.equal(c.q('[data-action=job-progress-0]'),null);
+  assert.match(c.q('.tracker').textContent,/Expected return/);
+  assert.doesNotMatch(c.q('main').textContent,/Workshop A/);
+  c.act('job-receive-0');
+  assert.equal(c.q('[name=received]').min,'2024-02-12');
+});
+test('Email alerts are explicit, personal and independent from language selection',async t=>{
+  const {q,act,set,posts,submit}=await fixture(t,'/',{admin:false,notifications:{docs:true,language:'it'}});
+  act('alerts');
+  assert.ok(q('[name=docs]').checked);
+  assert.equal(q('[name=stage]').checked,false);
+  set('[name=language]','de');
+  q('[name=shipping]').click();
+  assert.equal(posts.length,0);
+  await submit();
+  assert.deepEqual(posts[0],['/api/notifications',{stage:false,shipping:true,docs:true,service:false,language:'de'}]);
+});
+
+test('Overview links to upcoming returns, service and recent activity without stale search results',async t=>{
+  const rollers=[{...approvedRoller,jobs:[{kind:'production',sent:'2024-01-01',progress:{expected:'2024-04-03'}}]},
+    {...record,id:'zz',ref:'R-103',due:'',jobs:[{kind:'service',sent:'2025-01-01',progress:{arrival:'2025-01-02'}}]}];
+  const {q,w,set}=await fixture(t,'/',{admin:false,rollers});
+  assert.equal(q('[data-filter=production] strong').textContent,'1');
+  assert.equal(q('[data-filter=service] strong').textContent,'1');
+  assert.equal(q('[data-filter=quotes] strong').textContent,'2');
+  assert.match(q('#highlights time').textContent,/Overdue/);
+  q('[data-filter=service]').click();
+  assert.deepEqual([...w.document.querySelectorAll('#rows a')].map(a=>a.pathname),['/r/zz']);
+  assert.equal(q('#highlights a').pathname,'/r/zz');
+  set('#search','anything unmatched');
+  assert.ok(q('#highlights').hidden);
+  assert.equal(q('#highlights a'),null);
+});
+
+test('Supplier performance excludes missing intervals and uses original promises for delivery',async t=>{
+  const jobs=[
+    {id:'j1',kind:'production',sent:'2024-03-01',received:'2024-03-10',supplier:'A',
+      progress:{arrival:'2024-03-02',shipped:'2024-03-08',promised:'2024-03-09',expected:'2024-03-11'}},
+    {id:'j2',kind:'service',sent:'2024-04-01',received:'2024-04-06',supplier:'a',
+      progress:{arrival:'2024-04-01',promised:'2024-04-06'}},
+    {id:'j3',kind:'production',sent:'2024-05-10',supplier:'A',progress:{arrival:'2024-05-10',shipped:'2024-05-12'}},
+    {id:'j4',kind:'service',sent:'2024-01-01',received:'2024-01-02',supplier:'A'}
+  ];
+  const {q,set,w}=await fixture(t,'/#turnaround',{rollers:[{...record,jobs}]});
+  const values=()=>Array.from(w.document.querySelectorAll('.performance dd'),n=>[n.firstChild.nodeValue,n.lastChild.textContent]);
+  assert.deepEqual(values(),[['0.5','2 / 3'],['6','1 / 3'],['2','1 / 3'],['3','1 / 3'],['50%','2 / 3']]);
+  let csv;
+  w.URL.createObjectURL=b=>{csv=b;return 'blob:local'};
+  w.HTMLAnchorElement.prototype.click=()=>{};
+  q('#download-jobs').click();
+  const content=await new Promise(resolve=>{const reader=new w.FileReader();reader.onload=()=>resolve(reader.result);reader.readAsText(csv)});
+  assert.match(content,/"2024-03-09","2024-03-11","1","6","2","3","0","3","0.5","2","6","1"/);
+  set('#rep-kind','service');
+  assert.deepEqual(values(),[['0','1 / 2'],['—','0 / 2'],['—','0 / 2'],['—','0 / 2'],['100%','1 / 2']]);
+});
+
+test('A customer can tell whether enquiry mail was queued and a failed delivery must not be resubmitted',async t=>{
+  for(const delivery of ['queued','unavailable']){
+    const {q,act,submit,posts}=await fixture(t,'/r/abc-123',{admin:false,notificationsEnabled:delivery==='queued'},false,delivery);
+    act('quote');
+    assert.match(q('dialog').textContent,delivery==='queued'?/pilot@example.test/:/Email is unavailable/);
+    await submit();
+    assert.equal(posts.length,1);
+    assert.match(q('#alerts').textContent,delivery==='queued'?/Email queued/:/Do not resubmit/);
+  }
+});
+
+test('The operational version and the technical revision are both preserved when editing the service date',async t=>{
+  const {act,set,submit,posts}=await fixture(t,'/r/abc-123',{rollers:[{...approvedRoller,opsVersion:7}]});
+  act('edit');
+  set('[name=due]','2027-05-17');
+  await submit();
+  assert.equal(posts.length,1);
+  assert.equal(posts[0][1].revision,2);
+  assert.equal(posts[0][1].opsVersion,7);
+});
+
+test('Fleet follows the chosen company and machine, with keyboard controls and finite groups',async t=>{
+  const rows=Array.from({length:8},(_,i)=>({...record,id:'r-'+i,ref:'X'+i,due:'',
+    fleet:{plant:'Plant 1',line:'A',machine:'Print',station:'Pos '+(i+1),version:1,spare:i===2}}));
+  rows.push({...record,id:'r-8',fleet:{...rows[0].fleet,machine:'Laminator'}},
+    {...record,id:'r-9',companyId:'b',ref:'Other customer',fleet:{...rows[0].fleet,plant:'<i>Other</i>'}});
+  const {w,q,set,posts}=await fixture(t,'/#fleet/r-0',{companies:[{id:'company-a',name:'A'},{id:'b',name:'B'}],rollers:rows});
+  assert.equal(w.document.querySelectorAll('.fm-list [data-slot]').length,6);
+  assert.ok(!q('#view').textContent.includes('Other customer'));
+  q('.fm-button[data-slot="2"]').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  assert.equal(q('.fm-actions a').pathname,'/r/r-2');
+  assert.match(q('.fm-stage .fm-summary').textContent,/Spare in stock/);
+  const before=q('#fm-drawing').innerHTML;
+  q('#fm-angle').value='50';
+  q('#fm-angle').dispatchEvent(new w.Event('input'));
+  assert.notEqual(q('#fm-drawing').innerHTML,before);
+  q('#fm-next').click();
+  assert.equal(w.document.querySelectorAll('.fm-list [data-slot]').length,2);
+  q('#fm-prev').click();
+  set('#fm-machine','0');
+  assert.equal(q('.fm-actions a').pathname,'/r/r-8');
+  set('#fm-company','1');
+  assert.equal(q('.fm-actions a').pathname,'/r/r-9');
+  assert.equal(q('#fm-plant option').textContent,'<i>Other</i>');
+  assert.equal(q('#view i'),null);
+  assert.equal(posts.length,0);
+});
+
+test('A Fleet edit from an unassigned customer passport only writes operational fields',async t=>{
+  const {q,set,posts,submit}=await fixture(t,'/#fleet',{admin:false});
+  assert.equal(q('#fm-company'),null);
+  assert.equal(q('#fm-plant option').textContent,'Unassigned');
+  q('#fm-edit').click();
+  const location={plant:'Unit 1',line:'Extrusion',machine:'X',station:'3'};
+  for(const [name,value] of Object.entries(location))set('#modal [name='+name+']',value);
+  assert.equal(q('#modal input[name=plant]').list.tagName,'DATALIST');
+  q('#modal [name=spare]').click();
+  await submit();
+  assert.deepEqual(posts,[['/api/rollers/abc-123/fleet',{...location,spare:true,version:0}]]);
+});
+
+test('Clearing an assignment uses its saved version and leaves the passport intact',async t=>{
+  const r={...record,fleet:{plant:'Unit',line:'A',machine:'X',station:'3',version:4,spare:false}};
+  const {q,act,posts,submit}=await fixture(t,'/r/abc-123',{admin:false,rollers:[r]});
+  assert.equal(q('.fm-card [data-map]').hash,'#fleet/abc-123');
+  act('locate');
+  q('[name=clear]').click();
+  assert.ok(q('[name=plant]').disabled);
+  await submit();
+  assert.deepEqual(posts,[['/api/rollers/abc-123/fleet',{plant:'',line:'',machine:'',station:'',spare:false,version:4}]]);
+});
+test('Fleet empty state and location controls remain localized in all portal languages',async t=>{
+  const {q,set}=await fixture(t,'/#fleet',{rollers:[],admin:false});
+  for(const [code,fragment] of Object.entries({hr:'Još nema putovnica',it:'Nessun passaporto',de:'Noch keine Pässe',sr:'Још нема пасоша',en:'No passports yet'})){
+    set('#language',code);
+    assert.ok(q('#view').textContent.includes(fragment));
+  }
 });

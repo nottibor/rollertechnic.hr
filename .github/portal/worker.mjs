@@ -1,5 +1,5 @@
 import {createRemoteJWKSet, jwtVerify} from 'jose';
-import {api,activeCompany} from './api.mjs';
+import {api,activeCompany,scheduledMail} from './api.mjs';
 
 // All assets are bundled by build.mjs. Never read the application identity
 // from an email header or use a request-controlled host as the issuer.
@@ -32,7 +32,11 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
      !/^[a-f0-9]{64}$/.test(audience) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(administrator))throw Error('Missing portal configuration');
   const jwks=keys||createRemoteJWKSet(new URL(issuer+'/cdn-cgi/access/certs'),{timeoutDuration:5000});
   return {
-    async fetch(request,env) {
+    // Cron is an internal trigger. Never expose a mail dispatch endpoint.
+    async scheduled(_event,env,execution) {
+      execution.waitUntil(scheduledMail({DB:env.DB,ADMIN_EMAIL:administrator,RESEND_API_KEY:env.RESEND_API_KEY}));
+    },
+    async fetch(request,env,execution) {
       const {origin:dest,pathname:path}=new URL(request.url);
       if(dest!==origin)return reject(403);
       if(!['POST','GET','HEAD'].includes(request.method))return reject(405);
@@ -57,7 +61,7 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
         if (path.startsWith('/api/')) {
           if (request.method==='HEAD')return reject(405);
           if (!bindings.DB || !bindings.FILES)return reject(503);
-          return protect(await handler(request,bindings,email));
+          return protect(await handler(request,bindings,email,execution));
         }
         if(change)return reject(405);
         if(path==='/logout')return protect(Response.redirect(origin+'/cdn-cgi/access/logout',302));

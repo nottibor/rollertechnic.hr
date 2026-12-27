@@ -1,6 +1,8 @@
 // Identity and same-origin checks are enforced by the Worker before calling api().
 // D1 is authoritative for memberships, revisions and private document access.
 import {containsRestricted,restrictedText,technicalOnly} from './operational.mjs';
+import {fleetDDL,readFleet,saveFleet} from './fleet.mjs';
+import {mailDDL,preferences,applyPreferences,enqueueRequest,enqueueUpdate,dispatch,reminders,languageValid} from './notifications.mjs';
 import {sendInvitation} from './invitation.mjs';
 const schema = [
   'CREATE TABLE IF NOT EXISTS rt_companies (id TEXT PRIMARY KEY, name TEXT NOT NULL, nameKey TEXT UNIQUE NOT NULL)',
@@ -26,7 +28,30 @@ const schema = [
     CHECK(received IS NULL OR received>=sent)
   )`,
   'CREATE INDEX IF NOT EXISTS rt_job_history ON rt_jobs(rollerId,received)',
-  'CREATE UNIQUE INDEX IF NOT EXISTS rt_open_job ON rt_jobs(rollerId) WHERE received IS NULL'
+  'CREATE UNIQUE INDEX IF NOT EXISTS rt_open_job ON rt_jobs(rollerId) WHERE received IS NULL',
+  // Operational changes do not modify an archived technical snapshot.
+  `CREATE TABLE IF NOT EXISTS rt_ops (
+    rollerId TEXT NOT NULL, revision INTEGER NOT NULL, version INTEGER NOT NULL,
+    status TEXT NOT NULL, due TEXT NOT NULL, actor TEXT NOT NULL, createdAt TEXT NOT NULL,
+    PRIMARY KEY(rollerId,revision,version), FOREIGN KEY(rollerId,revision) REFERENCES rt_specs
+  )`,
+  // A repeat request must still have an approval FK. An enquiry about a new
+  // specification only needs an existing immutable, tenant-scoped snapshot.
+  `CREATE TABLE IF NOT EXISTS rt_spec_requests (
+    id TEXT PRIMARY KEY, rollerId TEXT NOT NULL, revision INTEGER NOT NULL,
+    quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 9999), note TEXT NOT NULL,
+    createdAt TEXT NOT NULL, actor TEXT NOT NULL, staff INTEGER NOT NULL,
+    closedAt TEXT, closedBy TEXT, FOREIGN KEY(rollerId,revision) REFERENCES rt_specs
+  )`,
+  'CREATE UNIQUE INDEX IF NOT EXISTS rt_pending_specs ON rt_spec_requests(rollerId,revision,quantity,note) WHERE closedAt IS NULL',
+  `CREATE TABLE IF NOT EXISTS rt_progress (
+    id TEXT PRIMARY KEY, jobId TEXT NOT NULL REFERENCES rt_jobs, version INTEGER NOT NULL,
+    step INTEGER NOT NULL CHECK(step BETWEEN 0 AND 4), day TEXT NOT NULL,
+    expected TEXT NOT NULL, actor TEXT NOT NULL, createdAt TEXT NOT NULL, UNIQUE(jobId,version)
+  )`,
+  'CREATE UNIQUE INDEX IF NOT EXISTS rt_job_step ON rt_progress(jobId,step) WHERE step>0',
+  ...mailDDL,...fleetDDL,
+  'CREATE INDEX IF NOT EXISTS rt_portal_ops_v2 ON rt_ops(due)'
 ];
 
 const uuid = () => crypto.randomUUID();
@@ -133,14 +158,38 @@ async function documentInput(request,max) {
   return {name,bytes};
 }
 
-async function initialize(db,admin) {
-  const markers=await db.prepare("SELECT COUNT(*) AS n, MAX(name='rt_open_job') AS jobs FROM sqlite_master WHERE type='index' AND name IN ('rt_mail_log','rt_pending_requests','rt_open_job')").first();
-  if(markers?.n===3)return true;
-  // Let existing members continue using passports while an administrator is
-  // yet to initialise the new jobs table. No schema writes by customers.
-  if(!admin && markers?.n===2 && !markers.jobs)return false;
-  check(admin,403,denied);
+async function initialize(db,admin,email) {
+  const markers=await db.prepare("SELECT COUNT(*) AS n, MAX(name='rt_open_job') AS jobs, "+
+    "MAX(name='rt_portal_ops_v2') AS ops FROM sqlite_master WHERE type='index' AND "+
+    "name IN ('rt_mail_log','rt_pending_requests','rt_open_job','rt_portal_ops_v2')").first();
+  if(markers?.n===4)return true;
+  if(!admin){
+    // Never initialise a fresh database through a non-admin request.
+    const prior=markers?.n-Number(markers?.ops);
+    if(prior===2 && !markers.jobs)return false;
+    check(prior===3 && await db.prepare(activeCompany).bind(email).first(),403,denied);
+  }
   await db.batch(schema.map(s=>db.prepare(s)));
+  return true;
+}
+
+const opsVersion='COALESCE((SELECT MAX(version) FROM rt_ops WHERE rollerId=rt_rollers.id AND revision=rt_rollers.revision),0)';
+const currentOps=' LEFT JOIN rt_ops o ON o.rollerId=r.id AND o.revision=r.revision AND o.version='+
+  '(SELECT MAX(version) FROM rt_ops WHERE rollerId=r.id AND revision=r.revision) ';
+
+async function operationalEdit(ctx,id,companyId,body) {
+  const {q,email}=ctx,rev=revision(body.revision),version=body.opsVersion??0;
+  check(Number.isSafeInteger(version)&&version>=0);
+  const prior=await q('SELECT s.spec,s.internal FROM rt_rollers r JOIN rt_specs s ON s.rollerId=r.id AND s.revision=r.revision '+
+    'WHERE r.id=? AND r.companyId=? AND r.revision=? AND r.companyId '+visibleCompany,id,companyId,rev).first();
+  check(prior,409);
+  const before=JSON.parse(prior.spec),item=spec(body);
+  const technical=Object.keys(item).filter(k=>k!=='status'&&k!=='due');
+  if(technical.some(k=>item[k] !== (before[k]??'')) || field(body.internal,4000,false,true)!==prior.internal)return false;
+  const write=await q('INSERT INTO rt_ops(rollerId,revision,version,status,due,actor,createdAt) '+
+    'SELECT id,revision,?,?,?,?,? FROM rt_rollers WHERE id=? AND companyId=? AND revision=? AND companyId '+
+    visibleCompany+' AND '+opsVersion+'=?',version+1,item.status,item.due,email,now(),id,companyId,rev,version).run();
+  conflict(write);
   return true;
 }
 
@@ -152,8 +201,8 @@ function saveSpec(q,id,companyId,body,email,create,ctx) {
   return [
     create ? q('INSERT OR IGNORE INTO rt_rollers SELECT ?,id,?,1,? FROM rt_companies WHERE id=? AND '+ctx.scope('id'),
         id,nameKey(item.ref),marker,companyId,...ctx.args)
-      : q('UPDATE OR IGNORE rt_rollers SET refKey=?,revision=revision+1,marker=? WHERE id=? AND companyId=? AND revision=? AND companyId '+visibleCompany,
-        nameKey(item.ref),marker,id,companyId,revision(body.revision)),
+      : q('UPDATE OR IGNORE rt_rollers SET refKey=?,revision=revision+1,marker=? WHERE id=? AND companyId=? AND revision=? AND companyId '+visibleCompany+' AND '+opsVersion+'=?',
+        nameKey(item.ref),marker,id,companyId,revision(body.revision),body.opsVersion??0),
     q('INSERT INTO rt_specs(rollerId,revision,spec,internal,changedBy,changedAt) SELECT id,revision,?,?,?,? FROM rt_rollers WHERE id=? AND marker=?',
       JSON.stringify(item),internal,email,now(),id,marker)
   ];
@@ -188,6 +237,10 @@ async function trashCompany(ctx,company,action,body) {
         stamp,email,token,company,name),
       q('INSERT INTO rt_grants SELECT email,companyId,0,?,? FROM rt_members WHERE companyId=? AND active=1 AND '+
         'EXISTS (SELECT 1 FROM rt_trash WHERE token=?)',email,stamp,company,token),
+      q('UPDATE rt_notify SET stage=0,shipping=0,docs=0,service=0 WHERE email IN '+
+        '(SELECT email FROM rt_members WHERE companyId=?) AND EXISTS (SELECT 1 FROM rt_trash WHERE token=?)',company,token),
+      q("UPDATE rt_outbox SET status='cancelled' WHERE status='pending' AND rollerId IN "+
+        '(SELECT id FROM rt_rollers WHERE companyId=?) AND EXISTS (SELECT 1 FROM rt_trash WHERE token=?)',company,token),
       q('UPDATE rt_members SET active=0 WHERE companyId=? AND EXISTS (SELECT 1 FROM rt_trash WHERE token=?)',
         company,token)
     ]);
@@ -247,6 +300,10 @@ async function membership(ctx,path,body){
       batch.push(q('INSERT INTO rt_members SELECT email,companyId,? FROM rt_access_log WHERE id=? '+
         'ON CONFLICT(email) DO UPDATE SET active=excluded.active WHERE rt_members.companyId=excluded.companyId',Number(active),id));
     }
+    // A future re-grant should not reactivate old opt-ins or stale pending mail.
+    if(change||!active)batch.push(
+      q('UPDATE rt_notify SET stage=0,shipping=0,docs=0,service=0 WHERE email=? AND EXISTS (SELECT 1 FROM rt_access_log WHERE id=?)',old,id),
+      q("UPDATE rt_outbox SET status='cancelled' WHERE recipient=? AND status='pending' AND EXISTS (SELECT 1 FROM rt_access_log WHERE id=?)",old,id));
     batch.push(q('INSERT INTO rt_grants SELECT email,companyId,?,actor,createdAt FROM rt_access_log WHERE id=?',Number(active),id));
   }
   const [result]=await db.batch(batch);
@@ -268,9 +325,9 @@ async function state(ctx) {
   const {db,q,admin,email,scope,args,env}=ctx;
   const queries=[
     q('SELECT id,name FROM rt_companies WHERE '+scope('id')+' ORDER BY nameKey',...args),
-    q('SELECT r.id,r.companyId,r.revision,s.spec,'+
+    q('SELECT r.id,r.companyId,r.revision,s.spec,o.version AS opsVersion,o.status AS opsStatus,o.due AS opsDue,'+
       (admin?'s.internal,a.approvedBy':'CASE WHEN a.approvedBy IS NOT NULL THEN \'Roller Technic\' END AS approvedBy')+
-      ',a.approvedAt FROM rt_rollers r JOIN rt_specs s ON s.rollerId=r.id AND s.revision=r.revision '+
+      ',a.approvedAt FROM rt_rollers r JOIN rt_specs s ON s.rollerId=r.id AND s.revision=r.revision '+currentOps+
       'LEFT JOIN rt_approvals a ON a.rollerId=r.id AND a.revision=r.revision WHERE '+scope('r.companyId')+' ORDER BY r.refKey',...args),
     q('SELECT e.id,e.rollerId,e.date,e.text,'+
       (admin?'e.actor':"CASE WHEN e.staff THEN 'Roller Technic' ELSE 'Customer' END")+
@@ -278,9 +335,10 @@ async function state(ctx) {
       ' ORDER BY e.date DESC,e.createdAt DESC',...args),
     q('SELECT f.id,f.rollerId,f.name,f.date,f.size FROM rt_files f JOIN rt_rollers r ON r.id=f.rollerId WHERE '+
       scope('r.companyId')+' ORDER BY f.revision DESC',...args),
-    q('SELECT x.id,x.rollerId,x.revision,x.quantity,x.note,substr(x.createdAt,1,10) AS date,x.closedAt IS NOT NULL AS closed,'+
+    q('SELECT x.id,x.kind,x.rollerId,x.revision,x.quantity,x.note,substr(x.createdAt,1,10) AS date,x.closedAt IS NOT NULL AS closed,'+
       (admin?'x.actor':"CASE WHEN x.staff THEN 'Roller Technic' ELSE 'Customer' END")+
-      ' AS author FROM rt_requests x JOIN rt_rollers r ON r.id=x.rollerId WHERE '+scope('r.companyId')+
+      ' AS author FROM (SELECT *,\'repeat\' AS kind FROM rt_requests UNION ALL SELECT *,\'spec\' AS kind FROM rt_spec_requests) x '+
+      'JOIN rt_rollers r ON r.id=x.rollerId WHERE '+scope('r.companyId')+
       ' ORDER BY x.createdAt DESC',...args),
     // Never select supplier names or account identifiers for a customer.
     !ctx.jobsReady?q('SELECT 1 WHERE 0'):q('SELECT j.id,j.rollerId,j.kind,j.sent,j.received,j.note,'+
@@ -288,29 +346,41 @@ async function state(ctx) {
         "CASE WHEN j.staff THEN 'Roller Technic' ELSE 'Customer' END AS author,"+
         "CASE WHEN j.received IS NULL THEN '' WHEN j.closedStaff THEN 'Roller Technic' ELSE 'Customer' END")+
       ' AS closedBy FROM rt_jobs j JOIN rt_rollers r ON r.id=j.rollerId WHERE '+scope('r.companyId')+
-      ' ORDER BY j.sent DESC,j.createdAt DESC,j.rowid DESC',...args)
+      ' ORDER BY j.sent DESC,j.createdAt DESC,j.rowid DESC',...args),
+    !ctx.jobsReady?q('SELECT 1 WHERE 0'):q('SELECT p.jobId,p.step,p.day,p.version,p.expected FROM rt_progress p '+
+      'JOIN rt_jobs j ON j.id=p.jobId JOIN rt_rollers r ON r.id=j.rollerId WHERE '+scope('r.companyId')+' ORDER BY p.version',...args)
   ];
   if(admin) queries.push(
     q("SELECT m.email,m.companyId,m.active,l.delivery,l.language,l.createdAt AS invitedAt FROM rt_members m "+
       "LEFT JOIN rt_access_log l ON m.active=1 AND l.id=(SELECT id FROM rt_access_log WHERE email=m.email AND companyId=m.companyId AND delivery<>'' ORDER BY createdAt DESC,rowid DESC LIMIT 1) "+
       "WHERE m.companyId "+visibleCompany+" ORDER BY m.email"),
     q('SELECT c.id,c.name,t.deletedAt FROM rt_companies c JOIN rt_trash t ON c.id=t.companyId ORDER BY t.deletedAt DESC'));
-  const [companies,specs,events,files,requests,jobs,members,deletedCompanies]=(await db.batch(queries)).map(r=>r.results);
+  const [companies,specs,events,files,requests,jobs,progress,members,deletedCompanies]=(await db.batch(queries)).map(r=>r.results);
   check(admin || companies.length,403,denied);
-  const rollers=specs.map(({spec,approvedBy,approvedAt,...r})=>({
-    ...r,...readSpec(spec),approvedBy:approvedBy || '',approvedAt:approvedAt?.slice(0,10)||'',events:[],files:[],requests:[],jobs:[]
+  const rollers=specs.map(({spec,approvedBy,approvedAt,opsVersion,opsStatus,opsDue,...r})=>({
+    ...r,...readSpec(spec),opsVersion:opsVersion||0,...(opsVersion?{status:opsStatus,due:opsDue}:{}),approvedBy:approvedBy || '',approvedAt:approvedAt?.slice(0,10)||'',events:[],files:[],requests:[],jobs:[]
   }));
   if(admin)for(const r of rollers)if(restrictedText(r.internal))r.internal='';
   const index=new Map(rollers.map(r=>[r.id,r]));
+  await readFleet(ctx,index);
   for (const {rollerId,author,...e} of events) if(!restrictedText(e.text)) index.get(rollerId)?.events.push({...e,by:author});
   for (const {rollerId,...f} of files) if(!restrictedText(f.name)) index.get(rollerId)?.files.push(f);
   for (const {rollerId,author,closed,...x} of requests) index.get(rollerId)?.requests.push({...x,note:restrictedText(x.note)?'':x.note,by:author,closed:!!closed});
+  const phases=new Map();
+  for(const entry of progress){
+    const item=phases.get(entry.jobId)||emptyProgress();
+    if(entry.step)item[steps[entry.step]]=entry.day;
+    item.version=entry.version;
+    item.expected=entry.expected;
+    if(!item.promised && entry.expected)item.promised=entry.expected;
+    phases.set(entry.jobId,item);
+  }
   for (const {rollerId,author,...job} of jobs) {
     if(restrictedText(job.note)) job.note='';
     if(admin && restrictedText(job.supplier)) job.supplier='';
-    index.get(rollerId)?.jobs.push({...job,by:author});
+    index.get(rollerId)?.jobs.push({...job,by:author,progress:phases.get(job.id)||emptyProgress()});
   }
-  const out={email,admin,companies,rollers,filesMax:pdfMax(env),jobsReady:ctx.jobsReady};
+  const out={email,admin,companies,rollers,notifications:await preferences(ctx),notificationsEnabled:inviteEnabled(env),filesMax:pdfMax(env),jobsReady:ctx.jobsReady};
   if(admin){
     out.members=members.map(m=>({...m,active:!!m.active}));
     out.deletedCompanies=deletedCompanies;
@@ -343,11 +413,16 @@ async function appendFile(ctx,id,request) {
   const jobs=[
     q('UPDATE rt_rollers SET revision=revision+1,marker=? WHERE id=? AND revision=? '+
       'AND NOT EXISTS (SELECT 1 FROM rt_files WHERE rollerId=? AND digest=?) AND companyId '+visibleCompany,fileId,id,curr.revision,id,digest),
-    q('INSERT INTO rt_specs(rollerId,revision,spec,internal,changedBy,changedAt) SELECT r.id,r.revision,s.spec,s.internal,?,? FROM rt_rollers r JOIN rt_specs s '+
-      'ON s.rollerId=r.id AND s.revision=r.revision-1 WHERE r.id=? AND r.marker=?',email,stamp,id,fileId),
+    q('INSERT INTO rt_specs(rollerId,revision,spec,internal,changedBy,changedAt) SELECT r.id,r.revision,'+
+      "CASE WHEN o.version IS NULL THEN s.spec ELSE json_set(s.spec,'$.status',o.status,'$.due',o.due) END,s.internal,?,? "+
+      'FROM rt_rollers r JOIN rt_specs s ON s.rollerId=r.id AND s.revision=r.revision-1 '+
+      'LEFT JOIN rt_ops o ON o.rollerId=r.id AND o.revision=s.revision AND o.version='+
+      '(SELECT MAX(version) FROM rt_ops WHERE rollerId=r.id AND revision=s.revision) WHERE r.id=? AND r.marker=?',email,stamp,id,fileId),
     q('INSERT INTO rt_files SELECT ?,id,revision,?,?,?,?,? FROM rt_rollers WHERE id=? AND marker=?',
       fileId,name,stamp.slice(0,10),bytes.byteLength,store,digest,id,fileId)
   ];
+  jobs.push(enqueueUpdate(ctx,'docs','docs',fileId,
+    'SELECT rollerId FROM rt_files WHERE id=?',stamp.slice(0,10)));
   if(!env.FILES) jobs.push(q('INSERT INTO rt_pdf SELECT id,? FROM rt_files WHERE id=?',bytes,fileId));
   try {
     const [result]=await db.batch(jobs);
@@ -389,12 +464,46 @@ function jobDate(value) {
   return day;
 }
 
+const steps=['expected','arrival','processing','quality','shipped'];
+const emptyProgress=()=>({version:0,arrival:'',processing:'',quality:'',shipped:'',expected:'',promised:''});
+const progressJob="SELECT j.rollerId FROM rt_progress p JOIN rt_jobs j ON j.id=p.jobId WHERE p.id=?";
+async function updateProgress(ctx,id,body) {
+  const {q,db,admin,email}=ctx;
+  check(admin,403,denied);
+  check(Object.keys(body).every(k=>['stage','date','version','expected'].includes(k)));
+  const {version}=body, step=Object.hasOwn(body,'stage')?steps.indexOf(body.stage):0;
+  check(Number.isSafeInteger(version)&&version>=0 && step>=0 && (!body.stage||step>0));
+  check(step>0 || (body.stage===undefined && body.date===undefined && typeof body.expected==='string'));
+  const day=step?jobDate(body.date):'';
+  const prior=await q('SELECT j.sent,j.received,'+
+    '(SELECT expected FROM rt_progress WHERE jobId=j.id ORDER BY version DESC LIMIT 1) AS eta,'+
+    '(SELECT max(day) FROM rt_progress WHERE jobId=j.id) AS lastDay FROM rt_jobs j '+
+    'JOIN rt_rollers r ON r.id=j.rollerId WHERE j.id=? AND r.companyId '+visibleCompany,id).first();
+  check(prior,404,missing);
+  check(!prior.received,409);
+  check(!day||day>=prior.sent && (!prior.lastDay||day>=prior.lastDay));
+  const expected=body.expected===undefined?(prior.eta||''):date(body.expected);
+  check(!expected||expected>=prior.sent);
+  check(step || expected!==(prior.eta||''));
+  const event=uuid();
+  const [saved]=await db.batch([
+    q('INSERT OR IGNORE INTO rt_progress (id,jobId,version,step,day,expected,actor,createdAt) '+
+      'SELECT ?,j.id,?,?,?,?,?,? FROM rt_jobs j JOIN rt_rollers r ON r.id=j.rollerId WHERE j.id=? AND j.received IS NULL AND r.companyId '+visibleCompany+
+      ' AND (SELECT coalesce(max(version),0) FROM rt_progress WHERE jobId=j.id)=? '+
+      ' AND (?=0 OR (SELECT coalesce(max(step),0) FROM rt_progress WHERE jobId=j.id)<?)',
+      event,version+1,step,day,expected,email,now(),id,version,step,step),
+    enqueueUpdate(ctx,step===4?'shipping':'stage',steps[step],event,progressJob,day||expected)
+  ]);
+  conflict(saved,'This milestone is not available. Refresh and retry.');
+  return done(id);
+}
 async function startJob(ctx,roller,body) {
   const {q,db,email,admin,scope,args}=ctx;
-  check(admin || !Object.hasOwn(body,'supplier'),403,denied);
-  check(Object.keys(body).every(k=>['sent','kind','note','supplier'].includes(k)));
+  check(admin || (!Object.hasOwn(body,'supplier')&&!Object.hasOwn(body,'expected')),403,denied);
+  check(Object.keys(body).every(k=>['sent','kind','note','supplier','expected'].includes(k)));
   check(['service','production'].includes(body.kind));
-  const id=uuid(),sent=jobDate(body.sent);
+  const id=uuid(),sent=jobDate(body.sent),expected=date(body.expected);
+  check(!expected||expected>=sent);
   const note=field(body.note,4000,false,true),supplier=field(body.supplier,100);
   // An open job extends to today. It cannot precede an existing return or
   // overlap another open job. Sending it out again on the return day is valid.
@@ -403,7 +512,10 @@ async function startJob(ctx,roller,body) {
     q('INSERT INTO rt_jobs(id,rollerId,kind,sent,note,supplier,actor,staff,createdAt) '+
       'SELECT ?,r.id,?,?,?,?,?,?,? FROM rt_rollers r WHERE r.id=? AND '+scope('r.companyId')+
       ' AND NOT EXISTS (SELECT 1 FROM rt_jobs j WHERE j.rollerId=r.id AND (j.received IS NULL OR j.received>?))',
-      id,body.kind,sent,note,supplier,email,Number(admin),now(),roller,...args,sent)
+      id,body.kind,sent,note,supplier,email,Number(admin),now(),roller,...args,sent),
+    ...(expected?[q("INSERT INTO rt_progress(id,jobId,version,step,day,expected,actor,createdAt) "+
+      "SELECT ?,id,1,0,'',?,?,? FROM rt_jobs WHERE id=?",uuid(),expected,email,now(),id)]:[]),
+    enqueueUpdate(ctx,'stage','sent',id,'SELECT rollerId FROM rt_jobs WHERE id=?',sent)
   ]);
   check(visible.results.length,404,missing);
   conflict(write,'Another job is open or overlaps this date.');
@@ -411,6 +523,7 @@ async function startJob(ctx,roller,body) {
 }
 
 async function changeJob(ctx,id,action,body) {
+  if(action==='progress')return updateProgress(ctx,id,body);
   const {q,db,email,admin,scope,args}=ctx;
   const target=' WHERE id=? AND rollerId IN (SELECT id FROM rt_rollers WHERE '+scope('companyId')+')';
   let update,received;
@@ -423,9 +536,11 @@ async function changeJob(ctx,id,action,body) {
     check(Object.keys(body).every(k=>k==='received'));
     received=jobDate(body.received);
     update=q('UPDATE rt_jobs SET received=?,closedBy=?,closedStaff=?,closedAt=?'+target+
-      ' AND received IS NULL AND sent<=?',received,email,Number(admin),now(),id,...args,received);
+      ' AND received IS NULL AND sent<=? AND NOT EXISTS(SELECT 1 FROM rt_progress WHERE jobId=rt_jobs.id AND day>?)',
+      received,email,Number(admin),now(),id,...args,received,received);
   }
-  const [visible,write]=await db.batch([q('SELECT sent FROM rt_jobs'+target,id,...args),update]);
+  const [visible,write]=await db.batch([q('SELECT sent FROM rt_jobs'+target,id,...args),update,
+    ...(received?[enqueueUpdate(ctx,'stage','received',id,'SELECT rollerId FROM rt_jobs WHERE id=? AND changes()=1',received)]:[])]);
   check(visible.results.length,404,missing);
   if(received)check(received>=visible.results[0].sent,400,'Receipt cannot precede dispatch.');
   conflict(write,'Job already closed or changed. Refresh and retry.');
@@ -434,10 +549,10 @@ async function changeJob(ctx,id,action,body) {
 
 async function post(ctx,path,request) {
   const {q,db,email,admin,scope,args}=ctx;
-  const match=path.match(/^\/api\/rollers\/([a-f0-9-]{36})(?:\/(events|files|approve|requests|jobs))?$/);
-  const job=path.match(/^\/api\/jobs\/([a-f0-9-]{36})\/(close|supplier)$/);
+  const match=path.match(/^\/api\/rollers\/([a-f0-9-]{36})(?:\/(events|files|approve|requests|jobs|fleet))?$/);
+  const job=path.match(/^\/api\/jobs\/([a-f0-9-]{36})\/(close|supplier|progress)$/);
   const id=match?.[1], op=match?.[2];
-  check(admin || path==='/api/rollers' || op==='events' || op==='requests' || op==='jobs' || job?.[2]==='close',
+  check(admin || path==='/api/notifications' || path==='/api/rollers' || op==='events' || op==='requests' || op==='jobs' || op==='fleet' || job?.[2]==='close',
     403,'Administrator access required.');
   if(job || op==='jobs')check(ctx.jobsReady,503,unavailable);
   if (op==='files') return appendFile(ctx,id,request);
@@ -455,6 +570,11 @@ async function post(ctx,path,request) {
     check(!containsRestricted(technical) && !Object.keys(body).some(k=>restrictedText(k)||
       /price|cost|profit|margin|markup|discount|invoice|currency|amount|ratePer|unitRate|subtotal/i.test(k)),422,technicalOnly);
   }
+  if(path==='/api/notifications'){
+    await applyPreferences(ctx,body,check);
+    return done();
+  }
+  if(op==='fleet')return saveFleet(ctx,id,body,{field,check,conflict,done,technicalOnly});
   if(op==='jobs')return startJob(ctx,id,body);
   if(job)return changeJob(ctx,job[1],job[2],body);
   if (path==='/api/companies') {
@@ -466,24 +586,30 @@ async function post(ctx,path,request) {
   const closeId=path.match(/^\/api\/requests\/([a-f0-9-]{36})\/close$/)?.[1];
   if(closeId) {
     check(admin,403,'Administrator access required.');
-    conflict(await q('UPDATE rt_requests SET closedAt=?,closedBy=? WHERE id=? AND closedAt IS NULL AND rollerId IN (SELECT id FROM rt_rollers WHERE companyId '+visibleCompany+')',
-      now(),email,closeId).run(),'Request already closed or unavailable.');
+    const writes=await db.batch(['rt_requests','rt_spec_requests'].map(table=>q('UPDATE '+table+
+      ' SET closedAt=?,closedBy=? WHERE id=? AND closedAt IS NULL AND rollerId IN (SELECT id FROM rt_rollers WHERE companyId '+visibleCompany+')',
+      now(),email,closeId)));
+    check(writes.some(row=>row.meta.changes===1),409,'Request already closed or unavailable.');
     return done(closeId);
   }
   if(op==='requests') {
     const token=uuid(),rev=revision(body.revision),qty=body.quantity,note=field(body.note,4000,false,true);
+    const kind=body.kind??'repeat', language=body.language??'en';
+    check(['repeat','spec'].includes(kind)&&languageValid(language));
     check(Number.isInteger(qty) && qty>=1 && qty<=9999,400,'Enter a whole quantity from 1 to 9999.');
-    // Check the tenant and the approved revision in the same atomic write, so
-    // a concurrent edit or revocation cannot create an outdated request.
+    const table=kind==='repeat'?'rt_requests':'rt_spec_requests';
+    const approval=kind==='repeat'?'JOIN rt_approvals a ON a.rollerId=r.id AND a.revision=r.revision ':'';
+    // Keep approval, tenant, request and durable mail reservations atomic.
     const [a,b]=await db.batch([
       q('SELECT id FROM rt_rollers WHERE id=? AND '+scope('companyId'),id,...args),
-      q('INSERT OR IGNORE INTO rt_requests (id,rollerId,revision,quantity,note,createdAt,actor,staff) '+
-        'SELECT ?,r.id,r.revision,?,?,?,?,? FROM rt_rollers r JOIN rt_approvals a ON a.rollerId=r.id AND a.revision=r.revision '+
-        'WHERE r.id=? AND r.revision=? AND '+scope('r.companyId'),token,qty,note,now(),email,Number(admin),id,rev,...args)
+      q('INSERT OR IGNORE INTO '+table+' (id,rollerId,revision,quantity,note,createdAt,actor,staff) '+
+        'SELECT ?,r.id,r.revision,?,?,?,?,? FROM rt_rollers r '+approval+
+        'WHERE r.id=? AND r.revision=? AND '+scope('r.companyId'),token,qty,note,now(),email,Number(admin),id,rev,...args),
+      ...enqueueRequest(ctx,table,token,kind,language)
     ]);
     check(a.results.length,404,missing);
     conflict(b,'A matching request is open or the current revision needs approval.');
-    return done(token);
+    return json({ok:true,id:token,delivery:inviteEnabled(ctx.env)?'queued':'unavailable'});
   }
   if(op==='events') {
     const event=uuid(), day=date(body.date,true), text=field(body.text,4000,true,true);
@@ -515,12 +641,19 @@ async function post(ctx,path,request) {
     check(membership && (companyId===undefined || companyId===membership.companyId),403,denied);
     companyId=membership.companyId;
   }
+  if(!create && await operationalEdit(ctx,record,field(companyId,36,true),body)) return done(record);
   const [write]=await db.batch(saveSpec(q,record,field(companyId,36,true),body,email,create,ctx));
   conflict(write,'Duplicate roller ID, unknown company or outdated revision. Refresh and retry.');
   return done(record);
 }
 
-export async function api(request,env,identity) {
+export async function scheduledMail(env){
+  if(!env.DB || !env.RESEND_API_KEY || !validEmail(String(env.ADMIN_EMAIL||'').trim().toLowerCase()))return;
+  await initialize(env.DB,true);
+  try {await reminders(env);} finally {await dispatch(env);}
+}
+
+export async function api(request,env,identity,execution) {
   try {
     const owner=String(env?.ADMIN_EMAIL||'').trim().toLowerCase();
     const email=typeof identity==='string'?identity.trim().toLowerCase():'';
@@ -529,7 +662,7 @@ export async function api(request,env,identity) {
     check(validEmail(email),401,'Sign in first.');
     const admin=owner===email;
     const path=new URL(request.url).pathname;
-    const jobsReady=await initialize(db,admin);
+    const jobsReady=await initialize(db,admin,email);
     const q=(sql,...v)=>v.length ? db.prepare(sql).bind(...v) : db.prepare(sql);
     if(!admin) check(await q(activeCompany,email).first(),403,denied);
     const scope=col=>admin?col+' '+visibleCompany:col+'=('+activeCompany+')';
@@ -541,7 +674,10 @@ export async function api(request,env,identity) {
       throw new Failure(404,missing);
     }
     check(request.method==='POST',405,'Method not allowed.');
-    return await post(ctx,path,request);
+    const result=await post(ctx,path,request);
+    if(result.ok && inviteEnabled(env) && execution && /\/(?:requests|progress|jobs|files|close)$/.test(path))
+      execution.waitUntil(dispatch(env,4).catch(()=>{}));
+    return result;
   } catch (error) {
     if(error instanceof Failure) return json({error:error.message},error.status);
     return json({error:unavailable},503);

@@ -23,11 +23,11 @@ const assets={
   '/images/favicon.png':await binary(resolve(repo,'images/favicon.png'),'image/png'),
   '/images/webclip.png':await binary(resolve(repo,'images/webclip.png'),'image/png'),
   '/index.html':['text/html',(await read('index.html')).replaceAll('<script src=', '<script data-cfasync="false" src=')],
-  '/app.js':['text/javascript',await min(await read('locales.js')+'\n'+await read('app.js'))],
+  '/app.js':['text/javascript',await min(await read('locales.js')+'\n'+await read('fleet-ui.js')+'\n'+await read('app.js'))],
   '/import.js':['text/javascript',await min(await read('import.js'))],
   '/qr.js':['text/javascript',await min(await read(resolve(repo,'.github/i18n/qr.js')))],
   '/logo.svg':['image/svg+xml',await read(resolve(repo,'images/logo-new-colors.svg'))],
-  '/style.css':['text/css',await min(await read('style.css'),'css')]
+  '/style.css':['text/css',await min(await read('style.css')+'\n'+await read('fleet.css'),'css')]
 };
 const config={origin:'https://portal.rollertechnic.hr',issuer:'https://'+team+'.cloudflareaccess.com',audience,administrator,assets};
 const license=await read('node_modules/jose/LICENSE.md');
