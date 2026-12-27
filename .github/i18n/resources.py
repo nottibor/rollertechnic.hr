@@ -13,14 +13,14 @@ HERE = Path(__file__).parent
 BASE = 'https://rollertechnic.hr'
 PORTAL = 'https://portal.rollertechnic.hr/'
 PORTAL_LABELS = {
-    'en': ('Login', 'Client login'),
-    'hr': ('Prijava', 'Prijava za kupce'),
-    'it': ('Accesso', 'Accesso clienti'),
-    'de': ('Login', 'Kundenlogin'),
-    'zh': ('登录', '客户登录'),
-    'fr': ('Connexion', 'Connexion clients'),
-    'es': ('Acceso', 'Acceso para clientes'),
-    'pl': ('Logowanie', 'Logowanie klientów'),
+    'en': 'Client login',
+    'hr': 'Prijava za kupce',
+    'it': 'Accesso clienti',
+    'de': 'Kundenlogin',
+    'zh': '客户登录',
+    'fr': 'Connexion clients',
+    'es': 'Acceso para clientes',
+    'pl': 'Logowanie klientów',
 }
 TOOL = 'tools/roller-specification.html'
 INDEX = 'engineering/index.html'
@@ -158,25 +158,18 @@ class Resources:
         d.select('.nav-menu-list > a.nav-link-4')[-1].insert_before(shortcut)
         # Webflow moves the mobile menu into its own overlay. Keep the floating
         # link independent so it remains available when the menu is closed.
-        short,full=PORTAL_LABELS[self.lang]
-        def login_link(classes, *, compact=False):
+        login_label=PORTAL_LABELS[self.lang]
+        def login_link(classes):
             link=d.new_tag('a',href=PORTAL,attrs={
-                'class':classes, 'aria-label':full, 'title':full, 'referrerpolicy':'no-referrer'
+                'class':classes, 'aria-label':login_label, 'title':login_label, 'referrerpolicy':'no-referrer'
             })
             link.append(dom('''<svg width="19" height="19" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 aria-hidden="true"><circle cx="12" cy="7.5" r="4"/>
                 <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>''').svg)
-            if compact:
-                # Webflow reuses the desktop link in the mobile menu.
-                for style,label in [('rr-login-short',short),('rr-login-full',full)]:
-                    span=d.new_tag('span',attrs={'class':style})
-                    span.string=label
-                    link.append(span)
-            else:
-                link.append(full)
+            link.append(login_label)
             return link
-        d.select_one('.navbar .nav-menu-list').append(login_link('nav-link-4 w-nav-link rr-login',compact=True))
+        d.select_one('.navbar .nav-menu-list').append(login_link('nav-link-4 w-nav-link rr-login'))
         d.select_one('#rt-consent').insert_before(login_link('navigation-icon-button rr-login rr-login-float'))
         for dest in [SOLUTIONS,INDEX,TOOL]:
             a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
@@ -241,7 +234,7 @@ class Resources:
                     'class':'uui-footer04_link w-inline-block rr-footer rr-login',
                     'referrerpolicy':'no-referrer'
                 })
-                portal.string=full
+                portal.string=login_label
                 foot.append(portal)
                 break
         d.select_one('.uui-footer04_top-wrapper').insert_after(dom('''

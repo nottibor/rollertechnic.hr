@@ -88,8 +88,7 @@ html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:l
 }
 /* Keep the full navigation and longer translated labels on one line. */
 @media(min-width:992px) and (max-width:1470px) {
- .navbar .nav-grid-3 {grid-template-columns:auto minmax(0,1fr) auto}
- .navbar .nav-menu-list {gap:0;justify-content:center}
+ .navbar .nav-menu-list {gap:0}
  .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:clamp(5px, .72vw, 11px)}
 }
 .navbar .et-nav[aria-current],.rt-res .rr-header .rr-kicker a {color:var(--pref-accent)}
@@ -105,17 +104,19 @@ html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:l
 .rr-footer-contact {display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25rem;margin-top:1.25rem;font-style:normal}
 .rr-footer-contact .uui-footer04_link {min-height:44px;font-size:.9375rem;font-weight:500;color:var(--pref-ink)}
 .rr-footer-contact a:hover {text-decoration:underline;text-underline-offset:.2em}
-.navbar .rr-login .rr-login-short {display:none}
+/* Reserve room for the full portal label and the language and quote controls. */
 @media(min-width:992px) {
- .navbar .rr-login .rr-login-short {display:inline}
- .navbar .rr-login .rr-login-full {display:none}
-}
-/* Give longer translations their intrinsic width before the logo reaches them. */
-@media(min-width:992px) and (max-width:1139px) {
  .navbar .nav-grid-3 {grid-template-columns:minmax(0,max-content) minmax(max-content,1fr) max-content;column-gap:18px}
  .navbar .nav-logo-5 {min-width:0}
+ .navbar .nav-menu-list {justify-content:center}
+ .navbar .rr-login {white-space:nowrap}
+}
+@media(min-width:992px) and (max-width:1139px) {
+ .navbar :is(.nav-link-4,.nav-dropdown-toggle-5,.nav-button-group-3 .nav-button) {font-size:13px}
  .navbar .rr-login {gap:6px}
  .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:5px}
+ .navbar .rt-prefs summary {padding-inline:4px}
+ .navbar .nav-link-4,.navbar .nav-dropdown-toggle-5 {transition-property:color,background-color,background-size}
 }
 @media(max-width:991px) {
  .rr-login-float.navigation-icon-button {padding-inline:.75rem;gap:6px;font-size:14px}

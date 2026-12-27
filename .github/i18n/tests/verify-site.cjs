@@ -107,11 +107,10 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   td.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
   assert.ok(!td.open);
   const login=$('body > a.rr-login-float');
-  const labels={en:'Login',hr:'Prijava',it:'Accesso',de:'Login',[zh]:'登录',fr:'Connexion',es:'Acceso',pl:'Logowanie'};
   const full={en:'Client login',hr:'Prijava za kupce',it:'Accesso clienti',de:'Kundenlogin',[zh]:'客户登录',fr:'Connexion clients',es:'Acceso para clientes',pl:'Logowanie klientów'};
   assert.equal(login.textContent.trim(),full[code]);
   assert.equal(login.getAttribute('aria-label'),full[code]);
-  assert.equal($('.nav-menu-list .rr-login-short').textContent,labels[code]);
+  assert.equal($('.nav-menu-list > a.rr-login').textContent.trim(),full[code]);
   assert.equal(login.href,'https://portal.rollertechnic.hr/');
   assert.equal($('.rr-footer-contact a[href^="mailto:"]').href,'mailto:info@rollertechnic.hr');
   assert.equal($('.rr-footer-contact a[href^="tel:"]').href,'tel:+385993097267');
@@ -122,7 +121,7 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   await flush();
   const mobileLogin=$('.nav-menu-list > a.rr-login');
   assert.equal(mobileLogin.href,login.href);
-  assert.equal(mobileLogin.querySelector('.rr-login-full').textContent,full[code]);
+  assert.equal(mobileLogin.textContent.trim(),full[code]);
   assert.equal(mobileLogin.getAttribute('aria-label'),full[code]);
   assert.equal($('body > a.rr-login-float'),login);
   assert.equal($('.nav-menu-list .rt-mobile-prefs .rt-language-options'),langPanel);
