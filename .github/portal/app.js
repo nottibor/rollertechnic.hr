@@ -17,9 +17,12 @@
   const t = (en,hr) => lang==='hr' ? hr : en;
   const path = () => location.pathname.match(/^\/r\/([a-zA-Z0-9_-]+)\/?$/)?.[1];
   const record = () => data.rollers.find(r => r.id===path());
+  const reporting = () => data?.admin && !path() && location.hash==='#turnaround';
+  const newLink = () => !path() && (location.hash==='#new-passport' || new URLSearchParams(location.search).get('new')==='passport');
   const access = () => !path() && data.admin &&
     (location.hash==='#access' || (!location.hash && (data.companies.length || data.deletedCompanies?.length) && !data.rollers.length));
   const client = id => data.companies.find(c=>c.id===id)?.name || '—';
+  const workDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const today = () => {
     const d = new Date();
     return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -45,6 +48,8 @@
     newEmail:t('New work email','Nova poslovna e-adresa'),
     name:t('Company name','Naziv tvrtke'),email:t('Work email','Poslovna e-adresa'),date:t('Service date','Datum servisa'),
     note:t('Work performed or observation','Obavljeni radovi ili zapažanja'),file:t('Local passport (.rtp)','Lokalna putovnica (.rtp)'),
+    kind:t('Work type','Vrsta posla'),sent:t('Date sent','Datum slanja'), received:t('Date received by customer','Datum primitka kod kupca'),
+    supplier:t('Supplier · admin only','Dobavljač · samo za administratora'),
     pw:t('Passport passphrase','Lozinka putovnice'),pdf:t('PDF document','PDF dokument')
   });
   const paths = {
@@ -69,9 +74,12 @@
   const orgs = () => data.companies.map(c=>[c.id,c.name]);
   const noCompany = () => t('Add a company first','Najprije dodajte tvrtku');
   const shortApproval = r => r.approvedBy ? t('Approved','Odobreno') : t('Awaiting review','Čeka provjeru');
-  const services = () => t('Service history','Povijest servisa');
+  const services = () => t('Service notes','Servisne bilješke');
+  const reportName = () => t('Turnaround','Rokovi');
+  const jobKind = k=>k==='production'?t('Manufacture','Izrada'):t('Service','Servis');
+  const openJob = r=>(r.jobs||[]).find(j=>!j.received);
   const approved = r => '<span class="flag '+(r.approvedBy?'ok':'wait')+'">'+shortApproval(r)+'</span>';
-  const state = r => '<span class="flag '+(r.status==='active'||r.status==='ready'?'ok':r.status==='repair'?'wait':'')+'">'+text(stages()[r.status])+'</span>';
+  const state = r => openJob(r)?'<span class="flag wait">'+jobKind(openJob(r).kind)+' · '+t('Open','Otvoreno')+'</span>':'<span class="flag '+(r.status==='active'||r.status==='ready'?'ok':r.status==='repair'?'wait':'')+'">'+text(stages()[r.status])+'</span>';
   const next = r => '<span class="'+(due(r)?'late':'')+'">'+date(r.due)+(due(r)?' · '+t('Due','Dospjelo'):'')+'</span>';
   const options = () => {
     document.documentElement.lang = lang;
@@ -101,7 +109,8 @@
     $('mast').innerHTML = '<div class="bar"><a class="brand" href="/"><img class="logo" width="220" height="33" src="/logo.svg" alt="Roller Technic"></a>'+
       '<button type="button" id="menu-toggle" aria-controls="site-menu" aria-expanded="false"></button>'+
       '<div id="site-menu">'+(admin?'<nav aria-label="'+t('Main navigation','Glavni izbornik')+'">'+
-      '<a href="/#passports" '+(!access()?'aria-current="page"':'')+'>'+t('Passports','Putovnice')+'</a>'+
+      '<a href="/#passports" '+(!access()&&!reporting()?'aria-current="page"':'')+'>'+t('Passports','Putovnice')+'</a>'+
+      '<a href="/#turnaround" '+(reporting()?'aria-current="page"':'')+'>'+reportName()+'</a>'+
       '<a href="/#access" '+(access()?'aria-current="page"':'')+'>'+t('Companies & access','Tvrtke i pristup')+'</a></nav>':'')+
       '<div class="settings">'+
       '<label class="pref">'+icon('language')+'<span>'+language+'</span><select id="language" aria-label="'+language+'">'+opts([['en','EN'],['hr','HR']],lang)+'</select></label>'+
@@ -152,6 +161,14 @@
       'Unesite samo tehničke podatke. Ostale detalje pošaljite e-poštom.'));
     if(res.status===400 && url.startsWith('members'))throw Error(t('Check the work email and use a customer address.',
       'Provjerite poslovnu e-adresu i unesite adresu kupca.'));
+    if(res.status===409 && url==='rollers')throw Error(t('A roller with this reference already exists. Check the passport list first.',
+      'Valjak s tom oznakom već postoji. Provjerite popis putovnica.'));
+    if(/(^|\/)jobs(\/|$)/.test(url)){
+      if(res.status===400)throw Error(t('Check the dates and fields. Receipt cannot precede dispatch or be in the future.',
+        'Provjerite polja i datume. Primitak ne može prethoditi slanju ni biti u budućnosti.'));
+      if(res.status===409)throw Error(t('This job has changed or overlaps another job. Refresh and check the dates.',
+        'Nalog se promijenio ili se datumi preklapaju s drugim nalogom. Osvježite i provjerite datume.'));
+    }
     if(res.status===409 && url.startsWith('members'))throw Error(t(
       'Check whether this email is already registered. Refresh the company before retrying.',
       'Provjerite je li adresa već registrirana. Osvježite podatke o tvrtki prije ponovnog pokušaja.'));
@@ -165,7 +182,7 @@
     return answer;
   }
   function failed(e) {
-    data=null;closeDialog();chrome();
+    data=null;reportingFilters={};closeDialog();chrome();
     $('label').replaceChildren();$('alerts').textContent='';
     notice(e.auth?t('Access required','Potreban je pristup'):t('Portal unavailable','Portal nije dostupan'), e.message);
   }
@@ -268,12 +285,12 @@
     return matrix.createSvgTag(4,16);
   }
   const shortId=r=>'RT-'+r.id.slice(0,8).toUpperCase();
-  function identification(r) {
+  function identification(r,qr) {
     return '<section class="panel box identification"><div><h2>'+t('QR label','QR oznaka')+'</h2>'+
       '<p>'+t('Scan to open the latest revision. Only authorised users can view this passport.',
       'Skenirajte za najnoviju reviziju. Putovnica je dostupna samo ovlaštenim korisnicima.')+'</p>'+
       '<strong>'+text(shortId(r))+'</strong></div><span class="code" role="img" aria-label="'+t('Passport QR code','QR kod putovnice')+'">'+
-      code(r)+'</span></section>';
+      qr+'</span></section>';
   }
   function roller(r={}) {
     return '<svg class="roller" aria-hidden="true" viewBox="0 0 350 150">'+
@@ -283,14 +300,16 @@
   const repeatLabel = () => t('Request repeat quote','Ponovi upit za ponudu');
   function dashboard() {
     const admin=data.admin;
+    if(filter==='work'&&!data.rollers.some(openJob))filter='all';
     const intro=heading(t('Roller passports','Putovnice valjaka'),
       btn('refresh',t('Refresh','Osvježi'),'refresh')+
-      (admin?(data.companies.length?btn('import',t('Import .rtp','Uvezi .rtp'),'upload')+
-      btn('new',t('New roller','Novi valjak'),'plus','primary'):btn('company',t('Add company','Dodaj tvrtku'),'plus','primary')):''),
+      (data.companies.length?btn('import',t('Import .rtp','Uvezi .rtp'),'upload')+
+      btn('new',t('New roller','Novi valjak'),'plus','primary'):admin?btn('company',t('Add company','Dodaj tvrtku'),'plus','primary'):''),
       admin?'My Roller Technic':data.companies.map(c=>c.name).join(' · '));
     const names=[[ 'all',t('All rollers','Svi valjci')],['due',t('Service due','Za servis')],['review',t('Awaiting review','Čeka provjeru')]];
+    if(data.rollers.some(openJob))names.push(['work',t('Work in progress','Otvoreni nalozi')]);
     if(admin)names.push(['quotes',t('Open quote requests','Otvoreni upiti')]);
-    const compact={all:t('All','Svi'),due:t('Service','Servis'),review:t('Review','Provjera'),quotes:t('Requests','Upiti')};
+    const compact={work:t('Open','Nalozi'),all:t('All','Svi'),due:t('Service','Servis'),review:t('Review','Provjera'),quotes:t('Requests','Upiti')};
     const filters=t('Filters','Filtri');
     view.innerHTML=intro+'<div class="panel stats">'+names.map(([id,name])=>'<button type="button" data-filter="'+id+'">'+
       '<span class="long">'+name+'</span><span class="brief" aria-hidden="true">'+compact[id]+'</span><strong></strong></button>').join('')+'</div><section class="library passports"><div class="filters">'+
@@ -299,7 +318,7 @@
       '<button type="button" id="show-filters" aria-label="'+filters+'" aria-controls="filter-fields" aria-expanded="'+Boolean(company||status)+'">'+icon('filter')+'<span></span></button>'+
       '<div id="filter-fields">'+
       (admin?'<select id="company" aria-label="'+fieldNames().companyId+'">'+opts([['',t('All companies','Sve tvrtke')],...orgs()],company)+'</select>':'')+
-      '<select id="status" aria-label="Status">'+opts([['',t('All statuses','Svi statusi')],...Object.entries(stages())],status)+'</select></div></div>'+
+      '<select id="status" aria-label="Status">'+opts([['',t('All statuses','Svi statusi')],['work',t('Work in progress','Otvoreni nalozi')],...Object.entries(stages())],status)+'</select></div></div>'+
       '<div id="rows"></div></section>';
     $('show-filters').onclick=e=>{
       const el=e.currentTarget;
@@ -317,9 +336,9 @@
     $('show-filters').querySelector('span').textContent=active||'';
     $('show-filters').setAttribute('aria-label',t('Filters','Filtri')+(active?' · '+active:''));
     const needle=rollerSearch(query.trim());
-    const items=data.rollers.filter(r=>(!company||r.companyId===company)&&(!status||r.status===status)&&
+    const items=data.rollers.filter(r=>(!company||r.companyId===company)&&(!status||(openJob(r)?'work':r.status)===status)&&
       (!needle||rollerSearch([shortId(r),r.ref,r.machine,r.cover,r.size,r.diameter,r.innerDiameter,r.hardness,client(r.companyId)].join(' ')).includes(needle)));
-    const sets={all:items,quotes:items.filter(openCount),due:items.filter(due),review:items.filter(r=>!r.approvedBy&&r.status!=='retired')};
+    const sets={work:items.filter(openJob),all:items,quotes:items.filter(openCount),due:items.filter(due),review:items.filter(r=>!r.approvedBy&&r.status!=='retired')};
     for(const tab of view.querySelectorAll('[data-filter]')) {
       tab.setAttribute('aria-pressed',String(filter===tab.dataset.filter));
       tab.querySelector('strong').textContent=tab.dataset.filter==='quotes' ?
@@ -337,6 +356,7 @@
     $('rows').innerHTML='<div class="row legend"><span>'+t('Roller / machine','Valjak / stroj')+'</span><span>'+t('Covering','Obloga')+'</span><span>Status</span>'+
       '<span>'+fieldNames().due+'</span><span>'+t('Specification','Specifikacija')+'</span></div>'+
       sets[filter].map(r=>'<a class="row" href="/r/'+part(r.id)+'"><span class="identity"><span class="thumb">'+roller(r)+'</span><span><strong>'+text(r.ref)+'</strong>'+
+      (openJob(r)?'<small class="job-progress">'+date(openJob(r).sent)+' · '+daysLabel(days(openJob(r)))+'</small>':'')+
       (data.admin&&openCount(r)?'<small class="late">'+t('Open requests','Otvoreni upiti')+' · '+openCount(r)+'</small>':'')+
       (data.admin?'<small class="owner">'+text(client(r.companyId))+'</small>':'')+
       (r.machine?'<small>'+text(r.machine)+'</small>':'')+'</span></span>'+
@@ -422,7 +442,7 @@
             '</span><span><span class="flag '+(c.active?'ok':c.people.length?'wait':'')+'">'+state+'</span></span>'+icon('arrow')+'</summary>'+
             '<div class="firm-body">'+(users||'<p class="hint">'+t('No users have been added to this company.','Ovoj tvrtki još nisu dodani korisnici.')+'</p>')+
             '<div class="actions">'+(c.count?btn('passports-'+c.i,t('View passports','Prikaži putovnice'),'files'):
-              btn('roller-'+c.i,t('New roller','Novi valjak'),'plus'))+btn('grant-'+c.i,inviteText(),'mail','primary',!data.invitations)+
+              btn('roller-'+c.i,t('New roller','Novi valjak'),'plus'))+(c.count?btn('report-'+c.i,reportName(),'calendar'):'')+btn('grant-'+c.i,inviteText(),'mail','primary',!data.invitations)+
               btn('delete-'+c.i,deleteText(),'trash','danger')+'</div></div></details>';
         }).join(''):
         '<div class="empty center"><h2>'+(n?t('No matching companies','Nema odgovarajućih tvrtki'):noCompany())+'</h2>'+
@@ -441,7 +461,208 @@
     },true);
     refresh();
   }
+  // Each dispatch belongs to a single passport. Civil dates are compared at UTC
+  // midnight, so a local clock change cannot shorten or extend a service cycle.
+  const workKinds = () => ['service','production'].map(k=>[k,jobKind(k)]);
+  const days = j => (Date.parse(j.received||workDay())-Date.parse(j.sent))/86400000;
+  const daysLabel = n => n+' '+t(n===1?'day':'days',n%10===1&&n%100!==11?'dan':'dana');
+  const closedState = j => j.received?t('Received','Zaprimljeno'):t('Open','Otvoreno');
+  const newWork = () => t('Open job','Otvori nalog');
+  const receivedLabel = () => t('Confirm receipt','Potvrdi primitak');
+  const supplierLabel = () => t('Supplier','Dobavljač');
+  const missingVendor = () => t('Unassigned','Nije dodijeljen');
+  const jobBadge = j => '<span class="flag '+(j.received?'ok':'wait')+'">'+closedState(j)+' · '+daysLabel(days(j))+'</span>';
+  const vendorKey=v=>(v||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
+  const allJobs=()=>data.rollers.flatMap(r=>(r.jobs||[]).map(j=>({r,j})));
+  const vendors=()=>[...new Map(allJobs().filter(({j})=>j.supplier).map(({j})=>[vendorKey(j.supplier),j.supplier]))]
+    .sort((a,b)=>a[0].localeCompare(b[0],lang));
+  function vendorField(initial=''){
+    if(!data.admin)return '';
+    return field('supplier',initial,'list="known-vendors" maxlength="100" autocomplete="off"')+
+      '<datalist id="known-vendors">'+vendors().map(([,v])=>'<option value="'+text(v)+'"></option>').join('')+'</datalist>';
+  }
+  function workHistory(r){
+    const jobs=r.jobs||[],active=openJob(r);
+    return '<section class="panel box work-history"><div class="spread"><h2>'+t('Service & manufacture','Servis i izrada')+'</h2>'+
+      (active?'':btn('job-new',newWork(),'plus','primary'))+'</div>'+
+      (jobs.length?jobs.map((j,i)=>{
+        const closed=!!j.received;
+        const who=v=>v==='Customer'?t('Customer','Kupac'):text(v);
+        return '<article class="entry"><div class="spread"><strong>'+jobKind(j.kind)+'</strong>'+jobBadge(j)+'</div>'+
+          '<dl class="job-dates"><div><dt>'+t('Sent','Poslano')+'</dt><dd>'+date(j.sent)+'</dd><small>'+who(j.by)+'</small></div>'+
+          '<div><dt>'+t('Received by customer','Primljeno kod kupca')+'</dt><dd>'+date(j.received)+'</dd>'+
+          (closed?'<small>'+who(j.closedBy)+'</small>':'')+'</div></dl>'+
+          (j.note?'<p>'+text(j.note)+'</p>':'')+
+          (data.admin?'<div class="vendor-row spread"><div><small>'+fieldNames().supplier+'</small><strong>'+text(j.supplier||missingVendor())+'</strong></div>'+
+            btn('job-supplier-'+i,j.supplier?t('Change','Promijeni'):t('Assign supplier','Dodijeli dobavljača'),'edit')+'</div>':'')+
+          (closed?'':btn('job-receive-'+i,receivedLabel(),'check','primary receive'))+'</article>';
+      }).join(''):msg(t('Open a job when the roller leaves. Confirm its receipt when it arrives at the customer.',
+        'Otvorite nalog kad pošaljete valjak. Kad ga kupac primi, potvrdite datum primitka.')))+'</section>';
+  }
+  function startJob(r){
+    const now=workDay();
+    const last=(r.jobs||[]).map(j=>j.received).filter(Boolean).sort().pop();
+    ask(newWork(),msg(client(r.companyId)+' · '+r.ref)+
+      '<div class="pair">'+choose('kind',workKinds(),'service')+
+      field('sent',now,'required max="'+now+'"'+(last?' min="'+text(last)+'"':''),'date')+'</div>'+
+      vendorField()+'<label>'+t('Note for both parties (optional)','Bilješka vidljiva objema stranama (neobavezno)')+
+      '<textarea name="note" maxlength="4000" rows="3"></textarea></label>'+
+      msg(t('This job stays open until you or the other party confirm the date the customer received the roller.',
+        'Nalog ostaje otvoren dok kupac ili Roller Technic ne potvrdi datum primitka valjka.')),
+      newWork(),async fd=>{
+        const payload=Object.fromEntries(fd);
+        await request('rollers/'+part(r.id)+'/jobs',payload);
+        return {message:t('Job opened.','Nalog je otvoren.')};
+      });
+  }
+  function receiveJob(r,j){
+    const now=workDay();
+    ask(receivedLabel(),msg(client(r.companyId)+' · '+r.ref+' · '+jobKind(j.kind))+
+      msg(fieldNames().sent+' · '+date(j.sent))+
+      field('received',now,'required min="'+text(j.sent)+'" max="'+now+'"','date')+
+      '<strong id="elapsed"></strong>'+
+      msg(t('Use the actual receipt date. Confirming closes this job for both parties.',
+        'Upišite stvarni datum kada je kupac primio valjak. Potvrda zatvara nalog za obje strane.')),
+      t('Close job','Zatvori nalog'),async fd=>{
+        await request('jobs/'+part(j.id)+'/close',{received:fd.get('received')});
+        return {message:t('Receipt confirmed. Job closed.','Primitak je potvrđen. Nalog je zatvoren.')};
+      });
+    const input=modal.querySelector('[name=received]');
+    input.oninput=()=>{$('elapsed').textContent=input.validity.valid?
+      t('Total time','Ukupno trajanje')+' · '+daysLabel(days({...j,received:input.value})):'';};
+    input.oninput();
+  }
+  function assignSupplier(r,j){
+    ask(supplierLabel(),msg(r.ref+' · '+jobKind(j.kind)+' · '+date(j.sent))+vendorField(j.supplier)+
+      msg(t('Only the administrator sees this field. Select a previous name to group jobs in reports.',
+        'Samo administrator vidi ovo polje. Odaberite postojeći naziv za grupiranje naloga u izvještaju.')),
+      saveText(),async fd=>{
+        await request('jobs/'+part(j.id)+'/supplier',{previous:j.supplier||'',supplier:fd.get('supplier').trim()});
+        return {};
+      });
+  }
+  let reportingFilters={};
+  const averageLabel=()=>t('Average days','Prosjek (dani)');
+  const openLabel=()=>t('Open','Otvoreno');
+  const finishedLabel=()=>t('Closed','Zatvoreno');
+  function jobStats(rows) {
+    const completed=rows.filter(({j})=>!!j.received);
+    const mean=completed.length?completed.reduce((sum,{j})=>sum+days(j),0)/completed.length:null;
+    return {closed:completed.length,open:rows.length-completed.length,mean};
+  }
+  const meanText=n=>n===null?'—':n.toLocaleString(t('en-GB','hr-HR'),{maximumFractionDigits:1,useGrouping:false});
+  function groupsFor(rows,key) {
+    const index=new Map();
+    for(const row of rows){
+      const id=key(row);
+      if(!index.has(id))index.set(id,[]);
+      index.get(id).push(row);
+    }
+    return [...index].map(([id,items])=>({id,...jobStats(items)}))
+      .sort((a,b)=>(a.mean??Infinity)-(b.mean??Infinity)||b.closed-a.closed||b.open-a.open);
+  }
+  const jobFilter=(id,label,options)=>'<label>'+label+'<select id="rep-'+id+'">'+opts(options,reportingFilters[id]||'')+'</select></label>';
+  function report(){
+    if(!data.admin)return;
+    const jobs=allJobs().sort((a,b)=>Number(!!a.j.received)-Number(!!b.j.received)||
+      (a.j.received?b.j.received.localeCompare(a.j.received):a.j.sent.localeCompare(b.j.sent)));
+    const names=vendors();
+    const years=[...new Set(jobs.map(({j})=>j.sent.slice(0,4)))].sort().reverse().map(y=>[y,y]);
+    const all=t('All','Sve');
+    const filters=jobFilter('company',fieldNames().companyId,[['',t('All companies','Sve tvrtke')],...orgs()])+
+      jobFilter('supplier',supplierLabel(),[['',t('All suppliers','Svi dobavljači')],['-',missingVendor()],...names.map(([key,v])=>['v'+key,v])])+
+      jobFilter('kind',fieldNames().kind,[['',all],...workKinds()])+
+      jobFilter('year',t('Year sent','Godina slanja'),[['',all],...years]);
+    view.innerHTML=heading(t('Turnaround times','Rokovi isporuke'),
+      btn('refresh',t('Refresh','Osvježi'),'refresh')+'<button id="download-jobs" class="primary">'+icon('download')+t('Export CSV','Izvezi CSV')+'</button>',
+      t('Administrator only','Samo za administratora'))+
+      '<div class="panel report-controls">'+filters+'</div><div id="report-results"></div>';
+    const pickers=view.querySelectorAll('.report-controls select');
+    function update(){
+      if(!data?.admin)return;
+      for(const picker of pickers)reportingFilters[picker.id.slice(4)]=picker.value;
+      const {company,supplier,kind,year}=reportingFilters;
+      const rows=jobs.filter(({r,j})=>(!company||r.companyId===company)&&(!kind||kind===j.kind)&&
+        (!supplier||supplier===(j.supplier?'v'+vendorKey(j.supplier):'-'))&&(!year||j.sent.startsWith(year+'-')));
+      const group=jobStats(rows);
+      const byVendor=groupsFor(rows,({j})=>vendorKey(j.supplier));
+      const byCompany=groupsFor(rows,({r})=>r.companyId);
+      const byRoller=groupsFor(rows,({r})=>r.id);
+      const companies=new Map(orgs()),suppliers=new Map(names);
+      const describe=(list,labels,filterId,label)=>'<section class="panel box"><h2>'+label+'</h2>'+
+        '<div class="compare head"><span>'+label+'</span><span>'+openLabel()+'</span><span>'+finishedLabel()+'</span><span>'+averageLabel()+'</span></div>'+
+        list.map(g=>'<button class="compare" data-pick="'+filterId+'" data-value="'+text(filterId==='supplier'?(g.id?'v'+g.id:'-'):g.id)+'">'+
+          '<strong>'+text(labels.get(g.id)||missingVendor())+'</strong><span>'+g.open+'</span><span>'+g.closed+'</span><strong>'+meanText(g.mean)+'</strong></button>').join('')+'</section>';
+      const metric=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>';
+      const summary='<dl class="report-stats panel">'+metric(openLabel(),group.open)+metric(finishedLabel(),group.closed)+
+        metric(averageLabel(),meanText(group.mean))+metric(t('Rollers','Valjci'),byRoller.length)+'</dl>';
+      const note=msg(t('Calendar days from dispatch to customer receipt, including transport. Only closed jobs count towards averages. Open jobs show elapsed days.',
+        'Kalendarski dani od slanja do primitka kod kupca, uključujući prijevoz. U prosjek ulaze samo zatvoreni nalozi. Za otvorene se prikazuju dosad protekli dani.'));
+      const body=rows.length?'<div class="report-tables">'+
+        describe(byVendor,suppliers,'supplier',supplierLabel())+describe(byCompany,companies,'company',t('Customer','Kupac'))+'</div>'+
+        '<section class="panel box job-list"><h2>'+t('Jobs','Nalozi')+'</h2>'+
+        rows.map(({r,j})=>'<a class="report-line" href="/r/'+part(r.id)+'"><div><strong>'+text(r.ref)+'</strong><small>'+text(companies.get(r.companyId))+'</small></div>'+
+          '<div>'+jobKind(j.kind)+'<small>'+text(j.supplier||missingVendor())+'</small></div>'+
+          '<div><small>'+date(j.sent)+' → '+date(j.received)+'</small></div>'+jobBadge(j)+icon('arrow')+'</a>').join('')+'</section>':
+        '<section class="panel center"><h2>'+t('No matching jobs','Nema odgovarajućih naloga')+'</h2>'+
+        msg(t('Open a service or manufacturing job inside a passport. Notes alone do not have a turnaround time.',
+          'U putovnici otvorite nalog za servis ili izradu. Iz samih servisnih bilješki ne računa se trajanje.'))+'</section>';
+      $('report-results').innerHTML=summary+note+body;
+      $('download-jobs').disabled=!rows.length;
+      $('download-jobs').onclick=()=>exportWork(rows,byCompany,byVendor,byRoller);
+    }
+    for(const picker of pickers)picker.onchange=update;
+    $('report-results').onclick=e=>{
+      const btn=e.target.closest('[data-pick]');
+      if(!btn)return;
+      const picker=$('rep-'+btn.dataset.pick);
+      picker.value=picker.value===btn.dataset.value?'':btn.dataset.value;
+      update();picker.focus();
+    };
+    update();
+  }
+  function exportWork(rows,byCompany,byVendor,byRoller){
+    if(!data?.admin||!rows.length)return;
+    // Keep one row per job, so importing or filtering cannot count a summary as another job.
+    const map=list=>new Map(list.map(g=>[g.id,g.mean===null?'':meanText(g.mean)]));
+    const companyMean=map(byCompany),vendorMean=map(byVendor),rollerMean=map(byRoller);
+    const names=new Map(orgs());
+    // Keep service and manufacturing means separate even when exporting both types.
+    const byType=(kind,key)=>map(groupsFor(rows.filter(({j})=>j.kind===kind),key));
+    const manufacture=byType('production',({r})=>r.companyId);
+    const service=byType('service',({r})=>r.companyId);
+    const columns=[t('Customer','Kupac'),fieldNames().ref,t('Roller ID','ID valjka'),fieldNames().machine,
+      fieldNames().kind,supplierLabel(),t('Job status','Status naloga'),fieldNames().sent,fieldNames().received,
+      t('Turnaround (days)','Trajanje zatvorenog naloga (dani)'),t('Days open','Otvoreno (dani)'),
+      t('Customer average (days)','Prosjek kupca (dani)'),t('Supplier average (days)','Prosjek dobavljača (dani)'),
+      t('Roller average (days)','Prosjek valjka (dani)'),t('Report date','Datum izvještaja'),
+      t('Customer manufacture average (days)','Prosjek izrade za kupca (dani)'),
+      t('Customer service average (days)','Prosjek servisa za kupca (dani)')];
+    const stamp=workDay();
+    const values=rows.map(({r,j})=>[names.get(r.companyId),r.ref,shortId(r),r.machine,jobKind(j.kind),j.supplier||'',
+      closedState(j),j.sent,j.received||'',j.received?days(j):'',j.received?'':days(j),companyMean.get(r.companyId),
+      j.supplier?vendorMean.get(vendorKey(j.supplier)):'',rollerMean.get(r.id),stamp,manufacture.get(r.companyId),service.get(r.companyId)]);
+    const cell=value=>{
+      let s=String(value??'').replace(/[\n\r\t]/g,' ');
+      if(/^[\s\p{Cf}]*[=+@\-＝＋＠－]/u.test(s))s="'"+s;
+      return '"'+s.replaceAll('"','""')+'"';
+    };
+    const csv=[columns,...values].map(row=>row.map(cell).join(t(',',';'))).join('\r\n');
+    const link=document.createElement('a');
+    const name=names.get(reportingFilters.company)||t('all','svi');
+    link.href=URL.createObjectURL(new Blob(['\uFEFF',csv,'\r\n'],{type:'text/csv;charset=utf-8'}));
+    link.download='RT-'+t('turnaround','rokovi')+'-'+name.replace(/[^\p{L}\d]+/gu,'-').slice(0,50)+'-'+stamp+'.csv';
+    document.body.append(link);
+    link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }
+
   function details(r) {
+    // Keep a print-only copy for the entire authorised view. Safari may return
+    // from print() before capturing the page, and its Share menu bypasses our button.
+    document.body.classList.add('qr-view');
+    const qr=r?code(r):'';
+    $('label').innerHTML=qr;
     if(!r)return notice(t('Passport unavailable','Putovnica nije dostupna'),t('Check the label or contact Roller Technic.','Provjerite oznaku ili kontaktirajte Roller Technic.'),false);
     const admin=data.admin;
     const term = (label,value) => '<div><dt>'+text(label)+'</dt><dd>'+text(value||'—')+'</dd></div>';
@@ -461,6 +682,7 @@
       '<dl class="ruled">'+['cover','hardness','size','diameter'].map(k=>term(info[k],r[k])).join('')+
       (r.innerDiameter?term(innerName(sleeveShape(r))+' (mm)',r.innerDiameter):'')+'</dl>'+
       '<div class="spread ruled"><strong>'+info.due+'</strong>'+next(r)+'</div></div></section>'+
+      (data.jobsReady===false?'':workHistory(r))+
       (requests.length?'<section class="panel box"><h2>'+t('Repeat quote requests','Ponovljeni upiti za ponudu')+'</h2>'+
         requests.map((q,i)=>'<article class="entry"><div class="spread"><strong>'+date(q.date)+' · Rev. '+text(q.revision)+
           ' · '+info.quantity+' '+text(q.quantity)+'</strong><span class="flag '+(q.closed?'':'wait')+'">'+
@@ -474,13 +696,15 @@
       '<p>'+approved(r)+'</p>'+(r.approvedBy?'<p>'+reviewer(r.approvedBy)+' · '+date(r.approvedAt)+'</p>':
       '<p>'+t('The current revision needs engineering confirmation.','Trenutačna revizija čeka potvrdu stručnjaka.')+'</p>'+
       (admin?btn('approve',t('Review revision','Pregledaj reviziju'),'check'):'') )+'</section>'+
-      identification(r)+
+      identification(r,qr)+
       '<section class="panel box"><h2>'+docTitle+'</h2>'+
       (files.length?files.map(f=>'<a class="doc" download href="/api/files/'+part(f.id)+'">'+icon('files')+'<span>'+text(f.name)+
         '<small>'+date(f.date)+' · '+Math.ceil(f.size/1024)+' KB</small></span>'+icon('download')+'</a>').join(''):'<p>'+t('No documents yet.','Još nema dokumenata.')+'</p>')+
       (admin?btn('upload',t('Upload PDF','Prenesi PDF'),'upload'):'')+'</section>'+
       (admin?'<section class="panel box"><div class="kicker">'+t('Roller Technic only','Samo za Roller Technic')+'</div><dl class="private">'+
         term(info.internal,r.internal)+'</dl></section>':'')+'</div></div>';
+    // Browsers also use this title for PDF metadata and suggested filenames.
+    document.title=t('Roller passport','Putovnica valjka')+' · My Roller Technic';
     const modes=view.querySelectorAll('[data-twin]');
     for(const mode of modes)mode.onclick=()=>{
       for(const button of modes)button.setAttribute('aria-pressed',String(button===mode));
@@ -490,7 +714,12 @@
   function render() {
     chrome();
     if(path())details(record());
-    else if(access())users();
+    else if(reporting())report();
+    else if(newLink()){
+      history.replaceState(null,'','/#passports');
+      dashboard();
+      if(data.companies.length)edit();
+    }else if(access())users();
     else dashboard();
   }
   function closeDialog() {
@@ -553,6 +782,10 @@
   const reviewNote = () => msg(t('Saving creates a new revision that needs engineering review.',
     'Spremanjem nastaje nova revizija koju mora provjeriti stručnjak.'));
   function edit(existing=null,imported=null,selected=null) {
+    if(!data.admin){
+      if(existing||data.companies.length!==1)return;
+      selected=data.companies[0];
+    }
     const m=existing||imported||{};
     const title=existing?t('Edit roller','Uredi valjak'):imported?t('Review local passport','Provjerite lokalnu putovnicu'):t('New roller','Novi valjak');
     const carry=imported?[m.cert,m.log].filter(Boolean).join('\n'):'';
@@ -569,8 +802,8 @@
       (carry?'<details><summary>'+t('Local notes excluded from upload','Lokalne bilješke izuzete iz prijenosa')+'</summary>'+
       msg(t('After saving, add any certificate reference or service entries separately.','Nakon spremanja zasebno dodajte oznaku certifikata ili zapise o servisu.'))+
       '<p class="copy">'+text(carry)+'</p></details>':'')+
-      '<details><summary>'+t('Private · Roller Technic only','Privatno · samo za Roller Technic')+'</summary>'+
-      area('internal',existing?.internal)+'</details>'+reviewNote(),
+      (data.admin?'<details><summary>'+t('Private · Roller Technic only','Privatno · samo za Roller Technic')+'</summary>'+
+      area('internal',existing?.internal)+'</details>':'')+reviewNote(),
       existing?saveText():t('Create passport','Izradi putovnicu'),async fd=>{
         const obj=Object.fromEntries(fd);
         if(obj.innerDiameter.trim()){
@@ -587,13 +820,12 @@
       },true);
   }
   function print(r) {
-    const qr=code(r);
-    if(!qr)return toast(t('Refresh to load the QR label.','Osvježite stranicu za učitavanje QR oznake.'));
     const label=$('label');
-    label.innerHTML='<img class="logo" src="/logo.svg" alt="Roller Technic"><strong>'+text(shortId(r))+'</strong>'+
-      qr+'<small>'+text(location.host)+'</small>';
-    document.body.classList.add('printing');
-    try {window.print();}finally {document.body.classList.remove('printing');label.replaceChildren();}
+    if(!label.firstElementChild)label.innerHTML=code(r);
+    // Fail closed if the QR generator or the stylesheet hiding the record is missing.
+    if(!label.querySelector('svg') || label.getClientRects().length)
+      return toast(t('Refresh to load the QR label.','Osvježite stranicu za učitavanje QR oznake.'));
+    window.print();
   }
   function quote(r) {
     const url='https://rollertechnic.hr/'+t('','hr/')+'contact-and-quote.html';
@@ -710,7 +942,7 @@
         users();$('directory-search')?.focus();return;
       }
       if(action==='test-invitation')return testInvitation();
-      const match=action.match(/^(grant|passports|roller|delete|restore|member|change|resend)-(\d+)$/);
+      const match=action.match(/^(grant|passports|roller|report|delete|restore|member|change|resend)-(\d+)$/);
       if(match){
         const [,op,index]=match;
         if(op==='restore'){
@@ -723,7 +955,10 @@
         const c=person?data.companies.find(x=>x.id===m?.companyId):data.companies[index];
         if(!c)return;
         expanded=c.id;
-        if(op==='passports'){
+        if(op==='report'){
+          reportingFilters={company:c.id,kind:'',supplier:'',year:''};
+          location.hash='turnaround';
+        }else if(op==='passports'){
           company=c.id;filter='all';query=status='';
           location.hash='passports';
         }else if(op==='roller')edit(null,null,c);
@@ -732,19 +967,7 @@
         return;
       }
     }
-    if(action==='new')edit();
     if(action==='edit'&&r)edit(r);
-    if(action==='import')ask(t('Open a local passport','Otvori lokalnu putovnicu'),
-      msg(t('Unlock in your browser. The file and passphrase stay on this device.','Otključajte u pregledniku. Datoteka i lozinka ostaju na uređaju.'))+
-      field('file','','accept=".rtp" required','file')+field('pw','','required autocomplete="off" maxlength="256"','password'),
-      t('Unlock and review','Otključaj i provjeri'),async fd=>{
-        modal.querySelector('[name=pw]').value='';
-        let entry;
-        try {entry=await window.openRTP(fd.get('file'),fd.get('pw'));}
-        catch {throw Error(t('Check the file and passphrase.','Provjerite datoteku i lozinku.'));}
-        finally {fd.delete('pw');fd.delete('file');}
-        edit(null,entry);
-      });
     if(action==='approve'&&r)ask(t('Engineering approval','Tehničko odobrenje'),
       msg(client(r.companyId)+' · Rev. '+r.revision)+'<p class="copy">'+text(lines(r))+'</p>'+
       msg(t('Attached documents','Priloženi dokumenti')+' · '+(r.files||[]).map(f=>f.name).join(', '))+
@@ -773,6 +996,25 @@
     if(action==='refresh') { if(!data)location.reload();else load();return; }
     if(action==='close'){closeDialog();return;}
     if(!data)return;
+    if(action==='new'&&data.companies.length)return edit();
+    if(action==='import'&&data.companies.length)return ask(t('Open a local passport','Otvori lokalnu putovnicu'),
+      msg(t('Unlock in your browser. The file and passphrase stay on this device.','Otključajte u pregledniku. Datoteka i lozinka ostaju na uređaju.'))+
+      field('file','','accept=".rtp" required','file')+field('pw','','required autocomplete="off" maxlength="256"','password'),
+      t('Unlock and review','Otključaj i provjeri'),async fd=>{
+        modal.querySelector('[name=pw]').value='';
+        let entry;
+        try {entry=await window.openRTP(fd.get('file'),fd.get('pw'));}
+        catch {throw Error(t('Check the file and passphrase.','Provjerite datoteku i lozinku.'));}
+        finally {fd.delete('pw');fd.delete('file');}
+        edit(null,entry);
+      });
+    if(action==='job-new'&&r&&!openJob(r))return startJob(r);
+    if(action.startsWith('job-')&&r){
+      const [,mode,i]=action.split('-'),j=r.jobs?.[Number(i)];
+      if(mode==='receive'&&j&&!j.received)return receiveJob(r,j);
+      if(mode==='supplier'&&j&&data.admin)return assignSupplier(r,j);
+      return;
+    }
     if(action==='clear'){filter='all';query=company=status='';dashboard();return;}
     if(action==='quote'&&r){quote(r);return;}
     if(action==='print'&&r){print(r);return;}
@@ -802,7 +1044,7 @@
   window.addEventListener('hashchange',()=>{if(data&&!pending){closeDialog();render();}});
   window.addEventListener('pagehide',()=>{
     document.title='My Roller Technic';$('label').replaceChildren();
-    sequence++;data=null;directoryQuery=expanded='';closeDialog();view.replaceChildren();$('foot').replaceChildren();$('mast').replaceChildren();$('alerts').textContent='';
+    sequence++;data=null;reportingFilters={};directoryQuery=expanded='';closeDialog();view.replaceChildren();$('foot').replaceChildren();$('mast').replaceChildren();$('alerts').textContent='';
   });
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',options);

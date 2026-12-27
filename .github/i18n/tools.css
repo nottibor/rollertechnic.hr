@@ -74,8 +74,16 @@ body .et-copy p,body .et-panel p {font:400 16px/1.6 var(--face,Inter,sans-serif)
 .et-app .et-file {font-size:14px}
 .et-app .et-stats {color:var(--pref-ink);font-weight:700}
 .et-pass.layout {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
-.et-pass .et-code {display:grid;place-items:center;text-align:center;gap:10px}
-.et-code svg {display:block;width:min(100%,370px);height:auto;margin:auto;background:white}
+.et-pass .rp-portal {border-top:3px solid var(--pref-ink)}
+.et-pass .rp-portal h2:after {content:"";display:block;margin-top:10px;width:44px;height:3px;transform:skewX(-22deg);background:var(--pref-accent)}
+.et-pass .et-panel {overflow-wrap:anywhere}
+#rp-output {grid-column:1/-1}
+#rp-details {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 12px;margin:0}
+#rp-details dd {margin:0;white-space:pre-wrap;color:var(--pref-sub)}
+#rp-details dt {font-weight:600}
+#rp-gate .et-buttons,#rp-list:not(:empty) {margin-top:14px}
+@media(max-width:620px){#rp-details {grid-template-columns:minmax(0,1fr)}#rp-details dd {margin-bottom:8px}#rp-open {width:100%}}
+@media print {#rp-output,#rp-library,#rp-gate {display:none!important}}
 .et-pass .et-outline {border-top:1px solid var(--pref-line);padding-top:18px}
 .et-app .et-inventory {display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .et-app .et-inventory li {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -92,8 +100,8 @@ body .et-copy p,body .et-panel p {font:400 16px/1.6 var(--face,Inter,sans-serif)
  .et-app .et-btn {flex:1 1 auto}
 }
 @media print{
- body.et-printing>*,body.et-qr-print>*,body.et-printing:before,body.et-qr-print:before {display:none!important}
- html body.et-printing>.et-print,html body.et-qr-print>.et-print {display:block!important;color:#111!important;background:white!important;width:100%;padding:10mm}
+ body.et-printing>*,body.et-printing:before {display:none!important}
+ html body.et-printing>.et-print {display:block!important;color:#111!important;background:white!important;width:100%;padding:10mm}
  body .et-print :is(pre,h2,strong,small) {color:#111!important;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
  body .et-print pre {font:12pt/1.5 Arial,sans-serif}
  body .et-print h2 {font:700 20pt/1.3 Arial,sans-serif}
@@ -103,5 +111,5 @@ body .et-copy p,body .et-panel p {font:400 16px/1.6 var(--face,Inter,sans-serif)
 #rp-error {margin:0;grid-column:1/-1}
 @media print {
  html[data-night] body .et-print :is(h2,strong,#rt-consent) {color:#111!important}
- html[data-night] body.et-printing,html[data-night] body.et-qr-print {background:white!important}
+ html[data-night] body.et-printing {background:white!important}
 }

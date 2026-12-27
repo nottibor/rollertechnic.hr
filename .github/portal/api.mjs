@@ -16,7 +16,17 @@ const schema = [
   'CREATE TABLE IF NOT EXISTS rt_trash (companyId TEXT PRIMARY KEY REFERENCES rt_companies, deletedAt TEXT NOT NULL, deletedBy TEXT NOT NULL, token TEXT UNIQUE NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rt_access_log (id TEXT PRIMARY KEY, companyId TEXT NOT NULL, email TEXT NOT NULL, prior TEXT NOT NULL, action TEXT NOT NULL, language TEXT NOT NULL, delivery TEXT NOT NULL, createdAt TEXT NOT NULL, actor TEXT NOT NULL)',
   'CREATE INDEX IF NOT EXISTS rt_mail_log ON rt_access_log(email,createdAt DESC)',
-  'CREATE UNIQUE INDEX IF NOT EXISTS rt_pending_requests ON rt_requests(rollerId,revision,quantity,note) WHERE closedAt IS NULL'
+  'CREATE UNIQUE INDEX IF NOT EXISTS rt_pending_requests ON rt_requests(rollerId,revision,quantity,note) WHERE closedAt IS NULL',
+  // Historical notes have no reliable return date. Keep them separate from measured jobs.
+  `CREATE TABLE IF NOT EXISTS rt_jobs (
+    id TEXT PRIMARY KEY, rollerId TEXT NOT NULL REFERENCES rt_rollers,
+    kind TEXT NOT NULL CHECK(kind IN ('service','production')), sent TEXT NOT NULL, received TEXT,
+    note TEXT NOT NULL, supplier TEXT NOT NULL, actor TEXT NOT NULL, staff INTEGER NOT NULL, createdAt TEXT NOT NULL,
+    closedBy TEXT, closedStaff INTEGER, closedAt TEXT,
+    CHECK(received IS NULL OR received>=sent)
+  )`,
+  'CREATE INDEX IF NOT EXISTS rt_job_history ON rt_jobs(rollerId,received)',
+  'CREATE UNIQUE INDEX IF NOT EXISTS rt_open_job ON rt_jobs(rollerId) WHERE received IS NULL'
 ];
 
 const uuid = () => crypto.randomUUID();
@@ -124,19 +134,24 @@ async function documentInput(request,max) {
 }
 
 async function initialize(db,admin) {
-  if (await db.prepare("SELECT 1 FROM sqlite_master WHERE type='index' AND name IN ('rt_mail_log','rt_pending_requests') GROUP BY type HAVING COUNT(*)=2").first()) return;
+  const markers=await db.prepare("SELECT COUNT(*) AS n, MAX(name='rt_open_job') AS jobs FROM sqlite_master WHERE type='index' AND name IN ('rt_mail_log','rt_pending_requests','rt_open_job')").first();
+  if(markers?.n===3)return true;
+  // Let existing members continue using passports while an administrator is
+  // yet to initialise the new jobs table. No schema writes by customers.
+  if(!admin && markers?.n===2 && !markers.jobs)return false;
   check(admin,403,denied);
   await db.batch(schema.map(s=>db.prepare(s)));
+  return true;
 }
 
 // A random marker couples a successful optimistic update and its immutable
 // revision in one transactional D1 batch. Stale writes can create no snapshots.
-function saveSpec(q,id,companyId,body,email,create) {
+function saveSpec(q,id,companyId,body,email,create,ctx) {
   const item=spec(body), marker=uuid();
   const internal=field(body.internal,4000,false,true);
   return [
-    create ? q('INSERT OR IGNORE INTO rt_rollers SELECT ?,id,?,1,? FROM rt_companies WHERE id=? AND id '+visibleCompany,
-        id,nameKey(item.ref),marker,companyId)
+    create ? q('INSERT OR IGNORE INTO rt_rollers SELECT ?,id,?,1,? FROM rt_companies WHERE id=? AND '+ctx.scope('id'),
+        id,nameKey(item.ref),marker,companyId,...ctx.args)
       : q('UPDATE OR IGNORE rt_rollers SET refKey=?,revision=revision+1,marker=? WHERE id=? AND companyId=? AND revision=? AND companyId '+visibleCompany,
         nameKey(item.ref),marker,id,companyId,revision(body.revision)),
     q('INSERT INTO rt_specs(rollerId,revision,spec,internal,changedBy,changedAt) SELECT id,revision,?,?,?,? FROM rt_rollers WHERE id=? AND marker=?',
@@ -266,24 +281,36 @@ async function state(ctx) {
     q('SELECT x.id,x.rollerId,x.revision,x.quantity,x.note,substr(x.createdAt,1,10) AS date,x.closedAt IS NOT NULL AS closed,'+
       (admin?'x.actor':"CASE WHEN x.staff THEN 'Roller Technic' ELSE 'Customer' END")+
       ' AS author FROM rt_requests x JOIN rt_rollers r ON r.id=x.rollerId WHERE '+scope('r.companyId')+
-      ' ORDER BY x.createdAt DESC',...args)
+      ' ORDER BY x.createdAt DESC',...args),
+    // Never select supplier names or account identifiers for a customer.
+    !ctx.jobsReady?q('SELECT 1 WHERE 0'):q('SELECT j.id,j.rollerId,j.kind,j.sent,j.received,j.note,'+
+      (admin ? "j.supplier,j.actor AS author,coalesce(j.closedBy,'')" :
+        "CASE WHEN j.staff THEN 'Roller Technic' ELSE 'Customer' END AS author,"+
+        "CASE WHEN j.received IS NULL THEN '' WHEN j.closedStaff THEN 'Roller Technic' ELSE 'Customer' END")+
+      ' AS closedBy FROM rt_jobs j JOIN rt_rollers r ON r.id=j.rollerId WHERE '+scope('r.companyId')+
+      ' ORDER BY j.sent DESC,j.createdAt DESC,j.rowid DESC',...args)
   ];
   if(admin) queries.push(
     q("SELECT m.email,m.companyId,m.active,l.delivery,l.language,l.createdAt AS invitedAt FROM rt_members m "+
       "LEFT JOIN rt_access_log l ON m.active=1 AND l.id=(SELECT id FROM rt_access_log WHERE email=m.email AND companyId=m.companyId AND delivery<>'' ORDER BY createdAt DESC,rowid DESC LIMIT 1) "+
       "WHERE m.companyId "+visibleCompany+" ORDER BY m.email"),
     q('SELECT c.id,c.name,t.deletedAt FROM rt_companies c JOIN rt_trash t ON c.id=t.companyId ORDER BY t.deletedAt DESC'));
-  const [companies,specs,events,files,requests,members,deletedCompanies]=(await db.batch(queries)).map(r=>r.results);
+  const [companies,specs,events,files,requests,jobs,members,deletedCompanies]=(await db.batch(queries)).map(r=>r.results);
   check(admin || companies.length,403,denied);
   const rollers=specs.map(({spec,approvedBy,approvedAt,...r})=>({
-    ...r,...readSpec(spec),approvedBy:approvedBy || '',approvedAt:approvedAt?.slice(0,10)||'',events:[],files:[],requests:[]
+    ...r,...readSpec(spec),approvedBy:approvedBy || '',approvedAt:approvedAt?.slice(0,10)||'',events:[],files:[],requests:[],jobs:[]
   }));
   if(admin)for(const r of rollers)if(restrictedText(r.internal))r.internal='';
   const index=new Map(rollers.map(r=>[r.id,r]));
   for (const {rollerId,author,...e} of events) if(!restrictedText(e.text)) index.get(rollerId)?.events.push({...e,by:author});
   for (const {rollerId,...f} of files) if(!restrictedText(f.name)) index.get(rollerId)?.files.push(f);
   for (const {rollerId,author,closed,...x} of requests) index.get(rollerId)?.requests.push({...x,note:restrictedText(x.note)?'':x.note,by:author,closed:!!closed});
-  const out={email,admin,companies,rollers,filesMax:pdfMax(env)};
+  for (const {rollerId,author,...job} of jobs) {
+    if(restrictedText(job.note)) job.note='';
+    if(admin && restrictedText(job.supplier)) job.supplier='';
+    index.get(rollerId)?.jobs.push({...job,by:author});
+  }
+  const out={email,admin,companies,rollers,filesMax:pdfMax(env),jobsReady:ctx.jobsReady};
   if(admin){
     out.members=members.map(m=>({...m,active:!!m.active}));
     out.deletedCompanies=deletedCompanies;
@@ -354,11 +381,65 @@ async function download(ctx,id) {
   }});
 }
 
+// Store the two local calendar days separately from the actual time of each entry.
+function jobDate(value) {
+  const day=date(value,true);
+  const civil=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'});
+  check(day>='0001-01-01' && day<=civil.format(Date.now()),400,'Check the date.');
+  return day;
+}
+
+async function startJob(ctx,roller,body) {
+  const {q,db,email,admin,scope,args}=ctx;
+  check(admin || !Object.hasOwn(body,'supplier'),403,denied);
+  check(Object.keys(body).every(k=>['sent','kind','note','supplier'].includes(k)));
+  check(['service','production'].includes(body.kind));
+  const id=uuid(),sent=jobDate(body.sent);
+  const note=field(body.note,4000,false,true),supplier=field(body.supplier,100);
+  // An open job extends to today. It cannot precede an existing return or
+  // overlap another open job. Sending it out again on the return day is valid.
+  const [visible,write]=await db.batch([
+    q('SELECT id FROM rt_rollers WHERE id=? AND '+scope('companyId'),roller,...args),
+    q('INSERT INTO rt_jobs(id,rollerId,kind,sent,note,supplier,actor,staff,createdAt) '+
+      'SELECT ?,r.id,?,?,?,?,?,?,? FROM rt_rollers r WHERE r.id=? AND '+scope('r.companyId')+
+      ' AND NOT EXISTS (SELECT 1 FROM rt_jobs j WHERE j.rollerId=r.id AND (j.received IS NULL OR j.received>?))',
+      id,body.kind,sent,note,supplier,email,Number(admin),now(),roller,...args,sent)
+  ]);
+  check(visible.results.length,404,missing);
+  conflict(write,'Another job is open or overlaps this date.');
+  return done(id);
+}
+
+async function changeJob(ctx,id,action,body) {
+  const {q,db,email,admin,scope,args}=ctx;
+  const target=' WHERE id=? AND rollerId IN (SELECT id FROM rt_rollers WHERE '+scope('companyId')+')';
+  let update,received;
+  if(action==='supplier') {
+    check(admin,403,denied);
+    check(Object.keys(body).every(k=>k==='supplier'||k==='previous') && Object.keys(body).length===2);
+    update=q('UPDATE rt_jobs SET supplier=?'+target+' AND supplier=?',
+      field(body.supplier,100),id,...args,field(body.previous,100));
+  }else{
+    check(Object.keys(body).every(k=>k==='received'));
+    received=jobDate(body.received);
+    update=q('UPDATE rt_jobs SET received=?,closedBy=?,closedStaff=?,closedAt=?'+target+
+      ' AND received IS NULL AND sent<=?',received,email,Number(admin),now(),id,...args,received);
+  }
+  const [visible,write]=await db.batch([q('SELECT sent FROM rt_jobs'+target,id,...args),update]);
+  check(visible.results.length,404,missing);
+  if(received)check(received>=visible.results[0].sent,400,'Receipt cannot precede dispatch.');
+  conflict(write,'Job already closed or changed. Refresh and retry.');
+  return done(id);
+}
+
 async function post(ctx,path,request) {
   const {q,db,email,admin,scope,args}=ctx;
-  const match=path.match(/^\/api\/rollers\/([a-f0-9-]{36})(?:\/(events|files|approve|requests))?$/);
+  const match=path.match(/^\/api\/rollers\/([a-f0-9-]{36})(?:\/(events|files|approve|requests|jobs))?$/);
+  const job=path.match(/^\/api\/jobs\/([a-f0-9-]{36})\/(close|supplier)$/);
   const id=match?.[1], op=match?.[2];
-  check(admin || op==='events' || op==='requests',403,'Administrator access required.');
+  check(admin || path==='/api/rollers' || op==='events' || op==='requests' || op==='jobs' || job?.[2]==='close',
+    403,'Administrator access required.');
+  if(job || op==='jobs')check(ctx.jobsReady,503,unavailable);
   if (op==='files') return appendFile(ctx,id,request);
   const body=await input(request);
   // Access identities aren't free text. Reject stale forms before any writes.
@@ -374,6 +455,8 @@ async function post(ctx,path,request) {
     check(!containsRestricted(technical) && !Object.keys(body).some(k=>restrictedText(k)||
       /price|cost|profit|margin|markup|discount|invoice|currency|amount|ratePer|unitRate|subtotal/i.test(k)),422,technicalOnly);
   }
+  if(op==='jobs')return startJob(ctx,id,body);
+  if(job)return changeJob(ctx,job[1],job[2],body);
   if (path==='/api/companies') {
     const name=field(body.name,120,true), company=uuid();
     conflict(await q('INSERT OR IGNORE INTO rt_companies VALUES (?,?,?)',company,name,nameKey(name)).run());
@@ -422,7 +505,17 @@ async function post(ctx,path,request) {
   const create=path==='/api/rollers';
   check(create || id,404,missing);
   const record=create?uuid():id;
-  const [write]=await db.batch(saveSpec(q,record,field(body.companyId,36,true),body,email,create));
+  let companyId=body.companyId;
+  if(!admin){
+    // Customers can create an unapproved first revision only. An active membership
+    // is checked again in the INSERT, within the same batch as that revision.
+    const fields=['companyId','ref','machine','cover','hardness','size','diameter','construction','innerDiameter','status','due'];
+    check(create && Object.keys(body).every(k=>fields.includes(k)),403,denied);
+    const membership=await q(activeCompany,email).first();
+    check(membership && (companyId===undefined || companyId===membership.companyId),403,denied);
+    companyId=membership.companyId;
+  }
+  const [write]=await db.batch(saveSpec(q,record,field(companyId,36,true),body,email,create,ctx));
   conflict(write,'Duplicate roller ID, unknown company or outdated revision. Refresh and retry.');
   return done(record);
 }
@@ -436,11 +529,11 @@ export async function api(request,env,identity) {
     check(validEmail(email),401,'Sign in first.');
     const admin=owner===email;
     const path=new URL(request.url).pathname;
-    await initialize(db,admin);
+    const jobsReady=await initialize(db,admin);
     const q=(sql,...v)=>v.length ? db.prepare(sql).bind(...v) : db.prepare(sql);
     if(!admin) check(await q(activeCompany,email).first(),403,denied);
     const scope=col=>admin?col+' '+visibleCompany:col+'=('+activeCompany+')';
-    const ctx={env,db,q,admin,email,scope,args:admin?[]:[email]};
+    const ctx={env,db,q,admin,email,scope,jobsReady,args:admin?[]:[email]};
     if (request.method==='GET') {
       if(path==='/api/state') return await state(ctx);
       const id=path.match(/^\/api\/files\/([a-f0-9-]{36})$/)?.[1];

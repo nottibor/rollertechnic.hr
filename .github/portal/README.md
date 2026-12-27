@@ -1,6 +1,6 @@
 # My Roller Technic
 
-The portal runs as its own Cloudflare Worker. The public Webflow export, offline passport generator and quote mail service are separate. Pushing this source to GitHub does not deploy the portal.
+The portal runs as its own Cloudflare Worker. The public Webflow export, legacy .rtp reader and quote mail service are separate. Pushing this source to GitHub does not deploy the portal.
 
 ## Customer directory
 
@@ -18,9 +18,21 @@ The portal runs as its own Cloudflare Worker. The public Webflow export, offline
 - Confirm engineering suitability before approving a specification. Edits and new documents require fresh review. Approval is attributed to the signed-in address, so use individually assigned identities for accountable sign-off before production use.
 - Repeat requests are recorded in the portal and require the current approved revision. Check the open requests filter to follow up and mark them closed. They are not purchase orders. The portal does not send automatic reminders or order notifications.
 
+## Passports, receipt dates and reporting
+
+The public passport page links to `https://portal.rollertechnic.hr/?new=passport`. Only active members and the administrator can create a passport. Customers create an unapproved first revision in their own company. Internal fields, edits to existing specifications, supplier assignment and engineering approval remain restricted to the administrator. The QR print target contains only the code, which opens the authenticated passport. Existing .rtp files and older encrypted QR links are read locally and are never migrated automatically.
+
+1. Open a passport and choose **Open job**. Record service or manufacture and the dispatch date. There can be one open job per roller. Record historical jobs in chronological order. The note is visible to both parties.
+2. The administrator can enter or assign a supplier, including after receipt. Previous supplier names become suggestions. Keep supplier information out of shared notes.
+3. Either party can confirm the actual date of receipt by the customer. The stored date may differ from the time the entry was made. Closed entries cannot be overwritten. Dates use the Zagreb calendar.
+4. Administrators can select **Turnaround** in the menu or in a company row. Filter by customer, supplier, type and dispatch year. Averages count completed jobs once each, including same-day returns (zero days). The elapsed calendar time includes transport and weekends. Open jobs and older unstructured notes do not count.
+5. Export CSV saves one row per matching job, including customer, supplier and roller averages and separate manufacture and service averages for the customer within the selected filters. The file contains private supplier information. Do not forward this file to a customer. Croatian CSV uses semicolons and decimal commas, English uses commas and decimal points. No internal notes, email addresses or uploaded documents are included.
+
+Deploy the Worker before the public sign-in link. Open the dashboard once as administrator to add the jobs table and indexes. Until then existing customers can access their passports but cannot start a job. Older notes are preserved. Verify the portal and QR print layout before publishing the public passport page.
+
 ## Build and verification
 
-Use Node 24 or newer in this folder. Run `npm ci` followed by `npm test`. Set `RT_ROOT` to a generated multilingual site root to include full .rtp export interoperability.
+Use Node 24 or newer in this folder. Run `npm ci` followed by `npm test`. Set `RT_ROOT` to a generated multilingual site root to include full .rtp import interoperability.
 
 Set these deployment inputs in the build environment, keeping generated code out of Git.
 

@@ -389,3 +389,172 @@ test('Twin measurements are revisioned, optional and scoped to one company',asyn
   await f.admin('members',{companyId,email:a,active:false});
   await f.read(a,'state',undefined,403);
 });
+
+test('A registered customer can create only an unapproved passport for its own company',async t=>{
+  const f=fixture(t);
+  const {companyId,other}=await pilot(f);
+  const roll={ref:'Web guide 25',machine:'Press A',size:'Ø120 × 900',construction:'roller',innerDiameter:'104'};
+  await f.read('','rollers',roll,401);
+  await f.read('unknown@example.test','rollers',roll,403);
+  for(const edit of [{companyId:other},{internal:'secret'},{revision:1},{approvedAt:'2024-01-01'},
+    {approvedBy:a},{jobs:[]},{companyId:null},{status:'ready',admin:true},{files:[]}]){
+    await f.read(a,'rollers',{...roll,...edit},403);
+  }
+  await f.read(a,'rollers',{...roll,price:'secret'},422);
+  await f.read(a,'rollers',{...roll,cover:'500 EUR'},422);
+  const {id}=await f.read(a,'rollers',roll);
+  await f.read(a,'rollers',{...roll,ref:'  WEB guide   25 '},409);
+  await f.read(a,'rollers/'+id,{...roll,revision:1},403);
+  await f.read(a,'rollers/'+id+'/approve',{revision:1},403);
+  await f.read(a,'rollers/'+id+'/requests',{revision:1,quantity:1},409);
+  const visible=(await f.read(a)).rollers.find(r=>r.id===id);
+  assert.equal(visible.revision,1);
+  assert.equal(visible.approvedBy,'');
+  assert.equal(visible.companyId,companyId);
+  assert.equal(visible.innerDiameter,'104');
+  assert.equal('internal' in visible,false);
+  assert.equal((await f.read(b)).rollers.some(r=>r.id===id),false);
+  const snapshot=f.db.prepare('SELECT internal,changedBy FROM rt_specs WHERE rollerId=?').get(id);
+  assert.equal(snapshot.changedBy,a);
+  assert.equal(snapshot.internal,'');
+  await f.read(a,'rollers',{...roll,companyId,ref:'Web guide 26'});
+  await f.admin('members',{companyId,email:a,active:false});
+  await f.read(a,'rollers',{ref:'Web guide 27'},403);
+  assert.equal((await f.admin()).rollers.length,6);
+  assert.equal(f.mail.length,2);
+});
+
+test('Job migration is additive and preserves original service notes without inferring receipt dates',async t=>{
+  const f=fixture(t);
+  const {r}=await pilot(f);
+  f.db.exec('DROP TABLE rt_jobs');
+  const before=await f.read(a);
+  assert.equal(before.jobsReady,false);
+  assert.equal(before.rollers.length,2);
+  assert.equal(before.rollers.some(x=>x.companyId!==r.companyId),false);
+  assert.equal(f.db.prepare("SELECT 1 FROM sqlite_master WHERE name='rt_jobs'").get(),undefined);
+  await f.read(a,'rollers/'+r.id+'/jobs',{kind:'service',sent:'2024-02-01'},503);
+  const copy=(await f.admin()).rollers.find(x=>x.id===r.id);
+  assert.deepEqual(copy.jobs,[]);
+  assert.deepEqual(copy.events,r.events);
+  assert.equal(copy.revision,r.revision);
+  assert.ok(f.db.prepare("SELECT 1 FROM sqlite_master WHERE name='rt_open_job'").get());
+  assert.equal((await f.read(a)).rollers.length,2);
+});
+
+test('Jobs measure dispatch to receipt, accept either closer and keep identities and suppliers private',async t=>{
+  const f=fixture(t);
+  const {r,s}=await pilot(f);
+  const jobs=async who=>(await f.read(who)).rollers.find(i=>i.id===r.id).jobs;
+  const path='rollers/'+r.id+'/jobs';
+  const start={kind:'service',sent:'2024-02-26',note:'Replace covering'};
+  await f.read(a,'rollers/'+s.id+'/jobs',start,404);
+  await f.read(a,path,{...start,supplier:'Internal workshop'},403);
+  const {id}=await f.read(a,path,start);
+  const close='jobs/'+id+'/close',assign='jobs/'+id+'/supplier';
+  assert.deepEqual(await jobs(a),[{...start,id,by:'Customer',received:null,closedBy:''}]);
+  assert.equal((await jobs(f.env.ADMIN_EMAIL))[0].by,a);
+  assert.equal((await jobs(f.env.ADMIN_EMAIL))[0].supplier,'');
+  await f.admin(path,start,409);
+  await f.read(b,close,{received:'2024-03-01'},404);
+  await f.read(a,assign,{supplier:'Workshop B',previous:''},403);
+  await f.admin(assign,{supplier:'Workshop B',previous:''});
+  await f.admin(assign,{supplier:'Stale edit',previous:''},409);
+  assert.equal((await jobs(f.env.ADMIN_EMAIL))[0].supplier,'Workshop B');
+  await f.admin(close,{received:'2024-03-01'});
+  await f.read(a,close,{received:'2024-03-02'},409);
+  assert.deepEqual(await jobs(a),[{...start,id,by:'Customer',received:'2024-03-01',closedBy:'Roller Technic'}]);
+  await f.admin(assign,{supplier:'Workshop C',previous:'Workshop B'});
+  const production={kind:'production',sent:'2024-03-01',supplier:'Internal workshop'};
+  await f.admin(path,{...production,sent:'2024-02-29'},409);
+  const next=await f.admin(path,production);
+  const sameDay={received:production.sent};
+  const race=await Promise.all([f.call(a,'jobs/'+next.id+'/close',sameDay),f.call(a,'jobs/'+next.id+'/close',sameDay)]);
+  assert.deepEqual(race.map(x=>x.status).sort(),[200,409]);
+  const [recent,past]=await jobs(f.env.ADMIN_EMAIL);
+  assert.equal(recent.kind,'production');
+  assert.equal(recent.closedBy,a);
+  assert.equal(recent.by,f.env.ADMIN_EMAIL);
+  assert.equal(recent.received,recent.sent);
+  assert.equal(past.closedBy,f.env.ADMIN_EMAIL);
+  assert.equal(past.supplier,'Workshop C');
+  const customer=await jobs(a);
+  assert.equal(customer[0].by,'Roller Technic');
+  assert.equal(customer[0].closedBy,'Customer');
+  assert.doesNotMatch(JSON.stringify(customer),/supplier|workshop|@/i);
+  const outside=JSON.stringify(await f.read(b));
+  assert.ok(!outside.includes(id) && !outside.includes(next.id));
+  assert.equal((await f.admin()).rollers.find(x=>x.id===r.id).revision,r.revision);
+  assert.equal(f.mail.length,2);
+});
+
+test('Jobs reject invalid dates, unsolicited fields and commercial text at every write',async t=>{
+  const f=fixture(t);
+  const {r}=await pilot(f);
+  const path='rollers/'+r.id+'/jobs';
+  const start={kind:'service',sent:'2024-02-29'};
+  for(const sent of ['2023-02-29','2024-13-01','0000-01-01','2999-01-01','2024-2-29','',undefined,null,1]) {
+    await f.admin(path,{...start,sent},400);
+  }
+  for(const bad of [{kind:'unknown'},{kind:1},{staff:true},{note:'n'.repeat(4001)},{companyId:r.companyId},
+    {received:'2024-03-01'},{supplier:'A'.repeat(101)},{supplier:'a\nB'},{supplier:null}]) {
+    await f.admin(path,{...start,...bad},400);
+  }
+  for(const bad of [{supplier:'100 EUR'},{note:'Net price'},{cost:12}])await f.admin(path,{...start,...bad},422);
+  const {id}=await f.admin(path,start);
+  const assign='jobs/'+id+'/supplier',close='jobs/'+id+'/close';
+  await f.admin(assign,{supplier:'100 EUR',previous:''},422);
+  await f.admin(assign,{supplier:'House'},400);
+  await f.admin(assign,{supplier:'House',previous:'',kind:'production'},400);
+  await f.admin(assign,{supplier:'House',previous:''});
+  await f.admin(assign,{supplier:'',previous:'House'});
+  for(const received of ['',null,'2024-02-28','2024-02-30','2999-01-01'])await f.read(a,close,{received},400);
+  await f.admin(close,{received:'2024-03-01',closedBy:a},400);
+  await f.read(a,close,{received:'2024-03-01',supplier:'secret'},400);
+  const [saved]=(await f.admin()).rollers.find(x=>x.id===r.id).jobs;
+  assert.equal(saved.received,null);
+  assert.equal(saved.supplier,'');
+  f.db.prepare("UPDATE rt_jobs SET note='Invoice 5',supplier='12 EUR' WHERE id=?").run(id);
+  for(const who of [a,f.env.ADMIN_EMAIL])assert.doesNotMatch(JSON.stringify(await f.read(who)),/Invoice 5|12 EUR/);
+});
+
+test('Date boundary uses Zagreb, including summer time, and trusts neither browser nor UTC day',async t=>{
+  const f=fixture(t);
+  const {r}=await pilot(f);
+  const path='rollers/'+r.id+'/jobs';
+  t.mock.method(Date,'now',()=>Date.parse('2024-06-30T22:30:00Z'));
+  const {id}=await f.admin(path,{sent:'2024-07-01',kind:'production'});
+  await f.read(a,'jobs/'+id+'/close',{received:'2024-07-02'},400);
+  await f.read(a,'jobs/'+id+'/close',{received:'2024-07-01'});
+  t.mock.method(Date,'now',()=>Date.parse('2024-12-31T22:30:00Z'));
+  await f.admin(path,{sent:'2025-01-01',kind:'service'},400);
+});
+
+test('No job changes during revocation or trash, even if the form was already open',async t=>{
+  const f=fixture(t);
+  const {r,companyId}=await pilot(f);
+  const path='rollers/'+r.id+'/jobs',start={sent:'2024-01-01',kind:'service'};
+  const {id}=await f.read(a,path,start);
+  const dest='companies/'+companyId,body={name:'Factory A'};
+  const close='jobs/'+id+'/close',end={received:'2024-01-02'};
+  await f.admin(dest+'/delete',body);
+  await f.read(a,close,end,403);
+  await f.admin(close,end,404);
+  await f.admin(path,start,404);
+  await f.admin('jobs/'+id+'/supplier',{supplier:'Test',previous:''},404);
+  assert.ok(!JSON.stringify(await f.admin()).includes(id));
+  await f.admin(dest+'/restore',body);
+  await f.read(a,close,end,403);
+  await f.admin('members',{companyId,email:a,active:true,invite:true,language:'en'});
+  // Revoke access after the API identity check but before D1 runs the batch.
+  const batch=f.env.DB.batch;
+  f.env.DB.batch=statements=>{
+    f.db.prepare('UPDATE rt_members SET active=0 WHERE email=?').run(a);
+    return batch(statements);
+  };
+  await f.read(a,close,end,404);
+  assert.equal(f.db.prepare('SELECT received FROM rt_jobs WHERE id=?').get(id).received,null);
+  f.db.prepare('UPDATE rt_members SET active=1 WHERE email=?').run(a);
+  await f.read(a,'rollers',{ref:'Old tab',companyId},409);
+  assert.equal(f.db.prepare("SELECT count(*) AS n FROM rt_rollers WHERE refKey='old tab'").get().n,0);
+});

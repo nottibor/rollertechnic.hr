@@ -12,7 +12,7 @@ DOWNTIME='tools/roller-downtime.html'
 BATCH='tools/multi-roller-quote.html'
 PASS='tools/roller-passport.html'
 ROUTES=[HUB,SPEC,MACHINE,DEFECT,MATERIAL,DOWNTIME,BATCH,PASS]
-ASSETS=['tools.css','tools.js','machine.css','machine.js','diagnostics.css','diagnostics.js','batch.js','sheet.js','cost.js','cost.css','passport.js','qr.js']
+ASSETS=['tools.css','tools.js','machine.css','machine.js','diagnostics.css','diagnostics.js','batch.js','sheet.js','cost.js','cost.css','passport.js']
 # Publish descriptive asset URLs without breaking source file paths.
 def public_asset(name):
     return {'cost.css':'downtime.css', 'cost.js':'downtime.js'}.get(name,name)
@@ -29,7 +29,7 @@ Roller defect finder|Match repeating marks to possible roller diameters and inve
 Material selector|Compare rubber and polyurethane options for your operating conditions, cleaning fluids and production process.
 Roller downtime calculator|Compare the service life of two rollers or sleeves and estimate how many hours a year you spend changing each one.
 Multi-roller quote|Import a spreadsheet or add individual rollers, match drawings to each line and send one enquiry.
-Digital roller passport|Keep dimensions, covering details and service history together. Save a protected QR snapshot for the next service.""",
+Digital roller passport|Sign in to save a new roller passport, check dimensions and service history or print a QR code for your roller.""",
 'hr': """Alati
 Inženjerski alati|Konfigurirajte valjak, istražite tragove koji se ponavljaju ili usporedite trajanje zastoja. Ispišite rezultate ili ih priložite upitu.
 3D konfigurator valjaka|Oblikujte utore na valjku, preuzmite crtež ili otvorite lokalni 3D model u formatu STEP, IGES ili STL.
@@ -38,7 +38,7 @@ Dijagnostika oštećenja|Povežite razmak tragova s mogućim promjerima valjaka 
 Odabir materijala|Usporedite gumu i poliuretan prema uvjetima rada, sredstvima za čišćenje i proizvodnom procesu.
 Kalkulator zastoja|Usporedite vijek trajanja dvaju valjaka ili rukavaca i procijenite koliko sati godišnje odlazi na zamjene.
 Ponuda za više valjaka|Uvezite tablicu ili dodajte valjke, povežite nacrte sa stavkama i pošaljite jedan upit.
-Digitalna putovnica valjka|Zabilježite mjere, oblogu i povijest održavanja. Spremite zaštićeni zapis u QR kod za sljedeći servis.""",
+Digitalna putovnica valjka|Prijavite se za spremanje nove putovnice valjka, pregled mjera i povijesti servisa te ispis QR koda.""",
 'it': """Strumenti
 Strumenti tecnici|Configura un rullo, analizza i segni ricorrenti o confronta i tempi di fermo. Stampa i risultati o allegali alla richiesta.
 Configuratore 3D per rulli|Progetta le scanalature, esporta un disegno o visualizza un modello STEP, IGES o STL dal dispositivo.
@@ -47,7 +47,7 @@ Diagnosi dei difetti|Collega i segni ripetitivi ai possibili diametri dei rulli 
 Selettore dei materiali|Confronta gomma e poliuretano in base a condizioni di lavoro, detergenti e processo di produzione.
 Calcolo dei tempi di fermo|Confronta la durata di due rulli o maniche e stima le ore di fermo annue per le sostituzioni.
 Preventivo per più rulli|Importa un foglio di calcolo o inserisci i rulli, abbina i disegni e invia una sola richiesta.
-Passaporto digitale del rullo|Raccogli misure, rivestimento e storico degli interventi. Salva una copia protetta in un codice QR per la prossima manutenzione.""",
+Passaporto digitale del rullo|Accedi per salvare un nuovo passaporto, consultare le misure e lo storico degli interventi o stampare il codice QR del rullo.""",
 'de': """Tools
 Technische Werkzeuge|Konfigurieren Sie eine Walze, prüfen Sie wiederkehrende Abdrücke oder vergleichen Sie Stillstandszeiten. Ergebnisse lassen sich drucken oder anfragen.
 3D-Walzenkonfigurator|Rillen gestalten, eine Zeichnung exportieren oder ein lokales STEP-, IGES- oder STL-Modell ansehen.
@@ -56,7 +56,7 @@ Walzenfehler erkennen|Vergleichen Sie den Abstand wiederkehrender Abdrücke mit 
 Werkstoffauswahl|Vergleichen Sie Gummi und Polyurethan anhand von Betriebsbedingungen, Reinigungsmitteln und Produktionsverfahren.
 Stillstandszeiten berechnen|Vergleichen Sie die Standzeit zweier Walzen oder Sleeves und schätzen Sie den jährlichen Stillstand durch Wechsel.
 Anfrage für mehrere Walzen|Importieren Sie eine Tabelle oder erfassen Sie einzelne Walzen, ordnen Sie Zeichnungen zu und senden Sie eine gemeinsame Anfrage.
-Digitaler Walzenpass|Erfassen Sie Maße, Bezug und Wartungsverlauf. Speichern Sie den geschützten Stand als QR-Code für den nächsten Service.""",
+Digitaler Walzenpass|Melden Sie sich an, um einen neuen Walzenpass zu speichern, Maße und Wartungsverlauf einzusehen oder den QR-Code zu drucken.""",
 'zh': """工具
 工程工具|配置辊筒、排查周期性印痕或比较停机时间。可打印结果或随询价单发送。
 辊筒三维配置器|设计辊面沟槽，导出图纸，或在本地查看 STEP、IGES 和 STL 模型。
@@ -65,7 +65,7 @@ Digitaler Walzenpass|Erfassen Sie Maße, Bezug und Wartungsverlauf. Speichern Si
 包胶材料选择|根据工况、清洗剂及生产工艺比较橡胶与聚氨酯材料。
 换辊停机时间计算器|比较两种辊筒或套筒的使用寿命，估算每年因更换而停机的小时数。
 多辊筒询价|导入电子表格或逐个添加辊筒，为各项匹配图纸并统一询价。
-辊筒数字档案|集中记录尺寸、包胶信息和维修历史。将加密快照保存为二维码，方便下次维修时查看。""",
+辊筒数字档案|登录后可保存新的辊筒档案、查看尺寸和维修记录，或打印辊筒二维码。""",
 'fr': """Outils
 Outils techniques|Configurez un rouleau, analysez des marques répétitives ou comparez les temps d’arrêt. Imprimez les résultats ou joignez-les à votre demande.
 Configurateur 3D de rouleaux|Concevez les rainures, exportez un plan ou ouvrez un modèle STEP, IGES ou STL sur votre appareil.
@@ -74,7 +74,7 @@ Diagnostic des défauts|Comparez les marques répétitives aux diamètres possib
 Sélection des matériaux|Comparez caoutchouc et polyuréthane selon les conditions de service, les nettoyants et le procédé.
 Calcul des temps d’arrêt|Comparez la durée de vie de deux rouleaux ou manchons et estimez le nombre annuel d’heures d’arrêt pour les remplacer.
 Devis pour plusieurs rouleaux|Importez un tableau ou ajoutez des rouleaux, associez les plans aux lignes et envoyez une seule demande.
-Passeport numérique du rouleau|Regroupez les cotes, le revêtement et l’historique des interventions. Enregistrez une copie protégée en code QR pour le prochain entretien.""",
+Passeport numérique du rouleau|Connectez-vous pour enregistrer un passeport, consulter les cotes et les interventions ou imprimer le code QR du rouleau.""",
 'es': """Herramientas
 Herramientas de ingeniería|Configure un rodillo, investigue marcas repetitivas o compare tiempos de parada. Imprima los resultados o adjúntelos a su consulta.
 Configurador 3D de rodillos|Diseña ranuras, exporta un plano o visualiza un modelo STEP, IGES o STL de tu dispositivo.
@@ -83,7 +83,7 @@ Diagnóstico de defectos|Compare las marcas repetitivas con posibles diámetros 
 Selector de materiales|Compare caucho y poliuretano según las condiciones de trabajo, los limpiadores y el proceso de producción.
 Calculadora de tiempos de parada|Compare la vida útil de dos rodillos o camisas y estime las horas de parada al año por sustituciones.
 Presupuesto para varios rodillos|Importe una hoja de cálculo o añada rodillos, asigne los planos a cada línea y envíe una sola consulta.
-Pasaporte digital del rodillo|Reúna las medidas, el recubrimiento y el historial de mantenimiento. Guarde una copia protegida en un código QR para la próxima revisión.""",
+Pasaporte digital del rodillo|Inicie sesión para guardar un pasaporte, consultar las medidas y el historial de mantenimiento o imprimir el código QR del rodillo.""",
 'pl': """Narzędzia
 Narzędzia inżynierskie|Skonfiguruj wałek, zbadaj powtarzające się ślady lub porównaj czasy przestojów. Wydrukuj wyniki lub dodaj je do zapytania.
 Konfigurator wałków 3D|Zaprojektuj rowki, wyeksportuj rysunek lub otwórz lokalny model STEP, IGES albo STL.
@@ -92,7 +92,7 @@ Diagnostyka wad|Porównaj rozstaw śladów z możliwymi średnicami wałków i s
 Dobór materiału|Porównaj gumę i poliuretan z uwzględnieniem warunków pracy, środków czyszczących i procesu produkcji.
 Kalkulator przestojów|Porównaj trwałość dwóch wałków lub tulei i oszacuj liczbę godzin przestoju w roku spowodowanych ich wymianą.
 Wycena wielu wałków|Importuj arkusz lub dodaj wałki, przypisz rysunki do pozycji i wyślij jedno zapytanie.
-Cyfrowa karta wałka|Zapisz wymiary, powłokę i historię serwisu. Zachowaj zabezpieczoną kopię w kodzie QR na potrzeby kolejnego serwisu."""
+Cyfrowa karta wałka|Zaloguj się, aby zapisać nową kartę wałka, sprawdzić wymiary i historię serwisu lub wydrukować kod QR."""
 }
 def labels(lang):
     short,*rows=NAMES[lang].splitlines()
@@ -200,7 +200,6 @@ def render(r,doc,file):
         asset("quotes.js")
     elif file==PASS:
         import passport
-        asset('qr.js')
         asset('passport.js')
         inside=passport.render(lang)
         # Never send a passport reference in an outbound referrer.

@@ -1,10 +1,11 @@
-// Use RT_ROOT=/path/to/generated/site to exercise the actual public passport exporter.
+// Use RT_ROOT=/path/to/generated/site to exercise download of an unmodified legacy RTP1 file.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {webcrypto} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join} from 'node:path';
+import legacyPassport from '../../i18n/tests/legacy-passport.cjs';
 const {JSDOM, VirtualConsole} = createRequire(import.meta.url)('jsdom');
 const helper = readFileSync(new URL('../import.js',import.meta.url),'utf8');
 const webRoot = process.env.RT_ROOT;
@@ -34,29 +35,31 @@ function portal(t) {
   t.after(()=>assert.deepEqual(calls,[]));
   return w.openRTP;
 }
-async function exportFile(t, record) {
+async function publicDownload(t, record) {
+  const fixture = await legacyPassport(record,passphrase);
+  if (!webRoot) return fixture;
   const read = p => readFileSync(join(webRoot,p),'utf8');
   const w = browser(t,read('hr/tools/roller-passport.html'));
   const el = k=>w.document.getElementById('rp-'+k);
-  for (const name of ['tools','qr','passport']) w.eval(read('js/'+name+'.js'));
-  for (const [k,v] of Object.entries(record)) el(k==='ref'?'id':k).value = v;
-  el('pw').value = el('confirm').value = passphrase;
-  await el('save').onclick();
+  for (const name of ['tools','passport']) w.eval(read('js/'+name+'.js'));
+  assert.equal(el('save'),null);
+  await el('file').onchange({target:{files:[fixture]}});
+  el('key').value = passphrase;
+  await el('unlock').onclick();
   assert.equal(el('error').textContent,'');
   const token = el('download').href.split(',')[1];
-  assert.ok(token.startsWith('RTP1.'));
+  assert.equal(token,await fixture.text());
   return new File([token], el('download').download);
 }
-const integration = {skip: !webRoot && 'Set RT_ROOT to the generated site root'};
-test('RTP1 export → portal preview preserves eight fields and excludes private snapshot metadata',integration,async t=>{
-  const read=portal(t), file=await exportFile(t,fields);
+test('Legacy RTP1 → portal preview preserves eight fields and excludes private snapshot metadata',async t=>{
+  const read=portal(t), file=await publicDownload(t,fields);
   assert.deepEqual({...await read(file,passphrase)},fields);
   await assert.rejects(read(file,passphrase.trim()),/Check the passport/);
   await assert.rejects(read(file,'wrong passphrase'),/Check the passport/);
 });
-test('RTP1 preview checks record limits after decryption',integration,async t=>{
+test('RTP1 preview checks record limits after decryption',async t=>{
   const read=portal(t);
-  const file=await exportFile(t,{...fields,ref:'V'.repeat(91)});
+  const file=await legacyPassport({...fields,ref:'V'.repeat(91)},passphrase);
   await assert.rejects(read(file,passphrase),/Check the passport/);
 });
 test('Invalid and oversized input is rejected locally',async t=>{

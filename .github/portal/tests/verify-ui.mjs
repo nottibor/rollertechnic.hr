@@ -432,7 +432,7 @@ test('A drawing code or compound tolerance cannot become a measurement',async t=
   assert.doesNotMatch(q('.twin').textContent,/Change in Ø|190/);
   assert.match(q('.twin').textContent,/Illustrative/);
 });
-test('Only a tenant-visible record gets a scannable label and the label is cleared on exit',async t=>{
+test('The QR alone remains printable after asynchronous printing or cancellation, until exit',async t=>{
   const id='ee112233-aaaa-4455-9999-111111111111';
   const {w,q,act,posts}=await fixture(t,'/r/'+id,{admin:false,rollers:[{...record,id}]});
   w.eval(get('../i18n/qr.js'));
@@ -445,19 +445,41 @@ test('Only a tenant-visible record gets a scannable label and the label is clear
   q('#language').dispatchEvent(new w.Event('change'));
   const preview=q('.code svg').outerHTML;
   assert.match(q('.identification').textContent,/RT-EE112233/);
-  w.print=()=>{
-    assert.equal(q('#label svg').outerHTML,preview);
-    assert.doesNotMatch(q('#label').textContent,/Demo A|R-007|notes|EPDM|72/);
-  };
+  let prints=0;
+  w.print=()=>prints++;
+  assert.equal(q('#label').innerHTML,preview);
   act('print');
-  assert.deepEqual(urls,Array(2).fill('https://portal.example.test/r/'+id));
-  assert.equal(q('#label').childElementCount,0);
+  await tick();
+  assert.equal(q('body.qr-view #label').innerHTML,preview);
+  w.dispatchEvent(new w.Event('afterprint'));
+  act('print');
+  assert.equal(prints,2);
+  assert.equal(q('#label').innerHTML,preview);
+  assert.doesNotMatch(w.document.title,/R-007|Demo A/);
+  assert.deepEqual(urls,['https://portal.example.test/r/'+id]);
   assert.equal(posts.length,0);
   w.dispatchEvent(new w.Event('pagehide'));
+  assert.equal(q('#label').childElementCount,0);
   assert.equal(q('main').textContent,'');
   assert.doesNotMatch(w.document.title,/R-007/);
   const other=await fixture(t,'/r/'+id,{admin:false});
   assert.equal(other.q('.identification,.twin,[data-action=print]'),null);
+});
+test('Never open the print dialog without a QR, a print stylesheet, or a visible passport',async t=>{
+  const {w,q,act,state}=await fixture(t,'/r/abc-123');
+  let prints=0;
+  w.print=()=>prints++;
+  act('print');
+  assert.equal(prints,0);
+  w.eval(get('../i18n/qr.js'));
+  q('#label').getClientRects=()=>[{}];
+  act('print');
+  assert.ok(q('#label svg'));
+  assert.equal(prints,0);
+  state.rollers=[];
+  act('refresh');
+  await tick();
+  assert.equal(q('#label svg, .code, [data-action="print"]'),null);
 });
 test('The label identifier also finds the matching passport in the directory',async t=>{
   const {q,set}=await fixture(t,'/',{admin:false,rollers:[{...record,id:'ee112233-aaaa-4455-9999-111111111111'},record]});
@@ -474,4 +496,94 @@ test('Refreshing a revoked passport drops the twin, QR, title and customer ident
   assert.equal(q('h1').textContent,'Access required');
   assert.equal(q('.twin,.identification'),null);
   assert.doesNotMatch(w.document.documentElement.textContent,/R-007|pilot@example.test|EPDM/);
+});
+
+const jobsDemo=[
+  {...record,ref:'=Sensitive(1)',jobs:[
+    {id:'aa1',kind:'service',sent:'2024-03-30',received:'2024-04-02',supplier:'Workshop A',note:'refinish',by:'demo@example.test'},
+    {id:'aa2',kind:'production',sent:'2024-02-28',received:'2024-03-02',supplier:'Workshop B',note:'',by:'Customer'},
+  ]},
+  {...record,id:'abc-456',ref:'Roller A2',jobs:[
+    {id:'aa3',kind:'production',sent:'2024-06-05',received:null,supplier:'Workshop B',note:'',by:'Customer'},
+    {id:'aa4',kind:'production',sent:'2024-05-10',received:'2024-05-18',supplier:'workshop a',note:'',by:'Customer'},
+  ]},
+  {...record,id:'def-123',companyId:'company-b',ref:'Other company roller',jobs:[
+    {id:'bb1',kind:'service',sent:'2024-04-01',received:'2024-04-01',supplier:'Workshop B',note:'',by:'Customer'}
+  ]}
+];
+const jobCompanies=[{id:'company-a',name:'Example A'},{id:'company-b',name:'Example B'}];
+test('Customer from public site starts one unapproved passport in the signed-in company only',async t=>{
+  const {q,submit,set,posts,w}=await fixture(t,'/?new=passport',{admin:false,rollers:[]});
+  assert.ok(q('dialog[open] [name=ref]'));
+  assert.equal(q('dialog [name=companyId],dialog [name=internal]'),null);
+  assert.match(q('dialog').textContent,/Demo A/);
+  assert.equal(w.location.search,'');
+  set('[name=ref]','R-001');
+  await submit();
+  assert.equal(posts.length,1);
+  assert.equal(posts[0][0],'/api/rollers');
+  assert.equal(posts[0][1].companyId,'company-a');
+  assert.ok(!('internal' in posts[0][1]));
+  assert.ok(q('[data-action=import]'));
+  assert.equal(q('dialog[open]'),null);
+});
+test('Customer can open manufacture, with shared notes only, and confirm an actual receipt day',async t=>{
+  const {q,act,set,posts,submit,state}=await fixture(t,'/r/abc-123',{admin:false,rollers:[{...record}]});
+  act('job-new');
+  assert.equal(q('dialog [name=supplier]'),null);
+  set('[name=kind]','production');
+  set('[name=sent]','2024-03-31');
+  set('[name=note]','New sleeve');
+  state.rollers[0]={...record,jobs:[{...jobsDemo[1].jobs[0],sent:'2024-03-31'}]};
+  await submit();
+  assert.deepEqual(posts[0],['/api/rollers/abc-123/jobs',{kind:'production',sent:'2024-03-31',note:'New sleeve'}]);
+  assert.equal(q('[data-action=job-new],[data-action=job-supplier-0]'),null);
+  assert.doesNotMatch(q('main').textContent,/Workshop B/);
+  act('job-receive-0');
+  set('[name=received]','2024-03-30');
+  await submit();
+  assert.equal(posts.length,1);
+  set('[name=received]','2024-04-02');
+  await submit();
+  assert.deepEqual(posts[1],['/api/jobs/aa3/close',{received:'2024-04-02'}]);
+});
+test('Supplier changes are explicit and admin-only, even after closing a job',async t=>{
+  const {act,set,submit,posts}=await fixture(t,'/r/abc-123',{rollers:jobsDemo});
+  act('job-supplier-0');
+  set('[name=supplier]','Workshop C');
+  await submit();
+  assert.deepEqual(posts[0],['/api/jobs/aa1/supplier',{previous:'Workshop A',supplier:'Workshop C'}]);
+  const c=await fixture(t,'/#turnaround',{admin:false});
+  assert.equal(c.q('#download-jobs,#report-results,[href="/#turnaround"]'),null);
+});
+test('Admin reports compare closed durations only, keep company and operation filters, and export a safe CSV',async t=>{
+  const {q,set,w,posts}=await fixture(t,'/#turnaround',{companies:jobCompanies,rollers:jobsDemo});
+  const list=()=>Array.from(w.document.querySelectorAll('.report-stats dd'),n=>n.textContent);
+  assert.deepEqual(list(),['1','4','3.5','3']);
+  set('#rep-company','company-a');
+  assert.deepEqual(list(),['1','3','4.7','2']);
+  assert.equal(q('[data-pick=supplier][data-value="vworkshop a"] strong:last-child').textContent,'5.5');
+  let csv,filename;
+  w.URL.createObjectURL=b=>{csv=b;return 'blob:local'};
+  w.HTMLAnchorElement.prototype.click=function(){filename=this.download};
+  q('#download-jobs').click();
+  const read=b=>new Promise(resolve=>{const reader=new w.FileReader();reader.onload=()=>resolve(reader.result);reader.readAsText(b)});
+  const contents=await read(csv);
+  assert.match(filename,/Example-A/);
+  assert.match(contents,/"'=Sensitive/);
+  assert.doesNotMatch(contents,/Other company|Private notes|demo@example|refinish/);
+  assert.equal(contents.trim().split('\r\n').length,5);
+  assert.ok(contents.trim().split('\r\n').slice(1).every(row=>row.endsWith(',"5.5","3"')));
+  set('#rep-kind','production');
+  assert.deepEqual(list(),['1','2','5.5','2']);
+  set('#language','hr');
+  assert.deepEqual(list(),['1','2','5,5','2']);
+  q('#download-jobs').click();
+  assert.match(await read(csv),/"Kupac";"Oznaka valjka"/);
+  assert.equal(posts.length,0);
+  set('#rep-supplier','vworkshop a');
+  assert.deepEqual(list(),['0','1','8','1']);
+  set('#rep-kind','service');
+  set('#rep-supplier','vworkshop b');
+  assert.ok(q('#download-jobs').disabled);
 });

@@ -1,5 +1,5 @@
 // RT_ROOT=/path/to/generated/site node --test .github/i18n/tests/verify-passport.cjs
-// Install jsqr alongside jsdom to include the optical QR decode check.
+// The public page is now a portal link and a legacy reader, with no creation form.
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
@@ -21,92 +21,90 @@ function page(t, lang, hash='') {
   Object.defineProperty(w,'crypto',{value:webcrypto});
   Object.assign(w,{TextEncoder,TextDecoder,confirm:()=>true});
   w.fetch = () => {assert.fail('unexpected network request');};
-  for(const js of ['tools','qr','passport']) w.eval(read('js/'+js+'.js'));
+  for(const js of ['tools','passport']) w.eval(read('js/'+js+'.js'));
   return {w,el:k=>w.document.getElementById('rp-'+k)};
 }
 const password='private test passphrase';
-const tokenOf=el=>el('download').href.split(',')[1];
-async function make(el,long=false) {
-  el('id').value='RT-test-私密';
-  el('diameter').value='120.50';
-  el('cover').value='EPDM';
-  el('cert').value='restricted certificate';
-  el('log').value='service-čšž Ć'+(long?'z'.repeat(2900):'');
-  el('pw').value=el('confirm').value=password;
-  el('store').checked=true;
-  await el('save').onclick();
-  assert.equal(el('error').textContent,'');
-  assert.equal(el('output').hidden,false);
-  assert.equal(el('pw').value,'');
-}
+const legacyPassport=require('./legacy-passport.cjs');
+const sample={ref:'RT-test-私密',diameter:'120.50',cover:'EPDM',cert:'restricted certificate',log:'service-čšž Ć'};
+const fixture=legacyPassport(sample,password);
+const portalURL='https://portal.rollertechnic.hr/';
 for (const lang of ['en','hr','it','de','zh','fr','es','pl']) {
-  test(lang+' · encrypted inventory, QR transfer and scoped reorder',async t=>{
-    const {w,el}=page(t,lang);
-    await make(el);
-    const token=tokenOf(el);
-    const storage=JSON.stringify(w.localStorage);
-    assert.ok(token.startsWith('RTP1.'));
-    assert.ok(storage.includes(token));
-    assert.doesNotMatch(storage,/EPDM|private test|service-|RT-test|certificate/);
-    assert.ok(el('code').querySelector('svg'));
-    w.print=()=>{
-      const s=w.document.querySelector('.et-print');
-      assert.ok(s.querySelector('svg'));
-      assert.doesNotMatch(s.textContent,/private test|service-|RT-test|certificate/);
-    };
-    el('print').click();
-    el('lock').click();
-    assert.equal(el('id').value,'');
-    el('list').querySelector('button').click();
+  test(lang+' · creation requires portal access and old QR links are read-only',async t=>{
+    const token=await (await fixture).text();
+    const {w,el}=page(t,lang,'#rt='+token);
+    assert.equal(w.location.hash,'');
     assert.equal(el('gate').hidden,false);
-    const next=page(t,lang,'#rt='+token);
-    assert.equal(next.w.location.hash,'');
-    next.el('key').value=password;
-    await next.el('unlock').onclick();
-    assert.equal(next.el('id').value,'RT-test-私密');
-    assert.equal(next.el('log').value,'service-čšž Ć');
-    assert.equal(next.el('key').value,'');
-    assert.equal(next.w.localStorage.length,0);
-    next.w.document.querySelector('[data-rt-actions] button').click();
-    const data=JSON.parse(next.w.sessionStorage.getItem('rt-roller-spec-v1'));
+    assert.equal(el('new').href,portalURL+'?new=passport');
+    assert.equal(el('portal').href,portalURL);
+    for(const id of ['new','portal'])assert.equal(el(id).rel,'noreferrer');
+    assert.equal(w.document.querySelector('#rp-save,#rp-store,#rp-print,#rp-editor,#rp-pw,#rp-confirm'),null);
+    el('key').value=password;
+    await el('unlock').onclick();
+    assert.equal(el('error').textContent,'');
+    assert.equal(el('key').value,'');
+    assert.equal(el('output').hidden,false);
+    assert.ok(el('details').textContent.includes(sample.ref));
+    assert.ok(el('details').textContent.includes(sample.log));
+    assert.equal(el('download').href.split(',')[1],token);
+    assert.equal(el('new').href,portalURL+'?new=passport');
+    assert.equal(w.localStorage.length+w.sessionStorage.length,0);
+    w.document.querySelector('[data-rt-actions] button').click();
+    const data=JSON.parse(w.sessionStorage.getItem('rt-roller-spec-v1'));
     assert.match(data.text,/EPDM/);
     assert.match(data.text,/120\.50/);
     assert.doesNotMatch(data.text,/restricted|certificate|service-|private test/);
+    el('lock').click();
+    assert.equal(el('output').hidden,true);
+    assert.equal(el('details').textContent,'');
+    assert.equal(el('download').hasAttribute('href'),false);
+    assert.equal(w.localStorage.length,0);
   });
 }
-test('bad passphrase, file transfer and a long stored history',async t=>{
+test('Old browser inventory stays encrypted and readable without auto-migration',async t=>{
   const {w,el}=page(t,'hr');
-  await el('save').onclick();
-  assert.ok(el('error').textContent);
-  await make(el,true);
-  const token=tokenOf(el);
-  assert.ok(el('print').hidden);
-  assert.equal(el('code').querySelector('svg'),null);
-  el('lock').click();
-  await el('file').onchange({target:{files:[{size:token.length,text:async()=>token}]}});
+  const key='rt-passport-v1-1735732800000-1234567890ABCDEF';
+  const token=await (await fixture).text();
+  w.localStorage.setItem(key,token);
+  w.dispatchEvent(new w.Event('storage'));
+  el('list').querySelector('button').click();
+  el('key').value=password;
+  await el('unlock').onclick();
+  assert.equal(el('error').textContent,'');
+  assert.equal(w.localStorage.length,1);
+  assert.equal(w.localStorage.getItem(key),token);
+  assert.equal(w.sessionStorage.length,0);
+  w.dispatchEvent(new w.Event('pagehide'));
+  assert.equal(el('details').textContent,'');
+  assert.equal(el('download').hasAttribute('href'),false);
+  w.confirm=()=>false;
+  el('list').querySelector('button:last-child').click();
+  assert.equal(w.localStorage.getItem(key),token);
+});
+test('Long encrypted local files are reviewable and only the original file can be downloaded',async t=>{
+  const {w,el}=page(t,'hr');
+  const file=await legacyPassport({...sample,log:'<img src=x onerror="throw 1">'+'ž'.repeat(2900)},password);
+  await el('file').onchange({target:{files:[file]}});
   el('key').value='wrong password';
   await el('unlock').onclick();
   assert.ok(el('error').textContent);
-  assert.equal(el('id').value,'');
+  assert.equal(el('details').textContent,'');
   el('key').value=password;
   await el('unlock').onclick();
-  assert.ok(el('log').value.length>2900);
-  el('list').querySelector('button:last-child').click();
-  assert.equal(w.localStorage.length,0);
+  assert.equal(el('details').querySelector('img'),null);
+  assert.ok(el('details').textContent.length>2900);
+  assert.equal(el('download').href.split(',')[1],await file.text());
+  assert.equal(w.localStorage.length+w.sessionStorage.length,0);
 });
-test('A phone can decode the protected snapshot from the QR matrix',async t=>{
-  let decode;
-  try { decode=require('jsqr'); } catch { return t.skip('Install jsqr to run the optical check'); }
-  const {w,el}=page(t,'it');
-  const impl=w.qrcode;
-  let qr;
-  w.qrcode=(...args)=>qr=impl(...args);
-  await make(el);
-  const size=qr.getModuleCount(), side=(size+8)*5;
-  const pixels=new Uint8ClampedArray(side*side*4).fill(255);
-  for(let y=0;y<side;y++) for(let x=0;x<side;x++){
-    const a=Math.floor(y/5)-4,b=Math.floor(x/5)-4;
-    if(a>=0&&b>=0&&a<size&&b<size&&qr.isDark(a,b))pixels.fill(0,(y*side+x)*4,(y*side+x)*4+3);
-  }
-  assert.equal(decode(pixels,side,side).data,w.location.href+'#rt='+tokenOf(el));
+test('Cancel while unlocking clears the pending transaction and leaves both portal links available',async t=>{
+  const {el}=page(t,'en','#rt='+await (await fixture).text());
+  el('key').value=password;
+  const pending=el('unlock').onclick();
+  el('cancel').click();
+  await pending;
+  assert.equal(el('output').hidden,true);
+  assert.equal(el('details').textContent,'');
+  assert.equal(el('key').value,'');
+  assert.equal(el('new').href,portalURL+'?new=passport');
+  assert.equal(el('portal').href,portalURL);
 });

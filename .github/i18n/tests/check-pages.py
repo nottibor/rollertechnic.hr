@@ -77,7 +77,7 @@ for url in urls:
     login=d.select_one('.navbar .nav-menu-list > a.rr-login')
     footer=d.select_one('.uui-footer04_link-list > a.rr-login')
     assert login and footer and login['href']==footer['href']==portal,url
-    assert len(d.select(f'a[href="{portal}"]'))==2,url
+    assert len(d.select(f'a[href="{portal}"]'))==(3 if key=='/tools/roller-passport.html' else 2),url
     assert login['aria-label']==login['title']==login.select_one('.rr-login-full').get_text(strip=True)==footer.get_text(strip=True),url
     assert login.select_one('svg[aria-hidden=true]') and login.select_one('.rr-login-short').get_text(strip=True),url
     assert not d.select('[name=robots][content*=noindex]'),url
@@ -100,6 +100,7 @@ for url in urls:
         assert not d.select('#rt-cost,[id^=rtc-price],#rtc-currency,#rtc-loss'),url
         assert len(d.select('#rt-downtime input'))==6,url
     if key=='/tools/roller-passport.html':
+        assert d.select_one('#rp-portal')['href']==portal and d.select_one('#rp-new')['href']==portal+'?new=passport',url
         assert 'WebFont.load' not in str(d) and not d.select('[src*="webfont"]'),url
         assert d.select_one('meta[name=referrer]')['content']=='no-referrer'
     if key=='/services/sleeve-coverings.html':
