@@ -145,7 +145,7 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:1;font-size:15
 .find{position:relative;display:block;min-width:0}
 .find svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none}
 .find input{padding-left:42px}
-.row{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1.1fr) minmax(108px,.82fr) minmax(102px,.76fr) minmax(145px,1fr) 18px;gap:14px;padding:16px 22px;align-items:center;font-size:15px;color:var(--ink);font-weight:490;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1.1fr) minmax(126px,.82fr) minmax(102px,.76fr) minmax(145px,1fr) 18px;gap:14px;padding:16px 22px;align-items:center;font-size:15px;color:var(--ink);font-weight:490;border-top:1px solid var(--line)}
 .identity{display:flex;align-items:center;gap:14px}
 .identity>span:last-child,.doc>span,.visual>div,dl>div{min-width:0}
 .thumb{display:grid;place-items:center;width:70px;height:48px;flex:none;border-radius:9px;background:var(--accent)}
@@ -337,7 +337,7 @@ form .actions{justify-content:flex-end}
 }
 @media screen and (min-width:992px) and (max-width:1260px){
   .row,.firm-grid{gap:10px;padding-inline:14px}
-  .row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(96px,.83fr) minmax(102px,.78fr) minmax(117px,1fr) 18px}
+  .row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(118px,.83fr) minmax(102px,.78fr) minmax(117px,1fr) 18px}
   .row .thumb{width:49px;height:40px}
   .identity{gap:10px}
   .row strong{font-size:16px}
@@ -492,6 +492,7 @@ form .actions{justify-content:flex-end}
   .code{margin:auto}
 }
 @media(max-width:380px){
+  .row .flag{font-size:12px;padding-inline:6px;gap:4px}
   .find input{padding-left:34px;padding-right:5px}
   .find .ic{left:10px}
   .find input::placeholder{font-size:14px}
