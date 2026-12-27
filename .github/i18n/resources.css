@@ -65,7 +65,11 @@ body a.rr-primary:is(:hover,:focus-visible),html[data-night] body a.rr-primary:i
 .rt-res a:focus-visible,.rr-feature a:focus-visible,.rr-related a:focus-visible {outline:3px solid var(--pref-accent);outline-offset:3px}
 .navbar .products-menu-links {max-height:calc(100dvh - 96px);overflow-y:auto}
 .navbar .products-menu-links .rr-menu {font-weight:650;white-space:normal}
-.rr-menu:not(.rr-menu+.rr-menu) {border-top:1px solid var(--pref-line)}
+.rr-menu:not(.rr-menu+.rr-menu) {
+  border-top:1px solid var(--pref-line);
+  border-top-left-radius:0;
+  border-top-right-radius:0;
+}
 .site-breadcrumb ol {flex-wrap:wrap}
 .uui-footer04_link-list:has(.rr-footer) {display:flex;flex-wrap:wrap;justify-content:center}
 html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:lang(zh) body .rr-feature h2 {letter-spacing:normal;line-height:1.35}
