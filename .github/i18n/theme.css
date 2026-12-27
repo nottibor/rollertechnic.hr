@@ -71,6 +71,22 @@ body .rt-figure .rt-drawing-meta {min-width:0;overflow-wrap:anywhere}
 body .rt-explorer .rt-layer-button {text-align:left}
 body .rt-layer-button .rt-layer-arrow {margin-left:auto}
 body #rt-consent button[value] {height:auto;white-space:normal;overflow-wrap:anywhere;min-width:0}
+/* The preference panel stays fixed. Its trigger belongs beside the privacy link. */
+body .uui-footer04_bottom-wrapper {align-items:center;flex-wrap:wrap;text-align:center}
+body .uui-footer04_legal-list {
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;min-width:0;gap:.25rem 1rem
+}
+body .uui-footer04_legal-list #rt-settings.uui-footer04_link {
+ position:static;z-index:auto;display:inline-flex;justify-content:center;gap:.4rem;
+ width:auto;max-width:100%;height:auto;min-height:44px;padding:.5rem;
+ white-space:normal;overflow-wrap:anywhere;cursor:pointer;
+ background:transparent!important;border:0!important;box-shadow:none;
+ color:var(--bright,var(--grey-dark))!important
+}
+body .uui-footer04_legal-list #rt-settings:is(:hover,:focus-visible) {
+ text-decoration:underline;text-underline-offset:4px
+}
+body .uui-footer04_legal-list #rt-settings:focus-visible {outline:2px solid var(--focus,#0b2275);outline-offset:2px}
 @media(max-width:767px) {
  html:not([lang=en]) .rt-hero-headline {font-size:clamp(24px,6.1vw,42px)}
  body .uui-footer04_top-wrapper {gap:24px}
@@ -290,14 +306,13 @@ html[data-night] body .spec-table tbody th {color:var(--bright)}
 html[data-night] .uui-layout78_item-content img {
  background:#f3f3f4;border-radius:10px;color-scheme:light
 }
-html[data-night] body :is(#rt-settings,#rt-consent,.navigation-icon-button) {
+html[data-night] body :is(#rt-consent,.navigation-icon-button) {
  background:var(--panel)!important;color:var(--bright)!important;border:1px solid #414b7e!important;box-shadow:var(--shade)!important
 }
 html[data-night] body #rt-consent {box-shadow:var(--menu-shadow)!important}
 html[data-night] body #rt-consent strong::before {background:linear-gradient(90deg,#92afff 62%,transparent 62% 68%,var(--pref-accent) 68%)}
 html[data-night] body #rt-consent button[value] {background:var(--inset)!important;color:var(--bright)!important;border-color:#6877aa!important}
-html[data-night] body #rt-consent button[value]:is(:hover,:focus-visible),
-html[data-night] body :is(#rt-settings,.navigation-icon-button):is(:hover,:focus-visible) {
+html[data-night] body :is(#rt-consent button[value],.navigation-icon-button):is(:hover,:focus-visible) {
  background:var(--raised)!important;color:#fff!important;border-color:var(--secondary)!important
 }
 

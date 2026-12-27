@@ -1,5 +1,6 @@
 """Check a generated site. Run from its root using the same deps as build.py."""
 from pathlib import Path
+from hashlib import sha256
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin,urlsplit
 import json
@@ -17,6 +18,10 @@ links=0
 cards=set()
 navigation={url:set() for url in urls}
 by_lang={lang:set() for lang in codes}
+consent=Path("js/rt-consent.js").read_bytes()
+consent_src="/js/rt-consent.js?v="+sha256(consent).hexdigest()[:12]
+assert b'if (fromFooter) settings.focus({preventScroll: true})' in consent
+assert b'settings.focus();' not in consent
 
 def check_preview(d,url,title,desc):
     def meta(key):
@@ -83,13 +88,18 @@ for url in urls:
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url
-    # The same translated buttons should stay in their fixed corners on every route.
+    # Settings sit next to the local privacy link. Only the contact shortcuts float.
     assert not d.select('.et-quick,.et-trail'),url
     assert len(d.select('#rt-settings'))==len(d.select('#rt-consent'))==1,url
-    assert d.select_one('body > button#rt-settings[aria-controls=rt-consent][aria-label] svg'),url
+    settings=d.select_one('.uui-footer04_legal-list > .uui-footer04_legal-link + button#rt-settings.uui-footer04_link[type=button][aria-controls=rt-consent][aria-label]')
+    assert settings and settings.find_previous_sibling('a')['href']==codes[lang]+'/privacy-and-terms/privacy-policy.html',url
+    assert settings.select_one('span[aria-hidden=true]').get_text()=='🍪',url
+    assert list(settings.stripped_strings)==['🍪',settings['aria-label']],url
+    assert settings['aria-label']==settings['title'] and (lang=='en')==(settings['aria-label']=='Cookie settings'),url
     assert d.select_one('body > #rt-consent a')['href']==codes[lang]+'/privacy-and-terms/privacy-policy.html',url
     assert {b['value'] for b in d.select('#rt-consent button[value]')}=={'yes','no'},url
     assert len(d.select('script[src^="/js/rt-consent.js"]'))==1,url
+    assert d.select_one('script[src^="/js/rt-consent.js"][defer]')['src']==consent_src,url
     assert len(d.select('.sticky-button'))==2,url
     for kind,expected in [('email',codes[lang]+'/contact-and-quote.html'),('phone','tel:+385993097267')]:
         link=d.select_one(f'body > .sticky-button.{kind}-button > a.navigation-icon-button[aria-label]')

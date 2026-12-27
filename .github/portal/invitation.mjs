@@ -3,6 +3,28 @@ const portal = 'https://portal.rollertechnic.hr/';
 const logo = 'https://rollertechnic.hr/images/rt-mail-logo.png';
 const office = 'info@rollertechnic.hr';
 const copy = {
+  de: {
+    "subject": "Ihre Einladung zu My Roller Technic",
+    "preview": "Melden Sie sich mit Ihrer E-Mail-Adresse und einem Einmalcode an. Sie brauchen kein Passwort.",
+    "welcome": "Willkommen bei",
+    "intro": "Sie erhalten Zugang zu den Walzenpässen, der Servicehistorie und den Zertifikaten der Firma",
+    "first": "Öffnen Sie das Portal und geben Sie diese E-Mail-Adresse ein.",
+    "second": "Bei jeder Anmeldung senden wir Ihnen per E-Mail einen Einmalcode. Geben Sie ihn im Portal ein. Ein Passwort ist nicht erforderlich.",
+    "action": "Portal öffnen",
+    "advice": "Geben Sie Ihren Code niemals weiter. Falls Sie diese Einladung nicht erwartet haben, informieren Sie uns bitte, indem Sie auf diese E-Mail antworten.",
+    "country": "Kroatien"
+  },
+  it: {
+    "subject": "Il tuo invito a My Roller Technic",
+    "preview": "Accedi con la tua email e un codice monouso. Non serve una password.",
+    "welcome": "Ti diamo il benvenuto su",
+    "intro": "Ti invitiamo a consultare i passaporti dei rulli, lo storico degli interventi e i certificati dell’azienda",
+    "first": "Apri il portale e inserisci questo indirizzo email.",
+    "second": "A ogni accesso riceverai via email un codice monouso. Inseriscilo nel portale. Non serve una password.",
+    "action": "Apri il portale",
+    "advice": "Non condividere il codice con nessuno. Se non ti aspettavi questo invito, segnalacelo rispondendo a questa email.",
+    "country": "Croazia"
+  },
   hr: {
     subject: 'Pozivnica za portal My Roller Technic',
     preview: 'Za prijavu su vam potrebni samo adresa e-pošte i jednokratni kod.',
@@ -126,7 +148,7 @@ export async function sendInvitation({to, company, language, idempotencyKey, api
       to.includes('..') || to.includes('.@') ||
       typeof company !== 'string' || !company.trim() || company.length>120 ||
       /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(company) ||
-      !['en','hr'].includes(language) ||
+      typeof language!=='string' || !Object.hasOwn(copy,language) ||
       typeof idempotencyKey !== 'string' || !/^[a-z0-9._:/-]{1,256}$/i.test(idempotencyKey) ||
       typeof apiKey !== 'string' || !/^[\x21-\x7e]+$/.test(apiKey)) {
     throw new Error('Invalid invitation configuration.');

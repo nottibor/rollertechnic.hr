@@ -9,12 +9,19 @@
   const part = id => encodeURIComponent(id);
   const get = key => { try { return localStorage.getItem('rt-portal-'+key); } catch { return null; } };
   const set = (key,val) => { try { localStorage.setItem('rt-portal-'+key,val); } catch {} };
-  let lang = get('lang') || (navigator.language?.startsWith('hr') ? 'hr' : 'en');
+  const languages = [['en','English'],['hr','Hrvatski'],['de','Deutsch'],['it','Italiano']];
+  const supported = code => languages.some(([id])=>id===code);
+  const browserLanguage = () => [navigator.language,...(navigator.languages||[])]
+    .map(code=>code?.toLowerCase().split(/[-_]/)[0]).find(supported) || 'en';
+  const savedLanguage = get('lang');
+  let lang = supported(savedLanguage) ? savedLanguage : browserLanguage();
+  const locale = () => ({en:'en-GB',hr:'hr-HR',de:'de-DE',it:'it-IT'})[lang];
+  const siteRoot = () => 'https://rollertechnic.hr/' + (lang==='en'?'':lang+'/');
   let theme = get('theme') || 'auto';
   let data, pending = false, toastTimer, sequence = 0;
   let filter = 'all', query = '', company = '', status = '';
   let directoryQuery='', directoryFilter='all', expanded='';
-  const t = (en,hr) => lang==='hr' ? hr : en;
+  const t = (en,hr) => lang==='hr' ? hr : lang==='en' ? en : portalMessages[lang][en] ?? en;
   const path = () => location.pathname.match(/^\/r\/([a-zA-Z0-9_-]+)\/?$/)?.[1];
   const record = () => data.rollers.find(r => r.id===path());
   const reporting = () => data?.admin && !path() && location.hash==='#turnaround';
@@ -31,7 +38,7 @@
   const date = s => {
     if (!s) return '—';
     const d = new Date(String(s).slice(0,10)+'T12:00:00');
-    return isNaN(+d) ? '—' : d.toLocaleDateString(t('en-GB','hr-HR'),{day:'numeric',month:'short',year:'numeric'});
+    return isNaN(+d) ? '—' : d.toLocaleDateString(locale(),{day:'numeric',month:'short',year:'numeric'});
   };
   const stages = () => ({
     active:t('In use','U radu'), inspection:t('Inspection','Pregled'), repair:t('Under repair','Na popravku'),
@@ -42,7 +49,7 @@
     cover:t('Covering / compound','Obloga / smjesa'),hardness:t('Shore hardness and scale','Tvrdoća i ljestvica Shore'),
     size:t('Original dimensions (mm)','Izvorne dimenzije (mm)'),diameter:t('Current diameter (mm)','Trenutačni promjer (mm)'),
     construction:t('Construction','Konstrukcija'),innerDiameter:t('Core or bore Ø (mm)','Ø jezgre ili provrta (mm)'),
-    status:'Status',due:t('Next service','Sljedeći servis'),companyId:t('Company','Tvrtka'),
+    status:t('Status','Status'),due:t('Next service','Sljedeći servis'),companyId:t('Company','Tvrtka'),
     internal:t('Internal technical notes','Interne tehničke bilješke'),
     quantity:t('Quantity','Količina'),language:t('Invitation language','Jezik pozivnice'),
     newEmail:t('New work email','Nova poslovna e-adresa'),
@@ -53,6 +60,8 @@
     pw:t('Passport passphrase','Lozinka putovnice'),pdf:t('PDF document','PDF dokument')
   });
   const paths = {
+    companies:'M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2m-2 4h2',
+    person:'M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M5 20v-2a7 5 0 0 1 14 0v2',
     menu:'M4 6h16M4 12h16M4 18h16', filter:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5v4h4V5zM13 15v4h4v-4z',
     language:'M3 12h18M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M16 12a4 9 0 1 1-8 0 4 9 0 0 1 8 0',
     light:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
@@ -104,28 +113,32 @@
   function chrome() {
     options();
     const admin = data?.admin;
-    const site='https://rollertechnic.hr/'+t('','hr/');
+    const site=siteRoot();
+    const role=admin?t('Administrator','Administrator'):t('Customer','Korisnik');
     const language=t('Language','Jezik'), appearance=t('Theme','Tema'), signOut=t('Sign out','Odjava');
     $('mast').innerHTML = '<div class="bar"><a class="brand" href="/"><img class="logo" width="220" height="33" src="/logo.svg" alt="Roller Technic"></a>'+
       '<button type="button" id="menu-toggle" aria-controls="site-menu" aria-expanded="false"></button>'+
       '<div id="site-menu">'+(admin?'<nav aria-label="'+t('Main navigation','Glavni izbornik')+'">'+
-      '<a href="/#passports" '+(!access()&&!reporting()?'aria-current="page"':'')+'>'+t('Passports','Putovnice')+'</a>'+
-      '<a href="/#turnaround" '+(reporting()?'aria-current="page"':'')+'>'+reportName()+'</a>'+
-      '<a href="/#access" '+(access()?'aria-current="page"':'')+'>'+t('Companies & access','Tvrtke i pristup')+'</a></nav>':'')+
+      '<a href="/#passports" '+(!access()&&!reporting()?'aria-current="page"':'')+'>'+icon('files')+t('Passports','Putovnice')+'</a>'+
+      '<a href="/#turnaround" '+(reporting()?'aria-current="page"':'')+'>'+icon('calendar')+reportName()+'</a>'+
+      '<a href="/#access" '+(access()?'aria-current="page"':'')+'>'+icon('companies')+t('Companies & access','Tvrtke i pristup')+'</a></nav>':
+      data?'<div class="client-links"><a href="/#passports" aria-current="page">'+icon('files')+t('Passports','Putovnice')+'</a></div>':'')+
       '<div class="settings">'+
-      '<label class="pref">'+icon('language')+'<span>'+language+'</span><select id="language" aria-label="'+language+'">'+opts([['en','EN'],['hr','HR']],lang)+'</select></label>'+
+      (data?'<div class="profile">'+icon('person')+'<span>'+text(data.email)+'<small>'+role+'</small></span></div>':'')+
+      '<label class="pref">'+icon('language')+'<span>'+language+'</span><select id="language" aria-label="'+language+'">'+opts(languages,lang)+'</select></label>'+
       '<label class="pref appearance"><span id="theme-icon">'+icon(theme)+'</span><span>'+appearance+'</span>'+
       '<select id="theme" aria-label="'+appearance+'">'+opts([['auto',t('Automatic','Automatski')],['light',t('Light','Svijetla')],['dark',t('Dark','Tamna')]],theme)+'</select></label>'+
       '<a href="/logout" class="logout" title="'+signOut+'" aria-label="'+signOut+'">'+icon('exit')+signOut+'</a></div></div></div>';
     setMenu(false);
     $('menu-toggle').onclick=()=>setMenu(!menuOpen());
     $('foot').innerHTML='<a href="'+site+'" rel="noreferrer"><img class="logo" width="220" height="33" src="/logo.svg" alt="Roller Technic"></a>'+
-      '<span>'+(data?text(data.email)+' · '+(admin?'Administrator':t('Customer','Korisnik')):'My Roller Technic')+
+      '<span>'+(data?text(data.email)+' · '+role:'My Roller Technic')+
       '</span><a href="'+site+'privacy-and-terms/privacy-policy.html" rel="noreferrer">'+t('Privacy policy','Pravila privatnosti')+'</a>';
     $('theme').onchange=e=>{theme=e.target.value;set('theme',theme);options();$('theme-icon').innerHTML=icon(theme);};
     $('language').onchange=e=>{
       const open=menuOpen();
-      lang=e.target.value;set('lang',lang);data?render():load();
+      if(!supported(e.target.value))return;
+      lang=e.target.value;set('lang',lang);$('alerts').textContent='';data?render():load();
       if(open)setMenu(true);
       $('language').focus({preventScroll:true});
     };
@@ -178,7 +191,9 @@
       'Usluga je privremeno nedostupna. Osvježite stranicu i provjerite stanje prije ponovnog pokušaja.'));
     if(res.status===409)throw Error(t('This entry already exists or has changed. Refresh and check the latest version.',
       'Ovaj zapis već postoji ili je izmijenjen. Osvježite stranicu i provjerite zadnju verziju.'));
-    if(!res.ok || !answer || (payload && answer.ok!==true))throw Error(answer?.error || t('Unable to complete this request.','Zahtjev nije moguće izvršiti.'));
+    if(res.status===413)throw Error(t('The file is too large. Check the size limit.','Datoteka je prevelika. Provjerite ograničenje veličine.'));
+    if(res.status===400)throw Error(t('Check the values you entered.','Provjerite unesene podatke.'));
+    if(!res.ok || !answer || (payload && answer.ok!==true))throw Error(t('Unable to complete this request.','Zahtjev nije moguće izvršiti.'));
     return answer;
   }
   function failed(e) {
@@ -208,7 +223,7 @@
   // Keep legacy free text intact. Never interpret a tolerance, drawing reference,
   // service note, or sequence of unspecified dimensions as an exact measurement.
   const sleeveShape = r => r.construction ? r.construction==='sleeve' :
-    /\b(?:sle+v(?:es?)?|tuljac|tuljci|navlak[aeu])\b/i.test(r.ref);
+    /\b(?:sle+v(?:es?)?|tuljac|tuljci|navlak[aeu]|manica|maniche|manicott[oi])\b/i.test(r.ref);
   const formName = sleeve => sleeve?t('Sleeve','Navlaka'):t('Roller','Valjak');
   const innerName = sleeve => sleeve?t('Bore Ø','Promjer provrta'):t('Core Ø','Promjer jezgre');
   const measure = s => {
@@ -216,7 +231,7 @@
     if(!/^\d{1,6}(?:[.,]\d{1,4})?$/.test(raw))return null;
     return Number(raw.replace(',','.'))||null;
   };
-  const decimal = n => n.toLocaleString(t('en-GB','hr-HR'),{useGrouping:false,maximumFractionDigits:4});
+  const decimal = n => n.toLocaleString(locale(),{useGrouping:false,maximumFractionDigits:4});
   const mm = n => n ? decimal(n)+' mm' : '—';
   function dimensions(r) {
     const current=measure(String(r.diameter||'').replace(/^\s*[Øø⌀]\s*/,'').replace(/mm\s*$/i,''));
@@ -309,7 +324,7 @@
     const names=[[ 'all',t('All rollers','Svi valjci')],['due',t('Service due','Za servis')],['review',t('Awaiting review','Čeka provjeru')]];
     if(data.rollers.some(openJob))names.push(['work',t('Work in progress','Otvoreni nalozi')]);
     if(admin)names.push(['quotes',t('Open quote requests','Otvoreni upiti')]);
-    const compact={work:t('Open','Nalozi'),all:t('All','Svi'),due:t('Service','Servis'),review:t('Review','Provjera'),quotes:t('Requests','Upiti')};
+    const compact={work:lang==='it'?'Aperte':t('Open','Nalozi'),all:t('All','Svi'),due:t('Service','Servis'),review:t('Review','Provjera'),quotes:t('Requests','Upiti')};
     const filters=t('Filters','Filtri');
     view.innerHTML=intro+'<div class="panel stats">'+names.map(([id,name])=>'<button type="button" data-filter="'+id+'">'+
       '<span class="long">'+name+'</span><span class="brief" aria-hidden="true">'+compact[id]+'</span><strong></strong></button>').join('')+'</div><section class="library passports"><div class="filters">'+
@@ -318,7 +333,7 @@
       '<button type="button" id="show-filters" aria-label="'+filters+'" aria-controls="filter-fields" aria-expanded="'+Boolean(company||status)+'">'+icon('filter')+'<span></span></button>'+
       '<div id="filter-fields">'+
       (admin?'<select id="company" aria-label="'+fieldNames().companyId+'">'+opts([['',t('All companies','Sve tvrtke')],...orgs()],company)+'</select>':'')+
-      '<select id="status" aria-label="Status">'+opts([['',t('All statuses','Svi statusi')],['work',t('Work in progress','Otvoreni nalozi')],...Object.entries(stages())],status)+'</select></div></div>'+
+      '<select id="status" aria-label="'+fieldNames().status+'">'+opts([['',t('All statuses','Svi statusi')],['work',t('Work in progress','Otvoreni nalozi')],...Object.entries(stages())],status)+'</select></div></div>'+
       '<div id="rows"></div></section>';
     $('show-filters').onclick=e=>{
       const el=e.currentTarget;
@@ -353,7 +368,7 @@
           t('Companies & access','Tvrtke i pristup')+icon('arrow')+'</a>':empty?'':btn('clear',t('Clear filters','Očisti filtre')))+'</div>';
       return;
     }
-    $('rows').innerHTML='<div class="row legend"><span>'+t('Roller / machine','Valjak / stroj')+'</span><span>'+t('Covering','Obloga')+'</span><span>Status</span>'+
+    $('rows').innerHTML='<div class="row legend"><span>'+t('Roller / machine','Valjak / stroj')+'</span><span>'+t('Covering','Obloga')+'</span><span>'+fieldNames().status+'</span>'+
       '<span>'+fieldNames().due+'</span><span>'+t('Specification','Specifikacija')+'</span></div>'+
       sets[filter].map(r=>'<a class="row" href="/r/'+part(r.id)+'"><span class="identity"><span class="thumb">'+roller(r)+'</span><span><strong>'+text(r.ref)+'</strong>'+
       (openJob(r)?'<small class="job-progress">'+date(openJob(r).sent)+' · '+daysLabel(days(openJob(r)))+'</small>':'')+
@@ -410,7 +425,7 @@
       if(c){c.people.push({...m,i});if(m.active)c.active++;}
     });
     for(const r of data.rollers){const c=byId.get(r.companyId);if(c)c.count++;}
-    directory.sort((a,b)=>a.name.localeCompare(b.name,t('en','hr'),{sensitivity:'base',numeric:true}));
+    directory.sort((a,b)=>a.name.localeCompare(b.name,lang,{sensitivity:'base',numeric:true}));
     const n=directory.length, enabled=directory.filter(c=>c.active>0).length;
     const tabs=[['all',t('All companies','Sve tvrtke'),n],['off',t('No access','Bez pristupa'),n-enabled],
       ['on',t('Access granted','Odobren pristup'),enabled]];
@@ -465,7 +480,7 @@
   // midnight, so a local clock change cannot shorten or extend a service cycle.
   const workKinds = () => ['service','production'].map(k=>[k,jobKind(k)]);
   const days = j => (Date.parse(j.received||workDay())-Date.parse(j.sent))/86400000;
-  const daysLabel = n => n+' '+t(n===1?'day':'days',n%10===1&&n%100!==11?'dan':'dana');
+  const daysLabel = n => n+' '+(n===1?t('day','dan'):t('days',n%10===1&&n%100!==11?'dan':'dana'));
   const closedState = j => j.received?t('Received','Zaprimljeno'):t('Open','Otvoreno');
   const newWork = () => t('Open job','Otvori nalog');
   const receivedLabel = () => t('Confirm receipt','Potvrdi primitak');
@@ -543,14 +558,14 @@
   }
   let reportingFilters={};
   const averageLabel=()=>t('Average days','Prosjek (dani)');
-  const openLabel=()=>t('Open','Otvoreno');
-  const finishedLabel=()=>t('Closed','Zatvoreno');
+  const openLabel=()=>lang==='it'?'Aperte':t('Open','Otvoreno');
+  const finishedLabel=()=>lang==='it'?'Chiuse':t('Closed','Zatvoreno');
   function jobStats(rows) {
     const completed=rows.filter(({j})=>!!j.received);
     const mean=completed.length?completed.reduce((sum,{j})=>sum+days(j),0)/completed.length:null;
     return {closed:completed.length,open:rows.length-completed.length,mean};
   }
-  const meanText=n=>n===null?'—':n.toLocaleString(t('en-GB','hr-HR'),{maximumFractionDigits:1,useGrouping:false});
+  const meanText=n=>n===null?'—':n.toLocaleString(locale(),{maximumFractionDigits:1,useGrouping:false});
   function groupsFor(rows,key) {
     const index=new Map();
     for(const row of rows){
@@ -647,7 +662,7 @@
       if(/^[\s\p{Cf}]*[=+@\-＝＋＠－]/u.test(s))s="'"+s;
       return '"'+s.replaceAll('"','""')+'"';
     };
-    const csv=[columns,...values].map(row=>row.map(cell).join(t(',',';'))).join('\r\n');
+    const csv=[columns,...values].map(row=>row.map(cell).join(lang==='en'?',':';')).join('\r\n');
     const link=document.createElement('a');
     const name=names.get(reportingFilters.company)||t('all','svi');
     link.href=URL.createObjectURL(new Blob(['\uFEFF',csv,'\r\n'],{type:'text/csv;charset=utf-8'}));
@@ -828,7 +843,7 @@
     window.print();
   }
   function quote(r) {
-    const url='https://rollertechnic.hr/'+t('','hr/')+'contact-and-quote.html';
+    const url=siteRoot()+'contact-and-quote.html';
     ask(t('Review quote details','Provjerite podatke za ponudu'),
       msg(t('Copy these details and paste them into the public quote form. Review your request before sending.',
           'Kopirajte podatke i zalijepite ih u javni obrazac za upit. Provjerite upit prije slanja.'))+
@@ -845,7 +860,7 @@
         }
       });
   }
-  const inviteLanguage=preferred=>choose('language',[['hr','Hrvatski'],['en','English']],preferred||lang);
+  const inviteLanguage=preferred=>choose('language',languages,supported(preferred)?preferred:lang);
   const loginInfo=()=>msg(t(
     'The recipient will sign in with this address and a one-time code sent by email. No password is needed.',
     'Za prijavu je dovoljna ova adresa i jednokratni kod koji stiže e-poštom. Lozinka nije potrebna.'))+

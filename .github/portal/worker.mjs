@@ -74,7 +74,9 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
               '<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
               '<title>My Roller Technic</title><main><h1>My Roller Technic</h1><p>Za ovu adresu nije odobren pristup. Prijavite se adresom na koju ste primili pozivnicu.</p>'+
               '<p lang="en">Access is unavailable. Sign in with the email address that received your invitation.</p>'+
-              '<a href="/logout">Odjava / Sign out</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
+              '<p lang="de">Kein Zugriff. Melden Sie sich mit der E-Mail-Adresse an, an die Ihre Einladung gesendet wurde.</p>'+
+              '<p lang="it">Accesso non autorizzato. Accedi con l’indirizzo email a cui è stato inviato l’invito.</p>'+
+              '<a href="/logout">Odjava / Sign out / Abmelden / Esci</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
           }
         }
         const [type,body,encoding]=assets[file];

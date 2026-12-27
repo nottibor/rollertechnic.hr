@@ -214,3 +214,36 @@ for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, va
   assert.ok(form.hidden&&!receipt.hidden&&$('#q-confirmed').hidden&&!$('#q-pending').hidden);
   assert.equal(calls[2].body.get('attachment'),null);
 });
+
+test('Footer consent controls reopen and withdraw without tracking before opt-in or moving initial focus to the footer',t=>{
+  for (const path of ['/','/hr/tools/roller-passport.html','/de/','/it/privacy-and-terms/privacy-policy.html']) {
+    const {w,d,$,run}=page(t,path);
+    const events=[];
+    w.fetch=async url=>{ events.push(url); return {ok:true}; };
+    const trigger=$('.uui-footer04_legal-list button#rt-settings');
+    const panel=$('#rt-consent');
+    assert.ok(trigger && trigger.textContent.includes('🍪'));
+    assert.equal(trigger.querySelector('[aria-hidden=true]').textContent,'🍪');
+    assert.ok(trigger.textContent.includes(trigger.getAttribute('aria-label')));
+    run('rt-consent');
+    assert.equal(panel.hidden,false);
+    assert.equal(events.length,0);
+    panel.querySelector('[value=no]').click();
+    assert.equal(panel.hidden,true);
+    assert.notEqual(d.activeElement,trigger);
+    assert.equal(events.length,0);
+    trigger.click();
+    assert.equal(trigger.getAttribute('aria-expanded'),'true');
+    assert.equal(panel.contains(d.activeElement),true);
+    panel.querySelector('[value=yes]').click();
+    assert.equal(events.length,1);
+    assert.equal(d.activeElement,trigger);
+    trigger.click();
+    panel.querySelector('[value=no]').click();
+    assert.equal(trigger.getAttribute('aria-expanded'),'false');
+    assert.match(d.cookie,/rt_analytics_v1=no/);
+    run('rt-consent');
+    assert.equal(panel.hidden,true);
+    assert.equal(events.length,1);
+  }
+});

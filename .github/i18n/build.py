@@ -301,6 +301,38 @@ def preferences(d, lang, file, T):
     )
 
 
+def consent_script():
+    """Only restore focus to the footer when it opened the preferences panel."""
+    asset = Path("js/rt-consent.js")
+    source = asset.read_text()
+    # The Pages preparation step supplies the analytics code. Preserve its
+    # consent checks, cookie and event handling, and patch just the focus flow.
+    for original, replacement in (
+        ("function refresh() {", "let fromFooter = false;\n  function refresh() {\n    fromFooter = false;"),
+        ("panel.querySelector('button').focus();",
+         "fromFooter = true;\n    panel.querySelector('button').focus({preventScroll: true});"),
+        ("settings.focus();",
+         "if (fromFooter) settings.focus({preventScroll: true});\n      fromFooter = false;"),
+    ):
+        if source.count(original) != 1:
+            raise ValueError("Check the consent focus flow in the Pages preparation step")
+        source = source.replace(original, replacement)
+    asset.write_text(source)
+    return "/js/rt-consent.js?v=" + sha256(asset.read_bytes()).hexdigest()[:12]
+
+
+def footer_settings(d, script_url):
+    settings = d.select_one("button#rt-settings")
+    settings.clear()
+    settings["class"] = ["uui-footer04_link"]
+    emoji = d.new_tag("span", attrs={"aria-hidden": "true"})
+    emoji.string = "🍪"
+    settings.append(emoji)
+    settings.append(settings["aria-label"])
+    d.select_one(".uui-footer04_legal-list .uui-footer04_legal-link").insert_after(settings)
+    d.select_one('script[src="/js/rt-consent.js"]')["src"] = script_url
+
+
 def explorer(source, lang, T):
     if lang == "en":
         return
@@ -333,6 +365,7 @@ def explorer(source, lang, T):
 
 def build():
     enquiry.publish_logo()
+    script_url = consent_script()
     for asset in ("reference.css", "reference.js", "motion.css", "motion.js", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + resources.et.public_asset(asset))
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
@@ -372,6 +405,7 @@ def build():
                     d.select_one("#rt-settings").insert_before(deepcopy(template))
             if lang != "en":
                 translate(d, T)
+            footer_settings(d, script_url)
             # The exported first uvex card in each range repeats an unrelated model in its body.
             if lang == "en" and page.parent.name == "uvex-safety-equipment":
                 for text in d.find_all(

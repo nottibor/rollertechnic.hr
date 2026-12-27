@@ -10,7 +10,7 @@ const record = {
   due:'2020-03-14',status:'active',revision:2,events:[{text:'<i>Sample</i>',date:'2020-01-01'}],
   files:[{id:'doc-1',name:'Report.pdf',date:'2020-01-01',size:2112}],cost:'Hidden cost',internal:'Private notes'
 };
-async function fixture(t,path='/',options={},denied=false,delivery='sent') {
+async function fixture(t,path='/',options={},denied=false,delivery='sent',browserLanguages=null) {
   const virtualConsole=new VirtualConsole();
   let errors=[];
   virtualConsole.on('jsdomError',e=>errors.push(e.message));
@@ -39,7 +39,11 @@ async function fixture(t,path='/',options={},denied=false,delivery='sent') {
     input.value=value;
     input.dispatchEvent(new w.Event(input.type==='search'?'input':'change'));
   };
-  w.eval(get('app.js'));
+  if(browserLanguages) {
+    Object.defineProperty(w.navigator,'languages',{value:browserLanguages});
+    Object.defineProperty(w.navigator,'language',{value:browserLanguages[0]});
+  }
+  w.eval(get('locales.js')+'\n'+get('app.js'));
   await tick();
   return {w,q,act,submit,set,posts,state};
 }
@@ -586,4 +590,42 @@ test('Admin reports compare closed durations only, keep company and operation fi
   set('#rep-kind','service');
   set('#rep-supplier','vworkshop b');
   assert.ok(q('#download-jobs').disabled);
+});
+
+test('All localized UI labels include both customer languages',()=>{
+  const catalogs=Function(get('locales.js')+'\nreturn portalMessages')();
+  const keys=[...get('app.js').matchAll(/\bt\(\s*'([^']+)'\s*,/g)].map(m=>m[1]);
+  assert.ok(keys.length>290);
+  for(const language of ['it','de']){
+    for(const key of keys){
+      const label=catalogs[language][key];
+      assert.ok(label?.trim(),language+' missing '+key);
+      assert.doesNotMatch(label,/[<>"]/);
+    }
+  }
+});
+for(const [code,locale,title,nav,action] of [
+  ['de','de-AT','Walzenpässe','Durchlaufzeiten','Neue Walze'],
+  ['it','it-CH','Passaporti dei rulli','Tempi di consegna','Nuovo rullo']
+])test('Sidebar, settings, customer links and invites in '+code,async t=>{
+  const {w,q,set,act,posts}=await fixture(t,'/',{},false,'sent',[locale,'en-US']);
+  assert.equal(w.document.documentElement.lang,code);
+  assert.equal(q('h1').textContent.trim(),title);
+  assert.equal(q('nav a[href="/#turnaround"]').textContent,nav);
+  assert.equal(q('.profile span').textContent.startsWith('pilot@example.test'),true);
+  assert.equal(q('#foot a').href,'https://rollertechnic.hr/'+code+'/');
+  assert.equal(q('[data-action="new"]').textContent,action);
+  assert.equal(q('#language').options.length,4);
+  set('#language','hr');
+  assert.equal(w.localStorage.getItem('rt-portal-lang'),'hr');
+  assert.equal(q('h1').textContent.trim(),'Putovnice valjaka');
+  assert.equal(posts.length,0);
+  const access=await fixture(t,'/#access',{},false,'sent',['nl-NL',locale]);
+  access.act('grant-0');
+  assert.equal(access.q('[name="language"]').value,code);
+  assert.equal(access.q('[name="language"]').options.length,4);
+  const customer=await fixture(t,'/',{admin:false},false,'sent',[locale]);
+  assert.ok(customer.q('.client-links a[href="/#passports"]'));
+  assert.equal(customer.q('a[href="/#turnaround"],a[href="/#access"]'),null);
+  assert.equal(customer.q('h1').textContent.trim(),title);
 });

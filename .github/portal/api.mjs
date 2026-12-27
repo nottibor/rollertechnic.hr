@@ -208,7 +208,7 @@ async function membership(ctx,path,body){
   check(typeof active==='boolean');
   if(active){
     check(path!=='/api/members'||body.invite===true,400,'Confirm the invitation.');
-    check(['hr','en'].includes(body.language));
+    check(['hr','en','de','it'].includes(body.language));
     check(inviteEnabled(env),503,'Email invitations are unavailable.');
   }
   const stamp=now(), id=uuid(), language=active?body.language:'', status=active?'pending':'';

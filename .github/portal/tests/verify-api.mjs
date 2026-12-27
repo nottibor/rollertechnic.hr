@@ -558,3 +558,21 @@ test('No job changes during revocation or trash, even if the form was already op
   await f.read(a,'rollers',{ref:'Old tab',companyId},409);
   assert.equal(f.db.prepare("SELECT count(*) AS n FROM rt_rollers WHERE refKey='old tab'").get().n,0);
 });
+
+test('German and Italian invitations use the selected locale in both formats',async t=>{
+  const f=fixture(t);
+  const {id:companyId}=await f.admin('companies',{name:'Demo'});
+  for(const language of ['xx','__proto__',['it']]){
+    await f.admin('members',{companyId,email:a,active:true,invite:true,language},400);
+  }
+  assert.equal(f.mail.length,0);
+  for(const [email,language,code,subject] of [[a,'de','Einmalcode','Einladung'],[b,'it','codice monouso','invito']]){
+    await f.admin('members',{companyId,email,active:true,invite:true,language});
+    const message=f.mail.at(-1);
+    assert.ok(message.html.includes('lang="'+language+'"'));
+    assert.ok(message.html.includes(code)&&message.text.includes(code));
+    assert.ok(message.subject.includes(subject));
+    assert.deepEqual(message.to,[email]);
+    assert.equal((await f.admin()).members.find(m=>m.email===email).language,language);
+  }
+});
