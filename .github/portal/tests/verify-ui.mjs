@@ -629,7 +629,7 @@ for(const [code,locale,title,nav,action] of [
   assert.equal(q('#foot a').href,'https://rollertechnic.hr/'+code+'/');
   assert.equal(q('[data-action="new"]').textContent,action);
   assert.equal(q('#language-options').querySelectorAll('button[lang]').length,5);
-  assert.equal(q('#language .pref-value').textContent,code.toUpperCase());
+  assert.equal(q('#language .pref-value').textContent,({it:'🇮🇹',de:'🇩🇪',sr:'🇷🇸'})[code]);
   assert.equal(q('#language-options [aria-pressed=true]').textContent,({it:'Lingua del browser',de:'Browsersprache',sr:'Језик прегледача'})[code]);
   set('#language','hr');
   assert.equal(w.localStorage.getItem('rt-portal-lang'),'hr');
@@ -747,13 +747,23 @@ test('Preference menus share the website choices, remember changes and restore b
   const selected=id=>q('#'+id+'-options button[aria-pressed=true]').value;
   assert.equal(q('#mast select'),null);
   assert.equal(q('#language').getAttribute('aria-label'),'Sprache · Deutsch');
+  assert.equal(q('#language .pref-value').getAttribute('aria-hidden'),'true');
+  assert.ok(q('#language-options [value=auto] svg'));
+  assert.equal(q('#language-options [value=auto] .pref-flag'),null);
+  for(const [code,flag,name] of [
+    ['en','🇬🇧','English'],['hr','🇭🇷','Hrvatski'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['sr','🇷🇸','Српски (ћирилица)']
+  ]){
+    const button=q('#language-options [value='+code+']');
+    assert.equal(button.querySelector('.pref-flag[aria-hidden=true]').textContent,flag);
+    assert.equal(button.lastElementChild.textContent,name);
+  }
   assert.equal(selected('language'),'auto');
   assert.equal(selected('theme'),'auto');
   assert.deepEqual([...q('#language-options').querySelectorAll('[lang]')].map(b=>b.lang),['en','hr','de','it','sr-Cyrl']);
   set('#language','hr');
   assert.equal(q('#language-options button[value=auto]').textContent,'Jezik preglednika');
   assert.equal(selected('language'),'hr');
-  assert.equal(q('#language .pref-value').textContent,'HR');
+  assert.equal(q('#language .pref-value').textContent,'🇭🇷');
   set('#theme','dark');
   assert.equal(selected('theme'),'dark');
   assert.equal(q('#theme').getAttribute('aria-label'),'Tema · Tamna');
@@ -765,6 +775,7 @@ test('Preference menus share the website choices, remember changes and restore b
   assert.equal(w.document.documentElement.dataset.theme,'dark');
   assert.equal(w.document.activeElement,q('#language'));
   assert.equal(w.localStorage.getItem('rt-portal-lang'),'auto');
+  assert.equal(q('#language .pref-value').textContent,'🇩🇪');
   set('#theme','light');
   assert.equal(w.document.documentElement.dataset.theme,'light');
   w.matchMedia=()=>({matches:true});

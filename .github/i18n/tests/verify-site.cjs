@@ -101,12 +101,17 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   run('preferences');
   assert.ok(!auto.hidden);
   assert.equal(auto.getAttribute('aria-pressed'),String(code===zh));
+  const flags={en:'🇬🇧',hr:'🇭🇷',it:'🇮🇹',de:'🇩🇪',[zh]:'🇨🇳',fr:'🇫🇷',es:'🇪🇸',pl:'🇵🇱','sr-Cyrl':'🇷🇸'};
+  assert.equal($('.rt-languages summary .rt-flag[aria-hidden=true]').textContent,flags[code]);
+  assert.ok(auto.querySelector('svg.pref-language') && !auto.querySelector('.rt-flag'));
   for(const [langCode,base] of Object.entries(locales)){
     const link=langPanel.querySelector('a[hreflang="'+langCode+'"]');
     const expected=host+base+'contact-and-quote.html';
     assert.equal($('link[hreflang="'+langCode+'"]').href,expected);
     assert.equal(link.href,expected+query);
     assert.equal(link.getAttribute('aria-current'),String(langCode===code));
+    assert.equal(link.querySelector('.rt-flag[aria-hidden=true]').textContent,flags[langCode]);
+    assert.equal(link.querySelector('.rt-language-name').textContent,link.getAttribute('aria-label'));
   }
   const china=langPanel.querySelector('a[hreflang="zh-Hans"]');
   assert.match(china.textContent,chinese);
@@ -136,6 +141,7 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   assert.equal($('.nav-menu-list .rt-mobile-prefs .rt-language-options'),langPanel);
   assert.equal(d.querySelectorAll('.rt-mobile-prefs a[hreflang]').length,Object.keys(locales).length);
   assert.ok(prefs.hidden);
+  assert.equal(d.querySelectorAll('.rt-mobile-prefs .rt-flag + .rt-language-name').length,Object.keys(flags).length);
   china.addEventListener('click',e=>e.preventDefault());
   china.click();
   const memory=w.localStorage.getItem('rt-lang');assert.match(memory,/^zh(?:-Hans)?$/);

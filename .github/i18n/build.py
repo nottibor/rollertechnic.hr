@@ -56,7 +56,7 @@ def version(asset):
 host = "https://rollertechnic.hr"
 names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch", "zh": "简体中文", "fr": "Français", "es": "Español", "pl": "Polski", "sr": "Српски (ћирилица)"}
 tags = {k: {"zh": "zh-Hans", "sr": "sr-Cyrl"}.get(k, k) for k in names}
-short = {k: "中文" if k == "zh" else k.upper() for k in names}
+flags = {"en": "🇬🇧", "hr": "🇭🇷", "it": "🇮🇹", "de": "🇩🇪", "zh": "🇨🇳", "fr": "🇫🇷", "es": "🇪🇸", "pl": "🇵🇱", "sr": "🇷🇸"}
 prefix = {k: ("" if k == "en" else "/" + k) for k in names}
 pages = {
     p.as_posix(): p
@@ -234,11 +234,15 @@ def icon(key):
     return f'<svg class="pref-{key}" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true">{icons[key]}</svg>'
 
 
+def flag(lang):
+    return f'<span class="rt-flag" aria-hidden="true">{flags[lang]}</span>'
+
+
 def preferences(d, lang, file, T):
     label = escape(T("Language"))
     theme = escape(T("Theme"))
     langs = "".join(
-        f'<a href="{path(k,file)}" lang="{tags[k]}" hreflang="{tags[k]}" title="{name}" aria-label="{name}" aria-current="{str(k==lang).lower()}"><span>{short[k]}</span><span class="rt-language-name">{name}</span></a>'
+        f'<a href="{path(k,file)}" lang="{tags[k]}" hreflang="{tags[k]}" title="{name}" aria-label="{name}" aria-current="{str(k==lang).lower()}">{flag(k)}<span class="rt-language-name">{name}</span></a>'
         for k, name in names.items()
     )
     auto = {
@@ -256,7 +260,7 @@ def preferences(d, lang, file, T):
     modes = ["system", "light", "dark"]
     buttons = "".join(choice(m) for m in modes)
     widget = f"""<div class="rt-prefs">
- <details class="rt-languages"><summary title="{label}" aria-label="{label} · {names[lang]}">{icon('language')}{short[lang]}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
+ <details class="rt-languages"><summary title="{label}" aria-label="{label} · {names[lang]}">{flag(lang)}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary>
  <div class="rt-pop rt-language-options"><strong>{label}<span class="rt-active-language" lang="{tags[lang]}">{names[lang]}</span></strong><button type="button" hidden class="rt-auto" aria-label="{auto}" title="{auto}">{icon("language")}<span class="rt-option-name">{auto}</span></button>{langs}</div></details>
  <details class="rt-theme"><summary title="{theme}" aria-label="{theme}">{''.join(icon(m) for m in modes)}</summary>
  <div class="rt-pop rt-theme-options"><strong>{theme}</strong>{buttons}</div></details></div>"""

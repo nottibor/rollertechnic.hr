@@ -3,6 +3,15 @@
  src:url('/fonts/inter-cyrillic-wght-normal.woff2') format('woff2');
  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
+/* A small local subset covers systems that render flag pairs as initials. */
+@font-face {
+ font-family:"RT Flags";font-style:normal;font-weight:400;font-display:swap;
+ src:url('/fonts/rt-flags.woff') format('woff');unicode-range:U+1F1E6-1F1FF;
+}
+.rt-flag {
+ flex:0 0 24px;width:24px;text-align:center;letter-spacing:normal;
+ font:400 18px/1 "Apple Color Emoji","RT Flags","Noto Color Emoji","Segoe UI Emoji",sans-serif;
+}
 /* Header controls. Leave room for long CTAs and the mobile Webflow menu. */
 :root {
  color-scheme:light;
@@ -37,7 +46,7 @@ html[data-theme=dark] .rt-theme summary .pref-dark {display:block}
  color:var(--pref-ink);font:inherit;text-decoration:none;gap:12px;border:0;
  background:transparent;padding:10px;min-height:42px;border-radius:8px;width:100%;cursor:pointer;
 }
-.rt-pop a span:first-child {color:var(--pref-sub);font-size:11px;min-width:19px}
+.rt-prefs .rt-language-options .rt-auto svg {width:24px}
 .rt-pop :is(a,button):is(:focus-visible,:hover,[data-selected],[aria-pressed=true]) {background:var(--pref-on)}
 .rt-prefs .rt-pop :is([data-selected],[aria-pressed=true])::after {
  content:"";width:5px;height:10px;transform:rotate(45deg);margin:-2px 4px 0 auto;
@@ -60,7 +69,6 @@ html[data-theme=dark] .rt-theme summary .pref-dark {display:block}
  .navbar .nav-grid-3 {gap:5px}
  .rt-prefs summary {padding:0 4px;font-size:13px}
  .rt-prefs {gap:0}
- .rt-prefs .rt-languages summary .pref-language {display:none}
  .navbar .nav-logo-5 img {max-width:100%!important}
 }
 html:not([lang=en]) .rt-hero-headline {font-size:clamp(24px,4.2vw,58px);line-height:1.14;overflow-wrap:anywhere}
@@ -155,9 +163,14 @@ body .nav-button.product-page,body .nav-button.cleanup-cta {display:inline-flex;
  min-width:0;background:var(--pref-on);color:var(--pref-ink);border-radius:9px;
  text-align:center;padding:7px 2px;line-height:1.2;font-size:13px;font-weight:600
 }
-.rt-mobile-prefs .rt-language-options a span:first-child {color:inherit;font-size:13px;min-width:0}
-.rt-mobile-prefs :is(.rt-language-name,.rt-auto svg,.rt-auto .rt-option-name,[data-mode=system] .rt-option-name) {display:none}
-.rt-mobile-prefs :is(.rt-auto,[data-mode=system])::before {content:"Auto";order:2}
+.rt-mobile-prefs .rt-language-options a {justify-content:flex-start;padding-inline:10px;text-align:left}
+.rt-mobile-prefs .rt-language-name {overflow-wrap:anywhere}
+@media(max-width:540px) {
+ .rt-mobile-prefs .rt-language-options {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rt-mobile-prefs .rt-language-options a:last-child:nth-of-type(odd) {grid-column:1/-1;justify-content:center}
+}
+.rt-mobile-prefs [data-mode=system] .rt-option-name {display:none}
+.rt-mobile-prefs [data-mode=system]::before {content:"Auto";order:2}
 .rt-mobile-prefs .rt-pop :is([data-selected],[aria-pressed=true]) {
  background:#0b2275;color:#fff;box-shadow:inset 0 0 0 1px #ffffff20
 }
@@ -344,8 +357,8 @@ html[data-night] body :is(#rt-consent button[value],.navigation-icon-button):is(
 .rt-suggestion button::before {content:"";position:absolute;left:0;height:50%;border-left:1px solid;opacity:.3}
 .rt-suggestion :is(a,button):hover {background:#8597d933}
 html body .rt-suggestion :focus-visible {outline:2px solid currentColor!important;outline-offset:-4px}
-html:lang(sr) .rt-mobile-prefs :is(.rt-auto,[data-mode=system])::before {content:"Ауто"}
-html:lang(zh) .rt-mobile-prefs :is(.rt-auto,[data-mode=system])::before {content:"自动"}
+html:lang(sr) .rt-mobile-prefs [data-mode=system]::before {content:"Ауто"}
+html:lang(zh) .rt-mobile-prefs [data-mode=system]::before {content:"自动"}
 html:lang(zh) body {--face:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-family:var(--face)}
 html:lang(zh) body[data-rt-inner] h1 {line-height:1.32!important;letter-spacing:normal!important}
 html:lang(zh) body :is(h1,h2,h3,h4,p,.rt-mark,.rt-accent,.rt-hover-word-inner,.rt-detail-kicker) {letter-spacing:normal}

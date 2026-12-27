@@ -10,6 +10,7 @@
   const get = key => { try { return localStorage.getItem('rt-portal-'+key); } catch { return null; } };
   const set = (key,val) => { try { localStorage.setItem('rt-portal-'+key,val); } catch {} };
   const languages = [['en','English'],['hr','Hrvatski'],['de','Deutsch'],['it','Italiano'],['sr','Српски (ћирилица)']];
+  const flags = {en:'🇬🇧',hr:'🇭🇷',de:'🇩🇪',it:'🇮🇹',sr:'🇷🇸'};
   const tag = code => code==='sr'?'sr-Cyrl':code;
   const supported = code => languages.some(([id])=>id===code);
   const browserLanguage = () => [navigator.language,...(navigator.languages||[])]
@@ -104,7 +105,7 @@
   const preference=(id,label,choices,value)=>{
     const rows=choices.map(([code,name])=>{
       const locale=id==='language'&&code!=='auto';
-      const mark=locale?'<span class="pref-code" aria-hidden="true">'+code.toUpperCase()+'</span>':icon(id==='theme'?code:'language');
+      const mark=locale?'<span class="pref-flag" aria-hidden="true">'+flags[code]+'</span>':icon(id==='theme'?code:'language');
       return '<button type="button" value="'+code+'" aria-pressed="'+(value===code)+'"'+(locale?' lang="'+tag(code)+'"':'')+'>'+
         mark+'<span>'+text(name)+'</span></button>';
     }).join('');
@@ -142,7 +143,9 @@
         const current=isLanguage?lang:theme;
         const name=buttons.find(b=>b.value===current).lastElementChild.textContent;
         trigger.querySelector('.pref-icon').innerHTML=icon(isLanguage?'language':theme);
-        trigger.querySelector('.pref-value').textContent=isLanguage?lang.toUpperCase():name;
+        const value=trigger.querySelector('.pref-value');
+        value.textContent=isLanguage?flags[lang]:name;
+        if(isLanguage)value.setAttribute('aria-hidden','true');
         trigger.setAttribute('aria-label',trigger.querySelector('.rail-name').textContent+' · '+name);
         trigger.value=current;
       };

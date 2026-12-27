@@ -11,6 +11,10 @@
   font-family:Inter;src:url('/inter-cyrillic.woff2') format('woff2');font-weight:100 900;font-display:swap;
   unicode-range:U+0400-045F;
 }
+@font-face{
+  font-family:'RT Flags';font-style:normal;font-weight:400;font-display:swap;
+  src:url('/rt-flags.woff') format('woff');unicode-range:U+1F1E6-1F1FF;
+}
 /* The public site’s palette, including the native enquiry form controls. */
 :root{
   color-scheme:light;
@@ -92,7 +96,12 @@ button.pref{
   display:flex;justify-content:flex-start;gap:12px;width:100%;min-height:44px;padding:10px;
   text-align:left;font:inherit;color:inherit;border:0;border-radius:8px;box-shadow:none;background:transparent
 }
-.pref-code{color:var(--sub);font-size:11px;min-width:19px}
+.pref-flag,#language .pref-value{
+  flex:none;white-space:nowrap;letter-spacing:normal;
+  font:400 18px/1 'Apple Color Emoji','RT Flags','Noto Color Emoji','Segoe UI Emoji',sans-serif
+}
+.pref-flag{min-width:19px;text-align:center}
+#language-options button span:last-child{min-width:0;overflow-wrap:anywhere}
 #language-options [value=auto]{margin-bottom:4px}
 #language-options [value=auto]+button{border-top:1px solid var(--line);border-radius:0 0 8px 8px}
 .pref-pop button:is(:focus-visible,:hover,[aria-pressed=true]){background:var(--accent)}

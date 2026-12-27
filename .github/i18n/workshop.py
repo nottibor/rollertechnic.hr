@@ -62,7 +62,7 @@ def publish(prefix):
     from resources import GUIDES,INDEX,article
     routes=[*et.ROUTES,INDEX,*(article(key) for key in GUIDES)]
     packs={}
-    assets={'/fonts/inter-cyrillic-wght-normal.woff2','/fonts/inter-latin-wght-normal.woff2','/fonts/inter-latin-ext-wght-normal.woff2','/images/rt-app-192.png','/images/rt-app-512.png'}
+    assets={'/fonts/rt-flags.woff','/fonts/inter-cyrillic-wght-normal.woff2','/fonts/inter-latin-wght-normal.woff2','/fonts/inter-latin-ext-wght-normal.woff2','/images/rt-app-192.png','/images/rt-app-512.png'}
     for lang,pre in prefix.items():
         packs[lang]=[pre+'/'+file.removesuffix('index.html') for file in routes]
         assets.add('/rt-'+lang+'.webmanifest')
