@@ -638,6 +638,25 @@ for(const [code,locale,title,nav,action] of [
   assert.equal(customer.q('h1').textContent.trim(),title);
 });
 
+test('The desktop separator is visible and draggable without adding a grip to mobile',async t=>{
+  const {w,q}=await fixture(t);
+  const style=w.document.createElement('style');
+  style.textContent=get('style.css');
+  w.document.head.append(style);
+  const grip=q('#rail-resize');
+  assert.equal(w.getComputedStyle(grip).display,'none');
+  // JSDOM does not resolve viewport queries. Apply the desktop rules explicitly.
+  const desktop=[...style.sheet.cssRules].find(r=>r.media?.mediaText==='screen and (min-width:992px)');
+  assert.ok(desktop);
+  const extra=w.document.createElement('style');
+  extra.textContent=[...desktop.cssRules].map(r=>r.cssText).join('\n');
+  w.document.head.append(extra);
+  const active=w.getComputedStyle(grip);
+  assert.equal(active.display,'block');
+  assert.equal(active.cursor,'col-resize');
+  assert.ok(parseFloat(active.width)>=16);
+});
+
 test('Sidebar keyboard controls, labels and width survive re-renders and mobile breakpoints',async t=>{
   const {w,q,set,posts}=await fixture(t);
   const press=(key,shiftKey=false)=>q('#rail-resize').dispatchEvent(new w.KeyboardEvent('keydown',{key,shiftKey,bubbles:true}));

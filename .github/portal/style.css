@@ -345,7 +345,7 @@ form .actions{justify-content:flex-end}
   }
   #rail-toggle .ic{width:16px;height:16px;stroke-width:2.4}
   #rail-resize{
-    position:absolute;top:0;right:-16px;width:20px;height:100%;cursor:col-resize;
+    display:block;position:absolute;top:0;right:-16px;width:20px;height:100%;cursor:col-resize;
     touch-action:none;user-select:none;outline:none
   }
   #rail-resize::before,#rail-resize::after{
