@@ -105,10 +105,16 @@ html:lang(zh) body .rt-res :is(.rr-card h2,.rr-related h2,.rr-article h2),html:l
 .rr-footer-contact {display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.25rem;margin-top:1.25rem;font-style:normal}
 .rr-footer-contact .uui-footer04_link {min-height:44px;font-size:.9375rem;font-weight:500;color:var(--pref-ink)}
 .rr-footer-contact a:hover {text-decoration:underline;text-underline-offset:.2em}
+.navbar .rr-login .rr-login-short {display:none}
 @media(min-width:992px) {
- .navbar .nav-menu-list > .rr-login {display:none}
+ .navbar .rr-login .rr-login-short {display:inline}
+ .navbar .rr-login .rr-login-full {display:none}
 }
+/* Give longer translations their intrinsic width before the logo reaches them. */
 @media(min-width:992px) and (max-width:1139px) {
+ .navbar .nav-grid-3 {grid-template-columns:minmax(0,max-content) minmax(max-content,1fr) max-content;column-gap:18px}
+ .navbar .nav-logo-5 {min-width:0}
+ .navbar .rr-login {gap:6px}
  .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:5px}
 }
 @media(max-width:991px) {

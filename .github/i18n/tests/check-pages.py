@@ -89,7 +89,9 @@ for url in urls:
         assert link.get_text(strip=True),url
     for link in (login,floating[0]):
         assert link.select_one('svg[aria-hidden=true]'),url
-        assert link['aria-label']==link['title']==login.get_text(strip=True)==footer.get_text(strip=True),url
+        assert link['aria-label']==link['title']==floating[0].get_text(strip=True)==footer.get_text(strip=True),url
+    assert login.select_one('.rr-login-full').get_text(strip=True)==login['aria-label'],url
+    assert login.select_one('.rr-login-short').get_text(strip=True),url
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url

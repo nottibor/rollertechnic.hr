@@ -13,7 +13,7 @@ HERE = Path(__file__).parent
 BASE = 'https://rollertechnic.hr'
 PORTAL = 'https://portal.rollertechnic.hr/'
 PORTAL_LABELS = {
-    'en': ('Login', 'Customer login'),
+    'en': ('Login', 'Client login'),
     'hr': ('Prijava', 'Prijava za kupce'),
     'it': ('Accesso', 'Accesso clienti'),
     'de': ('Login', 'Kundenlogin'),
@@ -159,7 +159,7 @@ class Resources:
         # Webflow moves the mobile menu into its own overlay. Keep the floating
         # link independent so it remains available when the menu is closed.
         short,full=PORTAL_LABELS[self.lang]
-        def login_link(classes,label):
+        def login_link(classes, *, compact=False):
             link=d.new_tag('a',href=PORTAL,attrs={
                 'class':classes, 'aria-label':full, 'title':full, 'referrerpolicy':'no-referrer'
             })
@@ -167,10 +167,17 @@ class Resources:
                 fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                 aria-hidden="true"><circle cx="12" cy="7.5" r="4"/>
                 <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>''').svg)
-            link.append(label)
+            if compact:
+                # Webflow reuses the desktop link in the mobile menu.
+                for style,label in [('rr-login-short',short),('rr-login-full',full)]:
+                    span=d.new_tag('span',attrs={'class':style})
+                    span.string=label
+                    link.append(span)
+            else:
+                link.append(full)
             return link
-        d.select_one('.navbar .nav-menu-list').append(login_link('nav-link-4 w-nav-link rr-login',full))
-        d.select_one('#rt-consent').insert_before(login_link('navigation-icon-button rr-login rr-login-float',short))
+        d.select_one('.navbar .nav-menu-list').append(login_link('nav-link-4 w-nav-link rr-login',compact=True))
+        d.select_one('#rt-consent').insert_before(login_link('navigation-icon-button rr-login rr-login-float'))
         for dest in [SOLUTIONS,INDEX,TOOL]:
             a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
             a.string=self.pages[dest][0]
