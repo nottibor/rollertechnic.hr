@@ -4,7 +4,7 @@ import { defineConfig } from "cf/config";
 export default defineConfig({
   worker: {
     name: "rollertechnic-site",
-    compatibilityDate: "2026-12-28",
+    compatibilityDate: "2026-12-17",
     assets: { htmlHandling: "none", notFoundHandling: "none" },
   },
 });
