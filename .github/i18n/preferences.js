@@ -213,3 +213,35 @@
     for (const record of records) record.addedNodes.forEach(update);
   }).observe(document.body,{childList:true,subtree:true});
 })();
+
+// Collapse the portal shortcut on scroll. Hide it over a field, a partner logo
+// or an action, even if the visitor has not yet focused the underlying control.
+(() => {
+  const login=document.querySelector('.rr-login-float');
+  if (!login) return;
+  const mobile=matchMedia('(max-width: 991px)');
+  let observer;
+  function compact() {
+    const small=mobile.matches && scrollY>48;
+    if (login.hasAttribute('data-compact')!==small) login.toggleAttribute('data-compact',small);
+  }
+  function position() {
+    compact();
+    observer?.disconnect();
+    login.removeAttribute('data-obstructs');
+    if (!('IntersectionObserver' in window)) return;
+    const nearby=new Set();
+    const top=Math.max(0,innerHeight-98),left=Math.max(0,innerWidth-232);
+    observer=new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        if (entry.isIntersecting) nearby.add(entry.target);
+        else nearby.delete(entry.target);
+      }
+      login.toggleAttribute('data-obstructs',nearby.size>0);
+    },{rootMargin:'-'+top+'px 0px 0px -'+left+'px'});
+    document.querySelectorAll('form, .header-detail-wrap, .rt-hero-rollers, .rt-drop, a:not(.rr-login-float), button, input, select, textarea, summary, [role=button]').forEach(el=>observer.observe(el));
+  }
+  window.addEventListener('scroll',compact,{passive:true});
+  window.addEventListener('resize',position);
+  position();
+})();

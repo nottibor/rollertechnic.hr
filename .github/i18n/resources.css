@@ -136,3 +136,14 @@ body[data-rt-inner] .rt-res .rr-header h1 .rt-mark {overflow-wrap:anywhere;white
 @media screen {
  html:has(.et-app,#rs-builder,#rt-enquiry) {scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
 }
+
+/* Preserve a thumb-sized login link without covering form controls or actions. */
+@media screen and (max-width:991px) {
+ .rr-login-float.navigation-icon-button[data-compact] {
+  width:44px;height:44px;padding:0;gap:0;font-size:0;justify-content:center
+ }
+}
+@media screen {
+ .rr-login-float[data-obstructs]:not(:focus-visible),
+ body:has(form:focus-within,dialog[open],.w-lightbox-backdrop:not(.w-lightbox-hide)) .rr-login-float {display:none}
+}

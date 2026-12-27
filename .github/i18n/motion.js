@@ -23,6 +23,7 @@
   const clamp = x => Math.min(1, Math.max(0,x));
   const smooth = x => x*x*(3-2*x);
   const bloom = document.querySelector('.header-section-s .header-bloom');
+  const product = document.querySelector('.rt-hero-rollers');
   const gallery = document.querySelector('.gallery8_component');
   function render() {
     const h = window.innerHeight;
@@ -38,6 +39,9 @@
         explorer.style.setProperty('--shadow',1+gap*.21);
         explorer.classList.add('rt-assembling');
       }
+    }
+    if (product && scrollY<=2*h) {
+      product.style.setProperty('--rt-turn', (smooth(clamp(scrollY / h)) * -4).toFixed(2)+'deg');
     }
     if (bloom && scrollY<=2*h) bloom.style.setProperty('--rt-depth', Math.min(scrollY*.16,95)+'px');
     if (gallery) {
@@ -60,7 +64,7 @@
     }
     schedule();
   },{rootMargin:'160px 0px'});
-  [title,drawing,gallery].forEach(el=>el && observer.observe(el));
+  [title,product,drawing,gallery].forEach(el=>el && observer.observe(el));
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule);
   render();

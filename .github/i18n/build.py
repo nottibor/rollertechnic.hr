@@ -471,8 +471,15 @@ def build():
             if page.stem == "privacy-policy":
                 enquiry.notice(d, lang)
             editions[lang].augment(d, file)
+            editions[lang].quote_links(d, file)
             if file == "index.html":
                 workshop.local_menu(d)
+                hero=d.select_one('.header-section-s')
+                hero['data-rt-hero']=''
+                hero.select_one('.header-wrapper-small').append(d.new_tag('img',attrs={
+                    'class':'rt-hero-rollers','src':'/images/rt-hero-rollers.webp',
+                    'alt':'','width':1481,'height':538,'fetchpriority':'high','decoding':'async'
+                }))
                 d.head.append(d.new_tag("link",rel="stylesheet",href="/css/motion.css?v="+version("motion.css")))
                 d.body.append(d.new_tag("script",src="/js/motion.js?v="+version("motion.js"),attrs={"defer":"","data-cfasync":"false"}))
             # Remove the unused, hidden Webflow template logo.

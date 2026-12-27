@@ -13,6 +13,13 @@
   const lang = document.documentElement.lang;
   const chinese = lang === 'zh-Hans';
   const receiptLocale = chinese ? 'zh' : lang === 'sr-Cyrl' ? 'sr' : ['fr','es','pl'].includes(lang) ? lang : null;
+  // A published catalogue link supplies an editable suggestion, never free text.
+  const product = form.querySelector('#q-product');
+  if (product?.dataset.products && !product.value && location.hash.startsWith('#for-')) {
+    const catalogue = JSON.parse(product.dataset.products);
+    const key = location.hash.slice(5);
+    if (Object.prototype.hasOwnProperty.call(catalogue,key)) product.value = catalogue[key];
+  }
   const picker = form.querySelector('#rt-files');
   const formats = form.querySelector('#q-formats');
   const accepted = new Set(picker.accept.split(','));

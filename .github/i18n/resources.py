@@ -127,6 +127,7 @@ def underline(title,lang):
 class Resources:
     def __init__(self,lang,prefix,tags,version,translate):
         self.translate=translate
+        self.intents={}
         self.lang,self.pre,self.tags,self.version=lang,prefix,tags,version
         self.ui=reference.titles(lang)+UI[lang][2:]
         self.pages={INDEX:self.ui[:2],SOLUTIONS:self.ui[2:4],TOOL:self.ui[4:6]}
@@ -149,6 +150,31 @@ class Resources:
     def related(self,files):
         links=''.join(self.button(f) for f in dict.fromkeys(files))
         return f'<nav class="rr-related" aria-label="{esc(self.ui[8])}"><h2>{esc(self.ui[8])}</h2><div>{links}</div></nav>'
+
+    def quote_links(self,d,file):
+        # Put only a public catalogue key in the URL, never customer input.
+        # Each translated contact form resolves it against its own language.
+        if not file.startswith(('services/', 'industries/', 'uvex-safety-equipment/')):
+            return
+        if file in (PRODUCTS, SOLUTIONS, 'industries/industries.html'):
+            return
+        key=Path(file).stem
+        sections={
+            REPAIR: ('new-cores','balancing','core-repair','grooving','regrinding'),
+            'services/rubber-seals.html': ('rubber','ptfe','flat','polyurethane','parts')
+        }.get(file,())
+        count=0
+        for a in d.find_all('a',href=self.url(CONTACT)):
+            intent=key
+            label=d.h1.get_text(' ',strip=True)
+            if sections and a.find_parent(class_='button-group-3'):
+                intent+='-'+sections[count]
+                label=a.find_previous('h3').get_text(' ',strip=True)
+                count+=1
+            previous=self.intents.setdefault(intent,label)
+            assert 0<len(label)<=250 and previous==label
+            a['href']=self.url(CONTACT)+'#for-'+intent
+        assert count==len(sections), (file,count)
 
     def augment(self,d,file):
         # Add crawlable links to the Webflow export without altering product photos.
@@ -380,13 +406,19 @@ class Resources:
         out.parent.mkdir(exist_ok=True,parents=True)
         if file in et.ROUTES or guide:
             workshop.setup(d,self,file==et.HUB)
+        self.quote_links(d,file)
         seo.publish(d,file,self.translate,pic,article=guide and not index)
         out.write_text(str(d))
         return url
 
     def publish(self):
         template=Path(self.url(PRODUCTS).lstrip('/')).read_text()
-        return [self.create(file,template) for file in self.pages]
+        urls=[self.create(file,template) for file in self.pages]
+        contact=Path(self.url(CONTACT).lstrip('/'))
+        d=BeautifulSoup(contact.read_text(),'html.parser')
+        d.select_one('#q-product')['data-products']=json.dumps(self.intents,ensure_ascii=False)
+        contact.write_text(str(d))
+        return urls
 
 
 def proofread(d,file):

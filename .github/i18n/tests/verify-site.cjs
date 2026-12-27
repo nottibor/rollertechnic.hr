@@ -295,3 +295,17 @@ test('Serbian terms match in Cyrillic and Latin across the engineering library',
   assert.deepEqual(find('zavrsni precnik'),results);
   assert.deepEqual(find('ваљци'),find('valjci'));
 });
+
+for(const [code,prefix] of Object.entries(locales)) test(code+' carries a service selection to the editable quote form', t=>{
+  const source=page(t,prefix+'services/new-cores-service.html');
+  const link=source.$('.button-group-3 a[href$="#for-new-cores-service-balancing"]');
+  assert.ok(link);
+  const heading=link.closest('.layout377_card-small-content').querySelector('h3').textContent.trim();
+  assert.equal(link.pathname,prefix+'contact-and-quote.html');
+  const {w,$,run}=page(t,link.pathname,[],link.hash);
+  w.fetch=async()=>{throw Error('Unexpected network access')};
+  run('quotes');
+  const product=$('#q-product');
+  assert.ok(!product.disabled&&!product.readOnly);
+  assert.equal(product.value,heading);
+});
