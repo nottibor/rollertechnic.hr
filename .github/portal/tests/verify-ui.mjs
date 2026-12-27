@@ -590,6 +590,11 @@ test('Admin reports compare closed durations only, keep company and operation fi
   assert.deepEqual(list(),['1','2','5,5','2']);
   q('#download-jobs').click();
   assert.match(await read(csv),/"Kupac";"Oznaka valjka"/);
+  set('#language','sr');
+  assert.deepEqual(list(),['1','2','5,5','2']);
+  q('#download-jobs').click();
+  assert.match(await read(csv),/"Клијент";"Ознака ваљка"/);
+  set('#language','hr');
   assert.equal(posts.length,0);
   set('#rep-supplier','vworkshop a');
   assert.deepEqual(list(),['0','1','8','1']);
@@ -598,32 +603,34 @@ test('Admin reports compare closed durations only, keep company and operation fi
   assert.ok(q('#download-jobs').disabled);
 });
 
-test('All localized UI labels include both customer languages',()=>{
+test('All localized UI labels include every translated catalog',()=>{
   const catalogs=Function(get('locales.js')+'\nreturn portalMessages')();
   const keys=[...get('app.js').matchAll(/\bt\(\s*'([^']+)'\s*,/g)].map(m=>m[1]);
   assert.ok(keys.length>290);
-  for(const language of ['it','de']){
+  for(const language of ['it','de','sr']){
     for(const key of keys){
       const label=catalogs[language][key];
       assert.ok(label?.trim(),language+' missing '+key);
       assert.doesNotMatch(label,/[<>"]/);
+      if(language==='sr')assert.match(label,/\p{Script=Cyrillic}/u,key);
     }
   }
 });
 for(const [code,locale,title,nav,action] of [
   ['de','de-AT','Walzenpässe','Durchlaufzeiten','Neue Walze'],
-  ['it','it-CH','Passaporti dei rulli','Tempi di consegna','Nuovo rullo']
+  ['it','it-CH','Passaporti dei rulli','Tempi di consegna','Nuovo rullo'],
+  ['sr','sr-Cyrl-RS','Пасоши ваљака','Рокови','Нови ваљак']
 ])test('Sidebar, settings, customer links and invites in '+code,async t=>{
   const {w,q,set,act,posts}=await fixture(t,'/',{},false,'sent',[locale,'en-US']);
-  assert.equal(w.document.documentElement.lang,code);
+  assert.equal(w.document.documentElement.lang,code==='sr'?'sr-Cyrl':code);
   assert.equal(q('h1').textContent.trim(),title);
   assert.equal(q('nav a[href="/#turnaround"]').textContent,nav);
   assert.equal(q('.profile span').textContent.startsWith('pilot@example.test'),true);
   assert.equal(q('#foot a').href,'https://rollertechnic.hr/'+code+'/');
   assert.equal(q('[data-action="new"]').textContent,action);
-  assert.equal(q('#language-options').querySelectorAll('button[lang]').length,4);
+  assert.equal(q('#language-options').querySelectorAll('button[lang]').length,5);
   assert.equal(q('#language .pref-value').textContent,code.toUpperCase());
-  assert.equal(q('#language-options [aria-pressed=true]').textContent,code==='it'?'Lingua del browser':'Browsersprache');
+  assert.equal(q('#language-options [aria-pressed=true]').textContent,({it:'Lingua del browser',de:'Browsersprache',sr:'Језик прегледача'})[code]);
   set('#language','hr');
   assert.equal(w.localStorage.getItem('rt-portal-lang'),'hr');
   assert.equal(q('h1').textContent.trim(),'Putovnice valjaka');
@@ -631,7 +638,7 @@ for(const [code,locale,title,nav,action] of [
   const access=await fixture(t,'/#access',{},false,'sent',['nl-NL',locale]);
   access.act('grant-0');
   assert.equal(access.q('[name="language"]').value,code);
-  assert.equal(access.q('[name="language"]').options.length,4);
+  assert.equal(access.q('[name="language"]').options.length,5);
   const customer=await fixture(t,'/',{admin:false},false,'sent',[locale]);
   assert.ok(customer.q('.client-links a[href="/#passports"]'));
   assert.equal(customer.q('a[href="/#turnaround"],a[href="/#access"]'),null);
@@ -742,7 +749,7 @@ test('Preference menus share the website choices, remember changes and restore b
   assert.equal(q('#language').getAttribute('aria-label'),'Sprache · Deutsch');
   assert.equal(selected('language'),'auto');
   assert.equal(selected('theme'),'auto');
-  assert.deepEqual([...q('#language-options').querySelectorAll('[lang]')].map(b=>b.lang),['en','hr','de','it']);
+  assert.deepEqual([...q('#language-options').querySelectorAll('[lang]')].map(b=>b.lang),['en','hr','de','it','sr-Cyrl']);
   set('#language','hr');
   assert.equal(q('#language-options button[value=auto]').textContent,'Jezik preglednika');
   assert.equal(selected('language'),'hr');
@@ -779,11 +786,11 @@ test('Keyboard control, click outside and nested Escape work in the mobile menu'
   assert.equal(q('#language-options').hidden,false);
   assert.equal(w.document.activeElement.value,'auto');
   key('ArrowUp');
-  assert.equal(w.document.activeElement.value,'it');
+  assert.equal(w.document.activeElement.value,'sr');
   key('ArrowDown');
   assert.equal(w.document.activeElement.value,'auto');
   key('End');
-  assert.equal(w.document.activeElement.value,'it');
+  assert.equal(w.document.activeElement.value,'sr');
   key('Home');
   assert.equal(w.document.activeElement.value,'auto');
   key('Escape');
@@ -824,4 +831,26 @@ test('Icon-only preferences replace tooltips with menus and keep the rail folded
   assert.equal(q('#language').getAttribute('aria-label'),'Lingua · Italiano');
   assert.equal(q('#rail-tip').textContent,'Lingua · Italiano');
   assert.deepEqual(posts,[]);
+});
+
+test('Serbian Cyrillic search, local measurements and elapsed days preserve source records',async t=>{
+  const recordSr={...record,ref:'Навлака Ø120 х 1500',machine:'Štampač 2',size:'Ø120 мм х 1500 мм',diameter:'119,5 мм',
+    jobs:[{kind:'service',sent:'2024-01-01',received:'2024-01-22'},{kind:'service',sent:'2024-01-01',received:'2024-01-12'}]};
+  const {q,set,w,posts}=await fixture(t,'/',{admin:false,rollers:[recordSr]},false,'sent',['sr-RS']);
+  assert.equal(w.document.documentElement.lang,'sr-Cyrl');
+  assert.equal(q('#language-options [value=sr]').lang,'sr-Cyrl');
+  for(const query of ['navlaka','Штампач','Ø120x1500']){
+    set('#search',query);
+    assert.equal(q('.thumb use').getAttribute('href'),'#rt-sleeve');
+    assert.equal(q('.row .identity strong').textContent,recordSr.ref);
+  }
+  set('#language','hr');
+  set('#language','sr');
+  assert.equal(w.localStorage.getItem('rt-portal-lang'),'sr');
+  const preview=await fixture(t,'/r/abc-123',{admin:false,rollers:[recordSr]},false,'sent',['sr-Cyrl']);
+  assert.match(preview.q('#geometry').textContent,/1500 mm.*119,5 mm/);
+  assert.match(preview.q('.work-history').textContent,/21 дан ·|21 дан[^а]/);
+  assert.match(preview.q('.work-history').textContent,/11 дана/);
+  assert.match(preview.q('.work-history').textContent,/јан/);
+  assert.equal(posts.length+preview.posts.length,0);
 });

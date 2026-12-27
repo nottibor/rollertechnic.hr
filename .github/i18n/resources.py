@@ -21,6 +21,7 @@ PORTAL_LABELS = {
     'fr': 'Connexion clients',
     'es': 'Acceso para clientes',
     'pl': 'Logowanie klientów',
+    "sr": "Пријава за клијенте",
 }
 TOOL = 'tools/roller-specification.html'
 INDEX = 'engineering/index.html'
@@ -110,7 +111,8 @@ UI = {
 'Wałki według zastosowania','Znajdź odpowiednią powłokę lub usługę naprawy dla swojej linii i sprawdź, jakie dane podać w zapytaniu.',
 'Specyfikacja wałka','Wybierz wymiar na rysunku. Wpisz znane wartości i wydrukuj kartę lub dołącz ją do zapytania ofertowego.',
 'Dane do zapytania','Co sprawdzić','Powiązane materiały','Utwórz specyfikację','Poproś o wycenę','Technika wałków',
-'Jakiego wałka potrzebujesz?','Zmierz wałek, porównaj materiały lub znajdź usługę odpowiednią dla swojego zastosowania.']
+'Jakiego wałka potrzebujesz?','Zmierz wałek, porównaj materiały lub znajdź usługę odpowiednią dla swojego zastosowania.'],
+"sr": ["Техничка библиотека", "Практични водичи за мерење ваљака, трошење површине, избор еластомера и квалитет штампе. Крените од питања које вас занима.", "Ваљци по намени", "Пронађите облогу или услугу поправке за своју производну линију и проверите које податке послати уз упит.", "Израда спецификације ваљка", "Изаберите коту на цртежу. Унесите познате мере па одштампајте спецификацију или је приложите упиту.", "Шта навести у упиту", "Шта проверити", "Повезани садржаји", "Израдите спецификацију", "Затражите понуду", "Техника ваљака", "Који вам ваљак треба?", "Измерите ваљак, упоредите материјале или пронађите одговарајућу услугу."]
 }
 
 def dom(s):
@@ -201,7 +203,8 @@ class Resources:
                     'zh':'按硬度、材料和表面处理方式，对比适用于印刷、包装与工业输送的橡胶及聚氨酯辊筒包胶。',
                     'fr':'Comparez les revêtements en caoutchouc et en polyuréthane pour l’impression, l’emballage et la manutention selon la dureté, la matière et la finition.',
                     'es':'Compare los recubrimientos de caucho y poliuretano para impresión, embalaje y transporte industrial según su dureza, material y acabado.',
-                    'pl':'Porównaj powłoki gumowe i poliuretanowe do druku, produkcji opakowań i transportu pod kątem twardości, materiału i wykończenia.'
+                    'pl':'Porównaj powłoki gumowe i poliuretanowe do druku, produkcji opakowań i transportu pod kątem twardości, materiału i wykończenia.',
+                    "sr": "Упоредите гумене и полиуретанске облоге ваљака за штампу, амбалажу и транспорт према тврдоћи, материјалу и завршној обради."
                 }[self.lang]
         if file==CONTACT:
             d.select_one('.contact11_content').insert_before(dom('<div class="et-batch-link">'+self.button(et.BATCH)+'</div>'))
@@ -413,7 +416,7 @@ def legacy():
         out.parent.mkdir(parents=True,exist_ok=True)
         if out.exists():
             raise ValueError('Legacy page already exists: '+source)
-        out.write_text(f'''<!doctype html><html lang="{'zh-Hans' if lang=='zh' else lang}"><head><meta charset="utf-8">
+        out.write_text(f'''<!doctype html><html lang="{'zh-Hans' if lang=='zh' else 'sr-Cyrl' if lang=='sr' else lang}"><head><meta charset="utf-8">
 <title>Roller Technic</title><link rel="canonical" href="{BASE+target}">
 <meta http-equiv="refresh" content="0; url={target}"></head>
 <body><a href="{target}">Roller Technic</a></body></html>''')

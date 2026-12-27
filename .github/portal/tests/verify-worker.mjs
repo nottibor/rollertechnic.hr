@@ -88,7 +88,9 @@ test('Access PIN by itself cannot open the application or its assets',async()=>{
    return {bind:user=>({first:()=>active&&user===email?{companyId:'company'}:null})};
  }};
  const check=path=>load(path,jwt,{},{...env,DB});
- assert.equal((await check('/')).status,403);
+ const blocked=await check('/');
+ assert.equal(blocked.status,403);
+ assert.match(await blocked.text(),/lang="sr-Cyrl">Приступ није одобрен/);
  assert.equal((await check('/style.css')).status,403);
  assert.equal((await check('/logout')).status,302);
  active=true;

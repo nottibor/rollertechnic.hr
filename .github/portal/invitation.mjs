@@ -25,6 +25,17 @@ const copy = {
     "advice": "Non condividere il codice con nessuno. Se non ti aspettavi questo invito, segnalacelo rispondendo a questa email.",
     "country": "Croazia"
   },
+  sr: {
+    subject: 'Позивница за портал My Roller Technic',
+    preview: 'За пријаву су вам потребни само имејл адреса и једнократни код.',
+    welcome: 'Добро дошли на портал',
+    intro: 'Позивамо вас да прегледате пасоше ваљака, историју сервиса и сертификате компаније',
+    first: 'Отворите портал и унесите ову имејл адресу.',
+    second: 'При свакој пријави шаљемо вам једнократни код на ову адресу. Унесите га на порталу. Лозинка вам није потребна.',
+    action: 'Отвори портал',
+    advice: 'Никада не делите код са другима. Ако нисте очекивали ову позивницу, обавестите нас одговором на ову поруку.',
+    country: 'Хрватска',
+  },
   hr: {
     subject: 'Pozivnica za portal My Roller Technic',
     preview: 'Za prijavu su vam potrebni samo adresa e-pošte i jednokratni kod.',
@@ -71,7 +82,7 @@ function invitation(to, company, language) {
   ].join('\n\n');
 
   const html = `<!doctype html>
-<html lang="${language}">
+<html lang="${language==='sr'?'sr-Cyrl':language}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

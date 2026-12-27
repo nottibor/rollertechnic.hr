@@ -1,7 +1,10 @@
 (() => {
   const root=document.querySelector('.rt-library');
   if(!root)return;
-  const clean=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/ł/g,'l').replace(/ß/g,'ss');
+  // Index the Serbian entries in both scripts. Display the original spelling.
+  const latin={а:'a',б:'b',в:'v',г:'g',д:'d',ђ:'đ',е:'e',ж:'ž',з:'z',и:'i',ј:'j',к:'k',л:'l',љ:'lj',м:'m',н:'n',њ:'nj',о:'o',п:'p',р:'r',с:'s',т:'t',ћ:'ć',у:'u',ф:'f',х:'h',ц:'c',ч:'č',џ:'dž',ш:'š'};
+  const clean=s=>s.toLowerCase().replace(/[а-яђјљњћџ]/gu,c=>latin[c]||c)
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/ł/g,'l').replace(/ß/g,'ss');
   const input=root.querySelector('input'),empty=root.querySelector('.lib-empty');
   const buttons=Array.from(root.querySelectorAll('.lib-tabs button'));
   const groups=Array.from(root.querySelectorAll('.lib-group'),section=>({

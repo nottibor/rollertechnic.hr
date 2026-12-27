@@ -10,7 +10,7 @@ import xml.etree.ElementTree as xml
 host='https://rollertechnic.hr'
 urls=[v.text for v in xml.parse('sitemap.xml').findall('.//{*}loc')]
 pages=set(urls)
-codes={'en':'','hr':'/hr','de':'/de','it':'/it','zh-Hans':'/zh','fr':'/fr','pl':'/pl','es':'/es'}
+codes={'en':'','hr':'/hr','de':'/de','it':'/it','zh-Hans':'/zh','fr':'/fr','pl':'/pl','es':'/es','sr-Cyrl':'/sr'}
 assert len(urls)==len(pages)==len(codes)*51
 titles=set()
 descriptions=set()
@@ -91,6 +91,10 @@ for url in urls:
         assert link.select_one('svg[aria-hidden=true]'),url
         assert link['aria-label']==link['title']==floating[0].get_text(strip=True)==footer.get_text(strip=True),url
     assert login.get_text(strip=True)==login['aria-label'],url
+    if lang=='sr-Cyrl':
+        assert login['aria-label']=='Пријава за клијенте',url
+        assert d.select_one('meta[property="og:locale"]')['content']=='sr_RS',url
+        assert any('А'<=c<='я' for c in d.title.get_text()),url
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url

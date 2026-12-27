@@ -9,14 +9,15 @@
   const part = id => encodeURIComponent(id);
   const get = key => { try { return localStorage.getItem('rt-portal-'+key); } catch { return null; } };
   const set = (key,val) => { try { localStorage.setItem('rt-portal-'+key,val); } catch {} };
-  const languages = [['en','English'],['hr','Hrvatski'],['de','Deutsch'],['it','Italiano']];
+  const languages = [['en','English'],['hr','Hrvatski'],['de','Deutsch'],['it','Italiano'],['sr','Српски (ћирилица)']];
+  const tag = code => code==='sr'?'sr-Cyrl':code;
   const supported = code => languages.some(([id])=>id===code);
   const browserLanguage = () => [navigator.language,...(navigator.languages||[])]
     .map(code=>code?.toLowerCase().split(/[-_]/)[0]).find(supported) || 'en';
   const savedLanguage = get('lang');
   let languageMode = supported(savedLanguage) ? savedLanguage : 'auto';
   let lang = languageMode==='auto' ? browserLanguage() : languageMode;
-  const locale = () => ({en:'en-GB',hr:'hr-HR',de:'de-DE',it:'it-IT'})[lang];
+  const locale = () => ({en:'en-GB',hr:'hr-HR',de:'de-DE',it:'it-IT',sr:'sr-Cyrl-RS'})[lang];
   const siteRoot = () => 'https://rollertechnic.hr/' + (lang==='en'?'':lang+'/');
   const savedTheme = get('theme');
   let theme = ['light','dark'].includes(savedTheme) ? savedTheme : 'auto';
@@ -87,6 +88,7 @@
   const noCompany = () => t('Add a company first','Najprije dodajte tvrtku');
   const shortApproval = r => r.approvedBy ? t('Approved','Odobreno') : t('Awaiting review','Čeka provjeru');
   const services = () => t('Service notes','Servisne bilješke');
+  const revisionLabel = () => lang==='sr'?'Вер. ':'Rev. ';
   const reportName = () => t('Turnaround','Rokovi');
   const jobKind = k=>k==='production'?t('Manufacture','Izrada'):t('Service','Servis');
   const openJob = r=>(r.jobs||[]).find(j=>!j.received);
@@ -94,16 +96,16 @@
   const state = r => openJob(r)?'<span class="flag wait">'+jobKind(openJob(r).kind)+' · '+t('Open','Otvoreno')+'</span>':'<span class="flag '+(r.status==='active'||r.status==='ready'?'ok':r.status==='repair'?'wait':'')+'">'+text(stages()[r.status])+'</span>';
   const next = r => '<span class="'+(due(r)?'late':'')+'">'+date(r.due)+(due(r)?' · '+t('Due','Dospjelo'):'')+'</span>';
   const options = () => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = tag(lang);
     document.documentElement.dataset.theme = theme==='auto'
       ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light') : theme;
   };
-  // Use the public site's preference controls, with this portal's own four languages.
+  // Use the public site's preference controls, with this portal's own languages.
   const preference=(id,label,choices,value)=>{
     const rows=choices.map(([code,name])=>{
       const locale=id==='language'&&code!=='auto';
       const mark=locale?'<span class="pref-code" aria-hidden="true">'+code.toUpperCase()+'</span>':icon(id==='theme'?code:'language');
-      return '<button type="button" value="'+code+'" aria-pressed="'+(value===code)+'"'+(locale?' lang="'+code+'"':'')+'>'+
+      return '<button type="button" value="'+code+'" aria-pressed="'+(value===code)+'"'+(locale?' lang="'+tag(code)+'"':'')+'>'+
         mark+'<span>'+text(name)+'</span></button>';
     }).join('');
     return '<button type="button" class="pref" id="'+id+'" aria-expanded="false" aria-controls="'+id+'-options">'+
@@ -433,7 +435,7 @@
   // Keep legacy free text intact. Never interpret a tolerance, drawing reference,
   // service note, or sequence of unspecified dimensions as an exact measurement.
   const sleeveShape = r => r.construction ? r.construction==='sleeve' :
-    /\b(?:sle+v(?:es?)?|tuljac|tuljci|navlak[aeu]|manica|maniche|manicott[oi])\b/i.test(r.ref);
+    /\b(?:sle+v(?:es?)?|tuljac|tuljci|navlak[aeu]|manica|maniche|manicott[oi])\b|(?:^|[^\p{L}])навлак[аеу](?!\p{L})/iu.test(r.ref);
   const formName = sleeve => sleeve?t('Sleeve','Navlaka'):t('Roller','Valjak');
   const innerName = sleeve => sleeve?t('Bore Ø','Promjer provrta'):t('Core Ø','Promjer jezgre');
   const measure = s => {
@@ -444,8 +446,8 @@
   const decimal = n => n.toLocaleString(locale(),{useGrouping:false,maximumFractionDigits:4});
   const mm = n => n ? decimal(n)+' mm' : '—';
   function dimensions(r) {
-    const current=measure(String(r.diameter||'').replace(/^\s*[Øø⌀]\s*/,'').replace(/mm\s*$/i,''));
-    const size=String(r.size||'').trim().match(/^[Øø⌀]\s*([\d.,]+)\s*(?:mm)?\s*(?:[x×]\s*([\d.,]+)\s*(?:mm)?)?$/i);
+    const current=measure(String(r.diameter||'').replace(/^\s*[Øø⌀]\s*/,'').replace(/(?:mm|мм)\s*$/i,''));
+    const size=String(r.size||'').trim().match(/^[Øø⌀]\s*([\d.,]+)\s*(?:mm|мм)?\s*(?:[xх×]\s*([\d.,]+)\s*(?:mm|мм)?)?$/i);
     const original=measure(size?.[1]), length=original&&measure(size?.[2]);
     const inside=r.construction?measure(r.innerDiameter):null;
     const outer=current||original;
@@ -555,7 +557,7 @@
     for(const tab of view.querySelectorAll('[data-filter]'))tab.onclick=()=>{filter=tab.dataset.filter;rows();};
     rows();
   }
-  const rollerSearch=s=>fold(s).replace(/[ø⌀]\s*(?=\d)/g,'').replace(/\s*[×x]\s*(?=\d)/g,'x');
+  const rollerSearch=s=>fold(s.replace(/\s*[×xх]\s*(?=\d)/gi,'x')).replace(/[ø⌀]\s*(?=\d)/g,'');
   function rows() {
     const active=[status,company].filter(Boolean).length;
     $('show-filters').querySelector('span').textContent=active||'';
@@ -588,7 +590,10 @@
       '<span class="cover'+(!r.cover&&!r.hardness&&!r.diameter?' blank':'')+'">'+text(r.cover||'—')+'<small>'+text([r.hardness,r.diameter?'Ø\u00a0'+r.diameter+'\u00a0mm':''].filter(Boolean).join(' · '))+'</small></span>'+
       '<span class="stage">'+state(r)+'</span><span class="due'+(r.due?'':' blank')+'"><small class="mobile">'+fieldNames().due+'</small>'+next(r)+'</span><span class="approval">'+approved(r)+'</span>'+icon('arrow')+'</a>').join('');
   }
-  const fold = s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  // Search in either Serbian script without rewriting customer data.
+  const latin = {а:'a',б:'b',в:'v',г:'g',д:'d',ђ:'đ',е:'e',ж:'ž',з:'z',и:'i',ј:'j',к:'k',л:'l',љ:'lj',м:'m',н:'n',њ:'nj',о:'o',п:'p',р:'r',с:'s',т:'t',ћ:'ć',у:'u',ф:'f',х:'h',ц:'c',ч:'č',џ:'dž',ш:'š'};
+  const fold = s=>s.toLowerCase().replace(/\p{Script=Cyrillic}/gu,c=>latin[c]||c)
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
   const directoryIntro = ()=>t('Adding a company saves its name only. Invite users individually from the company’s row.',
     'Prilikom dodavanja tvrtke spremate samo naziv. Korisnike možete pozvati pojedinačno u retku tvrtke.');
   const inviteText = ()=>t('Send invitation','Pošalji pozivnicu');
@@ -690,7 +695,10 @@
   // midnight, so a local clock change cannot shorten or extend a service cycle.
   const workKinds = () => ['service','production'].map(k=>[k,jobKind(k)]);
   const days = j => (Date.parse(j.received||workDay())-Date.parse(j.sent))/86400000;
-  const daysLabel = n => n+' '+(n===1?t('day','dan'):t('days',n%10===1&&n%100!==11?'dan':'dana'));
+  const daysLabel = n => {
+    const singular = n===1 || ((lang==='hr'||lang==='sr') && n%10===1 && n%100!==11);
+    return n+' '+(singular?t('day','dan'):t('days','dana'));
+  };
   const closedState = j => j.received?t('Received','Zaprimljeno'):t('Open','Otvoreno');
   const newWork = () => t('Open job','Otvori nalog');
   const receivedLabel = () => t('Confirm receipt','Potvrdi primitak');
@@ -909,7 +917,7 @@
       '<div class="spread ruled"><strong>'+info.due+'</strong>'+next(r)+'</div></div></section>'+
       (data.jobsReady===false?'':workHistory(r))+
       (requests.length?'<section class="panel box"><h2>'+t('Repeat quote requests','Ponovljeni upiti za ponudu')+'</h2>'+
-        requests.map((q,i)=>'<article class="entry"><div class="spread"><strong>'+date(q.date)+' · Rev. '+text(q.revision)+
+        requests.map((q,i)=>'<article class="entry"><div class="spread"><strong>'+date(q.date)+' · '+revisionLabel()+text(q.revision)+
           ' · '+info.quantity+' '+text(q.quantity)+'</strong><span class="flag '+(q.closed?'':'wait')+'">'+
           (q.closed?t('Closed','Zatvoreno'):t('Open','Otvoreno'))+'</span></div>'+
           (q.by?'<small>'+reviewer(q.by)+'</small>':'')+(q.note?'<p>'+text(q.note)+'</p>':'')+
@@ -917,7 +925,7 @@
       '<section class="panel box"><div class="spread"><h2>'+services()+'</h2>'+btn('service',t('Add entry','Dodaj zapis'),'plus')+'</div>'+
       (events.length?events.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(ev=>'<article class="entry"><strong>'+date(ev.date)+'</strong>'+
       (ev.by?' · '+reviewer(ev.by):'')+'<p>'+text(ev.text)+'</p></article>').join(''):'<p>'+t('No service entries yet.','Još nema servisnih zapisa.')+'</p>')+'</section></div>'+
-      '<div class="stack"><section class="panel box"><div class="spread"><h2>'+t('Technical review','Tehnička provjera')+'</h2><strong class="revision">Rev. '+text(r.revision)+'</strong></div>'+
+      '<div class="stack"><section class="panel box"><div class="spread"><h2>'+t('Technical review','Tehnička provjera')+'</h2><strong class="revision">'+revisionLabel()+text(r.revision)+'</strong></div>'+
       '<p>'+approved(r)+'</p>'+(r.approvedBy?'<p>'+reviewer(r.approvedBy)+' · '+date(r.approvedAt)+'</p>':
       '<p>'+t('The current revision needs engineering confirmation.','Trenutačna revizija čeka potvrdu stručnjaka.')+'</p>'+
       (admin?btn('approve',t('Review revision','Pregledaj reviziju'),'check'):'') )+'</section>'+
@@ -1016,7 +1024,7 @@
     const carry=imported?[m.cert,m.log].filter(Boolean).join('\n'):'';
     ask(title,(imported?msg(t('Check each field. Only the form values below will be shared with the selected company.',
       'Provjerite sva polja. S odabranom tvrtkom podijelit će se samo podaci iz obrasca.')):'')+
-      (existing?msg(client(existing.companyId)+' · Rev. '+existing.revision):selected?msg(selected.name):selectCompany())+
+      (existing?msg(client(existing.companyId)+' · '+revisionLabel()+existing.revision):selected?msg(selected.name):selectCompany())+
       '<div class="pair">'+['ref','machine','cover','hardness','size','diameter'].map(k=>field(k,m[k],k==='ref'?'required maxlength="90"':'maxlength="160"')).join('')+
       choose('status',Object.entries(stages()),m.status || 'active')+field('due',m.due,'','date')+'</div>'+
       '<div class="pair"><label>'+fieldNames().construction+'<select name="construction">'+
@@ -1150,7 +1158,7 @@
       const q=r.requests[Number(action.slice(7))];
       if(!q||q.closed)return;
       const title=t('Close request','Zatvori upit');
-      ask(title,msg(r.ref+' · Rev. '+q.revision+' · '+fieldNames().quantity+' '+q.quantity)+
+      ask(title,msg(r.ref+' · '+revisionLabel()+q.revision+' · '+fieldNames().quantity+' '+q.quantity)+
         msg(t('Marks this request as closed for both parties. No email will be sent.',
           'Označava upit kao zatvoren za obje strane. E-poruka se neće poslati.')),title,async()=>{
           await request('requests/'+part(q.id)+'/close',{});return {};
@@ -1194,7 +1202,7 @@
     }
     if(action==='edit'&&r)edit(r);
     if(action==='approve'&&r)ask(t('Engineering approval','Tehničko odobrenje'),
-      msg(client(r.companyId)+' · Rev. '+r.revision)+'<p class="copy">'+text(lines(r))+'</p>'+
+      msg(client(r.companyId)+' · '+revisionLabel()+r.revision)+'<p class="copy">'+text(lines(r))+'</p>'+
       msg(t('Attached documents','Priloženi dokumenti')+' · '+(r.files||[]).map(f=>f.name).join(', '))+
       '<label class="confirm"><input type="checkbox" required>'+t('I am authorised to approve this revision and have reviewed the specification and its documents.',
         'Ovlašten sam za odobrenje ove revizije i provjerio sam specifikaciju i pripadajuće dokumente.')+'</label>'+
@@ -1244,7 +1252,7 @@
     if(action==='quote'&&r){quote(r);return;}
     if(action==='print'&&r){print(r);return;}
     if(action==='repeat'&&r?.approvedBy){
-      ask(repeatLabel(),msg(client(r.companyId)+' · '+r.ref+' · Rev. '+r.revision)+
+      ask(repeatLabel(),msg(client(r.companyId)+' · '+r.ref+' · '+revisionLabel()+r.revision)+
         field('quantity',1,'min="1" max="9999" step="1" required','number')+
         '<label>'+t('Note (optional)','Napomena (neobavezno)')+'<textarea name="note" maxlength="4000" rows="3"></textarea></label>'+
         msg(t('This records a request for the approved specification in the portal only. It sends no email and places no order.',

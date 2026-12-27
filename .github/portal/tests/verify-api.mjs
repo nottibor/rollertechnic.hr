@@ -559,17 +559,17 @@ test('No job changes during revocation or trash, even if the form was already op
   assert.equal(f.db.prepare("SELECT count(*) AS n FROM rt_rollers WHERE refKey='old tab'").get().n,0);
 });
 
-test('German and Italian invitations use the selected locale in both formats',async t=>{
+test('German, Italian and Serbian invitations use the selected locale in both formats',async t=>{
   const f=fixture(t);
   const {id:companyId}=await f.admin('companies',{name:'Demo'});
   for(const language of ['xx','__proto__',['it']]){
     await f.admin('members',{companyId,email:a,active:true,invite:true,language},400);
   }
   assert.equal(f.mail.length,0);
-  for(const [email,language,code,subject] of [[a,'de','Einmalcode','Einladung'],[b,'it','codice monouso','invito']]){
+  for(const [email,language,code,subject] of [[a,'de','Einmalcode','Einladung'],[b,'it','codice monouso','invito'],['rs@example.test','sr','једнократни код','Позивница']]){
     await f.admin('members',{companyId,email,active:true,invite:true,language});
     const message=f.mail.at(-1);
-    assert.ok(message.html.includes('lang="'+language+'"'));
+    assert.ok(message.html.includes('lang="'+(language==='sr'?'sr-Cyrl':language)+'"'));
     assert.ok(message.html.includes(code)&&message.text.includes(code));
     assert.ok(message.subject.includes(subject));
     assert.deepEqual(message.to,[email]);

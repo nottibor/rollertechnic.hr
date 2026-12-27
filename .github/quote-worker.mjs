@@ -60,6 +60,18 @@ const copy = {
     name: 'Ime i prezime', company: 'Tvrtka', email: 'E-pošta', phone: 'Telefon',
     product: 'Proizvod ili namjena', message: 'Poruka',
   },
+  sr: {
+    subject: 'Примили смо ваш упит', heading: ['Упит је', 'примљен.'],
+    preview: 'Сачувајте број упита за даљу преписку.',
+    intro: 'Хвала што сте се обратили компанији Roller Technic. Размотрићемо ваш упит и одговорити вам имејлом.',
+    prompt: 'Желите ли нешто да додате?',
+    reply: 'Додатне димензије, цртеже или фотографије можете нам послати у одговору на ову поруку.',
+    ref: 'Број упита', files: 'Прилози', country: 'Хрватска',
+    office: 'Захтев за понуду', officeTitle: ['Нови', 'упит.'],
+    officePreview: 'Стигао је нови упит са сајта. Одговор на ову поруку шаље се директно купцу.',
+    name: 'Име и презиме', company: 'Компанија', email: 'Имејл', phone: 'Телефон',
+    product: 'Производ или намена', message: 'Порука',
+  },
   it: {
     subject: 'Abbiamo ricevuto la tua richiesta', heading: ['Richiesta', 'ricevuta.'],
     preview: 'Conserva il numero di riferimento per le prossime comunicazioni.',
@@ -125,7 +137,7 @@ function render(lang, subject, title, preview, ref, count, contents, plain) {
   const number = 'font-family:Consolas,Menlo,"Courier New",monospace;color:#ffffff;font-size:22px;line-height:30px;font-weight:bold';
   const link = `${font};color:${navy};font-weight:600;text-decoration:none`;
   const html = `<!doctype html>
-<html lang="${lang === 'zh' ? 'zh-Hans' : lang}" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html lang="${lang === 'zh' ? 'zh-Hans' : lang === 'sr' ? 'sr-Cyrl' : lang}" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -372,7 +384,7 @@ export default {
       const data = decode(form);
       if (data.error) return fail(data.error, data.error === 'size' ? 413 : 400);
       const requested = url.searchParams.get('locale');
-      if (data.lang === 'en' && ['zh','es','fr','pl'].includes(requested)) data.lang = requested;
+      if (data.lang === 'en' && ['zh','es','fr','pl','sr'].includes(requested)) data.lang = requested;
       const id = data.requestId.toLowerCase();
       const reference = 'RT-' + id.replaceAll('-','').slice(0,12).toUpperCase();
       const office = await submitMail(env.RESEND_API_KEY,'rt-office/'+id, await officeBody({

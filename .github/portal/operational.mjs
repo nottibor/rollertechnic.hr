@@ -5,7 +5,9 @@ const words = /\b(?:prices?|pricelists?|priced|pricing|cost(?:s|ing|ed)?|cogs|ms
 export const restrictedText=s=>{
  if(typeof s!=='string')return false;
  const t=s.normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu,'').toLowerCase().replace(/[_-]/g,' ');
- return currency.test(t)||words.test(t);
+ // Match whole Serbian words without relying on ASCII-only word boundaries.
+ return currency.test(t)||words.test(t)||
+   /(?:^|[^\p{L}])(?:цен[аеуио]|ценовник\p{L}*|набавн\p{L}*|марж\p{L}*|трош(?:ак|к\p{L}*)|фактур\p{L}*|попуст\p{L}*|рабат\p{L}*|плаћањ\p{L}*|наплат\p{L}*|износ\p{L}*|понуд\p{L}*|рачун(?:а|и|е|ом|у)?|пдв|динар(?:а|и|е)?|рсд|евр(?:о|а|и|е)|rsd)(?!\p{L}|\s+палет)/u.test(t);
 };
 export function containsRestricted(x,depth=0){
  if(depth>20)return true;

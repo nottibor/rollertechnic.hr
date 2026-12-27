@@ -1,3 +1,8 @@
+@font-face {
+ font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;
+ src:url('/fonts/inter-cyrillic-wght-normal.woff2') format('woff2');
+ unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
 /* Header controls. Leave room for long CTAs and the mobile Webflow menu. */
 :root {
  color-scheme:light;
@@ -138,7 +143,7 @@ body .nav-button.product-page,body .nav-button.cleanup-cta {display:inline-flex;
  background:none;box-shadow:none;border:0;border-top:1px solid var(--pref-line);
  padding:14px 0 8px;border-radius:0
 }
-.rt-mobile-prefs .rt-language-options {grid-template-columns:repeat(4,minmax(0,1fr))}
+.rt-mobile-prefs .rt-language-options {grid-template-columns:repeat(3,minmax(0,1fr))}
 .rt-mobile-prefs .rt-theme-options {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
 .rt-mobile-prefs .rt-pop strong {
  display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;
@@ -339,6 +344,7 @@ html[data-night] body :is(#rt-consent button[value],.navigation-icon-button):is(
 .rt-suggestion button::before {content:"";position:absolute;left:0;height:50%;border-left:1px solid;opacity:.3}
 .rt-suggestion :is(a,button):hover {background:#8597d933}
 html body .rt-suggestion :focus-visible {outline:2px solid currentColor!important;outline-offset:-4px}
+html:lang(sr) .rt-mobile-prefs :is(.rt-auto,[data-mode=system])::before {content:"Ауто"}
 html:lang(zh) .rt-mobile-prefs :is(.rt-auto,[data-mode=system])::before {content:"自动"}
 html:lang(zh) body {--face:Inter,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-family:var(--face)}
 html:lang(zh) body[data-rt-inner] h1 {line-height:1.32!important;letter-spacing:normal!important}

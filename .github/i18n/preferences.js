@@ -87,7 +87,7 @@
     const codes = languageLinks.map(a => a.hreflang);
     return [...(navigator.languages || []),navigator.language].filter(Boolean)
       .map(s => s.toLowerCase().split('-')[0])
-      .map(code => code === 'zh' || code === 'cmn' ? 'zh-Hans' : code)
+      .map(code => code === 'zh' || code === 'cmn' ? 'zh-Hans' : code === 'sr' ? 'sr-Cyrl' : code)
       .find(code => codes.includes(code)) || 'en';
   }
   function target(link, explicit = true) {
@@ -115,6 +115,7 @@
   }
   // Leave the URL alone on a first visit. Keep deep links stable for sharing.
   const invitations = {
+    'sr-Cyrl':['Настави на српском','Затвори'],
     hr:['Nastavi na hrvatskom','Zatvori'], it:['Continua in italiano','Chiudi'],
     de:['Weiter auf Deutsch','Schließen'], 'zh-Hans':['切换到简体中文','关闭'],
     fr:['Continuer en français','Fermer'], es:['Continuar en español','Cerrar'],

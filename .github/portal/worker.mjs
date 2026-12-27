@@ -76,7 +76,8 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
               '<p lang="en">Access is unavailable. Sign in with the email address that received your invitation.</p>'+
               '<p lang="de">Kein Zugriff. Melden Sie sich mit der E-Mail-Adresse an, an die Ihre Einladung gesendet wurde.</p>'+
               '<p lang="it">Accesso non autorizzato. Accedi con l’indirizzo email a cui è stato inviato l’invito.</p>'+
-              '<a href="/logout">Odjava / Sign out / Abmelden / Esci</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
+              '<p lang="sr-Cyrl">Приступ није одобрен. Пријавите се имејл адресом на коју сте примили позивницу.</p>'+
+              '<a href="/logout">Odjava / Sign out / Abmelden / Esci / Одјава</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
           }
         }
         const [type,body,encoding]=assets[file];

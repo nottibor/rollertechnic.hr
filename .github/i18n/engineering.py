@@ -17,7 +17,7 @@ ASSETS=['tools.css','tools.js','machine.css','machine.js','diagnostics.css','dia
 def public_asset(name):
     return {'cost.css':'downtime.css', 'cost.js':'downtime.js'}.get(name,name)
 
-LANGS=['en','hr','it','de','zh','fr','es','pl']
+LANGS=['en','hr','it','de','zh','fr','es','pl','sr']
 
 # Short navigation, heading, meta description and card text, in the same order as ROUTES.
 NAMES={
@@ -92,7 +92,16 @@ Diagnostyka wad|Porównaj rozstaw śladów z możliwymi średnicami wałków i s
 Dobór materiału|Porównaj gumę i poliuretan z uwzględnieniem warunków pracy, środków czyszczących i procesu produkcji.
 Kalkulator przestojów|Porównaj trwałość dwóch wałków lub tulei i oszacuj liczbę godzin przestoju w roku spowodowanych ich wymianą.
 Wycena wielu wałków|Importuj arkusz lub dodaj wałki, przypisz rysunki do pozycji i wyślij jedno zapytanie.
-Cyfrowa karta wałka|Zaloguj się, aby zapisać nową kartę wałka, sprawdzić wymiary i historię serwisu lub wydrukować kod QR."""
+Cyfrowa karta wałka|Zaloguj się, aby zapisać nową kartę wałka, sprawdzić wymiary i historię serwisu lub wydrukować kod QR.""",
+"sr": """Алати
+Инжењерски алати|Конфигуришите ваљак, истражите трагове који се понављају или упоредите трајање застоја. Одштампајте резултате или их приложите упиту.
+3D конфигуратор ваљака|Обликујте жлебове на ваљку, преузмите цртеж или отворите локални 3D модел у формату STEP, IGES или STL.
+Истражите производну линију|Пратите материјал кроз пет машина. Изаберите ваљак и сазнајте његову улогу и могуће облоге.
+Дијагностика оштећења|Повежите размак трагова с могућим пречницима ваљака и истражите честе знакове трошења површине.
+Избор материјала|Упоредите гуму и полиуретан према условима рада, средствима за чишћење и производном процесу.
+Калкулатор застоја|Упоредите век трајања два ваљка или рукаваца и процените колико сати годишње одлази на замене.
+Понуда за више ваљака|Увезите табелу или додајте ваљке, повежите нацрте са ставкама и пошаљите један упит.
+Дигитални пасош ваљка|Пријавите се за чување новог пасоша ваљка, преглед мера и историје сервиса и штампање QR кода."""
 }
 def labels(lang):
     short,*rows=NAMES[lang].splitlines()
@@ -112,7 +121,8 @@ GENERAL=[
 '添加到询价单|打印 / PDF|将以下信息复制到询价单|请启用 JavaScript 或联系我们。|查看询价单',
 'Joindre à la demande|Imprimer / PDF|Copiez ces informations dans votre demande|Activez JavaScript pour utiliser cet outil ou contactez-nous.|Vérifier la demande',
 'Añadir a la consulta|Imprimir / PDF|Copie estos datos en su consulta|Active JavaScript para utilizar la herramienta o contáctenos.|Revisar la consulta',
-'Dodaj do zapytania|Drukuj / PDF|Skopiuj te dane do zapytania|Włącz JavaScript, aby użyć narzędzia, lub skontaktuj się z nami.|Sprawdź zapytanie']
+'Dodaj do zapytania|Drukuj / PDF|Skopiuj te dane do zapytania|Włącz JavaScript, aby użyć narzędzia, lub skontaktuj się z nami.|Sprawdź zapytanie',
+"Додај у упит|Штампање / PDF|Копирајте ове податке у упит|Омогућите JavaScript за рад с алатом или нам се јавите.|Преглед упита"]
 
 def artwork(index):
     """Small self-contained technical drawings, no product or customer photos."""

@@ -9,7 +9,7 @@ const sample = {
   company:'Test & Co. <img src="other">', to:"o'neil+team@example.test", language:'hr',
 };
 
-for (const language of ['hr','en']) {
+for (const language of ['hr','en','sr']) {
   test('Invitation is scoped to one approved address and localized in HTML and text ('+language+')',async()=>{
     let attempted;
     const result=await sendInvitation({...sample, language},async(url,options)=>{
@@ -33,10 +33,10 @@ for (const language of ['hr','en']) {
     assert.deepEqual(msg.to,[sample.to]);
     assert.equal(msg.cc,undefined);
     assert.equal(msg.bcc,undefined);
-    assert.match(msg.subject,language==='hr'?/Pozivnica/:/Your invitation/);
+    assert.match(msg.subject,language==='sr'?/Позивница/:language==='hr'?/Pozivnica/:/Your invitation/);
     const dom=new JSDOM(msg.html);
     const doc=dom.window.document;
-    assert.equal(doc.documentElement.lang,language);
+    assert.equal(doc.documentElement.lang,language==='sr'?'sr-Cyrl':language);
     assert.equal(doc.title,msg.subject);
     assert.equal(doc.querySelectorAll('img').length,1);
     assert.equal(doc.querySelector('img').src,'https://rollertechnic.hr/images/rt-mail-logo.png');
@@ -46,9 +46,9 @@ for (const language of ['hr','en']) {
     for (const content of [doc.body.textContent,msg.text]) {
       assert.ok(content.includes(sample.company));
       assert.ok(content.includes(sample.to));
-      assert.match(content,language==='hr'?/svakoj prijavi.+jednokratni kod/i:/each time you sign in.+one-time code/i);
-      assert.match(content,language==='hr'?/Lozinka vam nije potrebna/:/No password is required/);
-      assert.match(content,language==='hr'?/niste očekivali ovu pozivnicu/:/weren’t expecting this invitation/);
+      assert.match(content,language==='sr'?/свакој пријави.+једнократни код/u:language==='hr'?/svakoj prijavi.+jednokratni kod/i:/each time you sign in.+one-time code/i);
+      assert.match(content,language==='sr'?/Лозинка вам није потребна/u:language==='hr'?/Lozinka vam nije potrebna/:/No password is required/);
+      assert.match(content,language==='sr'?/нисте очекивали ову позивницу/u:language==='hr'?/niste očekivali ovu pozivnicu/:/weren’t expecting this invitation/);
       assert.doesNotMatch(content,/€|cijen[ae]|račun|ponud[ae]|price|cost|invoice|quote|margin/i);
     }
     dom.window.close();

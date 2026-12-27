@@ -54,8 +54,8 @@ def version(asset):
 
 
 host = "https://rollertechnic.hr"
-names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch", "zh": "简体中文", "fr": "Français", "es": "Español", "pl": "Polski"}
-tags = {k: "zh-Hans" if k == "zh" else k for k in names}
+names = {"en": "English", "hr": "Hrvatski", "it": "Italiano", "de": "Deutsch", "zh": "简体中文", "fr": "Français", "es": "Español", "pl": "Polski", "sr": "Српски (ћирилица)"}
+tags = {k: {"zh": "zh-Hans", "sr": "sr-Cyrl"}.get(k, k) for k in names}
 short = {k: "中文" if k == "zh" else k.upper() for k in names}
 prefix = {k: ("" if k == "en" else "/" + k) for k in names}
 pages = {
@@ -189,7 +189,7 @@ def metadata(d, lang, file, T):
         d.new_tag(
             "meta",
             property="og:locale",
-            content={"en": "en_GB", "hr": "hr_HR", "it": "it_IT", "de": "de_DE", "zh": "zh_CN", "fr": "fr_FR", "es": "es_ES", "pl": "pl_PL"}[lang],
+            content={"en": "en_GB", "hr": "hr_HR", "it": "it_IT", "de": "de_DE", "zh": "zh_CN", "fr": "fr_FR", "es": "es_ES", "pl": "pl_PL", "sr": "sr_RS"}[lang],
         )
     )
     for sc in d.select('script[type="application/ld+json"]'):
@@ -219,7 +219,7 @@ early = """(()=>{
  if(location.pathname!=='/' || new URLSearchParams(location.search).get('lang')==='en')return;
  // Browser preferences are suggestions. Redirect only on a saved, explicit choice.
  const choices=[get('rt-lang')];
- const chosen=choices.filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).map(x=>x==='cmn'?'zh':x).find(x=>['en','hr','it','de','zh','fr','es','pl'].includes(x));
+ const chosen=choices.filter(Boolean).map(x=>x.toLowerCase().split('-')[0]).map(x=>x==='cmn'?'zh':x).find(x=>['en','hr','it','de','zh','fr','es','pl','sr'].includes(x));
  if(chosen&&chosen!=='en')location.replace('/'+chosen+'/'+location.search+location.hash);
 })();"""
 icons = {
@@ -247,8 +247,9 @@ def preferences(d, lang, file, T):
         "it": "Lingua del browser",
         "de": "Browsersprache",
         "zh": "浏览器语言", "fr": "Langue du navigateur", "es": "Idioma del navegador", "pl": "Język przeglądarki",
+        "sr": "Језик прегледача",
     }[lang]
-    automatic = {"en":"Automatic","hr":"Automatski","it":"Automatico","de":"Automatisch","zh":"自动","fr":"Automatique","es":"Automático","pl":"Automatyczny"}[lang]
+    automatic = {"en":"Automatic","hr":"Automatski","it":"Automatico","de":"Automatisch","zh":"自动","fr":"Automatique","es":"Automático","pl":"Automatyczny", "sr": "Аутоматски"}[lang]
     def choice(mode):
         text = automatic if mode == "system" else escape(T(mode.title()))
         return f'<button type="button" data-mode="{mode}" aria-label="{text}">{icon(mode)}<span class="rt-option-name">{text}</span></button>'
@@ -280,6 +281,7 @@ def preferences(d, lang, file, T):
         "it": "Menu",
         "de": "Menü",
         "zh": "菜单", "fr":"Menu", "es":"Menú", "pl":"Menu",
+        "sr": "Мени",
     }[lang]
     d.select_one(".w-nav-brand")["aria-label"] = T("Roller Technic home")
     d.select_one(".nav-button-wrapper-4").insert(
@@ -415,6 +417,7 @@ def build():
                     "hr": "Kada odaberete jezik ili temu, preglednik lokalno sprema vaš odabir (rt-lang i rt-theme). Odabir možete promijeniti u zaglavlju ili izbrisati u postavkama podataka web-mjesta u pregledniku.",
                     "de": "Wenn Sie eine Sprache oder ein Erscheinungsbild wählen, speichert Ihr Browser diese Einstellung lokal (rt-lang und rt-theme). Sie können sie in der Kopfzeile ändern oder über die Websitedaten Ihres Browsers löschen.",
                     "it": "Quando scegli la lingua o il tema, il browser salva la preferenza in locale (rt-lang e rt-theme). Puoi modificarla in alto nella pagina o cancellare i dati del sito nel browser.",
+                    "sr": "Када изаберете језик или тему, прегледач локално чува ваш избор (rt-lang и rt-theme). Избор можете променити у заглављу или избрисати у подешавањима података сајта у прегледачу.",
                 }[lang]
                 note.string += " " + {
                     "en":"If you transfer a roller specification, your browser keeps the values in this tab until the form reads them. The form accepts them for five minutes. They are sent to us only when you submit the enquiry.",
@@ -424,7 +427,8 @@ def build():
                     "zh":"转入辊筒规格时，浏览器会在当前标签页中暂存数据，直至表单读取。表单只接受五分钟内转入的数据。仅当您提交询价时，我们才会收到这些信息。",
                     "fr":"Si vous transférez une fiche, le navigateur conserve les données dans cet onglet jusqu’à leur lecture par le formulaire, qui les accepte pendant cinq minutes. Nous les recevons uniquement à l’envoi de la demande.",
                     "es":"Si transfiere una ficha técnica, el navegador conserva los datos en esta pestaña hasta que el formulario los lee. El formulario los acepta durante cinco minutos. Solo los recibimos cuando envía su solicitud.",
-                    "pl":"Podczas przenoszenia specyfikacji przeglądarka przechowuje dane w tej karcie do czasu ich odczytania przez formularz. Formularz przyjmuje dane przez pięć minut. Otrzymujemy je dopiero po wysłaniu zapytania."
+                    "pl":"Podczas przenoszenia specyfikacji przeglądarka przechowuje dane w tej karcie do czasu ich odczytania przez formularz. Formularz przyjmuje dane przez pięć minut. Otrzymujemy je dopiero po wysłaniu zapytania.",
+                    "sr": "При преносу спецификације ваљка прегледач чува вредности у овој картици док их образац не преузме. Образац их прихвата пет минута. Шаљу нам се тек када пошаљете упит."
                 }[lang]
                 note.string += " " + {
                     "en":"Other tool summaries use the same transfer. Spreadsheets are read locally. New passports are saved in the customer portal after sign-in. Portal QR codes link to a record that requires authorised access. Older encrypted copies remain on your device until removed and are never imported automatically.",
@@ -434,7 +438,8 @@ def build():
                     "zh":"其他工具摘要以相同方式传输。表格在本地读取。登录客户门户后才能保存新档案。通过门户二维码查看档案需要访问权限。旧版加密副本会保留在设备上，直至删除，不会自动导入。",
                     "fr":"Il en va de même pour les autres résumés. Les feuilles sont lues localement. Les nouveaux passeports sont enregistrés dans l’espace client après connexion. Le code QR du portail mène à une fiche dont l’accès nécessite une autorisation. Les anciennes copies chiffrées restent sur votre appareil jusqu’à leur suppression, sans importation automatique.",
                     "es":"Los demás resúmenes se transfieren igual. Las hojas se leen localmente. Los nuevos pasaportes se guardan en el portal de clientes tras iniciar sesión. El código QR del portal conduce a una ficha de acceso restringido. Las copias cifradas anteriores se conservan en el dispositivo hasta que se eliminen y no se importan automáticamente.",
-                    "pl":"Tak samo przekazywane są inne podsumowania. Arkusze są odczytywane lokalnie. Nowe karty zapisuje się w portalu klienta po zalogowaniu. Kod QR prowadzi do karty wymagającej uprawnień. Starsze zaszyfrowane kopie pozostają na urządzeniu do czasu usunięcia i nie są importowane automatycznie."
+                    "pl":"Tak samo przekazywane są inne podsumowania. Arkusze są odczytywane lokalnie. Nowe karty zapisuje się w portalu klienta po zalogowaniu. Kod QR prowadzi do karty wymagającej uprawnień. Starsze zaszyfrowane kopie pozostają na urządzeniu do czasu usunięcia i nie są importowane automatycznie.",
+                    "sr": "Сажеци осталих алата преносе се једнако. Табеле се читају локално. Нове пасоше чувате на порталу за клијенте након пријаве. QR код води до записа за који је потребан одобрен приступ. Старе шифроване копије остају на уређају док их не уклоните и не увозе се аутоматски."
                 }[lang]
                 d.find(
                     string=lambda x: x

@@ -16,6 +16,7 @@ const binary=async (path,type)=>[type,(await readFile(resolve(here,path))).toStr
 const assets={
   '/inter-latin.woff2':await binary(font+'files/inter-latin-wght-normal.woff2','font/woff2'),
   '/inter-latin-ext.woff2':await binary(font+'files/inter-latin-ext-wght-normal.woff2','font/woff2'),
+  '/inter-cyrillic.woff2':await binary(font+'files/inter-cyrillic-wght-normal.woff2','font/woff2'),
   '/inter-license.txt':['text/plain',await read(font+'LICENSE')],
   '/images/favicon.png':await binary(resolve(repo,'images/favicon.png'),'image/png'),
   '/images/webclip.png':await binary(resolve(repo,'images/webclip.png'),'image/png'),

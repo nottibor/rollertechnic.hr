@@ -15,7 +15,8 @@ COPY={
 'zh':"离线工具箱|将当前语言的工具、CAD 查看器和指南保存到此设备。询价和访问客户记录需要联网。|离线保存|安装应用|保存中…|可离线使用|移除下载|请检查网络连接和存储空间后重试。|在浏览器菜单中选择“安装应用”或“分享 → 添加到主屏幕”。|当前离线 · 询价和客户登录需要联网。|更新下载",
 'fr':"Atelier hors ligne|Enregistrez les outils, la visionneuse CAO et les guides dans cette langue sur cet appareil. Une connexion est nécessaire pour les demandes et les dossiers clients.|Enregistrer hors ligne|Installer l’application|Enregistrement…|Disponible hors ligne|Supprimer le téléchargement|Vérifiez la connexion et l’espace disponible.|Dans le navigateur, choisissez Installer l’application ou Partager → Sur l’écran d’accueil.|Hors ligne · Reconnexion requise pour les devis et l’espace client.|Actualiser le téléchargement",
 'es':"Taller sin conexión|Guarda las herramientas, el visor CAD y las guías en este idioma. Para las consultas y los datos de clientes necesitas conexión.|Guardar sin conexión|Instalar aplicación|Guardando…|Disponible sin conexión|Eliminar descarga|Comprueba la conexión y el espacio disponible.|En el navegador elige Instalar aplicación o Compartir → Añadir a pantalla de inicio.|Sin conexión · Las consultas y el acceso de clientes requieren conexión.|Actualizar descarga",
-'pl':"Warsztat offline|Zapisz narzędzia, przeglądarkę CAD i poradniki w tym języku na urządzeniu. Zapytania i dane klientów wymagają połączenia.|Zapisz offline|Zainstaluj aplikację|Zapisywanie…|Dostępne offline|Usuń pobrane dane|Sprawdź połączenie i wolne miejsce.|W menu przeglądarki wybierz Zainstaluj aplikację lub Udostępnij → Dodaj do ekranu głównego.|Offline · Zapytania i logowanie klienta wymagają połączenia.|Odśwież pobrane dane"
+'pl':"Warsztat offline|Zapisz narzędzia, przeglądarkę CAD i poradniki w tym języku na urządzeniu. Zapytania i dane klientów wymagają połączenia.|Zapisz offline|Zainstaluj aplikację|Zapisywanie…|Dostępne offline|Usuń pobrane dane|Sprawdź połączenie i wolne miejsce.|W menu przeglądarki wybierz Zainstaluj aplikację lub Udostępnij → Dodaj do ekranu głównego.|Offline · Zapytania i logowanie klienta wymagają połączenia.|Odśwież pobrane dane",
+"sr": "Рад ван мреже|Сачувајте алате, CAD прегледач и водиче на овом језику. За упите и податке купаца потребна је веза.|Сачувај за рад ван мреже|Инсталирај апликацију|Чување…|Доступно ван мреже|Уклони преузето|Проверите везу и слободан простор па покушајте поново.|У менију прегледача изаберите Инсталирај апликацију или Дели → Додај на почетни екран.|Без мреже · За упит и пријаву потребна је веза.|Освежи преузето"
 }
 
 def local_menu(d):
@@ -61,7 +62,7 @@ def publish(prefix):
     from resources import GUIDES,INDEX,article
     routes=[*et.ROUTES,INDEX,*(article(key) for key in GUIDES)]
     packs={}
-    assets={'/fonts/inter-latin-wght-normal.woff2','/fonts/inter-latin-ext-wght-normal.woff2','/images/rt-app-192.png','/images/rt-app-512.png'}
+    assets={'/fonts/inter-cyrillic-wght-normal.woff2','/fonts/inter-latin-wght-normal.woff2','/fonts/inter-latin-ext-wght-normal.woff2','/images/rt-app-192.png','/images/rt-app-512.png'}
     for lang,pre in prefix.items():
         packs[lang]=[pre+'/'+file.removesuffix('index.html') for file in routes]
         assets.add('/rt-'+lang+'.webmanifest')

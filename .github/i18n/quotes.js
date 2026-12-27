@@ -12,7 +12,7 @@
   const errors = JSON.parse(labels.messages);
   const lang = document.documentElement.lang;
   const chinese = lang === 'zh-Hans';
-  const receiptLocale = chinese ? 'zh' : ['fr','es','pl'].includes(lang) ? lang : null;
+  const receiptLocale = chinese ? 'zh' : lang === 'sr-Cyrl' ? 'sr' : ['fr','es','pl'].includes(lang) ? lang : null;
   const picker = form.querySelector('#rt-files');
   const formats = form.querySelector('#q-formats');
   const accepted = new Set(picker.accept.split(','));
@@ -128,7 +128,7 @@
         function execute() {
           try {
             widget = window.turnstile.render('#q-turnstile', {
-              sitekey, language: chinese ? 'zh-cn' : lang, action: 'quote', execution: 'execute',
+              sitekey, language: chinese ? 'zh-cn' : lang === 'sr-Cyrl' ? 'sr' : lang, action: 'quote', execution: 'execute',
               retry: 'never', 'response-field': false,
               callback: token => token ? resolve(token) : fail(),
               'error-callback': fail, 'expired-callback': fail,

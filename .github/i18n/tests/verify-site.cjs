@@ -69,6 +69,15 @@ test('first visit stays on the requested URL and only saved explicit choices red
   w.localStorage.setItem('rt-theme','light');early();assert.ok(!d.documentElement.hasAttribute('data-night'));
 });
 
+test('Serbian browser preferences suggest Cyrillic and saved choices redirect',t=>{
+  const {w,$,run,early,navigations}=page(t,'/',['sr-Cyrl-RS']);
+  early();run('preferences');
+  assert.equal(navigations.length,0);
+  assert.equal($('.rt-suggestion a').href,host+'/sr/');
+  w.localStorage.setItem('rt-lang','sr-Cyrl');
+  early();
+  assert.equal(navigations.at(-1),host+'/sr/');
+});
 test('A first visit offers a language without moving or hiding the page',t=>{
   const {w,$,run,early,navigations}=page(t,'/',['zh-Hans-CN'],'?src=web#industries');
   early();run('preferences');
@@ -107,7 +116,7 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   td.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
   assert.ok(!td.open);
   const login=$('body > a.rr-login-float');
-  const full={en:'Client login',hr:'Prijava za kupce',it:'Accesso clienti',de:'Kundenlogin',[zh]:'客户登录',fr:'Connexion clients',es:'Acceso para clientes',pl:'Logowanie klientów'};
+  const full={'sr-Cyrl':'Пријава за клијенте',en:'Client login',hr:'Prijava za kupce',it:'Accesso clienti',de:'Kundenlogin',[zh]:'客户登录',fr:'Connexion clients',es:'Acceso para clientes',pl:'Logowanie klientów'};
   assert.equal(login.textContent.trim(),full[code]);
   assert.equal(login.getAttribute('aria-label'),full[code]);
   assert.equal($('.nav-menu-list > a.rr-login').textContent.trim(),full[code]);
@@ -210,9 +219,10 @@ for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, va
   const call=calls[0],body=call.body;
   assert.equal(call.method,'POST');assert.equal(call.headers['X-Turnstile-Token'],'local-token');
   assert.equal(call.url.pathname,'/quote');assert.equal(call.url.protocol,'https:');
-  assert.equal(widgets[0].action,'quote');assert.equal(widgets[0].language.toLowerCase(),code===zh?'zh-cn':code);
-  assert.equal(body.get('lang'),[zh,'fr','es','pl'].includes(code)?'en':code);
+  assert.equal(widgets[0].action,'quote');assert.equal(widgets[0].language.toLowerCase(),code===zh?'zh-cn':code==='sr-Cyrl'?'sr':code);
+  assert.equal(body.get('lang'),[zh,'fr','es','pl','sr-Cyrl'].includes(code)?'en':code);
   if(code===zh)assert.equal(call.url.searchParams.get('locale'),'zh');
+  else if(code==='sr-Cyrl')assert.equal(call.url.searchParams.get('locale'),'sr');
   else if(['fr','es','pl'].includes(code))assert.equal(call.url.searchParams.get('locale'),code);
   else assert.equal(call.url.searchParams.get('locale'),null);
   for(const [name,value] of Object.entries(vals))assert.equal(body.get(name),value);
@@ -262,4 +272,20 @@ test('Footer consent controls reopen and withdraw without tracking before opt-in
     assert.equal(panel.hidden,true);
     assert.equal(events.length,1);
   }
+});
+
+test('Serbian terms match in Cyrillic and Latin across the engineering library',t=>{
+  const {w,d,run,$}=page(t,'/sr/engineering/',['sr-RS']);
+  run('reference');
+  const input=$('.rt-library input');
+  function find(query){
+    input.value=query;
+    input.dispatchEvent(new w.Event('input'));
+    return [...d.querySelectorAll('.lib-list > :not([hidden])')].map(n=>n.textContent);
+  }
+  const results=find('Завршни пречник');
+  assert.ok(results.some(text=>text.includes('Завршни пречник')));
+  assert.deepEqual(find('završni prečnik'),results);
+  assert.deepEqual(find('zavrsni precnik'),results);
+  assert.deepEqual(find('ваљци'),find('valjci'));
 });
