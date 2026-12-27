@@ -1,0 +1,10 @@
+import { defineConfig } from "cf/config";
+
+// Only the public site. The quote form and customer portal deploy independently.
+export default defineConfig({
+  worker: {
+    name: "rollertechnic-site",
+    compatibilityDate: "2026-12-28",
+    assets: { htmlHandling: "none", notFoundHandling: "none" },
+  },
+});

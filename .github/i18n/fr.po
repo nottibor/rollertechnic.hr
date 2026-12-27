@@ -1654,8 +1654,8 @@ msgstr "Nous utilisons vos coordonnées, les informations sur votre entreprise, 
 msgid "Website delivery"
 msgstr "Hébergement et diffusion du site"
 
-msgid "GitHub Pages hosts the website and Cloudflare delivers and protects it. These providers receive technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
-msgstr "GitHub Pages héberge le site. Cloudflare en assure la diffusion et la protection. Ces prestataires reçoivent des informations techniques, notamment l’adresse IP et les détails des requêtes, pour afficher les pages et prévenir les abus. Les pages chargent également des polices et des bibliothèques de scripts auprès de prestataires externes. Ces traitements reposent sur notre intérêt légitime à exploiter un site fiable et sécurisé."
+msgid "Cloudflare hosts, delivers and protects this website. It receives technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
+msgstr "Cloudflare héberge le site et en assure la diffusion et la protection. Cloudflare reçoit des informations techniques, notamment l’adresse IP et les détails des requêtes, pour afficher les pages et prévenir les abus. Les pages chargent également des polices et des bibliothèques de scripts auprès de prestataires externes. Ces traitements reposent sur notre intérêt légitime à exploiter un site fiable et sécurisé."
 
 msgid "Optional page analytics"
 msgstr "Mesure d’audience facultative"

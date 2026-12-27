@@ -1654,8 +1654,8 @@ msgstr "Podatke za kontakt, podatke o tvrtki, tehničke specifikacije i korespon
 msgid "Website delivery"
 msgstr "Rad mrežne stranice"
 
-msgid "GitHub Pages hosts the website and Cloudflare delivers and protects it. These providers receive technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
-msgstr "Stranica je smještena na servisu GitHub Pages, a Cloudflare osigurava isporuku sadržaja i zaštitu stranice. Ti pružatelji usluga primaju tehničke podatke poput IP adrese i pojedinosti zahtjeva kako bi vam prikazali stranice i spriječili zlouporabu. Naše stranice učitavaju i fontove te biblioteke skripti vanjskih pružatelja usluga. Pravna osnova je naš legitimni interes za pouzdan i siguran rad stranice."
+msgid "Cloudflare hosts, delivers and protects this website. It receives technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
+msgstr "Cloudflare pruža uslugu smještaja, isporuke i zaštite ove stranice. Prima tehničke podatke poput IP adrese i pojedinosti zahtjeva radi prikaza stranica i sprječavanja zlouporabe. Naše stranice učitavaju i fontove te biblioteke skripti vanjskih pružatelja usluga. Pravna osnova je naš legitimni interes za pouzdan i siguran rad stranice."
 
 msgid "Optional page analytics"
 msgstr "Neobvezna analitika posjeta"

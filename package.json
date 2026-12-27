@@ -1,0 +1,12 @@
+{
+  "name": "rollertechnic-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash .github/hosting/build.sh",
+    "deploy": "cf deploy ./dist"
+  },
+  "devDependencies": {
+    "cf": "1.4.0"
+  }
+}

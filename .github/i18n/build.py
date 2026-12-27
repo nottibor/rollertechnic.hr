@@ -1,4 +1,4 @@
-"""Generate localized Webflow exports after the main Pages preparation step.
+"""Generate localized Webflow exports after the Webflow preparation step.
 Edit the gettext catalogs in .github/i18n with any PO editor. English text is
 the lookup key. Keep the original HTML paths and shared media in the site root.
 """

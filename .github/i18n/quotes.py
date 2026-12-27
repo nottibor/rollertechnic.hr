@@ -267,7 +267,7 @@ def notice(doc, lang):
     else:
         sentence.replace_with(before + after.lstrip())
     date = doc.select_one(".text-size-medium-4")
-    date.string = date.get_text().replace("16", "25", 1)
+    date.string = date.get_text().replace("16", "28", 1)
 
 
 def render(doc, lang, destination, privacy, version):

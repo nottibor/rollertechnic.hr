@@ -1654,8 +1654,8 @@ msgstr "Wir verwenden Ihre Kontaktdaten, Unternehmensangaben, technischen Spezif
 msgid "Website delivery"
 msgstr "Bereitstellung der Website"
 
-msgid "GitHub Pages hosts the website and Cloudflare delivers and protects it. These providers receive technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
-msgstr "GitHub Pages hostet diese Website. Cloudflare stellt die Inhalte bereit und schützt die Website. Diese Anbieter erhalten technische Daten wie IP-Adressen und Informationen zu den Anfragen, um die Seiten auszuliefern und Missbrauch vorzubeugen. Unsere Seiten laden außerdem Schriftarten und Skriptbibliotheken von externen Anbietern. Grundlage ist unser berechtigtes Interesse am zuverlässigen und sicheren Betrieb der Website."
+msgid "Cloudflare hosts, delivers and protects this website. It receives technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
+msgstr "Cloudflare hostet diese Website, stellt die Inhalte bereit und schützt die Website. Dabei erhält Cloudflare technische Daten wie IP-Adressen und Informationen zu den Anfragen, um die Seiten auszuliefern und Missbrauch vorzubeugen. Unsere Seiten laden außerdem Schriftarten und Skriptbibliotheken von externen Anbietern. Grundlage ist unser berechtigtes Interesse am zuverlässigen und sicheren Betrieb der Website."
 
 msgid "Optional page analytics"
 msgstr "Freiwillige Seitenaufrufanalyse"
