@@ -14,10 +14,12 @@
   const browserLanguage = () => [navigator.language,...(navigator.languages||[])]
     .map(code=>code?.toLowerCase().split(/[-_]/)[0]).find(supported) || 'en';
   const savedLanguage = get('lang');
-  let lang = supported(savedLanguage) ? savedLanguage : browserLanguage();
+  let languageMode = supported(savedLanguage) ? savedLanguage : 'auto';
+  let lang = languageMode==='auto' ? browserLanguage() : languageMode;
   const locale = () => ({en:'en-GB',hr:'hr-HR',de:'de-DE',it:'it-IT'})[lang];
   const siteRoot = () => 'https://rollertechnic.hr/' + (lang==='en'?'':lang+'/');
-  let theme = get('theme') || 'auto';
+  const savedTheme = get('theme');
+  let theme = ['light','dark'].includes(savedTheme) ? savedTheme : 'auto';
   let data, pending = false, toastTimer, sequence = 0;
   let filter = 'all', query = '', company = '', status = '';
   let directoryQuery='', directoryFilter='all', expanded='';
@@ -60,6 +62,7 @@
     pw:t('Passport passphrase','Lozinka putovnice'),pdf:t('PDF document','PDF dokument')
   });
   const paths = {
+    collapse:'M14.5 6l-6 6 6 6',
     companies:'M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2m-2 4h2',
     person:'M15.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M5 20v-2a7 5 0 0 1 14 0v2',
     menu:'M4 6h16M4 12h16M4 18h16', filter:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5v4h4V5zM13 15v4h4v-4z',
@@ -95,7 +98,99 @@
     document.documentElement.dataset.theme = theme==='auto'
       ? (window.matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light') : theme;
   };
+  // Use the public site's preference controls, with this portal's own four languages.
+  const preference=(id,label,choices,value)=>{
+    const rows=choices.map(([code,name])=>{
+      const locale=id==='language'&&code!=='auto';
+      const mark=locale?'<span class="pref-code" aria-hidden="true">'+code.toUpperCase()+'</span>':icon(id==='theme'?code:'language');
+      return '<button type="button" value="'+code+'" aria-pressed="'+(value===code)+'"'+(locale?' lang="'+code+'"':'')+'>'+
+        mark+'<span>'+text(name)+'</span></button>';
+    }).join('');
+    return '<button type="button" class="pref" id="'+id+'" aria-expanded="false" aria-controls="'+id+'-options">'+
+      '<span class="pref-icon"></span><span class="rail-name">'+text(label)+'</span><span class="pref-value"></span></button>'+
+      '<div id="'+id+'-options" class="pref-pop" role="group" aria-label="'+text(label)+'" hidden>'+
+      '<strong>'+text(label)+'</strong>'+rows+'</div>';
+  };
+  const activePref=()=>$('mast').querySelector('.pref[aria-expanded=true]');
+  function closePref(restore=false){
+    const trigger=activePref();
+    if(!trigger)return;
+    trigger.setAttribute('aria-expanded','false');
+    trigger.nextElementSibling.hidden=true;
+    if(restore)trigger.focus({preventScroll:true});
+  }
+  function positionPref(){
+    const trigger=activePref();
+    if(!trigger)return;
+    const panel=trigger.nextElementSibling, rect=trigger.getBoundingClientRect();
+    const height=panel.offsetHeight;
+    // Place the panel next to the rail, or above/below its row on mobile.
+    let top=rect.bottom-height;
+    if(window.innerWidth<992){
+      top=rect.bottom+height+18<=window.innerHeight?rect.bottom+6:rect.top-height-6;
+    }
+    panel.style.setProperty('--pref-top',top+'px');
+    panel.style.setProperty('--pref-height',height+'px');
+  }
+  function initPrefs(){
+    for(const trigger of $('site-menu').querySelectorAll('.pref')){
+      const panel=trigger.nextElementSibling, buttons=[...panel.querySelectorAll('button')];
+      const isLanguage=trigger.id==='language';
+      const paint=()=>{
+        const current=isLanguage?lang:theme;
+        const name=buttons.find(b=>b.value===current).lastElementChild.textContent;
+        trigger.querySelector('.pref-icon').innerHTML=icon(isLanguage?'language':theme);
+        trigger.querySelector('.pref-value').textContent=isLanguage?lang.toUpperCase():name;
+        trigger.setAttribute('aria-label',trigger.querySelector('.rail-name').textContent+' · '+name);
+        trigger.value=current;
+      };
+      paint();
+      function open(){
+        closePref();
+        $('rail-tip').hidden=true;
+        trigger.setAttribute('aria-expanded','true');
+        panel.hidden=false;
+        positionPref();
+        panel.querySelector('[aria-pressed=true]').focus();
+      }
+      trigger.onclick=()=>panel.hidden?open():closePref();
+      trigger.onkeydown=e=>{
+        if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();open();}
+      };
+      panel.onkeydown=e=>{
+        const i=buttons.indexOf(e.target);
+        const next={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:buttons.length-1}[e.key];
+        if(typeof next!=='number')return;
+        e.preventDefault();
+        buttons[(next+buttons.length)%buttons.length].focus();
+      };
+      for(const choice of buttons)choice.onclick=()=>{
+        if(isLanguage){
+          const mobile=menuOpen(), menuY=$('site-menu').scrollTop, barY=$('mast').querySelector('.bar').scrollTop;
+          closePref();
+          languageMode=choice.value;
+          lang=languageMode==='auto'?browserLanguage():languageMode;
+          set('lang',languageMode);
+          $('alerts').textContent='';
+          data?render():load();
+          if(mobile)setMenu(true);
+          $('mast').querySelector('.bar').scrollTop=barY;
+          $('site-menu').scrollTop=menuY;
+          $('language').focus({preventScroll:true});
+        }else{
+          theme=choice.value;
+          set('theme',theme);
+          options();
+          for(const b of buttons)b.setAttribute('aria-pressed',String(b===choice));
+          paint();
+          closePref(true);
+        }
+      };
+    }
+    $('site-menu').onscroll=positionPref;
+  }
   function setMenu(open) {
+    if(!open)closePref();
     const toggle=$('menu-toggle');
     if(!toggle)return;
     toggle.setAttribute('aria-expanded',String(open));
@@ -104,44 +199,159 @@
   }
   const menuOpen=()=>$('menu-toggle')?.getAttribute('aria-expanded')==='true';
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&menuOpen()){setMenu(false);$('menu-toggle').focus();}
+    if(e.key!=='Escape')return;
+    if(activePref()){closePref(true);return;}
+    if(menuOpen()){setMenu(false);$('menu-toggle').focus();}
   });
   for(const event of ['click','focusin'])document.addEventListener(event,e=>{
+    const trigger=activePref();
+    if(trigger&&!trigger.contains(e.target)&&!trigger.nextElementSibling.contains(e.target))closePref();
     if(menuOpen()&&(!e.composedPath().includes($('mast'))||(event==='click'&&e.target.closest('#mast a'))))setMenu(false);
   });
   window.matchMedia?.('(max-width: 991px)').addEventListener?.('change',()=>setMenu(false));
+  // Only presentation preferences persist. The width survives folding, re-renders and smaller displays.
+  const railMin=220, railFolded=80;
+  const railLimit=()=>Math.max(railMin,Math.min(384,Math.floor(window.innerWidth*.28),window.innerWidth-736));
+  const savedWidth=Number(get('rail-width'));
+  let railWidth=Number.isInteger(savedWidth)&&savedWidth>=railMin&&savedWidth<=384?savedWidth:0;
+  let compact=get('rail-compact')==='1';
+  const visibleWidth=()=>Math.min(railLimit(),railWidth||Math.round(Math.max(240,Math.min(276,window.innerWidth*.18))));
+  const saveRail=()=>{set('rail-width',railWidth);set('rail-compact',compact?'1':'0');};
+  function drawRail(){
+    const toggle=$('rail-toggle'), grip=$('rail-resize');
+    if(!toggle)return;
+    const folded=compact&&window.innerWidth>=992;
+    document.body.classList.toggle('rail-compact',folded);
+    document.body.style.setProperty('--rail-width',visibleWidth()+'px');
+    $('rail-tip').hidden=true;
+    const profile=$('mast').querySelector('.profile');
+    if(profile)profile.tabIndex=folded?0:-1;
+    const label=folded?t('Expand sidebar','Proširi bočnu traku'):t('Collapse sidebar','Sažmi bočnu traku');
+    toggle.title=label;
+    toggle.setAttribute('aria-label',label);
+    toggle.setAttribute('aria-expanded',String(!folded));
+    grip.setAttribute('aria-valuenow',folded?railFolded:visibleWidth());
+    grip.setAttribute('aria-valuemax',railLimit());
+    grip.setAttribute('aria-valuetext',folded?t('Icons only','Samo ikone'):visibleWidth()+' px');
+  }
+  window.addEventListener('resize',()=>{drawRail();positionPref();});
+  window.addEventListener('scroll',positionPref,{passive:true});
+  function initRail(){
+    const toggle=$('rail-toggle'), grip=$('rail-resize'), tip=$('rail-tip');
+    const commit=()=>{drawRail();saveRail();};
+    let drag;
+    toggle.onclick=()=>{compact=!compact;commit();};
+    grip.ondblclick=()=>{railWidth=0;compact=false;commit();};
+    grip.addEventListener('pointerdown',e=>{
+      if(e.button!==0||drag)return;
+      e.preventDefault();
+      grip.focus({preventScroll:true});
+      grip.setPointerCapture(e.pointerId);
+      drag={pointer:e.pointerId,x:e.clientX,width:railWidth,compact,start:compact?railFolded:visibleWidth()};
+      grip.dataset.dragging='';
+      tip.hidden=true;
+    });
+    grip.addEventListener('pointermove',e=>{
+      if(!drag||drag.pointer!==e.pointerId)return;
+      const delta=e.clientX-drag.x;
+      if(!drag.moved&&Math.abs(delta)<3)return;
+      drag.moved=true;
+      const size=drag.start+delta;
+      compact=size<(railMin+railFolded)/2;
+      railWidth=compact?drag.width:Math.min(railLimit(),Math.max(railMin,Math.round(size)));
+      drawRail();
+    });
+    function finish(cancel){
+      if(!drag)return;
+      const {pointer,compact:previous,width}=drag;
+      drag=null;
+      delete grip.dataset.dragging;
+      if(grip.hasPointerCapture(pointer))grip.releasePointerCapture(pointer);
+      if(cancel){compact=previous;railWidth=width;drawRail();}
+      else commit();
+    }
+    for(const type of ['pointerup','pointercancel','lostpointercapture']){
+      grip.addEventListener(type,e=>{if(e.pointerId===drag?.pointer)finish(type!=='pointerup');});
+    }
+    grip.onkeydown=e=>{
+      if(drag||e.metaKey||e.ctrlKey||e.altKey)return;
+      const step=e.shiftKey?32:8;
+      switch(e.key){
+        case 'Enter': compact=!compact;break;
+        case 'Home': compact=true;break;
+        case 'End': compact=false;railWidth=railLimit();break;
+        case 'ArrowLeft':
+          if(!compact&&visibleWidth()===railMin)compact=true;
+          else if(!compact)railWidth=Math.max(railMin,visibleWidth()-step);
+          break;
+        case 'ArrowRight':
+          if(!compact)railWidth=Math.min(railLimit(),visibleWidth()+step);
+          compact=false;
+          break;
+        default:return;
+      }
+      e.preventDefault();
+      commit();
+    };
+    // The popover lives outside the scrolling column so even short screens can show it.
+    let hideTimer;
+    const hide=()=>{tip.hidden=true;};
+    const leave=()=>{clearTimeout(hideTimer);hideTimer=setTimeout(hide,140);};
+    tip.addEventListener('pointerenter',()=>clearTimeout(hideTimer));
+    tip.addEventListener('pointerleave',hide);
+    $('mast').querySelector('.bar').onscroll=()=>{hide();positionPref();};
+    $('mast').onkeydown=e=>{if(e.key==='Escape'){hide();finish(true);}};
+    for(const item of $('site-menu').querySelectorAll('a,.pref,.profile')){
+      function show(){
+        if(!document.body.classList.contains('rail-compact')||drag||activePref())return;
+        clearTimeout(hideTimer);
+        const name=item.querySelector('.rail-name');
+        const detail=name.querySelector('small')?.textContent;
+        tip.textContent=item.getAttribute('aria-label')||name.firstChild.textContent+(detail?' · '+detail:'');
+        tip.hidden=false;
+        const rect=item.getBoundingClientRect();
+        tip.style.top=Math.max(6,Math.min(rect.top+rect.height/2-tip.offsetHeight/2,window.innerHeight-tip.offsetHeight-6))+'px';
+      }
+      item.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show();});
+      item.addEventListener('pointerleave',leave);
+      item.addEventListener('focusin',show);
+      item.addEventListener('focusout',hide);
+    }
+    drawRail();
+  }
   function chrome() {
     options();
     const admin = data?.admin;
     const site=siteRoot();
     const role=admin?t('Administrator','Administrator'):t('Customer','Korisnik');
     const language=t('Language','Jezik'), appearance=t('Theme','Tema'), signOut=t('Sign out','Odjava');
-    $('mast').innerHTML = '<div class="bar"><a class="brand" href="/"><img class="logo" width="220" height="33" src="/logo.svg" alt="Roller Technic"></a>'+
+    const resize=t('Resize sidebar','Promijeni širinu bočne trake');
+    const help=t('Drag or use the arrow keys to resize. Double-click to reset.','Povuci ili koristi strelice za promjenu širine. Dvaput klikni za vraćanje zadane širine.');
+    const label=value=>'<span class="rail-name">'+text(value)+'</span>';
+    // The first R from the full Roller Technic wordmark.
+    const monogram='<svg class="rail-mark" aria-hidden="true" viewBox="29 21 108 108"><path fill="white" d="M46.666,105.032l0,-60.583l49.968,0c14.671,0 22.007,6.041 22.007,18.123l0,5.178c0,10.356 -5.264,16.311 -15.793,17.864l18.123,19.418l-27.443,0l-16.57,-18.9l-8.544,0l0,18.9l-21.748,0Zm21.748,-45.308l0,11.651l23.042,0c4.142,0 6.214,-1.899 6.214,-5.696l0,-0.259c0,-3.797 -2.071,-5.696 -6.214,-5.696l-23.042,0Z"/></svg>';
+    $('mast').innerHTML = '<button id="rail-toggle" type="button" aria-controls="site-menu">'+icon('collapse')+'</button>'+
+      '<div class="bar"><a class="brand" href="/" aria-label="Roller Technic"><img class="logo" width="220" height="33" src="/logo.svg" alt="Roller Technic">'+monogram+'</a>'+
       '<button type="button" id="menu-toggle" aria-controls="site-menu" aria-expanded="false"></button>'+
       '<div id="site-menu">'+(admin?'<nav aria-label="'+t('Main navigation','Glavni izbornik')+'">'+
-      '<a href="/#passports" '+(!access()&&!reporting()?'aria-current="page"':'')+'>'+icon('files')+t('Passports','Putovnice')+'</a>'+
-      '<a href="/#turnaround" '+(reporting()?'aria-current="page"':'')+'>'+icon('calendar')+reportName()+'</a>'+
-      '<a href="/#access" '+(access()?'aria-current="page"':'')+'>'+icon('companies')+t('Companies & access','Tvrtke i pristup')+'</a></nav>':
-      data?'<div class="client-links"><a href="/#passports" aria-current="page">'+icon('files')+t('Passports','Putovnice')+'</a></div>':'')+
+      '<a href="/#passports" '+(!access()&&!reporting()?'aria-current="page"':'')+'>'+icon('files')+label(t('Passports','Putovnice'))+'</a>'+
+      '<a href="/#turnaround" '+(reporting()?'aria-current="page"':'')+'>'+icon('calendar')+label(reportName())+'</a>'+
+      '<a href="/#access" '+(access()?'aria-current="page"':'')+'>'+icon('companies')+label(t('Companies & access','Tvrtke i pristup'))+'</a></nav>':
+      data?'<div class="client-links"><a href="/#passports" aria-current="page">'+icon('files')+label(t('Passports','Putovnice'))+'</a></div>':'')+
       '<div class="settings">'+
-      (data?'<div class="profile">'+icon('person')+'<span>'+text(data.email)+'<small>'+role+'</small></span></div>':'')+
-      '<label class="pref">'+icon('language')+'<span>'+language+'</span><select id="language" aria-label="'+language+'">'+opts(languages,lang)+'</select></label>'+
-      '<label class="pref appearance"><span id="theme-icon">'+icon(theme)+'</span><span>'+appearance+'</span>'+
-      '<select id="theme" aria-label="'+appearance+'">'+opts([['auto',t('Automatic','Automatski')],['light',t('Light','Svijetla')],['dark',t('Dark','Tamna')]],theme)+'</select></label>'+
-      '<a href="/logout" class="logout" title="'+signOut+'" aria-label="'+signOut+'">'+icon('exit')+signOut+'</a></div></div></div>';
+      (data?'<div class="profile">'+icon('person')+'<span class="rail-name">'+text(data.email)+'<small>'+role+'</small></span></div>':'')+
+      preference('language',language,[['auto',t('Browser language','Jezik preglednika')],...languages],languageMode)+
+      preference('theme',appearance,[['auto',t('Automatic','Automatski')],['light',t('Light','Svijetla')],['dark',t('Dark','Tamna')]],theme)+
+      '<a href="/logout" class="logout" aria-label="'+signOut+'">'+icon('exit')+label(signOut)+'</a></div></div></div>'+
+      '<div id="rail-resize" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="mast" aria-valuemin="'+railFolded+'" aria-label="'+resize+'" aria-description="'+help+'" title="'+help+'"></div>'+
+      '<div id="rail-tip" aria-hidden="true" hidden></div>';
+    initRail();
     setMenu(false);
     $('menu-toggle').onclick=()=>setMenu(!menuOpen());
     $('foot').innerHTML='<a href="'+site+'" rel="noreferrer"><img class="logo" width="220" height="33" src="/logo.svg" alt="Roller Technic"></a>'+
       '<span>'+(data?text(data.email)+' · '+role:'My Roller Technic')+
       '</span><a href="'+site+'privacy-and-terms/privacy-policy.html" rel="noreferrer">'+t('Privacy policy','Pravila privatnosti')+'</a>';
-    $('theme').onchange=e=>{theme=e.target.value;set('theme',theme);options();$('theme-icon').innerHTML=icon(theme);};
-    $('language').onchange=e=>{
-      const open=menuOpen();
-      if(!supported(e.target.value))return;
-      lang=e.target.value;set('lang',lang);$('alerts').textContent='';data?render():load();
-      if(open)setMenu(true);
-      $('language').focus({preventScroll:true});
-    };
+    initPrefs();
   }
   function toast(msg) {
     clearTimeout(toastTimer);

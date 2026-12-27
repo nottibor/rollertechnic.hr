@@ -45,10 +45,10 @@ a{color:var(--blue);text-underline-offset:.22em}
 .bar{width:min(92%,1440px);margin:auto;position:relative;min-height:68px}
 .brand,footer a:has(img){display:flex;align-items:center;min-width:0;min-height:44px}
 .logo{display:block;width:220px;max-width:100%;height:auto;aspect-ratio:20/3}
-/* Both navigation layouts use the same links and labelled native selectors. */
-#menu-toggle,.profile{display:none}
+/* Both navigation layouts use the same links and preference menus. */
+#menu-toggle,.profile,#rail-toggle,#rail-resize,#rail-tip,.rail-mark{display:none}
 nav,.client-links,.settings{display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
-:is(nav,.client-links) a,label.pref,.settings .logout{
+:is(nav,.client-links) a,button.pref,.settings .logout{
   display:flex;align-items:center;position:relative;gap:11px;min-height:44px;padding:7px 12px;
   border-radius:9px;font-size:15px;font-weight:620;line-height:1.35;color:var(--ink);
   overflow-wrap:anywhere;cursor:pointer;
@@ -60,16 +60,42 @@ nav,.client-links,.settings{display:grid;gap:5px;grid-template-columns:minmax(0,
   content:"";flex:none;margin-left:auto;width:16px;height:3px;
   background:var(--red);border-radius:90% 25%;transform:skew(-22deg)
 }
-#theme-icon{display:flex}
-:root:not([data-theme]) #theme-icon .ic,.appearance:has(option[value=auto]:checked) .ic{fill:var(--blue);fill-rule:evenodd}
-label.pref{padding-block:0}
-.pref select{
-  font:inherit;font-weight:520;border:0;background:transparent;color:var(--sub);width:auto;
-  max-width:60%;text-align:right;margin-inline-start:auto;padding:0;min-height:44px;cursor:pointer
+button.pref{
+  justify-content:flex-start;text-align:left;border:0;background:none;box-shadow:none;color:var(--blue)
 }
-.pref option{background:var(--paper);color:var(--ink)}
-.pref:focus-within{outline:2px solid var(--focus);outline-offset:2px}
-.pref select:focus{outline:none}
+.pref[aria-expanded=true]{background:var(--accent)}
+.pref-icon{display:flex}
+#theme[value=auto] .ic,#theme-options [value=auto] .ic{fill:currentColor;fill-rule:evenodd}
+.pref-value{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:13px;font-weight:600}
+.pref-value::after{
+  content:"";flex:none;width:6px;height:6px;margin:-3px 2px 0 0;transform:rotate(45deg);
+  border:solid currentColor;border-width:0 2px 2px 0
+}
+.pref[aria-expanded=true] .pref-value::after{transform:translateY(3px) rotate(225deg)}
+/* Match the public header menus. Fixed positioning escapes either scrolling navigation panel. */
+.pref-pop{
+  --above:calc(12px + env(safe-area-inset-top));--below:calc(12px + env(safe-area-inset-bottom));
+  position:fixed;z-index:5;left:calc(var(--rail) + 16px + env(safe-area-inset-left));
+  top:clamp(var(--above),var(--pref-top),calc(100dvh - var(--below) - var(--pref-height)));
+  padding:6px;border:1px solid var(--line);border-radius:13px;background:var(--paper);box-shadow:0 12px 34px #020d301c;
+  width:max-content;min-width:min(190px,80vw);max-width:calc(92vw - 26px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-height:calc(100dvh - var(--above) - var(--below));overflow-y:auto;overscroll-behavior:contain;
+  text-align:left;color:var(--blue);font:600 14px/1.3 var(--face)
+}
+:root[data-theme=dark] .pref-pop{box-shadow:0 12px 36px #0005,0 2px 4px #0002}
+.pref-pop strong{display:block;color:var(--sub);font:500 12px/1.35 var(--face);padding:7px 10px 8px}
+.pref-pop button{
+  display:flex;justify-content:flex-start;gap:12px;width:100%;min-height:44px;padding:10px;
+  text-align:left;font:inherit;color:inherit;border:0;border-radius:8px;box-shadow:none;background:transparent
+}
+.pref-code{color:var(--sub);font-size:11px;min-width:19px}
+#language-options [value=auto]{margin-bottom:4px}
+#language-options [value=auto]+button{border-top:1px solid var(--line);border-radius:0 0 8px 8px}
+.pref-pop button:is(:focus-visible,:hover,[aria-pressed=true]){background:var(--accent)}
+.pref-pop button[aria-pressed=true]::after{
+  content:"";flex:none;width:5px;height:10px;transform:rotate(45deg);margin:-2px 4px 0 auto;
+  border:solid var(--red);border-width:0 2px 2px 0
+}
 .heading{flex-direction:column;text-align:center;gap:0;margin:0 auto 22px}
 .heading>*{max-width:100%}
 .kicker{color:var(--sub);font-weight:620;font-size:14px;margin-bottom:7px}
@@ -281,27 +307,27 @@ form .actions{justify-content:flex-end}
    The rail scrolls independently on short or zoomed-in displays. */
 @media screen and (min-width:992px){
   body{
-    --rail:clamp(240px,18vw,276px);--gutter:clamp(22px,2.8vw,54px);
+    --rail:var(--rail-width,clamp(240px,18vw,276px));--gutter:clamp(22px,2.8vw,54px);
     display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:1fr auto
   }
   #mast{
     grid-area:1/1/3/2;position:sticky;top:env(safe-area-inset-top);align-self:start;
     height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));
-    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
-    background:var(--paper);border-right:1px solid var(--line)
+    z-index:4;background:var(--paper);border-right:1px solid var(--line)
   }
   .bar{
-    display:flex;flex-direction:column;align-items:stretch;min-height:100%;width:100%;gap:0;
+    display:flex;flex-direction:column;align-items:stretch;height:100%;width:100%;gap:0;
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
     padding:clamp(16px,2vw,28px) 14px calc(17px + env(safe-area-inset-bottom))
   }
   .brand{padding:0 8px;justify-content:center;margin-bottom:clamp(18px,3.4vh,36px)}
-  .brand .logo{width:100%}
+  .brand .logo{width:min(100%,240px)}
   #site-menu{display:flex;flex-direction:column;flex:1 0 auto;gap:32px}
   :is(nav,.client-links) a{gap:9px;padding-inline:10px 24px;font-size:14px}
   :is(nav,.client-links) a[aria-current]{background:var(--selected);color:var(--on-selected)}
   :is(nav,.client-links) a[aria-current]::after{position:absolute;right:10px;width:12px;background:#ef5345}
   .settings{margin-top:auto;border-top:1px solid var(--line);padding-top:13px;gap:2px}
-  label.pref,.settings .logout{font-size:14px;padding-inline:8px;gap:7px}
+  button.pref,.settings .logout{font-size:14px;padding-inline:8px;gap:7px}
   .profile{
     display:flex;align-items:center;gap:10px;padding:6px 8px 15px;margin-bottom:8px;
     border-bottom:1px solid var(--line);font-size:13px;font-weight:630;overflow-wrap:anywhere
@@ -311,6 +337,50 @@ form .actions{justify-content:flex-end}
   }
   .profile small{font-size:12px;margin-top:1px}
   .settings:has(.profile){border:0}
+  /* Keep the splitter and label outside the scroll container. */
+  #rail-toggle{
+    position:absolute;z-index:2;right:-15px;top:calc(clamp(16px,2vw,28px) + 7px);
+    display:grid;place-items:center;width:30px;min-height:30px;height:30px;padding:0;border-radius:9px;
+    box-shadow:0 2px 6px #07153614
+  }
+  #rail-toggle .ic{width:16px;height:16px;stroke-width:2.4}
+  #rail-resize{
+    position:absolute;top:0;right:-16px;width:20px;height:100%;cursor:col-resize;
+    touch-action:none;user-select:none;outline:none
+  }
+  #rail-resize::before,#rail-resize::after{
+    content:"";position:absolute;left:3px;top:0;height:100%;width:2px;border-radius:2px
+  }
+  #rail-resize::after{left:2px;top:calc(50% - 18px);width:4px;height:36px;background:var(--edge)}
+  #rail-resize:is(:hover,:focus-visible,[data-dragging])::before{background:var(--focus)}
+  #rail-resize:is(:hover,:focus-visible,[data-dragging])::after{background:var(--blue)}
+  body:has(#rail-resize[data-dragging]){cursor:col-resize;user-select:none}
+  #rail-tip:not([hidden]){
+    display:block;position:fixed;z-index:3;left:calc(var(--rail) + 10px + env(safe-area-inset-left));
+    max-width:min(24rem,60vw);overflow-wrap:anywhere;box-shadow:0 4px 16px #01073620;
+    border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.4;
+    color:var(--on-selected);background:var(--selected)
+  }
+  body.rail-compact{--rail:80px}
+  .rail-compact #rail-toggle .ic{transform:rotate(180deg)}
+  .rail-compact .bar{padding-inline:10px}
+  .rail-compact .brand{padding-inline:0}
+  .rail-compact .brand .logo{display:none}
+  .rail-compact .rail-mark{
+    display:block;border-radius:9px;background:#0b2275;width:36px;height:36px;
+    box-shadow:0 0 0 1px var(--line)
+  }
+  .rail-compact .rail-name{
+    position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap
+  }
+  .rail-compact #site-menu :is(a,.pref,.profile){
+    width:min(100%,48px);min-height:46px;justify-self:center;justify-content:center;gap:0;padding-inline:0
+  }
+  .rail-compact #site-menu :is(a,.pref,.profile) .ic{width:21px;height:21px}
+  .rail-compact #site-menu a[aria-current]::after{right:auto;bottom:5px;width:10px}
+  .rail-compact .profile{position:relative;cursor:help}
+  .rail-compact .profile:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:8px}
+  .rail-compact .pref-value{display:none}
   body:has(.profile) #foot>span{display:none}
   .wrap{grid-column:2;width:min(calc(100% - 2 * var(--gutter)),1440px);min-width:0}
   main{padding-block:clamp(24px,2.6vw,44px) 42px}
@@ -363,7 +433,8 @@ form .actions{justify-content:flex-end}
     max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain
   }
   nav,.client-links{border-bottom:1px solid var(--line);padding-bottom:10px}
-  :is(nav,.client-links) a,.settings .logout,label.pref{min-height:46px;font-size:16px;gap:10px}
+  :is(nav,.client-links) a,.settings .logout,button.pref{min-height:46px;font-size:16px;gap:10px}
+  .pref-pop{left:auto;right:calc(4vw + 13px + env(safe-area-inset-right))}
   .settings .logout{margin-top:6px;border-top:1px solid var(--line);padding-top:9px;border-radius:0}
   .columns{grid-template-columns:minmax(0,1fr)}
   .row{gap:10px;padding:15px}
@@ -514,16 +585,19 @@ form .actions{justify-content:flex-end}
   form :is(select,input,textarea,summary){scroll-margin-block:8px}
 }
 @media(pointer:coarse){
-  button,.btn,.settings select,.logout,nav a{min-height:44px}
+  button,.btn,.logout,nav a{min-height:44px}
 }
 @media(prefers-reduced-motion:no-preference){
-  button,.btn,:is(nav,.client-links) a,.logout,.firm summary,.row[href],.settings select{
+  button,.btn,:is(nav,.client-links) a,.logout,.firm summary,.row[href]{
     transition:background-color .17s,border-color .17s,color .17s;
   }
-  .firm summary>.ic{transition:transform .17s}
+  .firm summary>.ic,#rail-toggle .ic,.pref-value::after{transition:transform .17s}
+  #rail-resize::before,#rail-resize::after{transition:background-color .14s}
 }
 @media(forced-colors:active){
-  .stats button[aria-pressed=true],:is(nav,.client-links) a[aria-current]{outline:2px solid Highlight;outline-offset:-2px}
+  .pref-pop button[aria-pressed=true],.stats button[aria-pressed=true],:is(nav,.client-links) a[aria-current]{outline:2px solid Highlight;outline-offset:-2px}
+  #rail-resize:focus-visible{outline:2px solid Highlight;outline-offset:-2px}
+  #rail-tip{border:1px solid CanvasText}
 }
 @media print{
   @page{margin:0}
