@@ -27,6 +27,12 @@ def local_menu(d):
         jq.attrs.pop('integrity',None)
         jq.attrs.pop('crossorigin',None)
 
+    for tag in d.select('script[src*="webfont"], link[href*="fonts.gstatic"], link[href*="fonts.googleapis"]'):
+        tag.decompose()
+    for s in d.select('head script:not([src])'):
+        if s.string and s.string.strip().startswith('WebFont.load('):
+            s.decompose()
+
 def setup(d,r,hub):
     locale=r.tags[r.lang]
     label=r.pages['tools/index.html'][0]
@@ -42,11 +48,6 @@ def setup(d,r,hub):
     d.head.append(d.new_tag('script',src='/js/workshop.js?v='+r.version('workshop.js'),
         attrs={'defer':'','data-cfasync':'false','data-rt-pack':r.lang,'data-net':t[9]}))
     local_menu(d)
-    for tag in d.select('script[src*="webfont"], link[href*="fonts.gstatic"], link[href*="fonts.googleapis"]'):
-        tag.decompose()
-    for s in d.select('head script:not([src])'):
-        if s.string and s.string.strip().startswith('WebFont.load('):
-            s.decompose()
     if hub:
         block=d.new_tag('section',attrs={'class':'rt-download','data-copy':json.dumps(t,ensure_ascii=False),'hidden':''})
         block.append(BeautifulSoup(f'''<div><h2>{escape(t[0])}</h2><p>{escape(t[1])}</p>

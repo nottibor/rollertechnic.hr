@@ -1,0 +1,162 @@
+/* Shared product directory. The home version keeps the four paths on screen
+   together, while the full range adds an application summary to each card. */
+.rt-families,.rf-line,.rf-history {
+  --rf-type:Inter,Arial,sans-serif;
+  --rf-edge:1px solid var(--pref-line);
+  --rf-shadow:0 2px 5px #101c4309,0 1px 1px #101c4306;
+  overflow-wrap:anywhere;min-width:0;text-align:left;color:var(--pref-ink)
+}
+.rf-history {flex:0 1 285px}
+.rf-history .h6-heading-3 {text-align:inherit;text-wrap:balance}
+.rf-history .rf-about,.rt-families .rf-head a,.rt-families .rf-glasses {
+  display:inline-flex;gap:8px;align-items:center;min-height:44px;max-width:100%;
+  font:650 15px/1.4 var(--rf-type);color:var(--pref-ink);text-decoration:none
+}
+.rf-history .rf-about {font-size:14px}
+.rf-arrow,.rf-wrench {display:block;flex:none}
+.rf-history .rf-arrow,.rf-head .rf-arrow,.rf-glasses .rf-arrow {color:var(--pref-accent)}
+.rt-families .rf-head {
+  display:flex;align-items:center;justify-content:space-between;gap:6px 28px;
+  margin-bottom:clamp(18px,2.4vw,30px);flex-wrap:wrap
+}
+body .rt-home-content .rf-head h2 {
+  display:flex;gap:14px;align-items:center;color:var(--pref-ink);margin:0;min-width:0;
+  font:730 var(--heading)/1.12 var(--rf-type);letter-spacing:-.04em;text-wrap:balance
+}
+.rf-head h2::before {
+  content:"";width:30px;height:6px;transform:skewX(-23deg);flex:none;
+  background:linear-gradient(to right,var(--pref-ink) 59%,transparent 59% 68%,var(--pref-accent) 68%)
+}
+.rt-families .rf-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.35vw,18px)
+}
+body .rt-families .rf-grid .rf-card.content-link-card {
+  display:flex;flex-flow:column;align-items:stretch;justify-content:start;
+  gap:0;grid-column:auto;padding:0;min-width:0;overflow:hidden;text-align:left;
+  color:var(--pref-ink);background:var(--pref-bg);box-shadow:var(--rf-shadow);
+  border:var(--rf-edge);border-radius:15px;text-decoration:none
+}
+.rt-families .rf-studio {
+  display:block;isolation:isolate;aspect-ratio:1.5;position:relative;overflow:hidden;
+  background:#e9e9e9
+}
+body .rt-families .rf-studio img {
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  border-radius:0;aspect-ratio:auto
+}
+.rt-families .rf-roll .rf-studio img {object-position:50% 26%}
+.rt-families .rf-seal .rf-studio img {object-position:46% 50%}
+.rt-families .rf-copy {
+  flex:auto;display:grid;align-items:center;grid-template-columns:auto 1fr auto;
+  gap:12px;padding:clamp(15px,1.4vw,21px);min-width:0
+}
+body .rt-families .rf-card :is(h2,h3) {
+  margin:0;color:inherit;font:710 clamp(17px,1.45vw,21px)/1.2 var(--rf-type);
+  letter-spacing:-.03em;min-width:0;text-wrap:balance;hyphens:auto
+}
+.rf-card .rf-count {
+  display:inline-flex;align-items:center;gap:8px;font:italic 630 14px/1 var(--rf-type);
+  padding-right:2px;color:var(--pref-sub);font-variant-numeric:tabular-nums
+}
+.rf-card .rf-count::after {
+  content:"";width:3px;height:16px;background:var(--pref-accent);transform:skew(-13deg)
+}
+.rf-card .rf-arrow {
+  width:30px;height:30px;padding:6px;border-radius:8px;background:var(--pref-on)
+}
+.rt-families .rf-repair {
+  display:flex;align-items:center;gap:12px 16px;margin-top:16px;padding:18px clamp(14px,2vw,24px);
+  border-radius:13px;background:var(--pref-bg);border:var(--rf-edge);color:var(--pref-ink);
+  font:500 15px/1.45 var(--rf-type);text-decoration:none;box-shadow:var(--rf-shadow)
+}
+.rf-repair strong {font:680 clamp(16px,1.42vw,19px)/1.3 var(--rf-type);letter-spacing:-.02em}
+.rf-repair span {margin-left:auto;color:var(--pref-sub);text-align:right}
+.rf-repair .rf-arrow {color:var(--pref-accent)}
+body .products-section-main.rt-families {padding-block:clamp(28px,4.4vw,58px) 8px}
+.rf-range,.rt-families .nav-footer.product-info {width:min(100%,1150px);margin-inline:auto}
+body .rf-range h1 {margin-bottom:clamp(32px,4vw,52px)}
+.rf-range .rf-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.rt-families .rf-range .rf-copy {flex:1;grid-template-rows:auto 1fr;align-items:start;padding:clamp(18px,2vw,28px)}
+.rt-families .rf-range .rf-copy h2 {font-size:clamp(23px,2.1vw,30px)}
+.rt-families .rf-range .rf-count {margin-top:6px}
+.rt-families .rf-range .rf-copy p {
+  grid-area:2/2/3/-1;font:400 clamp(15px,1.3vw,17px)/1.55 var(--rf-type);
+  color:var(--body,#414650);margin:0;text-wrap:pretty
+}
+.rf-range .rf-arrow {grid-area:1/3}
+.rt-families .rf-glasses {margin-top:12px}
+body .rt-families .nav-footer.product-info {
+  display:flex;margin-top:22px;align-items:center;border:var(--rf-edge);
+  border-radius:14px;padding:16px clamp(12px,2vw,24px);background:var(--pref-bg)
+}
+
+/* Related products on each industry page, with two process-specific tools. */
+.rf-line {
+  display:grid;width:min(92%,1150px);margin:clamp(34px,5vw,66px) auto;
+  grid-template-columns:1fr 1.15fr;align-items:stretch;gap:clamp(28px,5vw,72px)
+}
+.rf-line>div {display:flex;flex-direction:column;min-width:0;justify-content:center}
+body .rf-line :is(h2,h3) {
+  font:710 clamp(25px,2.2vw,32px)/1.16 var(--rf-type);color:var(--pref-ink);
+  letter-spacing:-.035em;text-wrap:balance;margin:0 0 18px;text-align:left
+}
+.rf-line .rf-tools {
+  background:var(--pref-bg);border:var(--rf-edge);border-radius:16px;
+  padding:clamp(20px,2.5vw,32px);box-shadow:var(--rf-shadow)
+}
+body .rf-line h3 {font-size:clamp(21px,1.9vw,26px)}
+.rf-line a {
+  display:flex;align-items:center;gap:16px;min-height:48px;color:var(--pref-ink);
+  font:630 16px/1.35 var(--rf-type);padding:11px 0;text-decoration:none;border-top:var(--rf-edge)
+}
+.rf-line a .rf-arrow {margin-left:auto;color:var(--pref-sub)}
+.rf-line .rf-blade img {width:78px;flex:none;height:auto;border-radius:9px;background:#f6f7fa}
+.rf-line .rf-tools a:last-child {font-size:15px;min-height:44px;padding-bottom:0}
+.rf-line .rf-tools a:last-child .rf-arrow {color:var(--pref-accent)}
+html:lang(zh) body :is(.rt-families,.rf-line) :is(h2,h3,strong) {letter-spacing:normal;line-height:1.34}
+:is(.rt-families,.rf-history,.rf-line) a:focus-visible {
+  outline:3px solid var(--pref-ink);outline-offset:4px
+}
+body .rt-families .rf-grid .rf-card.content-link-card:is(:hover,:focus-visible),
+body .rt-families .rf-repair:is(:hover,:focus-visible) {border-color:var(--pref-ink)}
+.rf-card:is(:hover,:focus-visible) .rf-arrow {color:var(--pref-bg);background:var(--pref-ink)}
+body :is(.rf-line a,.rf-head a,.rf-about,.rf-glasses):is(:hover,:focus-visible) {
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--pref-accent)
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .rf-studio img {transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .rf-card:hover img {transform:scale(1.045)}
+  .rf-arrow {transition:color .18s,background-color .18s,transform .18s}
+  .rf-line a:hover svg,.rf-repair:hover .rf-arrow {transform:translate(2px,-2px)}
+}
+@media(max-width:1050px) {
+  .rt-home-content .rf-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rf-repair {flex-wrap:wrap}
+  .rt-families .rf-repair span {display:none}
+  .rt-families .rf-repair .rf-arrow {margin-left:auto}
+}
+@media(max-width:767px) {
+  .rf-history {flex:auto;text-align:center}
+  .rf-history .rf-about {min-height:40px}
+  .rt-families .rf-head {align-items:start;flex-direction:column;gap:0;margin-bottom:9px}
+  .rt-families .rf-head h2 {gap:11px}
+  .rf-head h2::before {width:23px;height:5px}
+  .rt-families .rf-repair {gap:12px;padding:14px 16px;margin-top:12px;flex-wrap:nowrap}
+  .rf-wrench {width:22px}
+  .rf-line {grid-template-columns:100%;gap:22px}
+  .rf-line a {gap:10px;font-size:15px}
+  .rf-line .rf-blade img {width:65px}
+  .rf-range .rf-grid {grid-template-columns:100%}
+  .rt-families .rf-range .rf-copy {gap:9px}
+}
+@media(max-width:580px) {
+  .rt-home-content .rf-grid {gap:10px}
+  .rt-home-content .rf-card .rf-copy {grid-template-columns:1fr auto;gap:8px;padding:13px}
+  .rt-home-content .rf-card .rf-count {display:none}
+  body .rt-home-content .rf-card h3 {font-size:clamp(15px,4vw,18px)}
+  .rt-home-content .rf-card .rf-arrow {width:18px;height:18px;padding:1px;background:none;color:var(--pref-accent)}
+}
+@media(max-width:365px) {
+  .rt-home-content .rf-card .rf-copy {display:block;padding:12px 9px}
+  .rt-home-content .rf-card .rf-arrow {display:none}
+}

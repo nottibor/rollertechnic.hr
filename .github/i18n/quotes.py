@@ -611,6 +611,10 @@ def render(doc, lang, destination, privacy, version):
     doc.head.append(doc.new_tag("meta",attrs={"name":"referrer","content":"strict-origin-when-cross-origin"}))
     doc.head.append(doc.new_tag("link", rel="stylesheet", href="/css/quotes.css?v=" + version("quotes.css")))
     if ENDPOINT:
+        import bladeconfig
+        doc.select_one('#q-product')['data-blades'] = bladeconfig.payload(lang)
+        doc.head.append(doc.new_tag("link", rel="stylesheet", href="/css/bladeconfig.css?v=" + version("bladeconfig.css")))
+        doc.head.append(doc.new_tag("script", src="/js/bladeconfig.js?v=" + version("bladeconfig.js"), attrs={"defer":"", "data-cfasync":"false"}))
         doc.head.append(doc.new_tag("link", rel="stylesheet", href="/css/eye-form.css?v=" + version("eye-form.css")))
         doc.head.append(doc.new_tag("script", src="/js/eye-form.js?v=" + version("eye-form.js"), attrs={"defer":"", "data-cfasync":"false"}))
         doc.head.append(doc.new_tag("script", src="/js/quotes.js?v=" + version("quotes.js"), attrs={"defer":"", "data-cfasync":"false"}))

@@ -173,3 +173,21 @@ html:lang(zh) .rt-knives :is(h1,h2,h3) {letter-spacing:0}
   .kn-index nav>div:first-child {grid-column:auto}
   .kn-index nav>div:first-child ul {display:block}
 }
+.rt-knives .kn-studio-link,.rt-knives .kn-back{display:inline-flex;align-items:center;min-height:44px;font-weight:680}
+.rt-knives .kn-back{margin:0 0 12px}
+.rt-knives .kn-card h3 a{display:block}
+.rt-knives .kn-card h3 a::after{content:" ↗";font-size:.83em;color:var(--pref-accent)}
+.rt-knives .kn-card h3 a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.18em}
+.rt-knives.kn-single :is(figure,article,aside,.kn-related a){border:var(--edge);background:var(--pref-bg);border-radius:16px;padding:clamp(18px,2.4vw,34px);margin:0;min-width:0}
+.rt-knives.kn-single figure img{max-height:360px;object-fit:contain}
+.rt-knives.kn-single figcaption{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:15px;font-weight:650}
+.rt-knives.kn-single figcaption b{color:var(--pref-accent)}
+.kn-pair,.kn-related{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.kn-single .kn-pair h2{font-size:clamp(22px,2vw,28px);margin-bottom:20px}
+.kn-single .kn-pair :is(p,dt)+p,.kn-single dt{margin-top:16px}
+.kn-single dt,.kn-single .kn-actions a{font-weight:700}
+.kn-single .kn-pair ul{padding-left:1.2em}
+.kn-single .kn-pair li::marker{color:var(--pref-accent)}
+.kn-related a{display:flex;align-items:center;gap:20px;font-weight:700;font-size:clamp(17px,1.55vw,21px)}
+.kn-related img{width:25%;height:auto}
+@media(max-width:780px){.kn-pair,.kn-related{grid-template-columns:minmax(0,1fr);gap:14px}}

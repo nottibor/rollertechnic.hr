@@ -9,6 +9,9 @@ import resources
 import seo
 import workshop
 import homebody
+import families
+import technical
+import finder
 import cores
 import eyewear
 from hashlib import sha256
@@ -374,7 +377,7 @@ def explorer(source, lang, T):
 def build():
     enquiry.publish_logo()
     script_url = consent_script()
-    for asset in ("knives.css", "eye-form.css", "eye-form.js", "cores.css", "eyewear.css", "eyewear.js", "reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
+    for asset in ("about.css", "about.js", "technical.css", "technical.js", "finder.css", "finder.js", "families.css", "bladeconfig.css", "bladeconfig.js", "knives.css", "eye-form.css", "eye-form.js", "cores.css", "eyewear.css", "eyewear.js", "reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + resources.et.public_asset(asset))
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
@@ -399,6 +402,7 @@ def build():
             )
         for lang, T in catalogs.items():
             d = load(source)
+            workshop.local_menu(d)
             # The shared footer now carries the contact details.
             for legacy in d.select("body > .sticky-button.email-button, body > .sticky-button.phone-button"):
                 legacy.decompose()
@@ -476,7 +480,6 @@ def build():
             if page.stem == "new-cores-service":
                 cores.render(d, lang, path(lang, file), version)
             if file == "index.html":
-                workshop.local_menu(d)
                 hero=d.select_one('.header-section-s')
                 hero['data-rt-hero']=''
                 hero.select_one('.header-wrapper-small').append(d.new_tag('img',attrs={
@@ -487,6 +490,10 @@ def build():
                 d.body.append(d.new_tag("script",src="/js/motion.js?v="+version("motion.js"),attrs={"defer":"","data-cfasync":"false"}))
                 homebody.apply(d, lang)
                 d.head.append(d.new_tag("link",rel="stylesheet",href="/css/homebody.css?v="+version("homebody.css")))
+            if file in ("index.html","services/services.html") or file.startswith("industries/"):
+                families.apply(d, lang, file)
+                d.head.append(d.new_tag("link",rel="stylesheet",href="/css/families.css?v="+version("families.css")))
+            technical.apply(d, editions[lang], file)
             # Remove the unused, hidden Webflow template logo.
             for logo in d.select('img.uui-logo_image[src="/images/untitled-ui-logo.png"]'):
                 logo.decompose()
@@ -501,6 +508,7 @@ def build():
     for edition in editions.values():
         urls.extend(edition.publish())
     resources.legacy()
+    finder.publish(urls, version)
     workshop.publish(prefix)
     assert len(urls) == len(set(urls))
     Path("sitemap.xml").write_text(

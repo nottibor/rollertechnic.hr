@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 import spec
 import seo
 import knives
+import about
 import workshop
 import reference
 import engineering as et
@@ -146,6 +147,10 @@ class Resources:
         self.short,tools=et.labels(lang)
         self.pages.update(tools)
         self.pages[knives.FILE] = (knives.DATA[lang]['title'], knives.DATA[lang]['intro'])
+        for page, i in knives.DETAILS.items():
+            group=knives.DATA[lang]['groups'][i]
+            self.pages[page]=(group['name'],group['summary'])
+        self.pages[about.FILE]=about.labels(lang)[:2]
         for name, slugs in [('topics',TOPICS),('guides',GUIDES)]:
             rows=json.loads((HERE/(name+'.json')).read_text())
             for key in slugs:
@@ -282,6 +287,9 @@ class Resources:
             return tag
         explore=top.select_one('.uui-footer04_link-list')
         explore.insert(0,heading(intro))
+        link=d.new_tag('a',href=self.url(about.FILE),attrs={'class':'uui-footer04_link rt-about-link'})
+        link.string=about.labels(self.lang)[0]
+        explore.append(link)
         tools=d.new_tag('div',attrs={'class':'uui-footer04_link-list'})
         tools.append(heading(library))
         for url,label in [(self.url(et.HUB),self.pages[et.HUB][0]),
@@ -365,8 +373,15 @@ class Resources:
         tool=file in et.ROUTES[1:]
         parent=et.HUB if tool else (INDEX if guide else SOLUTIONS)
         pic='finished'
-        blade=file==knives.FILE
-        if blade:
+        specific=file in knives.DETAILS
+        blade=file==knives.FILE or specific
+        company=file==about.FILE
+        if company:
+            d.head.append(d.new_tag('link',rel='stylesheet',href='/css/about.css?v='+self.version('about.css')))
+            d.head.append(d.new_tag('script',src='/js/about.js?v='+self.version('about.js'),attrs={'defer':''}))
+        elif blade:
+            d.head.append(d.new_tag('link',rel='stylesheet',href='/css/bladeconfig.css?v='+self.version('bladeconfig.css')))
+            d.head.append(d.new_tag('script',src='/js/bladeconfig.js?v='+self.version('bladeconfig.js'),attrs={'defer':'','data-cfasync':'false'}))
             pic='knives'
             workshop.local_menu(d)
             d.head.append(d.new_tag('link',rel='stylesheet',href='/css/knives.css?v='+self.version('knives.css')))
@@ -401,12 +416,22 @@ class Resources:
         lead=f'''<header class="rr-header"><div class="rr-kicker">{sub}</div>
           <h1>{underline(title,lang)}</h1><p>{esc(desc)}</p></header>'''
         d.select_one('body > .rr-related').decompose()
-        if blade:
-            main=knives.render(self, underline(title,lang), self.url(CONTACT))
+        if company:
+            main=about.render(self,underline(title,lang))
+            d.body['data-rt-inner']='about'
+        elif blade:
+            if specific:
+                main=knives.detail(self,file,underline(title,lang),self.url(CONTACT))
+                intent='industrial-knives-'+knives.SLUGS[knives.DETAILS[file]]
+                for link in d.find_all('a',href=self.url(CONTACT)):
+                    link['href']=self.url(CONTACT)+'#for-'+intent
+            else:
+                main=knives.render(self, underline(title,lang), self.url(CONTACT))
             d.body['data-rt-inner']='industrial-knives'
         else:
             main='<main class="rt-res">'+lead+content+'</main>'
             d.body['data-rt-inner']='specification' if file==TOOL else 'engineering'
+        for sheet in d.select('link[href^="/css/families.css"]'):sheet.decompose()
         d.select_one('.products-section-main').replace_with(dom(main))
         d.title.string=head
         d.select_one('link[rel=canonical]')['href']=url
@@ -429,7 +454,8 @@ class Resources:
         crumbs.clear()
         chain=[(home,'')]
         if blade:chain.append((d.select_one('.products-menu-overview').get_text(strip=True), PRODUCTS))
-        elif not index:chain.append((self.pages[parent][0],parent))
+        elif not index and not company:chain.append((self.pages[parent][0],parent))
+        if specific:chain.append((self.pages[knives.FILE][0],knives.FILE))
         chain.append((title,file))
         trail=[]
         for i,(label,f) in enumerate(chain,1):
@@ -445,8 +471,12 @@ class Resources:
         for item in graph['@graph']:
             if item['@type']=='WebPage':
                 item.update({'@id':url+'#webpage','url':url,'name':head,'description':desc})
-                if index or blade:item['@type']='CollectionPage'
-                if blade:item['mainEntity']=knives.item_list(lang,url)
+                if index or file==knives.FILE:item['@type']='CollectionPage'
+                if file==knives.FILE:item['mainEntity']=knives.item_list(lang,url)
+                if specific:item['mainEntity']=knives.entity(lang,file,url)
+                if company:
+                    item['@type']='AboutPage'
+                    item['mainEntity']={'@id':BASE+'/#organization'}
                 if guide and not index:item['@type']='TechArticle'
             if item['@type']=='BreadcrumbList':item['itemListElement']=trail
         script.string=json.dumps(graph,ensure_ascii=False).replace('</','<\\/')

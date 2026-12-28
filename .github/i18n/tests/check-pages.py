@@ -11,7 +11,7 @@ host='https://rollertechnic.hr'
 urls=[v.text for v in xml.parse('sitemap.xml').findall('.//{*}loc')]
 pages=set(urls)
 codes={'en':'','hr':'/hr','de':'/de','it':'/it','zh-Hans':'/zh','fr':'/fr','pl':'/pl','es':'/es','sr-Cyrl':'/sr'}
-assert len(urls)==len(pages)==len(codes)*47
+assert len(urls)==len(pages)==len(codes)*(47+16+1)
 titles=set()
 descriptions=set()
 links=0
@@ -93,6 +93,26 @@ for url in urls:
     assert [a['href'] for a in d.select('.navbar a.rt-knife-link,footer a.rt-knife-link')]==[knife_path]*2,url
     if key in ('/','/services/services.html'):
         assert d.select_one(f'a.rt-knife-tile[href="{knife_path}"],.rt-knife-tile a[href="{knife_path}"]'),url
+    assert d.select_one('script[src^="/js/finder.js?v="]'),url
+    assert d.select_one('footer .rt-about-link')['href']==codes[lang]+'/about.html',url
+    if key in ('/','/services/services.html'):
+        assert len(d.select('.rt-families .rf-card'))==4 and d.select_one('.rt-families a.rf-repair'),url
+    if key.startswith('/industries/'):
+        assert len(d.select('.rf-line a.rf-blade'))==2,url
+    if key in ('/services/rubber-polyurethane-coverings.html','/services/sleeve-coverings.html'):
+        assert len(d.select('.mt-compare > table tbody tr'))==len(d.select('.faq-item[id^=material-]'))>10,url
+        assert '35 -. 60 SHA' not in d.get_text(),url
+        quote=BeautifulSoup(Path(codes[lang].strip('/'),'contact-and-quote.html').read_text(),'html.parser')
+        intents=json.loads(quote.select_one('#q-product')['data-products'])
+        for row in d.select('.mt-compare > table tbody tr'):
+            item=d.select_one(row.a['href'])
+            q=item.select_one('.mt-quote')['href'].split('#for-')[1]
+            assert intents[q]==row.td.get_text(strip=True)+' · '+row['data-code'], (url,q)
+
+    if key.startswith('/services/industrial-knives/'):
+        assert d.select_one('.kn-single #blade-config')['data-slug']==file.stem,url
+        assert d.select_one('.kn-single .kn-hero a[href$="#for-industrial-knives-'+file.stem+'"]'),url
+        assert len(d.select('.kn-related a'))==2,url
     if name==knife_path:
         assert image.endswith('/industrial-knives.jpg'),url
         knife_cards=d.select('.rt-knives .kn-card')
@@ -111,6 +131,7 @@ for url in urls:
             intent='industrial-knives-'+card['id']
             assert card.select_one('.kn-ask')['href']==contact+intent,url
             assert intents[intent]==title+' · '+card.h3.get_text(strip=True),url
+            assert card.h3.a['href']==knife_path[:-5]+'/'+card['id']+'.html',url
             assert card.img['src']==f'/images/blade-{n}.svg',url
             assert all(el.get_text(strip=True) for el in card.select('dd')),url
             assert bool(card.select('.kn-grades a'))==(n<=9),url
@@ -171,7 +192,7 @@ for url in urls:
     assert d.select_one('script[src^="/js/rt-consent.js"][defer]')['src']==consent_src,url
     assert not d.select('.sticky-button,.email-button,.phone-button'),url
     assert len(d.select('.rt-site-footer .rr-footer-heading'))==3,url
-    assert len(d.select('.rt-site-footer .uui-footer04_link-list > a'))==7,url
+    assert len(d.select('.rt-site-footer .uui-footer04_link-list > a'))==8,url
     assert d.select_one('.rt-site-footer .rr-reach .uui-footer04_social-link').get_text(strip=True)=='LinkedIn',url
     contacts=d.select('.rt-site-footer .uui-footer04_top-wrapper .rr-footer-contact')
     assert len(contacts)==1,url
@@ -201,7 +222,7 @@ for url in urls:
         assert d.select_one('script[type="application/ld+json"]')
     for sc in d.select('script[type="application/ld+json"]'):
         for entity in json.loads(sc.string)['@graph']:
-            if entity['@type'] in ('WebPage','TechArticle','CollectionPage'):
+            if entity['@type'] in ('WebPage','TechArticle','CollectionPage','AboutPage'):
                 assert entity['url']==url and entity['inLanguage']==lang
                 assert entity['image']['url']==image and entity['image']['@id']==url+'#primaryimage',url
                 if entity['@type']=='TechArticle':

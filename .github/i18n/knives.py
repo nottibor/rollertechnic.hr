@@ -2,6 +2,7 @@
 from copy import deepcopy
 from html import escape as esc
 import json
+import bladeconfig
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -145,7 +146,7 @@ def render(edition, heading, contact):
               <span><span class="kn-sr">{esc(t["range"])} </span>{esc(group["size"])}</span></div>
             <img loading="lazy" src="/images/blade-{n}.svg" width="360" height="240" alt=""/>
           </div>
-          <h3 id="name-{slug}"><a href="#{slug}">{esc(group["name"])}</a></h3>
+          <h3 id="name-{slug}"><a href="{edition.url(detail_url(n-1))}">{esc(group["name"])}</a></h3>
           <p>{esc(group["summary"])}</p>
           <details>
             <summary aria-labelledby="spec-{slug} name-{slug}"><span id="spec-{slug}">{specs}</span></summary>
@@ -159,7 +160,7 @@ def render(edition, heading, contact):
     return f'''<main class="rt-knives">
       <header class="kn-hero">
         <div><h1>{heading}</h1><p>{esc(t["intro"])}</p>
-          <div class="kn-actions">{quote}{catalogue(lang)}</div>
+          <div class="kn-actions">{quote}{catalogue(lang)}<a class="kn-studio-link" href="#blade-config">{esc(bladeconfig.label(lang))} ↓</a></div>
         </div>
         <img src="{HERO}" width="1536" height="1024" alt="{esc(t["title"])}" fetchpriority="high" decoding="async">
       </header>
@@ -169,6 +170,7 @@ def render(edition, heading, contact):
         {family_index(lang)}
         <div class="kn-grid">{"".join(cards)}</div>
       </section>
+      {bladeconfig.render(lang, contact)}
       <section id="steels" data-scroll="mid" tabindex="-1" aria-labelledby="steel-title">
         <div class="kn-bar"><h2 id="steel-title">{steels}</h2>{catalogue(lang)}</div>
         <div class="kn-table" tabindex="0" role="region" aria-labelledby="steel-title">
@@ -188,7 +190,57 @@ def render(edition, heading, contact):
 
 def item_list(lang, url):
     return {"@type": "ItemList", "itemListElement": [
-        {"@type": "ListItem", "position": n, "name": group["name"], "url": url + "#" + slug,
+        {"@type": "ListItem", "position": n, "name": group["name"], "url": url.removesuffix(".html") + "/" + slug + ".html",
          "description": group["summary"]}
         for n, (slug, group) in enumerate(zip(SLUGS, DATA[lang]["groups"]), 1)
     ]}
+
+# Stable product URLs coexist with the catalogue's old fragments and PDF links.
+DETAILS = {f"services/industrial-knives/{slug}.html": i for i, slug in enumerate(SLUGS)}
+BRIEFS = json.loads(Path(__file__).with_name('knife-briefs.json').read_text())
+MATCHES = [(2,3),(1,6),(6,16),(5,11),(13,4),(2,10),(10,13),(16,9),(8,13),(7,6),(4,8),(10,8),(5,7),(3,8),(3,2),(3,1)]
+def detail_url(i):
+    return 'services/industrial-knives/'+SLUGS[i]+'.html'
+
+def detail(edition, file, heading, contact):
+    lang=edition.lang
+    i=DETAILS[file]
+    t=DATA[lang]
+    g=t['groups'][i]
+    overview=edition.url(FILE)
+    slug=SLUGS[i]
+    url=contact+'#for-industrial-knives-'+slug
+    heading2,specs,steels,brief=LABELS[lang]
+    grades=''.join(f'<a href="{overview}#steel-{x.lower().replace(".", "-")}">{esc(x)}</a>' for x in g['grades'])
+    steel=f'<dt>{esc(t["materials"])}</dt><dd class="kn-grades">{grades}</dd>' if grades else ''
+    features=''.join(f'<li>{esc(x)}</li>' for x in g['features'])
+    uses=('、' if lang=='zh' else ' · ').join(esc(x) for x in g['uses'])
+    more=''.join(f'<a href="{edition.url(detail_url(n-1))}"><img alt="" width="116" height="78" src="/images/blade-{n}.svg" loading="lazy"><span>{esc(t["groups"][n-1]["name"])} ↗</span></a>' for n in MATCHES[i])
+    return f'''<main class="rt-knives kn-single">
+      <header class="kn-hero">
+        <div><a href="{overview}#{slug}" class="kn-back">← {esc(t["title"])}</a>
+        <h1>{heading}</h1><p>{esc(g["summary"])}</p>
+        <div class="kn-actions"><a class="uui-button is-button-large white reverse-colour w-inline-block" href="{url}">{esc(t["cta"])}</a>
+        <a class="kn-studio-link" href="#blade-config">{esc(bladeconfig.label(lang))} ↓</a></div></div>
+        <figure><img src="/images/blade-{i+1}.svg" width="360" height="240" alt="{esc(g["name"])}" fetchpriority="high">
+        <figcaption><b>{i+1:02d}</b><span>{esc(t["range"])} · {esc(g["size"])}</span></figcaption></figure>
+      </header>
+      <section class="kn-pair">
+       <article><h2>{specs}</h2><ul>{features}</ul>
+       <dl><dt>{esc(t["industries"])}</dt><dd>{uses}</dd>{steel}</dl></article>
+       <aside><h2>{brief}</h2><p>{esc(BRIEFS[lang][i])}</p>
+        <p>{esc(t["advice"])}</p>
+        <div class="kn-actions">{catalogue(lang)}<a href="{overview}#steels">{steels} ↗</a></div></aside>
+      </section>
+      {bladeconfig.render(lang, contact, slug)}
+      <section><div class="kn-bar"><h2>{heading2}</h2><a href="{overview}#knives">{esc(t["title"])} ↗</a></div><div class="kn-related">{more}</div></section>
+    </main>'''
+
+def entity(lang,file,url):
+    i=DETAILS[file]
+    t=DATA[lang]
+    g=t['groups'][i]
+    return {'@type':'Product','@id':url+'#product','url':url,'name':g['name'],
+            'image':'https://rollertechnic.hr/images/blade-'+str(i+1)+'.svg',
+            'description':g['summary'],'category':t['title'],
+            'additionalProperty':[{'@type':'PropertyValue','name':t['range'],'value':g['size']}]}

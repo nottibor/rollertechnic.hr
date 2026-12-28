@@ -1,0 +1,30 @@
+.mt-compare{color:var(--pref-ink);font:500 1rem/1.48 var(--face,Inter,sans-serif);text-align:left}
+.mt-compare [hidden]{display:none!important}
+.mt-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.mt-filter :is(input,select,button),.mt-quote{font:inherit;min-width:0;border:1px solid var(--pref-line);color:var(--pref-ink);background:var(--pref-bg);border-radius:10px;min-height:44px;padding:9px 13px}
+.mt-filter input{flex:1 1 230px}
+.mt-filter button,.mt-quote{font-weight:680;cursor:pointer}
+.mt-filter button:disabled{opacity:.62;cursor:default}
+.mt-filter button[aria-pressed=true],.mt-quote{background:var(--action,#0c2270);color:white}
+.mt-compare>table{width:100%;border-collapse:separate;border-spacing:0;background:var(--pref-bg);border:1px solid var(--pref-line);border-radius:14px;overflow:hidden}
+.mt-compare>table :is(td,th){padding:11px 16px;text-align:left;vertical-align:middle;font:inherit;color:inherit}
+.mt-compare>table th{font-weight:680}
+.mt-compare>table tbody :is(th,td){border-top:1px solid var(--pref-line)}
+.mt-compare>table :is(thead,.mt-picked){background:var(--pref-on)}
+.mt-compare>table a{color:inherit;text-underline-offset:4px;text-decoration:none;display:inline-block}
+.mt-compare a:hover{text-decoration:underline}
+.mt-compare>table label{display:inline-flex;min-height:32px;min-width:32px;vertical-align:middle;align-items:center;margin:0}
+.mt-compare>table input{width:18px;height:18px;accent-color:var(--action,#0c2270)}
+.mt-compare>p,.mt-compare>details{font-size:.94rem;margin:16px 0;color:var(--pref-sub)}
+.mt-compare summary{cursor:pointer;font-weight:660}
+.faq-item[id^=material-]{scroll-margin-top:108px}
+.mt-quote{display:inline-block;text-decoration:none;margin:16px 0;white-space:normal}
+@media(max-width:740px){
+.mt-compare>table :is(tbody,tr,th,td){display:block}
+.mt-compare>table thead{display:none}
+.mt-compare>table tbody td{border:0;padding:2px 16px 9px;display:flex;gap:16px;justify-content:space-between;text-align:right}
+.mt-compare>table td:before{content:attr(data-label);color:var(--pref-sub);text-align:left;font-size:.88em}
+.mt-compare>table tbody th{padding-block:7px}
+.mt-filter input{flex:1 1 100%}
+.mt-filter select,.mt-filter button{flex:1 1 auto}
+}

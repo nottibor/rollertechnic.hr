@@ -22,7 +22,7 @@
   }
   // Keep both form types on the existing localized URL. Only a catalogue
   // identifier survives in the URL. No team information enters browser storage.
-  let glasses;
+  let glasses, blades;
   if (!batch && product?.dataset.products) {
     const selected = new URLSearchParams(location.search).get('type')==='glasses' ||
       /^#for-uvex(?:-|$)/.test(location.hash);
@@ -40,6 +40,7 @@
       back.className='rr-go';
       const slug=intent.slice('industrial-knives-'.length);
       back.href=product.dataset.knifePage+(slug?'#'+slug:'');
+      if (product.dataset.blades && window.RTBlades) blades=window.RTBlades(form, product, slug);
       back.textContent=catalogue['industrial-knives'];
       const arrow=document.createElement('span');
       arrow.setAttribute('aria-hidden','true');
@@ -63,7 +64,14 @@
       alt.href=location.pathname+(selected?'':'?type=glasses');
       const other=document.querySelector('.et-batch-link');
       if (selected) other.replaceChildren(alt);
-      else other.append(alt);
+      else {
+        const knives=document.createElement('a');
+        knives.className=alt.className;
+        knives.href=location.pathname+'?type=knives#for-industrial-knives';
+        knives.textContent=JSON.parse(product.dataset.products)['industrial-knives'];
+        knives.append(arrow.cloneNode(true));
+        other.append(knives,alt);
+      }
       if (selected) {
         const products=JSON.parse(product.dataset.products);
         const models=Object.keys(products).filter(k=>k.startsWith('uvex-')).map(k=>products[k]);
@@ -128,6 +136,7 @@
     formats.hidden = !badFile;
     status.textContent = files.length ? size(total) + ' / 10 MB' : '';
     batch?.files(files.map(file => file.name));
+    blades?.files();
     list.replaceChildren();
     files.forEach((file, i) => {
       const row = document.createElement('li');
@@ -173,6 +182,7 @@
     files = [];
     previous = null;
     batch?.reset();
+    blades?.reset();
     alert.hidden = true;
     render();
   });
@@ -289,7 +299,7 @@
   function busy(state) {
     sending = state;
     batch?.busy(state);
-    for (const control of form.querySelectorAll('input, textarea, button, .rt-eye-form select')) control.disabled = state;
+    for (const control of form.querySelectorAll('input, textarea, button, .rt-eye-form select, .bc-fields select')) control.disabled = state;
     form.setAttribute('aria-busy', String(state));
     button.setAttribute('aria-disabled', String(state));
     buttonLabel.textContent = state ? labels.sending : send;
@@ -300,7 +310,7 @@
     if (sending || form.hidden) return;
     alert.hidden = true;
     const extra = form.querySelector('#q-message')?.value.trim();
-    const message = glasses ? glasses.message() : batch ? batch.message(extra) : extra;
+    const message = glasses ? glasses.message() : batch ? batch.message(extra) : blades ? blades.message(extra, files.length) : extra;
     if (batch && message === null) return;
     required.forEach(validate);
     const privateData=glasses?.wearers();

@@ -77,7 +77,7 @@ def publish(d, file, translate, pic=None, article=False):
     script = d.head.select_one('script[type="application/ld+json"]')
     data = json.loads(script.string)
     graph = data["@graph"]
-    page = next(node for node in graph if node["@type"] in {"WebPage", "CollectionPage", "TechArticle"})
+    page = next(node for node in graph if node["@type"] in {"WebPage", "CollectionPage", "TechArticle", "AboutPage"})
     page["image"] = {
         "@type": "ImageObject", "@id": url + "#primaryimage", "url": image,
         "width": 1200, "height": 630, "caption": alt,
