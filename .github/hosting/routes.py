@@ -7,7 +7,10 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'i18n'))
 from eyewear import FILE, LEGACY
 
-rules = {}
+# Retain the superseded English uvex brochure in the repository only.
+# Point bookmarked links to the current English safety eyewear range.
+old_brochure = "documents/KSB-2024-English-1.pdf"
+rules = {"/" + old_brochure: ("/" + FILE, 302)}
 for file in sorted(Path(".").rglob("*")):
     if file.is_symlink():
         raise ValueError(f"Unexpected symbolic link: {file}")
@@ -16,13 +19,13 @@ for file in sorted(Path(".").rglob("*")):
         continue
     if file.name.startswith(".") or file.stat().st_size > 25 * 1024 * 1024:
         raise ValueError(f"Invalid public asset: {file}")
-    if file.suffix != ".html":
-        continue
-    if file.as_posix() in LEGACY:
+    if file.as_posix() == old_brochure or file.as_posix() in LEGACY:
         # Remove only superseded copies in the isolated public staging directory.
         if Path('.github').exists():
             raise ValueError("Expected a staged public site")
         file.unlink()
+        continue
+    if file.suffix != ".html":
         continue
     path = "/" + file.as_posix()
     if file.name == "index.html":

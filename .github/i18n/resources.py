@@ -280,6 +280,12 @@ class Resources:
         if root.parent.name!='footer':
             root.name='footer'
         root['class'].append('rt-site-footer')
+        brand=d.new_tag('div',attrs={'class':'rr-footer-brand'})
+        logo=top.select_one('.uui-footer04_logo-link')
+        logo.wrap(brand)
+        line=d.new_tag('p',attrs={'class':'rr-footer-maker'})
+        line.string=self.translate('We manufacture and refurbish industrial rollers.')
+        brand.append(line)
         intro,library,contact=FOOTER_LABELS[self.lang]
         def heading(title):
             tag=d.new_tag('h2',attrs={'class':'rr-footer-heading'})

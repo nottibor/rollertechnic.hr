@@ -13,8 +13,8 @@ msgstr "RULLI INDUSTRIALI."
 msgid "PRECISION IN EVERY LAYER."
 msgstr "PRECISIONE IN OGNI STRATO."
 
-msgid "Industrial Rollers & Rubber Coverings | Roller Technic"
-msgstr "Rulli industriali e rivestimenti in gomma | Roller Technic"
+msgid "Industrial Roller Manufacturing & Refurbishment | Roller Technic"
+msgstr "Produzione e ricondizionamento di rulli industriali | Roller Technic"
 
 msgid "Products"
 msgstr "Prodotti"
@@ -43,8 +43,8 @@ msgstr "uvex"
 msgid "Request a Quote"
 msgstr "Richiedi un preventivo"
 
-msgid "Rubber and polyurethane roller coverings, sleeves and custom components, tailored to your machinery and production requirements."
-msgstr "Rivestimenti per rulli in gomma e poliuretano, maniche e componenti su misura per i tuoi macchinari e le tue esigenze produttive."
+msgid "We manufacture and refurbish rollers with rubber or polyurethane coverings. We also supply printing sleeves and custom components."
+msgstr "Produciamo e ricondizioniamo rulli rivestiti in gomma o poliuretano. Forniamo anche maniche da stampa e componenti su misura."
 
 msgid "Supporting European industry since 2006"
 msgstr "Al fianco dell’industria europea dal 2006"
@@ -217,8 +217,8 @@ msgstr "Rifiuta l’analisi"
 msgid "Accept analytics"
 msgstr "Accetta l’analisi"
 
-msgid "Rubber and polyurethane roller coverings, printing sleeves, industrial seals and roller repairs. Based in Croatia, supporting European industry since 2006."
-msgstr "Rivestimenti per rulli in gomma e poliuretano, maniche da stampa, guarnizioni industriali e riparazione di rulli. Dalla Croazia, al servizio dell’industria europea dal 2006."
+msgid "Roller Technic manufactures and refurbishes industrial rollers with rubber or polyurethane coverings. We also supply printing sleeves and industrial seals."
+msgstr "Roller Technic produce e ricondiziona rulli industriali rivestiti in gomma o poliuretano. Forniamo anche maniche da stampa e guarnizioni industriali."
 
 msgid "Contact Roller Technic"
 msgstr "Contatta Roller Technic"
@@ -319,8 +319,8 @@ msgstr "Richiedi un preventivo per rulli | Roller Technic Croazia"
 msgid "Home"
 msgstr "Home"
 
-msgid "Tell us about your roller, sleeve or sealing application. Include dimensions, material requirements and the quantity you need."
-msgstr "Descrivi l’applicazione del rullo, della manica o della guarnizione. Indica le dimensioni, i requisiti del materiale e la quantità necessaria."
+msgid "For a new roller or a refurbishment, send a drawing or the main dimensions. For sleeves, knives or seals, tell us the application, material and quantity."
+msgstr "Per la produzione o il ricondizionamento di un rullo, inviate un disegno o le dimensioni principali. Per maniche, lame o guarnizioni indicate impiego, materiale e quantità."
 
 msgid "Help us prepare your quote"
 msgstr "Aiutaci a preparare il preventivo"
@@ -361,8 +361,8 @@ msgstr "Sede:"
 msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
 msgstr "Motovunska 9a, 52440 Poreč, Istria, Croazia"
 
-msgid "Contact Roller Technic for roller coverings, sleeves, seals and core repairs. Send dimensions, application details or drawings for a tailored quotation."
-msgstr "Contatta Roller Technic per rivestimenti di rulli, maniche, guarnizioni e riparazione di anime. Invia dimensioni, dettagli dell’applicazione o disegni per un preventivo su misura."
+msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
+msgstr "Richiedete un preventivo per la produzione o il ricondizionamento di rulli industriali, maniche da stampa, lame o guarnizioni. Inviate un disegno o le dimensioni."
 
 msgid "Breadcrumb"
 msgstr "Percorso di navigazione"
@@ -391,8 +391,8 @@ msgstr "Contattaci per rulli di alimentazione, incollaggio o inchiostrazione fle
 msgid "Cardboard"
 msgstr "Cartone"
 
-msgid "Rollers we offer"
-msgstr "I nostri rulli"
+msgid "Rollers we manufacture"
+msgstr "Rulli che produciamo"
 
 msgid "1. SAK S30 - 90 SHA:"
 msgstr "1. SAK S30 - 90 SHA:"
@@ -823,8 +823,8 @@ msgstr "Applicazioni dei rulli industriali | Roller Technic"
 msgid "Offset Industry"
 msgstr "Stampa offset"
 
-msgid "In Offset and Web printing, roller coverings are key for quality and efficiency. Roller Technic provides high-performance coverings for demanding printers and conditions."
-msgstr "Nella stampa offset e a bobina, il rivestimento dei rulli è decisivo per la qualità e l’efficienza. Roller Technic fornisce rivestimenti ad alte prestazioni per le tipografie e le condizioni di lavoro più esigenti."
+msgid "We manufacture and refurbish inking, distributing and dampening rollers for sheetfed and web offset presses."
+msgstr "Produciamo e ricondizioniamo rulli di inchiostrazione, distribuzione e bagnatura per macchine offset a foglio e a bobina."
 
 msgid "View products"
 msgstr "Vedi i prodotti"
@@ -832,50 +832,50 @@ msgstr "Vedi i prodotti"
 msgid "Flexible Packaging"
 msgstr "Imballaggi flessibili"
 
-msgid "The flexible packaging industry involves producing plastic film, printing, coating, gluing/laminating, and converting (cutting, welding, packaging)."
-msgstr "La produzione di imballaggi flessibili comprende produzione di film plastici, stampa, spalmatura, incollaggio, accoppiamento e trasformazione (taglio, saldatura e confezionamento)."
+msgid "From film handling to lamination, we make new rollers and renew worn coverings for each stage of the line."
+msgstr "Dalla movimentazione del film all’accoppiamento, realizziamo rulli nuovi e rifacciamo i rivestimenti usurati per ogni fase della linea."
 
 msgid "Board Packaging"
 msgstr "Imballaggi in cartone"
 
-msgid "Cardboard and corrugated cardboard are essential for packaging various products. Their production must meet high-quality standards, requiring top-tier partners."
-msgstr "Il cartone teso e quello ondulato sono essenziali per confezionare numerosi prodotti. La loro produzione richiede standard qualitativi elevati e partner specializzati."
+msgid "For solid and corrugated board lines, we build and refurbish rollers for feeding, gluing and printing."
+msgstr "Per le linee di cartone teso e ondulato costruiamo e ricondizioniamo rulli di alimentazione, incollaggio e stampa."
 
 msgid "Metal Packaging"
 msgstr "Imballaggi metallici"
 
-msgid "Roller Technic excels in metal coatings for packaging, continuously improving compounds with input from major European users of varnishing and offset rollers."
-msgstr "Roller Technic è specializzata nei rivestimenti per la lavorazione di imballaggi metallici. Miglioriamo costantemente le mescole insieme ai principali utilizzatori europei di rulli verniciatori e offset."
+msgid "We make and refurbish rollers for printing and varnishing metal. We select rubber or polyurethane to suit the ink or varnish."
+msgstr "Per la stampa e la verniciatura su metallo produciamo e ricondizioniamo rulli. Scegliamo la gomma o il poliuretano in base all’inchiostro o alla vernice."
 
 msgid "Food Industry"
 msgstr "Industria alimentare"
 
-msgid "Roller Technic prioritizes the European agricultural and food sectors with certified, high-quality rollers that meet FDA and European legislative standards."
-msgstr "Roller Technic dedica particolare attenzione ai settori agricolo e alimentare europei, con rulli certificati di alta qualità conformi ai requisiti FDA e alla normativa europea."
+msgid "When we make or refurbish food processing rollers, we select the covering to suit the food, cleaning agents and operating temperature."
+msgstr "Quando produciamo o ricondizioniamo rulli per l’industria alimentare, scegliamo il rivestimento in base all’alimento, ai detergenti e alla temperatura di esercizio."
 
 msgid "Label Printing"
 msgstr "Stampa di etichette"
 
-msgid "Roller Technic excels in rollers for label printing, serving typographic and flexographic machines with optimized coatings from extensive printing experience."
-msgstr "Roller Technic è specializzata nei rulli per la stampa di etichette. L’esperienza nel settore ci consente di ottimizzare i rivestimenti per le macchine tipografiche e flessografiche."
+msgid "For flexo, letterpress and offset label presses, we make new rollers and re-cover existing ones to suit your ink system."
+msgstr "Per la stampa di etichette in flessografia, tipografia e offset realizziamo rulli nuovi e rifacciamo i rivestimenti in base agli inchiostri utilizzati."
 
 msgid "Steel Industry"
 msgstr "Siderurgia"
 
-msgid "Roller Technic is prominent in the steel industry, working closely with major companies to develop a full range of rubber and polyurethane products for metal production."
-msgstr "Roller Technic collabora con importanti aziende siderurgiche per sviluppare una gamma completa di prodotti in gomma e poliuretano per la produzione di metalli."
+msgid "We manufacture and refurbish rubber- and polyurethane-covered rollers for steel pickling, passivation and coating lines."
+msgstr "Produciamo e ricondizioniamo rulli rivestiti in gomma o poliuretano per linee di decapaggio, passivazione e rivestimento dell’acciaio."
 
 msgid "Other Industries"
 msgstr "Altri settori"
 
-msgid "Roller Technic offers rubber and polyurethane rollers and conical sleeves for all industries, supported by extensive expertise and industry contacts."
-msgstr "Grazie all’esperienza tecnica e alla rete di contatti nel settore, Roller Technic fornisce rulli e maniche coniche in gomma e poliuretano per tutte le industrie."
+msgid "We use your drawing or sample to make or refurbish rollers for wood, paper, textile and glass processing."
+msgstr "Su disegno o a campione realizziamo e ricondizioniamo rulli per la lavorazione di legno, carta, tessuti e vetro."
 
 msgid "Contact our sales team"
 msgstr "Contatta l’ufficio commerciale"
 
-msgid "Roller coverings and sleeves for printing, flexible packaging, metal packaging, cardboard, food processing and steel production. Explore applications."
-msgstr "Rivestimenti per rulli e maniche per stampa, imballaggi flessibili, metallici e in cartone, industria alimentare e siderurgia. Scopri le applicazioni."
+msgid "We manufacture and refurbish rollers for printing, packaging, food processing and steel production. Explore roller and sleeve applications by industry."
+msgstr "Produciamo e ricondizioniamo rulli per la stampa e per i settori dell’imballaggio, alimentare e siderurgico. Scoprite le applicazioni di rulli e maniche."
 
 msgid "Rollers for label printing"
 msgstr "Rulli per la stampa di etichette"
@@ -1000,14 +1000,14 @@ msgstr "Poliuretano"
 msgid "Rubber"
 msgstr "Gomma"
 
-msgid "Polyurethane Rollers we offer"
-msgstr "I nostri rulli in poliuretano"
+msgid "Polyurethane rollers we manufacture"
+msgstr "Rulli in poliuretano che produciamo"
 
 msgid "Tecnoflex L and LX polyurethane compound options are used in metal varnishing and coating applications. Share the solvent system, covering dimensions and required hardness so the appropriate option can be reviewed."
 msgstr "Le mescole poliuretaniche Tecnoflex L e LX si impiegano nella verniciatura e nella spalmatura su metallo. Per valutare l’opzione più adatta, indicaci i solventi utilizzati, le dimensioni del rivestimento e la durezza richiesta."
 
-msgid "Rubber Rollers we offer"
-msgstr "I nostri rulli in gomma"
+msgid "Rubber rollers we manufacture"
+msgstr "Rulli in gomma che produciamo"
 
 msgid "Rubber compound selection for varnishing and coating depends on the ink, varnish and cleaning system. Discuss TPM T, B and SAK S options against the required operating conditions; compatibility must be checked before selection."
 msgstr "La scelta della mescola in gomma per la verniciatura e la spalmatura dipende dall’inchiostro, dalla vernice e dal sistema di pulizia. Valutiamo insieme le opzioni TPM T, B e SAK S in base alle condizioni di esercizio, verificandone la compatibilità prima della scelta."
@@ -1051,8 +1051,8 @@ msgstr "Le mescole della serie"
 msgid "SAK S"
 msgstr "SAK S"
 
-msgid "series, for inking and distributor rollers, offer excellent chemical resistance and durability characteristics in the most demanding operating conditions, guaranteeing high and constant print quality. The formulations, developed by the technical staff of the Roller Technic Rubber Compound Division in collaboration with the major printers and machine manufacturers, guarantee:"
-msgstr "per rulli inchiostratori e distributori offrono ottima resistenza chimica e lunga durata anche nelle condizioni di esercizio più gravose, con una qualità di stampa elevata e costante. Le formulazioni, sviluppate dai tecnici della divisione mescole di Roller Technic insieme alle principali tipografie e ai costruttori di macchine, assicurano i seguenti vantaggi."
+msgid "series are used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
+msgstr "sono indicate per rulli inchiostratori e distributori che lavorano con inchiostri convenzionali. Scegliamo la mescola in base alla posizione del rullo, all’inchiostro e al detergente utilizzato."
 
 msgid "resistance to abrasion and oxidation;"
 msgstr "resistenza all’abrasione e all’ossidazione"
@@ -1114,14 +1114,14 @@ msgstr "- SAK S4040ShA:"
 msgid "UV inks"
 msgstr "Inchiostri UV"
 
-msgid "The UV printing sector has seen significant growth in recent decades, becoming increasingly important in paper converting and metal packaging. Through close collaboration with leading printers, Roller Technic has consistently stayed at the forefront, developing the"
-msgstr "Negli ultimi decenni la stampa UV è cresciuta notevolmente, soprattutto nella cartotecnica e negli imballaggi metallici. Grazie alla stretta collaborazione con le principali tipografie, Roller Technic ha sviluppato la serie"
+msgid "For UV printing on paper and metal packaging, we use the"
+msgstr "Per la stampa UV su carta e imballaggi metallici utilizziamo le mescole della serie"
 
 msgid "TECNOLAST V"
 msgstr "TECNOLAST V"
 
-msgid "series of special compounds. These compounds offer high resistance to UV inks and the often aggressive washing solvents used in the process."
-msgstr "di mescole speciali ad alta resistenza agli inchiostri UV e ai solventi di lavaggio spesso aggressivi impiegati nel processo."
+msgid "range of compounds. Before coating a roller, we check the chosen grade against the UV inks and wash solvents used on your press."
+msgstr "per rivestire i rulli. Prima della lavorazione verifichiamo la compatibilità della mescola con gli inchiostri UV e i solventi di lavaggio utilizzati sulla macchina."
 
 msgid "compounds main features:"
 msgstr "e le caratteristiche principali delle sue mescole"
@@ -1237,11 +1237,11 @@ msgstr "– Rulli inchiostratori e distributori"
 msgid "LED UV inks"
 msgstr "Inchiostri LED UV"
 
-msgid "The development of LED UV technology lamps has now replaced the old mercury lamps in the new installations of machines for printing with UV inks."
-msgstr "Nei nuovi impianti per la stampa con inchiostri UV le lampade a tecnologia LED UV hanno sostituito le tradizionali lampade al mercurio."
+msgid "For LED UV printing, we select the roller covering to suit the ink and the cleaning products used on your press."
+msgstr "Per la stampa LED UV scegliamo il rivestimento del rullo in base all’inchiostro e ai detergenti utilizzati sulla macchina."
 
-msgid "At the same time, the new LED UV inks were developed.Tecnorulli, in collaboration with the main manufacturers of systems and installers, has immediately developed a specific series of coatings optimized to better resist to these new inks."
-msgstr "Parallelamente sono stati sviluppati nuovi inchiostri LED UV. Tecnorulli, insieme ai principali produttori e installatori di impianti, ha sviluppato una serie di rivestimenti specifici per resistere meglio a questi inchiostri."
+msgid "Send us the ink and wash product names and the roller position. If you switch between LED UV and conventional inks, list both ink systems so we can check compatibility for mixed use."
+msgstr "Indicate la posizione del rullo e i nomi degli inchiostri e dei detergenti. Se alternate inchiostri LED UV e convenzionali, indicate entrambi i tipi per consentirci di verificare l’idoneità del rivestimento all’uso misto."
 
 msgid "- TECNOLAST VL335ShA:"
 msgstr "- TECNOLAST VL335ShA:"
@@ -1741,8 +1741,8 @@ msgstr "Rivestimenti per rulli in gomma e poliuretano"
 msgid "Rubber & Polyurethane Roller Coverings | Roller Technic"
 msgstr "Rivestimenti per rulli in gomma e poliuretano | Roller Technic"
 
-msgid "Roller coverings selected for your process, from printing and packaging to industrial handling. Specify the operating conditions, hardness and surface finish you need."
-msgstr "Rivestimenti scelti per il tuo processo, dalla stampa all’imballaggio fino alla movimentazione industriale. Indicaci condizioni di esercizio, durezza e finitura superficiale richieste."
+msgid "We manufacture new rollers and re-cover worn ones. We select the compound, hardness and surface finish to suit your machine and the material it handles."
+msgstr "Produciamo rulli nuovi e sostituiamo i rivestimenti usurati. Scegliamo mescola, durezza e finitura in base alla macchina e al materiale lavorato."
 
 msgid "Covering selection at a glance"
 msgstr "Guida rapida ai rivestimenti"
@@ -1831,8 +1831,8 @@ msgstr "SERIE TECNOSINT H"
 msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
 msgstr "Le mescole poliuretaniche Tecnosint H sono progettate per rivestire rulli e cilindri nelle applicazioni meccaniche gravose. La durezza varia da 60 °ShA a 95 °ShA."
 
-msgid "Thanks also to the collaboration with a well-known research laboratory, these coatings have a combination of properties that makes them very versatile and particularly suitable for the requirements of many industrial sectors."
-msgstr "Grazie anche alla collaborazione con un noto laboratorio di ricerca, questi rivestimenti riuniscono proprietà che li rendono versatili e particolarmente adatti alle esigenze di numerosi settori industriali."
+msgid "We select the covering hardness to suit the load, operating temperature and materials in contact with the roller."
+msgstr "Scegliamo la durezza del rivestimento in base al carico, alla temperatura di esercizio e ai materiali a contatto con il rullo."
 
 msgid "Tecnosint H adds to excellent mechanical characteristics (very high tensile strength, very high resistance to abrasion and tearing) and excellent resistance to mineral oils, also good elasticity both at medium temperature (80/85 °C) and at low temperature (-30 °C)."
 msgstr "Tecnosint H unisce eccellenti proprietà meccaniche (altissima resistenza a trazione, abrasione e strappo) e un’ottima resistenza agli oli minerali a una buona elasticità sia a media temperatura (80/85 °C) sia a bassa temperatura (-30 °C)."
@@ -2020,8 +2020,8 @@ msgstr "Ottima resistenza agli oli minerali, ai grassi in generale e ai solventi
 msgid "steel industry."
 msgstr "siderurgia."
 
-msgid "Rubber and polyurethane roller coverings for printing, packaging and industrial machinery. Discuss compound, hardness, finish and application requirements."
-msgstr "Rivestimenti per rulli in gomma e poliuretano per la stampa, l’imballaggio e i macchinari industriali. Contattaci per mescola, durezza, finitura e requisiti applicativi."
+msgid "We manufacture new rollers and replace worn rubber and polyurethane coverings for printing, packaging and industrial machinery. Compare compounds and hardness."
+msgstr "Produciamo rulli e sostituiamo i rivestimenti in gomma e poliuretano per la stampa, l’imballaggio e i macchinari industriali. Confrontate mescole e durezze."
 
 msgid "Industrial seals & technical rubber products"
 msgstr "Guarnizioni industriali e articoli tecnici in gomma"
@@ -2970,3 +2970,6 @@ msgstr "Modulo di richiesta in inglese"
 
 msgid "Send an email"
 msgstr "Invia un’email"
+
+msgid "We manufacture and refurbish industrial rollers."
+msgstr "Produciamo e ricondizioniamo rulli industriali."

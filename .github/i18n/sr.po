@@ -13,8 +13,8 @@ msgstr "ИНДУСТРИЈСКИ ВАЉЦИ."
 msgid "PRECISION IN EVERY LAYER."
 msgstr "ПРЕЦИЗНОСТ У СВАКОМ СЛОЈУ."
 
-msgid "Industrial Rollers & Rubber Coverings | Roller Technic"
-msgstr "Индустријски ваљци и гумене облоге | Roller Technic"
+msgid "Industrial Roller Manufacturing & Refurbishment | Roller Technic"
+msgstr "Производња и обнова индустријских ваљака | Roller Technic"
 
 msgid "Products"
 msgstr "Производи"
@@ -43,8 +43,8 @@ msgstr "uvex"
 msgid "Request a Quote"
 msgstr "Затражите понуду"
 
-msgid "Rubber and polyurethane roller coverings, sleeves and custom components, tailored to your machinery and production requirements."
-msgstr "Гумене и полиуретанске облоге ваљака, навлаке и делови по мери, прилагођени вашим машинама и условима производње."
+msgid "We manufacture and refurbish rollers with rubber or polyurethane coverings. We also supply printing sleeves and custom components."
+msgstr "Производимо и обнављамо ваљке са гуменим или полиуретанским облогама. Нудимо и штампарске навлаке и делове по мери."
 
 msgid "Supporting European industry since 2006"
 msgstr "Уз европску индустрију од 2006."
@@ -217,8 +217,8 @@ msgstr "Одбиј аналитику"
 msgid "Accept analytics"
 msgstr "Прихвати аналитику"
 
-msgid "Rubber and polyurethane roller coverings, printing sleeves, industrial seals and roller repairs. Based in Croatia, supporting European industry since 2006."
-msgstr "Гумене и полиуретанске облоге ваљака, штампарске навлаке, индустријске заптивке и поправка ваљака. Из Хрватске пружамо подршку европској индустрији од 2006."
+msgid "Roller Technic manufactures and refurbishes industrial rollers with rubber or polyurethane coverings. We also supply printing sleeves and industrial seals."
+msgstr "Roller Technic производи и обнавља индустријске ваљке са гуменим или полиуретанским облогама. У понуди су и штампарске навлаке и заптивке."
 
 msgid "Contact Roller Technic"
 msgstr "Контактирајте Roller Technic"
@@ -319,8 +319,8 @@ msgstr "Затражите понуду за ваљак | Roller Technic Хрв�
 msgid "Home"
 msgstr "Почетна"
 
-msgid "Tell us about your roller, sleeve or sealing application. Include dimensions, material requirements and the quantity you need."
-msgstr "Опишите намену ваљка, навлаке или заптивке. Наведите димензије, захтеве за материјал и потребну количину."
+msgid "For a new roller or a refurbishment, send a drawing or the main dimensions. For sleeves, knives or seals, tell us the application, material and quantity."
+msgstr "За израду или обнову ваљка пошаљите цртеж или основне мере. За навлаке, ножеве или заптивке наведите намену, материјал и количину."
 
 msgid "Help us prepare your quote"
 msgstr "Подаци за израду понуде"
@@ -361,8 +361,8 @@ msgstr "Седиште:"
 msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
 msgstr "Мотовунска 9а, 52440 Пореч, Истра, Хрватска"
 
-msgid "Contact Roller Technic for roller coverings, sleeves, seals and core repairs. Send dimensions, application details or drawings for a tailored quotation."
-msgstr "Обратите се компанији Roller Technic за облоге ваљака, навлаке, заптивке и поправку језгара. Пошаљите димензије, опис примене или техничке цртеже за понуду по мери."
+msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
+msgstr "Затражите понуду за израду или обнову индустријских ваљака, штампарске навлаке, ножеве или заптивке. Приложите цртеж или мере."
 
 msgid "Breadcrumb"
 msgstr "Путања навигације"
@@ -391,8 +391,8 @@ msgstr "Јавите нам да ли вам је потребан ваљак з
 msgid "Cardboard"
 msgstr "Картон"
 
-msgid "Rollers we offer"
-msgstr "Ваљци у понуди"
+msgid "Rollers we manufacture"
+msgstr "Ваљци које производимо"
 
 msgid "1. SAK S30 - 90 SHA:"
 msgstr "1. SAK S30 - 90 SHA:"
@@ -823,8 +823,8 @@ msgstr "Примене индустријских ваљака | Roller Technic"
 msgid "Offset Industry"
 msgstr "Офсет штампа"
 
-msgid "In Offset and Web printing, roller coverings are key for quality and efficiency. Roller Technic provides high-performance coverings for demanding printers and conditions."
-msgstr "У офсет штампи из табака и ролне облоге ваљака кључне су за квалитет и ефикасност. Roller Technic нуди облоге високих перформанси за захтевне штампарије и радне услове."
+msgid "We manufacture and refurbish inking, distributing and dampening rollers for sheetfed and web offset presses."
+msgstr "За офсет штампу из табака и ролне производимо и обнављамо ваљке за наношење и разрибавање боје и за влажење."
 
 msgid "View products"
 msgstr "Погледајте производе"
@@ -832,50 +832,50 @@ msgstr "Погледајте производе"
 msgid "Flexible Packaging"
 msgstr "Флексибилна амбалажа"
 
-msgid "The flexible packaging industry involves producing plastic film, printing, coating, gluing/laminating, and converting (cutting, welding, packaging)."
-msgstr "Производња флексибилне амбалаже обухвата израду пластичне фолије, штампу, премазивање, лепљење и каширање те завршну прераду попут резања, заваривања и паковања."
+msgid "From film handling to lamination, we make new rollers and renew worn coverings for each stage of the line."
+msgstr "Од вођења фолије до каширања, за сваку фазу производње израђујемо нове ваљке и обнављамо истрошене облоге."
 
 msgid "Board Packaging"
 msgstr "Картонска амбалажа"
 
-msgid "Cardboard and corrugated cardboard are essential for packaging various products. Their production must meet high-quality standards, requiring top-tier partners."
-msgstr "Пуни и валовити картон неизоставни су при паковању разних производа. За високе стандарде квалитета у њиховој производњи нужни су поуздани партнери."
+msgid "For solid and corrugated board lines, we build and refurbish rollers for feeding, gluing and printing."
+msgstr "Израђујемо и обнављамо ваљке за улагање, лепљење и штампу на пуном и таласастом картону."
 
 msgid "Metal Packaging"
 msgstr "Метална амбалажа"
 
-msgid "Roller Technic excels in metal coatings for packaging, continuously improving compounds with input from major European users of varnishing and offset rollers."
-msgstr "Roller Technic специјализован је за премазивање металне амбалаже. Смеше стално усавршавамо у сарадњи с великим европским корисницима ваљака за лакирање и офсет штампу."
+msgid "We make and refurbish rollers for printing and varnishing metal. We select rubber or polyurethane to suit the ink or varnish."
+msgstr "За штампу и лакирање метала производимо и обнављамо ваљке. Гумену или полиуретанску облогу бирамо према боји или лаку."
 
 msgid "Food Industry"
 msgstr "Прехрамбена индустрија"
 
-msgid "Roller Technic prioritizes the European agricultural and food sectors with certified, high-quality rollers that meet FDA and European legislative standards."
-msgstr "За европску пољопривреду и прехрамбену индустрију Roller Technic нуди сертификоване ваљке високе квалитета који задовољавају захтеве FDA-а и европских прописа."
+msgid "When we make or refurbish food processing rollers, we select the covering to suit the food, cleaning agents and operating temperature."
+msgstr "При изради и обнови ваљака за прераду хране облогу бирамо према врсти намирнице, средствима за чишћење и радној температури."
 
 msgid "Label Printing"
 msgstr "Штампа етикета"
 
-msgid "Roller Technic excels in rollers for label printing, serving typographic and flexographic machines with optimized coatings from extensive printing experience."
-msgstr "Roller Technic нуди ваљке за штампу етикета на машинама за високу штампу и флексо штампу. Облоге смо прилагодили на основу дугогодишњег искуства у штампи."
+msgid "For flexo, letterpress and offset label presses, we make new rollers and re-cover existing ones to suit your ink system."
+msgstr "За флексо, високу и офсет штампу етикета израђујемо нове ваљке и обнављамо облоге постојећих према врсти боје."
 
 msgid "Steel Industry"
 msgstr "Индустрија челика"
 
-msgid "Roller Technic is prominent in the steel industry, working closely with major companies to develop a full range of rubber and polyurethane products for metal production."
-msgstr "Roller Technic у сарадњи с водећим компанијама у индустрији челика развија широк распон гумених и полиуретанских производа за производњу метала."
+msgid "We manufacture and refurbish rubber- and polyurethane-covered rollers for steel pickling, passivation and coating lines."
+msgstr "Производимо и обнављамо ваљке са гуменим и полиуретанским облогама за линије за декапирање, пасивацију и премазивање челика."
 
 msgid "Other Industries"
 msgstr "Остале индустрије"
 
-msgid "Roller Technic offers rubber and polyurethane rollers and conical sleeves for all industries, supported by extensive expertise and industry contacts."
-msgstr "Захваљујући стручном знању и широкој мрежи контаката, Roller Technic нуди гумене и полиуретанске ваљке и конусне навлаке за све гране индустрије."
+msgid "We use your drawing or sample to make or refurbish rollers for wood, paper, textile and glass processing."
+msgstr "Према вашем цртежу или узорку израђујемо и обнављамо ваљке за обраду дрвета, папира, текстила и стакла."
 
 msgid "Contact our sales team"
 msgstr "Контактирајте наш продајни тим"
 
-msgid "Roller coverings and sleeves for printing, flexible packaging, metal packaging, cardboard, food processing and steel production. Explore applications."
-msgstr "Облоге ваљака и навлаке за штампу, флексибилну, металну и картонску амбалажу, прераду хране и производњу челика. Истражите примене."
+msgid "We manufacture and refurbish rollers for printing, packaging, food processing and steel production. Explore roller and sleeve applications by industry."
+msgstr "Производимо и обнављамо ваљке за штампу, амбалажу, прераду хране и производњу челика. Истражите примене ваљака и навлака по индустријама."
 
 msgid "Rollers for label printing"
 msgstr "Ваљци за штампу етикета"
@@ -1000,14 +1000,14 @@ msgstr "Полиуретан"
 msgid "Rubber"
 msgstr "Гума"
 
-msgid "Polyurethane Rollers we offer"
-msgstr "Полиуретански ваљци у понуди"
+msgid "Polyurethane rollers we manufacture"
+msgstr "Полиуретански ваљци које производимо"
 
 msgid "Tecnoflex L and LX polyurethane compound options are used in metal varnishing and coating applications. Share the solvent system, covering dimensions and required hardness so the appropriate option can be reviewed."
 msgstr "За лакирање и премазивање метала користе се полиуретанске смеше Tecnoflex L и LX. Пошаљите нам податке о растварачима, димензијама облоге и траженој тврдоћи како бисмо размотрили одговарајућу изведбу."
 
-msgid "Rubber Rollers we offer"
-msgstr "Гумени ваљци у понуди"
+msgid "Rubber rollers we manufacture"
+msgstr "Гумени ваљци које производимо"
 
 msgid "Rubber compound selection for varnishing and coating depends on the ink, varnish and cleaning system. Discuss TPM T, B and SAK S options against the required operating conditions; compatibility must be checked before selection."
 msgstr "Избор гумене смеше за лакирање и премазивање зависи од боје, лака и система за чишћење. Размотрите с нама смеше TPM T, B и SAK S у складу с радним условима. Пре избора треба проверити компатибилност."
@@ -1051,8 +1051,8 @@ msgstr "Смеше серије"
 msgid "SAK S"
 msgstr "SAK S"
 
-msgid "series, for inking and distributor rollers, offer excellent chemical resistance and durability characteristics in the most demanding operating conditions, guaranteeing high and constant print quality. The formulations, developed by the technical staff of the Roller Technic Rubber Compound Division in collaboration with the major printers and machine manufacturers, guarantee:"
-msgstr "за ваљке за нанос и разрибавање боје одликују се одличном хемијском отпорношћу и трајношћу чак и у најзахтевнијим радним условима, чиме осигуравају висок и уједначен квалитет отиска. Стручњаци одељења за гумене смеше компаније Roller Technic развили су их у сарадњи с водећим штампаријама и произвођачима машина. Главна својства"
+msgid "series are used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
+msgstr "користимо за облагање ваљака за нанос и разрибавање конвенционалних боја. Смешу бирамо према положају ваљка у машини, врсти боје и средству за прање."
 
 msgid "resistance to abrasion and oxidation;"
 msgstr "отпорност на абразију и оксидацију"
@@ -1114,14 +1114,14 @@ msgstr "- SAK S4040ShA:"
 msgid "UV inks"
 msgstr "UV боје"
 
-msgid "The UV printing sector has seen significant growth in recent decades, becoming increasingly important in paper converting and metal packaging. Through close collaboration with leading printers, Roller Technic has consistently stayed at the forefront, developing the"
-msgstr "UV штампа је последњих деценија све заступљенија и важнија у преради папира и производњи металне амбалаже. У блиској сарадњи с водећим штампаријама Roller Technic развио је серију посебних смеша"
+msgid "For UV printing on paper and metal packaging, we use the"
+msgstr "За UV штампу на папиру и металној амбалажи користимо смеше серије"
 
 msgid "TECNOLAST V"
 msgstr "TECNOLAST V"
 
-msgid "series of special compounds. These compounds offer high resistance to UV inks and the often aggressive washing solvents used in the process."
-msgstr "за ову намену. Одликују се високом отпорношћу на UV боје и често агресивне раствараче за прање."
+msgid "range of compounds. Before coating a roller, we check the chosen grade against the UV inks and wash solvents used on your press."
+msgstr "за облагање ваљака. Пре израде проверавамо да ли одабрана смеша одговара UV бојама и растварачима за прање које користите на машини."
 
 msgid "compounds main features:"
 msgstr "– главна својства смеша"
@@ -1237,11 +1237,11 @@ msgstr "– ваљци за нанос и разрибавање боје"
 msgid "LED UV inks"
 msgstr "LED UV боје"
 
-msgid "The development of LED UV technology lamps has now replaced the old mercury lamps in the new installations of machines for printing with UV inks."
-msgstr "На новим машинама за штампу UV бојама LED UV лампе замениле су старије живине лампе."
+msgid "For LED UV printing, we select the roller covering to suit the ink and the cleaning products used on your press."
+msgstr "За LED UV штампу облогу ваљка бирамо према врсти боје и средствима за прање која користите на машини."
 
-msgid "At the same time, the new LED UV inks were developed.Tecnorulli, in collaboration with the main manufacturers of systems and installers, has immediately developed a specific series of coatings optimized to better resist to these new inks."
-msgstr "Истовремено су развијене нове LED UV боје. У сарадњи с водећим произвођачима система и инсталатерима Tecnorulli је развио посебну серију облога побољшане отпорности на те боје."
+msgid "Send us the ink and wash product names and the roller position. If you switch between LED UV and conventional inks, list both ink systems so we can check compatibility for mixed use."
+msgstr "Пошаљите нам називе боја и средстава за прање, као и положај ваљка у машини. Ако наизменично користите LED UV и конвенционалне боје, наведите обе врсте како бисмо проверили да ли је облога погодна за комбиновану штампу."
 
 msgid "- TECNOLAST VL335ShA:"
 msgstr "- TECNOLAST VL335ShA:"
@@ -1741,8 +1741,8 @@ msgstr "Гумене и полиуретанске облоге ваљака"
 msgid "Rubber & Polyurethane Roller Coverings | Roller Technic"
 msgstr "Гумене и полиуретанске облоге ваљака | Roller Technic"
 
-msgid "Roller coverings selected for your process, from printing and packaging to industrial handling. Specify the operating conditions, hardness and surface finish you need."
-msgstr "Облоге ваљака бирамо према вашем процесу, од штампе и паковања до индустријског транспорта. Наведите радне услове, тражену тврдоћу и завршну обраду површине."
+msgid "We manufacture new rollers and re-cover worn ones. We select the compound, hardness and surface finish to suit your machine and the material it handles."
+msgstr "Производимо нове ваљке и мењамо истрошене облоге на постојећим ваљцима. Смешу, тврдоћу и завршну обраду бирамо према машини и материјалу који обрађујете."
 
 msgid "Covering selection at a glance"
 msgstr "Преглед облога"
@@ -1831,8 +1831,8 @@ msgstr "СЕРИЈА TECNOSINT H"
 msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
 msgstr "Полиуретанске смеше Тецносинт H намењене су облагању ваљака и цилиндара изложених великим механичким оптерећењима. Распон тврдоће износи од 60 до 95 Shore A."
 
-msgid "Thanks also to the collaboration with a well-known research laboratory, these coatings have a combination of properties that makes them very versatile and particularly suitable for the requirements of many industrial sectors."
-msgstr "Захваљујући сарадњи с познатом истраживачком лабораторијом ове облоге обједињују својства која омогућавају широку примену у бројним гранама индустрије."
+msgid "We select the covering hardness to suit the load, operating temperature and materials in contact with the roller."
+msgstr "Тврдоћу облоге бирамо према оптерећењу, радној температури и материјалима с којима ваљак долази у додир."
 
 msgid "Tecnosint H adds to excellent mechanical characteristics (very high tensile strength, very high resistance to abrasion and tearing) and excellent resistance to mineral oils, also good elasticity both at medium temperature (80/85 °C) and at low temperature (-30 °C)."
 msgstr "Уз одлична механичка својства, врло високу влачну чврстоћу те отпорност на абразију, тргање и минерална уља, Тецносинт H одликује се добром еластичношћу и на средњим (80/85 °C) и на ниским температурама (−30 °C)."
@@ -2020,8 +2020,8 @@ msgstr "Одлична отпорност на минерална уља, мас
 msgid "steel industry."
 msgstr "индустрија челика."
 
-msgid "Rubber and polyurethane roller coverings for printing, packaging and industrial machinery. Discuss compound, hardness, finish and application requirements."
-msgstr "Гумене и полиуретанске облоге ваљака за штампу, паковање и индустријске машине. Јавите нам своје захтеве за смешу, тврдоћу, завршну обраду и примену."
+msgid "We manufacture new rollers and replace worn rubber and polyurethane coverings for printing, packaging and industrial machinery. Compare compounds and hardness."
+msgstr "Производимо ваљке и обнављамо гумене и полиуретанске облоге за штампу, паковање и индустријске машине. Упоредите смеше и тврдоће."
 
 msgid "Industrial seals & technical rubber products"
 msgstr "Индустријске заптивке и технички производи од гуме"
@@ -2970,3 +2970,6 @@ msgstr "Образац за упит на енглеском језику"
 
 msgid "Send an email"
 msgstr "Пошаљите имејл"
+
+msgid "We manufacture and refurbish industrial rollers."
+msgstr "Производимо и обнављамо индустријске ваљке."

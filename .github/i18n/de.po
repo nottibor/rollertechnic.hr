@@ -13,8 +13,8 @@ msgstr "INDUSTRIEWALZEN."
 msgid "PRECISION IN EVERY LAYER."
 msgstr "PRÄZISION IN JEDER SCHICHT."
 
-msgid "Industrial Rollers & Rubber Coverings | Roller Technic"
-msgstr "Industriewalzen & Gummibezüge | Roller Technic"
+msgid "Industrial Roller Manufacturing & Refurbishment | Roller Technic"
+msgstr "Industriewalzen – Fertigung und Aufarbeitung | Roller Technic"
 
 msgid "Products"
 msgstr "Produkte"
@@ -43,8 +43,8 @@ msgstr "uvex"
 msgid "Request a Quote"
 msgstr "Angebot anfordern"
 
-msgid "Rubber and polyurethane roller coverings, sleeves and custom components, tailored to your machinery and production requirements."
-msgstr "Walzenbezüge aus Gummi und Polyurethan, Sleeves und Sonderteile, abgestimmt auf Ihre Maschinen und Fertigungsprozesse."
+msgid "We manufacture and refurbish rollers with rubber or polyurethane coverings. We also supply printing sleeves and custom components."
+msgstr "Wir fertigen und überholen Walzen mit Gummi- oder Polyurethanbezug. Außerdem liefern wir Drucksleeves und Bauteile nach Maß."
 
 msgid "Supporting European industry since 2006"
 msgstr "Seit 2006 für die europäische Industrie im Einsatz"
@@ -217,8 +217,8 @@ msgstr "Analyse ablehnen"
 msgid "Accept analytics"
 msgstr "Analyse erlauben"
 
-msgid "Rubber and polyurethane roller coverings, printing sleeves, industrial seals and roller repairs. Based in Croatia, supporting European industry since 2006."
-msgstr "Walzenbezüge aus Gummi und Polyurethan, Drucksleeves, Industriedichtungen und Walzenreparaturen. Seit 2006 in Kroatien ansässig und für die europäische Industrie tätig."
+msgid "Roller Technic manufactures and refurbishes industrial rollers with rubber or polyurethane coverings. We also supply printing sleeves and industrial seals."
+msgstr "Roller Technic fertigt und überholt Industriewalzen mit Gummi- oder Polyurethanbezug. Wir liefern auch Drucksleeves und Industriedichtungen."
 
 msgid "Contact Roller Technic"
 msgstr "Roller Technic kontaktieren"
@@ -319,8 +319,8 @@ msgstr "Angebot für Walzen anfordern | Roller Technic Kroatien"
 msgid "Home"
 msgstr "Startseite"
 
-msgid "Tell us about your roller, sleeve or sealing application. Include dimensions, material requirements and the quantity you need."
-msgstr "Beschreiben Sie den Einsatz Ihrer Walze, Ihres Sleeves oder Ihrer Dichtung. Nennen Sie uns Maße, Materialanforderungen und Stückzahl."
+msgid "For a new roller or a refurbishment, send a drawing or the main dimensions. For sleeves, knives or seals, tell us the application, material and quantity."
+msgstr "Für die Fertigung oder Aufarbeitung einer Walze senden Sie uns eine Zeichnung oder die Hauptmaße. Bei Sleeves, Messern oder Dichtungen nennen Sie Einsatz, Werkstoff und Stückzahl."
 
 msgid "Help us prepare your quote"
 msgstr "Angaben für Ihr Angebot"
@@ -361,8 +361,8 @@ msgstr "Firmensitz"
 msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
 msgstr "Motovunska 9a, 52440 Poreč, Istrien, Kroatien"
 
-msgid "Contact Roller Technic for roller coverings, sleeves, seals and core repairs. Send dimensions, application details or drawings for a tailored quotation."
-msgstr "Fragen Sie bei Roller Technic Walzenbezüge, Sleeves, Dichtungen und Kernreparaturen an. Mit Maßen, Einsatzdaten oder Zeichnungen erstellen wir Ihnen ein passendes Angebot."
+msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
+msgstr "Angebot für neue oder überholte Industriewalzen, Drucksleeves, Messer oder Dichtungen anfordern. Senden Sie uns Ihre Zeichnung oder die Maße."
 
 msgid "Breadcrumb"
 msgstr "Navigationspfad"
@@ -391,8 +391,8 @@ msgstr "Fragen Sie uns nach Einzugs-, Leim- oder Flexodruckfarbwalzen sowie No-C
 msgid "Cardboard"
 msgstr "Karton"
 
-msgid "Rollers we offer"
-msgstr "Unsere Walzen"
+msgid "Rollers we manufacture"
+msgstr "Walzen aus unserer Fertigung"
 
 msgid "1. SAK S30 - 90 SHA:"
 msgstr "1. SAK S30 - 90 SHA"
@@ -823,8 +823,8 @@ msgstr "Einsatzbereiche von Industriewalzen | Roller Technic"
 msgid "Offset Industry"
 msgstr "Offsetdruck"
 
-msgid "In Offset and Web printing, roller coverings are key for quality and efficiency. Roller Technic provides high-performance coverings for demanding printers and conditions."
-msgstr "Im Offset- und Rollendruck bestimmen die Walzenbezüge maßgeblich Qualität und Effizienz. Roller Technic liefert leistungsfähige Bezüge für anspruchsvolle Druckaufträge und Betriebsbedingungen."
+msgid "We manufacture and refurbish inking, distributing and dampening rollers for sheetfed and web offset presses."
+msgstr "Für den Bogen- und Rollenoffsetdruck fertigen und überholen wir Farbauftrags-, Farbverteil- und Feuchtwalzen."
 
 msgid "View products"
 msgstr "Produkte ansehen"
@@ -832,50 +832,50 @@ msgstr "Produkte ansehen"
 msgid "Flexible Packaging"
 msgstr "Flexible Verpackungen"
 
-msgid "The flexible packaging industry involves producing plastic film, printing, coating, gluing/laminating, and converting (cutting, welding, packaging)."
-msgstr "Die Herstellung flexibler Verpackungen reicht von der Folienproduktion über Druck, Beschichtung, Verklebung und Kaschierung bis zum Schneiden, Schweißen und Verpacken."
+msgid "From film handling to lamination, we make new rollers and renew worn coverings for each stage of the line."
+msgstr "Von der Folienführung bis zur Kaschierung fertigen wir neue Walzen und erneuern verschlissene Bezüge."
 
 msgid "Board Packaging"
 msgstr "Kartonverpackungen"
 
-msgid "Cardboard and corrugated cardboard are essential for packaging various products. Their production must meet high-quality standards, requiring top-tier partners."
-msgstr "Karton und Wellpappe schützen die unterschiedlichsten Produkte. Die hohen Qualitätsanforderungen an die Verpackungen erfordern verlässliche Partner in der Fertigung."
+msgid "For solid and corrugated board lines, we build and refurbish rollers for feeding, gluing and printing."
+msgstr "Wir fertigen und überholen Einzugs-, Leim- und Druckwalzen für die Verarbeitung von Voll- und Wellpappe."
 
 msgid "Metal Packaging"
 msgstr "Metallverpackungen"
 
-msgid "Roller Technic excels in metal coatings for packaging, continuously improving compounds with input from major European users of varnishing and offset rollers."
-msgstr "Roller Technic ist auf die Beschichtung von Metallverpackungen spezialisiert. Gemeinsam mit großen europäischen Anwendern von Lackier- und Offsetwalzen entwickeln wir unsere Mischungen laufend weiter."
+msgid "We make and refurbish rollers for printing and varnishing metal. We select rubber or polyurethane to suit the ink or varnish."
+msgstr "Wir fertigen und überholen Walzen zum Bedrucken und Lackieren von Metall. Je nach Farbe oder Lack wählen wir Gummi oder Polyurethan für den Bezug."
 
 msgid "Food Industry"
 msgstr "Lebensmittelindustrie"
 
-msgid "Roller Technic prioritizes the European agricultural and food sectors with certified, high-quality rollers that meet FDA and European legislative standards."
-msgstr "Für die europäische Land- und Lebensmittelwirtschaft bietet Roller Technic hochwertige, zertifizierte Walzen an, die den Anforderungen der FDA und den europäischen Vorschriften entsprechen."
+msgid "When we make or refurbish food processing rollers, we select the covering to suit the food, cleaning agents and operating temperature."
+msgstr "Bei der Fertigung und Überholung von Walzen für die Lebensmittelverarbeitung stimmen wir den Bezug auf Lebensmittel, Reinigungsmittel und Betriebstemperatur ab."
 
 msgid "Label Printing"
 msgstr "Etikettendruck"
 
-msgid "Roller Technic excels in rollers for label printing, serving typographic and flexographic machines with optimized coatings from extensive printing experience."
-msgstr "Roller Technic liefert Walzen für den Etikettendruck auf Buch- und Flexodruckmaschinen. In die Entwicklung der Bezüge fließt unsere langjährige Erfahrung im Druck ein."
+msgid "For flexo, letterpress and offset label presses, we make new rollers and re-cover existing ones to suit your ink system."
+msgstr "Für den Etikettendruck im Flexo-, Buch- und Offsetdruck fertigen wir neue Walzen und beziehen vorhandene Walzen passend zur Druckfarbe neu."
 
 msgid "Steel Industry"
 msgstr "Stahlindustrie"
 
-msgid "Roller Technic is prominent in the steel industry, working closely with major companies to develop a full range of rubber and polyurethane products for metal production."
-msgstr "Gemeinsam mit führenden Stahlunternehmen entwickelt Roller Technic ein umfassendes Sortiment an Gummi- und Polyurethanprodukten für die Metallherstellung."
+msgid "We manufacture and refurbish rubber- and polyurethane-covered rollers for steel pickling, passivation and coating lines."
+msgstr "Für Beiz-, Passivierungs- und Beschichtungsanlagen der Stahlindustrie fertigen und überholen wir Walzen mit Gummi- oder Polyurethanbezug."
 
 msgid "Other Industries"
 msgstr "Weitere Branchen"
 
-msgid "Roller Technic offers rubber and polyurethane rollers and conical sleeves for all industries, supported by extensive expertise and industry contacts."
-msgstr "Roller Technic bietet für alle Branchen Walzen aus Gummi und Polyurethan sowie konische Sleeves. Dabei greifen wir auf langjährige Erfahrung und ein breites Branchennetzwerk zurück."
+msgid "We use your drawing or sample to make or refurbish rollers for wood, paper, textile and glass processing."
+msgstr "Nach Ihrer Zeichnung oder Ihrem Muster fertigen und überholen wir Walzen für die Holz-, Papier-, Textil- und Glasverarbeitung."
 
 msgid "Contact our sales team"
 msgstr "Vertrieb kontaktieren"
 
-msgid "Roller coverings and sleeves for printing, flexible packaging, metal packaging, cardboard, food processing and steel production. Explore applications."
-msgstr "Walzenbezüge und Sleeves für Druck, flexible Verpackungen, Metallverpackungen, Karton, Lebensmittelverarbeitung und Stahlproduktion. Entdecken Sie die Anwendungen."
+msgid "We manufacture and refurbish rollers for printing, packaging, food processing and steel production. Explore roller and sleeve applications by industry."
+msgstr "Wir fertigen und überholen Walzen für Druck, Verpackung, Lebensmittelverarbeitung und Stahlerzeugung. Anwendungen von Walzen und Sleeves nach Branche."
 
 msgid "Rollers for label printing"
 msgstr "Walzen für den Etikettendruck"
@@ -1000,14 +1000,14 @@ msgstr "Polyurethan"
 msgid "Rubber"
 msgstr "Gummi"
 
-msgid "Polyurethane Rollers we offer"
-msgstr "Unsere Polyurethanwalzen"
+msgid "Polyurethane rollers we manufacture"
+msgstr "Polyurethanwalzen aus unserer Fertigung"
 
 msgid "Tecnoflex L and LX polyurethane compound options are used in metal varnishing and coating applications. Share the solvent system, covering dimensions and required hardness so the appropriate option can be reviewed."
 msgstr "Zum Lackieren und Beschichten von Metall kommen die Polyurethanmischungen Tecnoflex L und LX zum Einsatz. Nennen Sie uns das Lösemittelsystem, die Abmessungen des Bezugs und die gewünschte Härte, damit wir die Eignung prüfen können."
 
-msgid "Rubber Rollers we offer"
-msgstr "Unsere Gummiwalzen"
+msgid "Rubber rollers we manufacture"
+msgstr "Gummiwalzen aus unserer Fertigung"
 
 msgid "Rubber compound selection for varnishing and coating depends on the ink, varnish and cleaning system. Discuss TPM T, B and SAK S options against the required operating conditions; compatibility must be checked before selection."
 msgstr "Die Wahl der Gummimischung für Lackierung und Beschichtung richtet sich nach Druckfarbe, Lack und Reinigungssystem. Besprechen Sie mit uns, ob TPM T, B oder SAK S zu Ihren Betriebsbedingungen passen. Die Verträglichkeit ist vor der Auswahl zu prüfen."
@@ -1051,8 +1051,8 @@ msgstr "Die Mischungen der Reihe"
 msgid "SAK S"
 msgstr "SAK S"
 
-msgid "series, for inking and distributor rollers, offer excellent chemical resistance and durability characteristics in the most demanding operating conditions, guaranteeing high and constant print quality. The formulations, developed by the technical staff of the Roller Technic Rubber Compound Division in collaboration with the major printers and machine manufacturers, guarantee:"
-msgstr "für Farb- und Verreiberwalzen zeichnen sich auch unter anspruchsvollsten Bedingungen durch hohe chemische Beständigkeit und lange Standzeiten aus. So bleibt die Druckqualität konstant hoch. Die Fachleute für Gummimischungen bei Roller Technic haben die Rezepturen gemeinsam mit führenden Druckereien und Maschinenherstellern entwickelt. Sie bieten folgende Vorteile."
+msgid "series are used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
+msgstr "eignen sich für Farb- und Verreiberwalzen im Druck mit konventionellen Farben. Die Mischung wählen wir passend zur Walzenposition, zur Druckfarbe und zum Waschmittel."
 
 msgid "resistance to abrasion and oxidation;"
 msgstr "Abrieb- und Oxidationsbeständigkeit"
@@ -1114,14 +1114,14 @@ msgstr "- SAK S4040ShA"
 msgid "UV inks"
 msgstr "UV-Druckfarben"
 
-msgid "The UV printing sector has seen significant growth in recent decades, becoming increasingly important in paper converting and metal packaging. Through close collaboration with leading printers, Roller Technic has consistently stayed at the forefront, developing the"
-msgstr "Der UV-Druck hat in den vergangenen Jahrzehnten stark an Bedeutung gewonnen, insbesondere in der Papierverarbeitung und bei Metallverpackungen. In enger Zusammenarbeit mit führenden Druckereien entwickelte Roller Technic die Spezialmischungen der Reihe"
+msgid "For UV printing on paper and metal packaging, we use the"
+msgstr "Für den UV-Druck auf Papier und Metallverpackungen setzen wir Mischungen der Reihe"
 
 msgid "TECNOLAST V"
 msgstr "TECNOLAST V"
 
-msgid "series of special compounds. These compounds offer high resistance to UV inks and the often aggressive washing solvents used in the process."
-msgstr "für diese Verfahren. Sie sind besonders beständig gegen UV-Druckfarben und die oft aggressiven Waschmittel."
+msgid "range of compounds. Before coating a roller, we check the chosen grade against the UV inks and wash solvents used on your press."
+msgstr "ein. Vor dem Beschichten der Walze prüfen wir, ob die gewählte Mischung mit den UV-Druckfarben und Waschmitteln Ihrer Maschine verträglich ist."
 
 msgid "compounds main features:"
 msgstr "im Überblick"
@@ -1237,11 +1237,11 @@ msgstr "– Farb- und Verreiberwalzen"
 msgid "LED UV inks"
 msgstr "LED-UV-Druckfarben"
 
-msgid "The development of LED UV technology lamps has now replaced the old mercury lamps in the new installations of machines for printing with UV inks."
-msgstr "Bei neuen UV-Druckmaschinen haben LED-UV-Lampen die früher eingesetzten Quecksilberlampen abgelöst."
+msgid "For LED UV printing, we select the roller covering to suit the ink and the cleaning products used on your press."
+msgstr "Für den LED-UV-Druck wählen wir den Walzenbezug passend zu den Druckfarben und Waschmitteln Ihrer Maschine."
 
-msgid "At the same time, the new LED UV inks were developed.Tecnorulli, in collaboration with the main manufacturers of systems and installers, has immediately developed a specific series of coatings optimized to better resist to these new inks."
-msgstr "Parallel dazu wurden neue LED-UV-Farben entwickelt. Gemeinsam mit führenden Anlagenherstellern und Installationsbetrieben entwickelte Tecnorulli eine Bezugsreihe, die speziell auf die Beständigkeit gegen diese Farben ausgelegt ist."
+msgid "Send us the ink and wash product names and the roller position. If you switch between LED UV and conventional inks, list both ink systems so we can check compatibility for mixed use."
+msgstr "Nennen Sie uns die Walzenposition und die Produktnamen der Farben und Waschmittel. Wenn Sie zwischen LED-UV- und konventionellen Farben wechseln, geben Sie bitte beide Farbsysteme an. So können wir die Eignung des Bezugs für den Mischbetrieb prüfen."
 
 msgid "- TECNOLAST VL335ShA:"
 msgstr "- TECNOLAST VL335ShA"
@@ -1741,8 +1741,8 @@ msgstr "Walzenbezüge aus Gummi & Polyurethan"
 msgid "Rubber & Polyurethane Roller Coverings | Roller Technic"
 msgstr "Walzenbezüge aus Gummi & Polyurethan | Roller Technic"
 
-msgid "Roller coverings selected for your process, from printing and packaging to industrial handling. Specify the operating conditions, hardness and surface finish you need."
-msgstr "Wir wählen den Walzenbezug passend zu Ihrem Verfahren, vom Druck und der Verpackung bis zum industriellen Materialtransport. Nennen Sie Betriebsbedingungen, Härte und gewünschte Oberfläche."
+msgid "We manufacture new rollers and re-cover worn ones. We select the compound, hardness and surface finish to suit your machine and the material it handles."
+msgstr "Wir fertigen neue Walzen und erneuern verschlissene Bezüge. Mischung, Härte und Oberflächenfinish stimmen wir auf Ihre Maschine und das verarbeitete Material ab."
 
 msgid "Covering selection at a glance"
 msgstr "Walzenbezüge im Überblick"
@@ -1831,8 +1831,8 @@ msgstr "REIHE TECNOSINT H"
 msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
 msgstr "Die Polyurethanmischungen Tecnosint H sind für Walzen und Zylinder unter hoher mechanischer Belastung ausgelegt. Die Härte reicht von 60 bis 95 Shore A."
 
-msgid "Thanks also to the collaboration with a well-known research laboratory, these coatings have a combination of properties that makes them very versatile and particularly suitable for the requirements of many industrial sectors."
-msgstr "In Zusammenarbeit mit einem renommierten Forschungslabor entstand eine Kombination von Eigenschaften, die diese Bezüge vielseitig einsetzbar macht und den Anforderungen zahlreicher Branchen gerecht wird."
+msgid "We select the covering hardness to suit the load, operating temperature and materials in contact with the roller."
+msgstr "Die Härte des Bezugs stimmen wir auf die Belastung, die Betriebstemperatur und die Materialien ab, mit denen die Walze in Kontakt kommt."
 
 msgid "Tecnosint H adds to excellent mechanical characteristics (very high tensile strength, very high resistance to abrasion and tearing) and excellent resistance to mineral oils, also good elasticity both at medium temperature (80/85 °C) and at low temperature (-30 °C)."
 msgstr "Tecnosint H verbindet sehr hohe Zug-, Abrieb- und Reißfestigkeit mit ausgezeichneter Mineralölbeständigkeit. Der Werkstoff bleibt sowohl bei mittleren Temperaturen (80/85 °C) als auch bei niedrigen Temperaturen (−30 °C) gut elastisch."
@@ -2020,8 +2020,8 @@ msgstr "Ausgezeichnete Beständigkeit gegen Mineralöle, Fette und unpolare Lös
 msgid "steel industry."
 msgstr "Stahlindustrie."
 
-msgid "Rubber and polyurethane roller coverings for printing, packaging and industrial machinery. Discuss compound, hardness, finish and application requirements."
-msgstr "Walzenbezüge aus Gummi und Polyurethan für Druck, Verpackung und Industriemaschinen. Besprechen Sie mit uns Mischung, Härte, Oberfläche und Einsatzbedingungen."
+msgid "We manufacture new rollers and replace worn rubber and polyurethane coverings for printing, packaging and industrial machinery. Compare compounds and hardness."
+msgstr "Wir fertigen Walzen und erneuern Gummi- und Polyurethanbezüge für Druck-, Verpackungs- und Industriemaschinen. Vergleichen Sie Werkstoffe und Härten."
 
 msgid "Industrial seals & technical rubber products"
 msgstr "Industriedichtungen & technische Gummiprodukte"
@@ -2970,3 +2970,6 @@ msgstr "Anfrageformular auf Englisch"
 
 msgid "Send an email"
 msgstr "E-Mail senden"
+
+msgid "We manufacture and refurbish industrial rollers."
+msgstr "Wir fertigen und überholen Industriewalzen."

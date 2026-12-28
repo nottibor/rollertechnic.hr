@@ -77,6 +77,8 @@ def publish(d, file, translate, pic=None, article=False):
     script = d.head.select_one('script[type="application/ld+json"]')
     data = json.loads(script.string)
     graph = data["@graph"]
+    company = next(node for node in graph if node['@type'] == 'Organization')
+    company['description'] = d.select_one('.rr-footer-maker').get_text(strip=True)
     page = next(node for node in graph if node["@type"] in {"WebPage", "CollectionPage", "TechArticle", "AboutPage"})
     page["image"] = {
         "@type": "ImageObject", "@id": url + "#primaryimage", "url": image,

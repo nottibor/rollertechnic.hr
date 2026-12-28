@@ -158,6 +158,11 @@ body .rt-site-footer .uui-footer04_top-wrapper {
  display:grid;grid-template-columns:1.12fr .8fr 1.1fr minmax(210px,1.1fr);
  align-items:start;justify-items:start;gap:var(--foot-gap);padding:clamp(40px,5vw,76px) 0 40px
 }
+body .rt-site-footer .rr-footer-brand {min-width:0;width:100%;max-width:245px}
+body .rt-site-footer .rr-footer-maker {
+ margin:14px 0 0;text-align:left;text-wrap:balance;color:var(--pref-sub);
+ font:500 15px/1.5 Inter,Arial,sans-serif;overflow-wrap:anywhere;letter-spacing:normal
+}
 body .rt-site-footer .uui-footer04_top-wrapper .uui-footer04_logo-link {
  margin:0!important;justify-self:start!important;max-width:225px!important;width:100%!important;
  padding:0!important;grid-area:auto!important
@@ -201,13 +206,15 @@ body .rt-site-footer .uui-footer04_legal-list #rt-settings.uui-footer04_link {
  body .rt-site-footer .uui-footer04_top-wrapper {
   grid-template-columns:.8fr 1.1fr max-content;row-gap:36px;padding:40px 0 28px
  }
- body .rt-site-footer .uui-footer04_top-wrapper .uui-footer04_logo-link {grid-column:1/-1!important}
+ body .rt-site-footer .rr-footer-brand {grid-column:1/-1}
  body .rt-site-footer .uui-footer04_bottom-wrapper {flex-direction:column-reverse;justify-content:center;gap:12px}
  .rt-site-footer .uui-footer04_top-wrapper :is(.uui-footer04_link,.uui-footer04_social-link) {min-height:44px}
 }
 @media(max-width:700px) {
  body .rt-site-footer .uui-footer04_top-wrapper {grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:28px 20px}
- body .rt-site-footer .uui-footer04_top-wrapper .uui-footer04_logo-link {justify-self:center!important;width:min(84%,230px)!important}
+ body .rt-site-footer .rr-footer-brand {justify-self:center;text-align:center;width:min(84%,230px)}
+ body .rt-site-footer .rr-footer-maker {text-align:center;font-size:14px;margin-top:10px}
+ body .rt-site-footer .uui-footer04_top-wrapper .uui-footer04_logo-link {margin-inline:auto!important}
  .rt-site-footer .uui-footer04_top-wrapper .rr-reach {
   grid-column:1/-1!important;justify-self:stretch;border-top:1px solid var(--pref-line);padding-top:24px
  }

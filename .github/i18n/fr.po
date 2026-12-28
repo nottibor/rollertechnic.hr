@@ -13,8 +13,8 @@ msgstr "ROULEAUX INDUSTRIELS."
 msgid "PRECISION IN EVERY LAYER."
 msgstr "LA PRÉCISION À CHAQUE COUCHE."
 
-msgid "Industrial Rollers & Rubber Coverings | Roller Technic"
-msgstr "Rouleaux industriels et garnissages en caoutchouc | Roller Technic"
+msgid "Industrial Roller Manufacturing & Refurbishment | Roller Technic"
+msgstr "Fabrication et rénovation de rouleaux industriels | Roller Technic"
 
 msgid "Products"
 msgstr "Produits"
@@ -43,8 +43,8 @@ msgstr "uvex"
 msgid "Request a Quote"
 msgstr "Demander un devis"
 
-msgid "Rubber and polyurethane roller coverings, sleeves and custom components, tailored to your machinery and production requirements."
-msgstr "Garnissages en caoutchouc et en polyuréthane, manchons et pièces sur mesure adaptés à vos machines et à vos contraintes de production."
+msgid "We manufacture and refurbish rollers with rubber or polyurethane coverings. We also supply printing sleeves and custom components."
+msgstr "Nous fabriquons et rénovons des rouleaux revêtus de caoutchouc ou de polyuréthane. Nous proposons aussi des manchons d’impression et des pièces sur mesure."
 
 msgid "Supporting European industry since 2006"
 msgstr "Au service de l’industrie européenne depuis 2006"
@@ -217,8 +217,8 @@ msgstr "Refuser les statistiques"
 msgid "Accept analytics"
 msgstr "Accepter les statistiques"
 
-msgid "Rubber and polyurethane roller coverings, printing sleeves, industrial seals and roller repairs. Based in Croatia, supporting European industry since 2006."
-msgstr "Garnissage de rouleaux en caoutchouc et polyuréthane, manchons d’impression, joints et réparations. En Croatie, au service de l’industrie européenne depuis 2006."
+msgid "Roller Technic manufactures and refurbishes industrial rollers with rubber or polyurethane coverings. We also supply printing sleeves and industrial seals."
+msgstr "Roller Technic fabrique et rénove des rouleaux industriels revêtus de caoutchouc ou de polyuréthane. Nous proposons aussi des manchons d’impression et des joints."
 
 msgid "Contact Roller Technic"
 msgstr "Contacter Roller Technic"
@@ -319,8 +319,8 @@ msgstr "Devis pour vos rouleaux | Roller Technic Croatie"
 msgid "Home"
 msgstr "Accueil"
 
-msgid "Tell us about your roller, sleeve or sealing application. Include dimensions, material requirements and the quantity you need."
-msgstr "Précisez l’usage de votre rouleau, manchon ou joint. Indiquez les dimensions, les matériaux souhaités et la quantité."
+msgid "For a new roller or a refurbishment, send a drawing or the main dimensions. For sleeves, knives or seals, tell us the application, material and quantity."
+msgstr "Pour la fabrication ou la rénovation d’un rouleau, envoyez un plan ou les dimensions principales. Pour les manchons, lames ou joints, précisez l’usage, la matière et la quantité."
 
 msgid "Help us prepare your quote"
 msgstr "Aidez-nous à préparer votre devis"
@@ -361,8 +361,8 @@ msgstr "Siège social –"
 msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
 msgstr "Motovunska 9a, Poreč, Istrie, 52440 Croatie"
 
-msgid "Contact Roller Technic for roller coverings, sleeves, seals and core repairs. Send dimensions, application details or drawings for a tailored quotation."
-msgstr "Contactez Roller Technic pour vos garnissages, manchons, joints et réparations de noyaux. Transmettez vos dimensions, plans et besoins pour obtenir un devis sur mesure."
+msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
+msgstr "Demandez un devis pour la fabrication ou la rénovation de rouleaux industriels, les manchons d’impression, les lames ou les joints. Joignez un plan ou les dimensions."
 
 msgid "Breadcrumb"
 msgstr "Fil d’Ariane"
@@ -391,8 +391,8 @@ msgstr "Précisez vos besoins en rouleaux d’alimentation, de collage ou d’en
 msgid "Cardboard"
 msgstr "Carton"
 
-msgid "Rollers we offer"
-msgstr "Notre gamme de rouleaux"
+msgid "Rollers we manufacture"
+msgstr "Rouleaux que nous fabriquons"
 
 msgid "1. SAK S30 - 90 SHA:"
 msgstr "1. SAK S30 - 90 SHA:"
@@ -823,8 +823,8 @@ msgstr "Applications des rouleaux industriels | Roller Technic"
 msgid "Offset Industry"
 msgstr "Impression offset"
 
-msgid "In Offset and Web printing, roller coverings are key for quality and efficiency. Roller Technic provides high-performance coverings for demanding printers and conditions."
-msgstr "En offset feuille et rotative, les garnissages influent sur la qualité et le rendement. Roller Technic fournit des garnissages adaptés aux presses et conditions exigeantes."
+msgid "We manufacture and refurbish inking, distributing and dampening rollers for sheetfed and web offset presses."
+msgstr "Nous fabriquons et rénovons les rouleaux encreurs, distributeurs et mouilleurs des presses offset à feuilles et des rotatives offset."
 
 msgid "View products"
 msgstr "Voir les produits"
@@ -832,50 +832,50 @@ msgstr "Voir les produits"
 msgid "Flexible Packaging"
 msgstr "Emballages souples"
 
-msgid "The flexible packaging industry involves producing plastic film, printing, coating, gluing/laminating, and converting (cutting, welding, packaging)."
-msgstr "La fabrication d’emballages souples comprend la production de films plastiques, l’impression, l’enduction, le collage ou complexage et le façonnage par découpe, soudage et conditionnement."
+msgid "From film handling to lamination, we make new rollers and renew worn coverings for each stage of the line."
+msgstr "Du transport du film au complexage, nous fabriquons des rouleaux neufs et remplaçons les garnissages usés à chaque étape de la ligne."
 
 msgid "Board Packaging"
 msgstr "Emballages en carton"
 
-msgid "Cardboard and corrugated cardboard are essential for packaging various products. Their production must meet high-quality standards, requiring top-tier partners."
-msgstr "Le carton plat et le carton ondulé servent à emballer de nombreux produits. Leur fabrication répond à des exigences de qualité strictes et requiert des partenaires qualifiés."
+msgid "For solid and corrugated board lines, we build and refurbish rollers for feeding, gluing and printing."
+msgstr "Pour les lignes de carton plat et ondulé, nous fabriquons et rénovons les rouleaux d’alimentation, d’encollage et d’impression."
 
 msgid "Metal Packaging"
 msgstr "Emballages métalliques"
 
-msgid "Roller Technic excels in metal coatings for packaging, continuously improving compounds with input from major European users of varnishing and offset rollers."
-msgstr "Roller Technic améliore ses mélanges pour l’emballage métallique en s’appuyant sur les retours de grands utilisateurs européens de rouleaux de vernissage et d’impression offset."
+msgid "We make and refurbish rollers for printing and varnishing metal. We select rubber or polyurethane to suit the ink or varnish."
+msgstr "Nous fabriquons et rénovons des rouleaux pour l’impression et le vernissage sur métal. Nous choisissons le caoutchouc ou le polyuréthane selon l’encre ou le vernis."
 
 msgid "Food Industry"
 msgstr "Industrie agroalimentaire"
 
-msgid "Roller Technic prioritizes the European agricultural and food sectors with certified, high-quality rollers that meet FDA and European legislative standards."
-msgstr "Roller Technic propose aux secteurs agricole et agroalimentaire européens des rouleaux certifiés selon les exigences de la FDA et de la législation européenne. La conformité est à vérifier pour chaque usage."
+msgid "When we make or refurbish food processing rollers, we select the covering to suit the food, cleaning agents and operating temperature."
+msgstr "Pour fabriquer ou rénover vos rouleaux agroalimentaires, nous choisissons le garnissage selon l’aliment, les produits de nettoyage et la température de service."
 
 msgid "Label Printing"
 msgstr "Impression d’étiquettes"
 
-msgid "Roller Technic excels in rollers for label printing, serving typographic and flexographic machines with optimized coatings from extensive printing experience."
-msgstr "Roller Technic s’appuie sur son expérience de l’impression pour proposer des garnissages de rouleaux adaptés aux presses typographiques et flexographiques pour étiquettes."
+msgid "For flexo, letterpress and offset label presses, we make new rollers and re-cover existing ones to suit your ink system."
+msgstr "Pour les presses à étiquettes flexographiques, typographiques et offset, nous fabriquons des rouleaux et renouvelons les garnissages en fonction des encres."
 
 msgid "Steel Industry"
 msgstr "Sidérurgie"
 
-msgid "Roller Technic is prominent in the steel industry, working closely with major companies to develop a full range of rubber and polyurethane products for metal production."
-msgstr "Roller Technic collabore avec de grandes entreprises sidérurgiques pour développer une gamme complète de produits en caoutchouc et en polyuréthane destinés à la production de métaux."
+msgid "We manufacture and refurbish rubber- and polyurethane-covered rollers for steel pickling, passivation and coating lines."
+msgstr "Nous fabriquons et rénovons des rouleaux garnis de caoutchouc ou de polyuréthane pour les lignes de décapage, de passivation et de revêtement de l’acier."
 
 msgid "Other Industries"
 msgstr "Autres secteurs"
 
-msgid "Roller Technic offers rubber and polyurethane rollers and conical sleeves for all industries, supported by extensive expertise and industry contacts."
-msgstr "Grâce à son expertise et à son réseau industriel, Roller Technic propose des rouleaux et des manchons coniques en caoutchouc ou en polyuréthane pour de nombreux secteurs."
+msgid "We use your drawing or sample to make or refurbish rollers for wood, paper, textile and glass processing."
+msgstr "À partir de vos plans ou de vos échantillons, nous fabriquons et rénovons des rouleaux pour le travail du bois, du papier, des textiles et du verre."
 
 msgid "Contact our sales team"
 msgstr "Contacter notre équipe commerciale"
 
-msgid "Roller coverings and sleeves for printing, flexible packaging, metal packaging, cardboard, food processing and steel production. Explore applications."
-msgstr "Garnissages de rouleaux et manchons pour l’impression, les emballages souples, métalliques ou en carton, l’agroalimentaire et la sidérurgie."
+msgid "We manufacture and refurbish rollers for printing, packaging, food processing and steel production. Explore roller and sleeve applications by industry."
+msgstr "Nous fabriquons et rénovons des rouleaux pour l’impression, l’emballage, l’agroalimentaire et la sidérurgie. Découvrez leurs applications par secteur."
 
 msgid "Rollers for label printing"
 msgstr "Rouleaux pour l’impression d’étiquettes"
@@ -1000,14 +1000,14 @@ msgstr "Polyuréthane"
 msgid "Rubber"
 msgstr "Caoutchouc"
 
-msgid "Polyurethane Rollers we offer"
-msgstr "Nos rouleaux en polyuréthane"
+msgid "Polyurethane rollers we manufacture"
+msgstr "Rouleaux en polyuréthane que nous fabriquons"
 
 msgid "Tecnoflex L and LX polyurethane compound options are used in metal varnishing and coating applications. Share the solvent system, covering dimensions and required hardness so the appropriate option can be reviewed."
 msgstr "Les mélanges de polyuréthane Tecnoflex L et LX s’emploient pour le vernissage et l’enduction du métal. Indiquez les solvants utilisés, les dimensions du garnissage et la dureté souhaitée pour que nous étudiions la solution adaptée."
 
-msgid "Rubber Rollers we offer"
-msgstr "Nos rouleaux en caoutchouc"
+msgid "Rubber rollers we manufacture"
+msgstr "Rouleaux en caoutchouc que nous fabriquons"
 
 msgid "Rubber compound selection for varnishing and coating depends on the ink, varnish and cleaning system. Discuss TPM T, B and SAK S options against the required operating conditions; compatibility must be checked before selection."
 msgstr "Le choix du caoutchouc pour le vernissage et l’enduction dépend des encres, des vernis et du système de nettoyage. Nous pouvons étudier les options TPM T, B et SAK S selon vos conditions de service. La compatibilité doit être vérifiée avant toute sélection."
@@ -1051,8 +1051,8 @@ msgstr "Les mélanges de la gamme"
 msgid "SAK S"
 msgstr "SAK S"
 
-msgid "series, for inking and distributor rollers, offer excellent chemical resistance and durability characteristics in the most demanding operating conditions, guaranteeing high and constant print quality. The formulations, developed by the technical staff of the Roller Technic Rubber Compound Division in collaboration with the major printers and machine manufacturers, guarantee:"
-msgstr "pour rouleaux encreurs et distributeurs offrent une excellente résistance chimique et une longue durée de vie, même en service intensif. Ils assurent une qualité d’impression constante. Développés par les spécialistes des mélanges de Roller Technic avec de grands imprimeurs et constructeurs de machines, ils présentent les atouts suivants."
+msgid "series are used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
+msgstr "conviennent aux rouleaux encreurs et distributeurs utilisés avec des encres conventionnelles. Nous choisissons le mélange en fonction de la position du rouleau, de l’encre et du produit de lavage."
 
 msgid "resistance to abrasion and oxidation;"
 msgstr "résistance à l’abrasion et à l’oxydation"
@@ -1114,14 +1114,14 @@ msgstr "- SAK S4040ShA:"
 msgid "UV inks"
 msgstr "Encres UV"
 
-msgid "The UV printing sector has seen significant growth in recent decades, becoming increasingly important in paper converting and metal packaging. Through close collaboration with leading printers, Roller Technic has consistently stayed at the forefront, developing the"
-msgstr "Ces dernières décennies, l’impression UV s’est développée, notamment pour la transformation du papier et l’emballage métallique. En étroite collaboration avec de grands imprimeurs, Roller Technic a mis au point la gamme"
+msgid "For UV printing on paper and metal packaging, we use the"
+msgstr "Pour l’impression UV sur papier et sur emballages métalliques, nous utilisons les mélanges de la gamme"
 
 msgid "TECNOLAST V"
 msgstr "TECNOLAST V"
 
-msgid "series of special compounds. These compounds offer high resistance to UV inks and the often aggressive washing solvents used in the process."
-msgstr "de mélanges spéciaux offrant une grande résistance aux encres UV et aux solvants de lavage souvent agressifs."
+msgid "range of compounds. Before coating a roller, we check the chosen grade against the UV inks and wash solvents used on your press."
+msgstr "pour garnir les rouleaux. Avant le garnissage, nous vérifions la compatibilité du mélange avec les encres UV et les solvants de lavage utilisés sur votre presse."
 
 msgid "compounds main features:"
 msgstr "offre les propriétés suivantes."
@@ -1237,11 +1237,11 @@ msgstr "– rouleaux encreurs et distributeurs"
 msgid "LED UV inks"
 msgstr "Encres LED UV"
 
-msgid "The development of LED UV technology lamps has now replaced the old mercury lamps in the new installations of machines for printing with UV inks."
-msgstr "Dans les nouvelles installations d’impression UV, les lampes LED UV ont remplacé les anciennes lampes au mercure."
+msgid "For LED UV printing, we select the roller covering to suit the ink and the cleaning products used on your press."
+msgstr "Pour l’impression LED UV, nous choisissons le garnissage du rouleau en fonction de l’encre et des produits de lavage utilisés sur votre presse."
 
-msgid "At the same time, the new LED UV inks were developed.Tecnorulli, in collaboration with the main manufacturers of systems and installers, has immediately developed a specific series of coatings optimized to better resist to these new inks."
-msgstr "De nouvelles encres LED UV ont vu le jour en parallèle. Avec les principaux fabricants et installateurs de systèmes, Tecnorulli a développé des garnissages spécifiques pour mieux résister à ces encres."
+msgid "Send us the ink and wash product names and the roller position. If you switch between LED UV and conventional inks, list both ink systems so we can check compatibility for mixed use."
+msgstr "Indiquez la position du rouleau et les références des encres et des produits de lavage. Si vous alternez entre encres LED UV et encres conventionnelles, précisez les deux gammes pour que nous puissions vérifier la compatibilité du garnissage en usage mixte."
 
 msgid "- TECNOLAST VL335ShA:"
 msgstr "- TECNOLAST VL335ShA:"
@@ -1741,8 +1741,8 @@ msgstr "Garnissage de rouleaux en caoutchouc et polyuréthane"
 msgid "Rubber & Polyurethane Roller Coverings | Roller Technic"
 msgstr "Garnissage de rouleaux en caoutchouc et polyuréthane | Roller Technic"
 
-msgid "Roller coverings selected for your process, from printing and packaging to industrial handling. Specify the operating conditions, hardness and surface finish you need."
-msgstr "Garnissages adaptés à votre procédé, de l’impression à la manutention industrielle en passant par l’emballage. Précisez les conditions de fonctionnement, la dureté et l’état de surface souhaités."
+msgid "We manufacture new rollers and re-cover worn ones. We select the compound, hardness and surface finish to suit your machine and the material it handles."
+msgstr "Nous fabriquons des rouleaux neufs et remplaçons les revêtements usés. Nous choisissons le mélange, la dureté et la finition en fonction de la machine et du matériau traité."
 
 msgid "Covering selection at a glance"
 msgstr "Guide de choix des garnissages"
@@ -1831,8 +1831,8 @@ msgstr "SÉRIE TECNOSINT H"
 msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
 msgstr "Les mélanges de polyuréthane Tecnosint H sont conçus pour le garnissage de rouleaux et cylindres soumis à de fortes contraintes mécaniques. Leur dureté s’étend de 60 ° ShA à 95 ° ShA."
 
-msgid "Thanks also to the collaboration with a well-known research laboratory, these coatings have a combination of properties that makes them very versatile and particularly suitable for the requirements of many industrial sectors."
-msgstr "Grâce notamment à une collaboration avec un laboratoire de recherche reconnu, ces garnissages allient des propriétés qui les rendent polyvalents et adaptés à de nombreux secteurs industriels."
+msgid "We select the covering hardness to suit the load, operating temperature and materials in contact with the roller."
+msgstr "Nous choisissons la dureté du garnissage en fonction de la charge, de la température de service et des matériaux en contact avec le rouleau."
 
 msgid "Tecnosint H adds to excellent mechanical characteristics (very high tensile strength, very high resistance to abrasion and tearing) and excellent resistance to mineral oils, also good elasticity both at medium temperature (80/85 °C) and at low temperature (-30 °C)."
 msgstr "Tecnosint H associe une très grande résistance à la traction, à l’abrasion et à la déchirure, une excellente tenue aux huiles minérales et une bonne élasticité aussi bien à température moyenne (80/85 °C) qu’à basse température (-30 °C)."
@@ -2020,8 +2020,8 @@ msgstr "Excellente résistance aux huiles minérales, aux graisses en général 
 msgid "steel industry."
 msgstr "sidérurgie."
 
-msgid "Rubber and polyurethane roller coverings for printing, packaging and industrial machinery. Discuss compound, hardness, finish and application requirements."
-msgstr "Garnissages en caoutchouc et polyuréthane pour l’impression, l’emballage et les machines industrielles. Précisez votre application, le mélange, la dureté et la finition."
+msgid "We manufacture new rollers and replace worn rubber and polyurethane coverings for printing, packaging and industrial machinery. Compare compounds and hardness."
+msgstr "Nous fabriquons des rouleaux et remplaçons les revêtements en caoutchouc et polyuréthane pour les machines d’impression et d’emballage. Comparez les duretés."
 
 msgid "Industrial seals & technical rubber products"
 msgstr "Joints industriels et pièces techniques en caoutchouc"
@@ -2970,3 +2970,6 @@ msgstr "Formulaire de demande en anglais"
 
 msgid "Send an email"
 msgstr "Envoyer un e-mail"
+
+msgid "We manufacture and refurbish industrial rollers."
+msgstr "Nous fabriquons et rénovons des rouleaux industriels."
