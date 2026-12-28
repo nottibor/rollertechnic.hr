@@ -309,6 +309,19 @@ INBOX_NOTICE = {
 }
 
 
+EYE_NOTICE = {
+    "en": "Group quotes do not require individual details. Roller Technic uses optional wearer names and prescription values or PDFs only to prepare your safety glasses quote, with each wearer's explicit consent. Share this notice with them first and obtain their permission. We store these details encrypted and separately on Cloudflare for 30 days, with access restricted to the portal administrator. They are excluded from email and automatically deleted. To withdraw consent, contact info@rollertechnic.hr.",
+    "hr": "Za okvirnu skupnu ponudu nisu potrebni pojedinačni podaci. Roller Technic koristi imena korisnika naočala i podatke o dioptriji ili PDF nalaze samo za pripremu ponude za zaštitne naočale, uz izričitu privolu svake osobe. Prije slanja upoznajte svaku osobu s ovom obavijesti i zatražite njezino dopuštenje. Podatke čuvamo odvojeno i šifrirano na Cloudflareu 30 dana. Pristup ima samo administrator portala. Ne šaljemo ih e-poštom i automatski ih brišemo. Privolu možete povući na info@rollertechnic.hr.",
+    "it": "Per un preventivo di gruppo non servono dati individuali. Roller Technic usa i nomi dei portatori e i valori della prescrizione o il PDF facoltativi solo per preparare il preventivo degli occhiali di protezione, con il consenso esplicito di ogni interessato. Prima di inviarli, mostra questa informativa a ciascuno e chiedi il permesso. Conserviamo i dati separatamente e cifrati su Cloudflare per 30 giorni. Solo l’amministratore del portale può accedervi. Non li inviamo per e-mail e li cancelliamo automaticamente. Per revocare il consenso, scrivi a info@rollertechnic.hr.",
+    "de": "Für ein Gruppenangebot sind keine individuellen Angaben erforderlich. Roller Technic verwendet optionale Namen, Korrektionswerte oder PDF-Verordnungen mit ausdrücklicher Einwilligung jeder betroffenen Person nur für das Schutzbrillenangebot. Bitte zeigen Sie jeder Person vorher diesen Hinweis und holen Sie ihre Zustimmung ein. Diese Daten werden separat und verschlüsselt bei Cloudflare für 30 Tage gespeichert und automatisch gelöscht. Nur der Portaladministrator hat Zugriff. Wir versenden diese Daten nicht per E-Mail. Widerruf der Einwilligung unter info@rollertechnic.hr.",
+    "fr": "Un devis de groupe ne nécessite pas de données individuelles. Avec le consentement explicite de chaque porteur, Roller Technic utilise les noms et les corrections ou ordonnances PDF facultatifs uniquement pour établir le devis de lunettes de protection. Présentez au préalable cette notice à chaque personne et demandez son autorisation. Ces données sont chiffrées et conservées séparément sur Cloudflare pendant 30 jours puis supprimées automatiquement. Seul l’administrateur du portail y a accès. Elles ne sont pas envoyées par e-mail. Pour retirer votre consentement, écrivez à info@rollertechnic.hr.",
+    "es": "Los presupuestos de grupo no requieren datos individuales. Con el consentimiento explícito de cada persona, Roller Technic solo utiliza los nombres y las graduaciones o recetas en PDF opcionales para preparar el presupuesto de gafas de protección. Muestre este aviso a cada persona y pida su permiso antes de enviar los datos. Se guardan cifrados y por separado en Cloudflare durante 30 días y se eliminan automáticamente. Solo el administrador del portal tiene acceso. No se envían por correo electrónico. Para retirar el consentimiento, escriba a info@rollertechnic.hr.",
+    "pl": "Do wyceny grupowej nie są potrzebne dane poszczególnych osób. Roller Technic wykorzystuje opcjonalne imiona i nazwiska oraz parametry korekcji lub recepty PDF wyłącznie do wyceny okularów ochronnych, za wyraźną zgodą każdej osoby. Przed wysłaniem danych pokaż każdej osobie tę informację i uzyskaj jej zgodę. Dane są przechowywane osobno w postaci zaszyfrowanej w Cloudflare przez 30 dni i automatycznie usuwane. Dostęp ma tylko administrator portalu. Nie wysyłamy tych danych e-mailem. Zgodę można wycofać pod adresem info@rollertechnic.hr.",
+    "zh": "团体报价无需提供个人信息。经每位佩戴者明确同意，Roller Technic 仅将自愿提供的姓名和验光数据或 PDF 处方用于安全眼镜报价。请先向每位佩戴者出示本说明并获得其授权。这些资料单独加密保存在 Cloudflare 上，仅门户管理员可以访问，不通过电子邮件发送，30 天后自动删除。如需撤回同意，请联系 info@rollertechnic.hr。",
+    "sr": "За групну понуду нису потребни појединачни подаци. Roller Technic користи имена корисника и податке о диоптрији или PDF налазе само за израду понуде за заштитне наочаре, уз изричит пристанак сваке особе. Пре слања покажите ово обавештење свакој особи и прибавите њену дозволу. Податке чувамо одвојено и шифровано на платформи Cloudflare 30 дана и аутоматски их бришемо. Приступ има само администратор портала. Податке не шаљемо е-поштом. Пристанак можете повући на info@rollertechnic.hr.",
+}
+
+
 def notice(doc, lang):
     copy = COPY[lang]
     sentence = doc.find(string=lambda s: s and copy["old"] in s)
@@ -319,7 +332,7 @@ def notice(doc, lang):
     if ENDPOINT:
         link = doc.new_tag("a", href=ADDENDUM, rel="noreferrer")
         link.string = copy["addendum"]
-        sentence.replace_with(before + copy["notice"] + " " + INBOX_NOTICE[lang] + " ", link, stop + after)
+        sentence.replace_with(before + copy["notice"] + " " + INBOX_NOTICE[lang] + " " + EYE_NOTICE[lang] + " ", link, stop + after)
     else:
         sentence.replace_with(before + after.lstrip())
     date = doc.select_one(".text-size-medium-4")

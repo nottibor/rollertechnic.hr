@@ -62,8 +62,11 @@
           heading.replaceChildren(t.title.slice(0,split),mark);
         } else heading.textContent=t.title;
         lead.textContent=t.intro;
-        document.title=t.title+' · '+document.title;
+        document.title=t.title+' · uvex | Roller Technic';
         form.classList.add('rt-glasses-quote');
+        // Do not invite customers to resend prescriptions by email on error.
+        const warning=form.querySelector('#q-error');
+        warning.replaceChildren(warning.querySelector('strong'));
       }
     }
   }
@@ -211,7 +214,7 @@
     }
   }
 
-  function payload(message) {
+  function payload(message,privateData) {
     const body = new FormData();
     for (const key of ['first', 'last', 'email', 'phone', 'company', 'product', 'message']) {
       if (key==='product' && glasses) body.append(key,glasses.model() || 'uvex · '+glasses.title);
@@ -223,6 +226,14 @@
     // Keep one retry ID in memory while the fields and File objects are unchanged.
     // Never put enquiry data in URLs, analytics, or browser storage.
     const values = Array.from(body.values()).concat(files);
+    if(privateData?.rows.length){
+      // Keep sensitive details and PDF names out of the regular quote fields,
+      // analytics, email and retry state. Only the private intake reads these.
+      values.push(glasses.revision());
+      body.append('eyeDetails',JSON.stringify(glasses.data()));
+      body.append('wearers',JSON.stringify(privateData.rows));
+      privateData.files.forEach((file,i)=>body.append('prescription',file,'prescription-'+(i+1)+'.pdf'));
+    }
     if (!previous || previous.values.length !== values.length ||
         previous.values.some((value, i) => value !== values[i])) {
       previous = {values, id: crypto.randomUUID()};
@@ -271,11 +282,12 @@
     const message = glasses ? glasses.message() : batch ? batch.message(extra) : extra;
     if (batch && message === null) return;
     required.forEach(validate);
-    if (!form.reportValidity() || message === null) return;
+    const privateData=glasses?.wearers();
+    if (!form.reportValidity() || message === null || privateData===null) return;
 
     busy(true);
     try {
-      const body = payload(message);
+      const body = payload(message,privateData);
       const token = await challenge();
       const result = await deliver(body, token);
       // Office acceptance is final, even when the customer's receipt is delayed.
@@ -304,6 +316,7 @@
     form.hidden = false;
     form.querySelector(glasses?'[data-eye=model]':'#q-first').focus();
   });
+  if(glasses)window.addEventListener('pagehide',()=>{glasses.clearWearers();previous=null;});
   document.querySelector('#q-fallback').hidden = true;
   form.hidden = false;
   button.disabled = false;

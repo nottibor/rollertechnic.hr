@@ -52,15 +52,15 @@ INTRO = {
     'sr': 'Погледајте диоптријске оквире, заштитне наочаре без диоптрије и затворене моделе за рад. Изабрани модел можете одмах додати у упит.',
 }
 NOTE = {
-    'en': 'Tell us about the work and the quantity you need. We’ll confirm the exact configuration and availability. Please leave prescriptions out of the enquiry.',
-    'hr': 'Opišite posao i navedite količinu. Provjerit ćemo izvedbu i dostupnost. Uz upit nemojte slati nalaz ni podatke o dioptriji.',
-    'it': 'Indica il tipo di lavoro e la quantità. Verificheremo la configurazione e la disponibilità. Non inviare la prescrizione oculistica.',
-    'de': 'Nennen Sie uns Tätigkeit und Stückzahl. Wir prüfen Ausführung und Verfügbarkeit. Bitte senden Sie keine Sehstärken oder Rezepte mit.',
-    'fr': 'Précisez votre activité et la quantité souhaitée. Nous vérifierons la configuration et la disponibilité. Ne joignez pas votre ordonnance.',
-    'es': 'Indique el tipo de trabajo y la cantidad. Confirmaremos la configuración y la disponibilidad. No envíe su receta óptica.',
-    'pl': 'Opisz rodzaj pracy i podaj liczbę sztuk. Potwierdzimy konfigurację i dostępność. Nie przesyłaj recepty na okulary.',
-    'zh': '请说明工种和所需数量。我们会确认具体配置和供货情况。请勿在询价时提交验光单或配镜处方。',
-    'sr': 'Опишите посао и наведите количину. Проверићемо варијанту и доступност. Уз упит немојте слати налаз ни податке о диоптрији.',
+    'en': 'For a group estimate, all you need is the quantity and the work involved. Send optional wearer details or prescriptions only through the safety glasses form. Please keep them out of email.',
+    'hr': 'Za okvirnu ponudu za tim dovoljni su količina i vrsta posla. Imena korisnika i nalaze po potrebi pošaljite samo putem obrasca za naočale. Nemojte ih slati e-poštom.',
+    'it': 'Per una stima di gruppo bastano quantità e tipo di lavoro. Se necessario, invia i dati personali e le prescrizioni solo tramite il modulo per gli occhiali. Evita di inviarli via email.',
+    'de': 'Für ein Gruppenangebot genügen Stückzahl und Tätigkeit. Übermitteln Sie Trägerdaten oder Verordnungen bei Bedarf nur über das Brillenformular. Bitte nicht per E-Mail senden.',
+    'fr': 'Pour une estimation de groupe, indiquez la quantité et le type de travail. Si nécessaire, transmettez les données des porteurs et les ordonnances uniquement via le formulaire lunettes. Évitez les envois par e-mail.',
+    'es': 'Para una estimación de grupo bastan la cantidad y el tipo de trabajo. Si es necesario, facilita los datos personales y las recetas solo a través del formulario de gafas. Evita enviarlos por correo electrónico.',
+    'pl': 'Do wstępnej wyceny grupowej wystarczą liczba par i rodzaj pracy. W razie potrzeby dane użytkowników i recepty przesyłaj wyłącznie przez formularz okularów. Nie wysyłaj ich e-mailem.',
+    'zh': '团体估价只需提供数量和工作类型。佩戴者资料和处方为选填信息，请仅通过防护眼镜表单提交，切勿通过电子邮件发送。',
+    'sr': 'За оквирну понуду за тим довољни су количина и врста посла. Имена корисника и налазе по потреби пошаљите само путем обрасца за наочаре. Немојте их слати е-поштом.',
 }
 def labels(lang):
     return {key: line.split('|')[LANGS.index(lang)] for key, line in LABELS.items()}

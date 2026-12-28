@@ -398,3 +398,105 @@ for(const [code,prefix] of Object.entries(locales))test(code+' dedicated glasses
   set(field('prescription'),'standard');
   assert.ok(field('lens').parentElement.hidden);
 });
+
+for(const [code,prefix] of Object.entries(locales))test(code+' optional wearer data stays out of the regular quote and can be skipped',async t=>{
+  const {w,d,$,run}=page(t,prefix+'contact-and-quote.html',[],'?type=glasses#for-uvex-6109259');
+  const calls=[];
+  let challenge;
+  w.turnstile={
+    render:(s,opt)=>{challenge=opt;return 'challenge';},
+    execute:()=>challenge.callback('dummy'),remove:()=>{}
+  };
+  w.fetch=async(url,request)=>{
+    calls.push({...request,url:new URL(url)});
+    return {ok:calls.length>1,json:async()=>calls.length===1?{ok:false,error:'delivery'}:{ok:true,confirmation:true}};
+  };
+  run('eye-form');run('quotes');
+  const form=$('#rt-enquiry'),get=key=>$('[data-wearer="'+key+'"]');
+  const set=(input,value)=>{
+    input.value=value;
+    for(const type of ['input','change'])input.dispatchEvent(new w.Event(type,{bubbles:true}));
+  };
+  const submit=async()=>{form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));await flush();};
+  assert.equal(d.title,w.RTEyeForm.copy(code).title+' · uvex | Roller Technic');
+  for(const [k,v] of Object.entries({first:'Test',last:'Contact',email:'test@example.com'}))set($('#q-'+k),v);
+  set($('[data-eye=quantity]'),2);
+  $('.eq-add-wearer').click();
+  assert.equal(get('consent').checked,false);
+  assert.equal(get('mode').value,'name');
+  assert.ok($('.eq-privacy').textContent.includes('30')&&$('.eq-privacy a').href==='mailto:info@rollertechnic.hr');
+  set(get('name'),'Private Example');
+  set(get('mode'),'manual');
+  set(get('right-sph'),'−1,25');
+  set(get('right-cyl'),'-.5');
+  set(get('left-sph'),'+0,50');
+  set(get('pd'),'63,5');
+  set(get('notes'),'Private note');
+  assert.ok(!get('right-axis').validity.valid);
+  set(get('right-axis'),181);
+  await submit();assert.equal(calls.length,0);
+  set(get('right-axis'),90);
+  await submit();assert.equal(calls.length,0);
+  get('consent').click();
+  $('.eq-add-wearer').click();
+  const second=$('.eq-wearer:last-child');
+  set(second.querySelector('[data-wearer=name]'),'Another Example');
+  second.querySelector('[data-wearer=consent]').click();
+  set($('[data-eye=quantity]'),1);
+  await submit();assert.equal(calls.length,0);
+  set($('[data-eye=quantity]'),2);
+  await submit();
+  assert.equal(calls.length,1);
+  const body=calls[0].body,rows=JSON.parse(body.get('wearers'));
+  assert.equal(rows.length,2);
+  assert.equal(rows[0].name,'Private Example');
+  assert.equal(rows[0].mode,'manual');
+  assert.equal(rows[0].consent,true);
+  assert.deepEqual(rows[0].right,{sph:'-1.25',cyl:'-0.5',axis:'90',add:'',pd:''});
+  assert.equal(rows[0].left.sph,'+0.50');
+  assert.equal(rows[0].pd,'63.5');
+  assert.equal(rows[0].notes,'Private note');
+  assert.deepEqual(rows[1],{name:'Another Example',mode:'name',consent:true});
+  assert.equal(body.get('attachment'),null);
+  assert.equal(body.get('prescription'),null);
+  assert.equal(JSON.parse(body.get('eyeDetails')).quantity,2);
+  assert.doesNotMatch(body.get('message')+body.get('eyeDetails')+body.get('product')+calls[0].url.href,/Private|Another|-1\.25|63\.5/);
+  assert.equal(w.localStorage.length+w.sessionStorage.length,0);
+  assert.equal($('#q-error a'),null);
+  await submit();
+  assert.equal(calls[1].body.get('requestId'),body.get('requestId'));
+  assert.equal($('.eq-wearer'),null);
+  $('#q-another').click();
+  assert.equal($('.eq-wearer'),null);
+  assert.ok(!d.body.textContent.includes('Private Example'));
+});
+
+test('Wearer consent, prescription values and PDF references clear on mode change or removal', t=>{
+  const {w,$,run}=page(t,'/contact-and-quote.html',[],'?type=glasses');
+  w.fetch=async()=>{throw Error('Unexpected network access')};
+  run('eye-form');run('quotes');
+  const set=(input,value)=>{input.value=value;input.dispatchEvent(new w.Event('change',{bubbles:true}));};
+  const get=key=>$('[data-wearer="'+key+'"]');
+  set($('[data-eye=quantity]'),4);
+  set($('[data-eye=prescription]'),'standard');
+  $('.eq-add-wearer').click();
+  assert.ok(get('mode').parentNode.hidden);
+  assert.equal(get('pdf'),null);
+  set($('[data-eye=prescription]'),'mix');
+  assert.ok(!get('mode').parentNode.hidden);
+  set(get('mode'),'manual');
+  get('consent').click();
+  set(get('right-sph'),'1.2');
+  set(get('mode'),'pdf');
+  assert.equal(get('consent').checked,false);
+  assert.equal(get('right-sph'),null);
+  assert.equal(get('pdf').accept,'.pdf,application/pdf');
+  assert.ok(!get('pdf').multiple);
+  Object.defineProperty(get('pdf'),'files',{value:[new w.File(['x'],'test.exe',{type:'application/octet-stream'})]});
+  get('pdf').dispatchEvent(new w.Event('change',{bubbles:true}));
+  assert.ok(get('pdf').validity.customError);
+  set(get('mode'),'name');
+  assert.equal(get('pdf'),null);
+  $('.eq-remove-wearer').click();
+  assert.equal($('.eq-wearer'),null);
+});

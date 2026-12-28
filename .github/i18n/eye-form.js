@@ -1,5 +1,5 @@
-// Shared by the public quote form, portal and server. The payload is an
-// allowlist of procurement choices. No employee list, prescription or uploads.
+// Shared by the public quote form, portal and server. Public summaries contain
+// procurement choices only. Wearer data is collected and submitted separately.
 (() => {
   const keys = {
     prescription: ['rx','standard','mix','unsure'],
@@ -12,7 +12,6 @@
   const translations = {
     en: {
       title:'Safety glasses', intro:'For one pair or a whole team, tell us about the job and the fit you need.',
-      privacy:'Leave out employee names, prescription values and medical records. We’ll arrange individual measurements separately.',
       order:'Glasses and quantity', job:'At work', delivery:'Fitting and delivery', contact:'Contact details', regular:'Other products',
       model:'Preferred model', any:'Help me choose', quantity:'Pairs', rxCount:'Prescription pairs', optional:'If known',
       prescription:'Glasses', lens:'Prescription lens type', use:'Work environment', protection:'Hazards and features', fitting:'Preferred fitting', timing:'Requested timing',
@@ -28,7 +27,6 @@
     },
     hr: {
       title:'Zaštitne naočale', intro:'Trebate jedan par ili naočale za cijeli tim? Odaberite uvjete rada i kako želite isprobati okvire.',
-      privacy:'Ne unosite imena zaposlenika, vrijednosti dioptrije ni medicinske nalaze. Pojedinačna mjerenja dogovorit ćemo zasebno.',
       order:'Naočale i količina', job:'Uvjeti rada', delivery:'Isprobavanje i isporuka', contact:'Kontaktni podaci', regular:'Ostali proizvodi',
       model:'Željeni model', any:'Trebam preporuku', quantity:'Broj pari', rxCount:'Broj pari s dioptrijom', optional:'Ako je poznato',
       prescription:'Vrsta naočala', lens:'Vrsta dioptrijskih leća', use:'Radno okruženje', protection:'Rizici i svojstva', fitting:'Način isprobavanja', timing:'Željeni rok',
@@ -44,7 +42,6 @@
     },
     it: {
       title:'Occhiali protettivi', intro:'Per un paio o per tutta la squadra, indicaci le condizioni di lavoro e come preferisci provare le montature.',
-      privacy:'Non inserire nomi dei dipendenti, diottrie o referti medici. Concorderemo le misurazioni individuali separatamente.',
       order:'Occhiali e quantità', job:'Condizioni di lavoro', delivery:'Prova e consegna', contact:'Recapiti', regular:'Altri prodotti',
       model:'Modello preferito', any:'Vorrei un consiglio', quantity:'Numero di paia', rxCount:'Paia con lenti graduate', optional:'Se noto',
       prescription:'Occhiali', lens:'Tipo di lenti graduate', use:'Ambiente di lavoro', protection:'Rischi e caratteristiche', fitting:'Modalità di prova', timing:'Periodo richiesto',
@@ -60,7 +57,6 @@
     },
     de: {
       title:'Schutzbrillen', intro:'Für eine Brille oder Ihr ganzes Team. Wo werden die Brillen getragen und wie möchten Sie die Fassungen anprobieren?',
-      privacy:'Bitte keine Namen von Mitarbeitenden, Dioptrienwerte oder Befunde angeben. Einzelmessungen vereinbaren wir separat.',
       order:'Brillen und Stückzahl', job:'Arbeitsbedingungen', delivery:'Anprobe und Lieferung', contact:'Kontaktdaten', regular:'Weitere Produkte',
       model:'Wunschmodell', any:'Bitte beraten Sie mich', quantity:'Anzahl Brillen', rxCount:'Davon mit Sehstärke', optional:'Falls bekannt',
       prescription:'Brillentyp', lens:'Art der Korrektionsgläser', use:'Arbeitsumgebung', protection:'Risiken und Eigenschaften', fitting:'Gewünschte Anprobe', timing:'Gewünschter Zeitraum',
@@ -76,7 +72,6 @@
     },
     zh: {
       title:'防护眼镜', intro:'无论是个人还是整个团队采购，请选择工作环境和试戴方式。',
-      privacy:'请勿填写员工姓名、验光度数或病历。个人验光将另行安排。',
       order:'眼镜和数量', job:'工作条件', delivery:'试戴和交付', contact:'联系方式', regular:'其他产品',
       model:'首选型号', any:'请帮我选择', quantity:'眼镜数量（副）', rxCount:'其中有度数的数量（副）', optional:'如已知',
       prescription:'眼镜类型', lens:'矫正镜片类型', use:'工作环境', protection:'风险和功能', fitting:'试戴方式', timing:'需求时间',
@@ -92,7 +87,6 @@
     },
     fr: {
       title:'Lunettes de protection', intro:'Pour une paire ou toute une équipe, précisez vos conditions de travail et vos préférences d’essayage.',
-      privacy:'Ne saisissez ni nom d’employé, ni correction, ni dossier médical. Les mesures individuelles seront organisées séparément.',
       order:'Lunettes et quantité', job:'Conditions de travail', delivery:'Essayage et livraison', contact:'Coordonnées', regular:'Autres produits',
       model:'Modèle souhaité', any:'Aidez-moi à choisir', quantity:'Nombre de paires', rxCount:'Dont paires avec correction', optional:'Si connu',
       prescription:'Lunettes', lens:'Type de verres correcteurs', use:'Environnement de travail', protection:'Risques et caractéristiques', fitting:'Mode d’essayage', timing:'Délai souhaité',
@@ -108,7 +102,6 @@
     },
     es: {
       title:'Gafas de seguridad', intro:'Para un par o para todo el equipo, indícanos las condiciones de trabajo y cómo prefieres probarte las monturas.',
-      privacy:'No incluyas nombres de empleados, graduaciones ni informes médicos. Organizaremos las mediciones individuales por separado.',
       order:'Gafas y cantidad', job:'Condiciones de trabajo', delivery:'Prueba y entrega', contact:'Datos de contacto', regular:'Otros productos',
       model:'Modelo preferido', any:'Ayúdame a elegir', quantity:'Número de pares', rxCount:'Pares graduados', optional:'Si se conoce',
       prescription:'Gafas', lens:'Tipo de lentes graduadas', use:'Entorno de trabajo', protection:'Riesgos y características', fitting:'Modalidad de prueba', timing:'Plazo deseado',
@@ -124,7 +117,6 @@
     },
     pl: {
       title:'Okulary ochronne', intro:'Dla jednej osoby lub całego zespołu. Wybierz warunki pracy i sposób przymierzenia oprawek.',
-      privacy:'Nie podawaj nazwisk pracowników, wartości korekcji ani wyników badań. Pomiary indywidualne ustalimy osobno.',
       order:'Okulary i liczba par', job:'Warunki pracy', delivery:'Przymiarka i dostawa', contact:'Dane kontaktowe', regular:'Inne produkty',
       model:'Preferowany model', any:'Proszę o pomoc w wyborze', quantity:'Liczba par', rxCount:'W tym z korekcją', optional:'Jeśli wiadomo',
       prescription:'Rodzaj okularów', lens:'Rodzaj soczewek korekcyjnych', use:'Środowisko pracy', protection:'Zagrożenia i właściwości', fitting:'Sposób przymiarki', timing:'Oczekiwany termin',
@@ -140,7 +132,6 @@
     },
     sr: {
       title:'Заштитне наочаре', intro:'За један пар или цео тим, наведите услове рада и како желите да испробате оквире.',
-      privacy:'Не уносите имена запослених, вредности диоптрије ни медицинске налазе. Појединачна мерења ћемо договорити засебно.',
       order:'Наочаре и количина', job:'Услови рада', delivery:'Испробавање и испорука', contact:'Контакт подаци', regular:'Остали производи',
       model:'Жељени модел', any:'Треба ми препорука', quantity:'Број пари', rxCount:'Од тога са диоптријом', optional:'Ако је познато',
       prescription:'Врста наочара', lens:'Врста диоптријских сочива', use:'Радно окружење', protection:'Ризици и својства', fitting:'Начин испробавања', timing:'Жељени рок',
@@ -155,7 +146,39 @@
       }
     }
   };
-  const copy = lang => translations[String(lang).split('-')[0].toLowerCase()] || translations.en;
+  const copy=lang=>translations[String(lang).split('-')[0].toLowerCase()] || translations.en;
+  const languages=['en','hr','it','de','zh','fr','es','pl','sr'];
+  const wearerCopy={
+    wear:'Wearer details (optional)|Podaci o korisnicima (neobavezno)|Dati di chi indossa gli occhiali (facoltativi)|Trägerdaten (optional)|佩戴者资料（选填）|Données des porteurs (facultatif)|Datos de los usuarios (opcional)|Dane użytkowników (opcjonalnie)|Подаци о корисницима (необавезно)',
+    skip:'Skip this section for a team estimate. You can send individual details later.|Za okvirnu ponudu za tim preskočite ovaj dio. Podatke za pojedine osobe možete poslati naknadno.|Per un preventivo di gruppo salta questa sezione. Puoi inviare i dati individuali in seguito.|Für ein Gruppenangebot können Sie diesen Abschnitt überspringen und die Daten später übermitteln.|团体估价可跳过此部分，个人资料可稍后提供。|Pour un devis de groupe, passez cette section. Les données individuelles peuvent être transmises plus tard.|Para un presupuesto de grupo, omite esta sección. Puedes facilitar los datos individuales más adelante.|Do wyceny grupowej pomiń tę sekcję. Dane poszczególnych osób możesz przesłać później.|За оквирну понуду за тим прескочите овај део. Податке за поједине особе можете послати накнадно.',
+    wearer:'Wearer|Korisnik|Persona|Person|佩戴者|Porteur|Usuario|Użytkownik|Корисник',
+    add:'Add wearer|Dodajte korisnika|Aggiungi persona|Person hinzufügen|添加佩戴者|Ajouter un porteur|Añadir usuario|Dodaj osobę|Додајте корисника',
+    remove:'Remove|Uklonite|Rimuovi|Entfernen|移除|Retirer|Quitar|Usuń|Уклоните',
+    name:'Full name|Ime i prezime|Nome e cognome|Vor- und Nachname|姓名|Nom et prénom|Nombre y apellidos|Imię i nazwisko|Име и презиме',
+    mode:'Prescription|Dioptrija|Prescrizione|Korrektionswerte|配镜处方|Ordonnance|Graduación|Recepta|Диоптрија',
+    later:'Name only / provide later|Samo ime / dioptrija naknadno|Solo nome / prescrizione più tardi|Nur Name / später einreichen|仅姓名，处方稍后提供|Nom seul / fournir plus tard|Solo nombre / enviar después|Tylko nazwisko i imię / później|Само име / диоптрија накнадно',
+    manual:'Enter values|Unesite vrijednosti|Inserisci i valori|Werte eingeben|手动输入|Saisir les valeurs|Introducir valores|Wpisz wartości|Унесите вредности',
+    pdf:'Upload PDF|Priložite PDF|Allega PDF|PDF hochladen|上传 PDF|Joindre un PDF|Adjuntar PDF|Dodaj PDF|Приложите PDF',
+    file:'Prescription PDF|Nalaz u PDF-u|Prescrizione in PDF|Verordnung als PDF|处方 PDF|Ordonnance en PDF|Receta en PDF|Recepta w PDF|Налаз у PDF-у',
+    limits:'Prescription only. One PDF per person, up to 15 PDFs and 10 MB combined.|Samo nalaz za naočale. Jedan PDF po osobi, najviše 15 PDF-ova i ukupno 10 MB.|Solo prescrizione per occhiali. Un PDF per persona, massimo 15 PDF e 10 MB complessivi.|Nur Brillenverordnung. Eine PDF pro Person, bis zu 15 PDFs und insgesamt 10 MB.|仅上传眼镜处方。每人一份，最多 15 份 PDF，合计不超过 10 MB。|Ordonnance de lunettes uniquement. Un PDF par personne, 15 PDF et 10 Mo en tout au maximum.|Solo receta de gafas. Un PDF por persona, máximo 15 PDF y 10 MB en total.|Tylko recepta na okulary. Jeden PDF na osobę, maks. 15 plików i łącznie 10 MB.|Само налаз за наочаре. Један PDF по особи, највише 15 PDF докумената и укупно 10 MB.',
+    right:'Right eye (OD)|Desno oko (OD)|Occhio destro (OD)|Rechtes Auge (OD)|右眼 (OD)|Œil droit (OD)|Ojo derecho (OD)|Prawe oko (OD)|Десно око (OD)',
+    left:'Left eye (OS)|Lijevo oko (OS)|Occhio sinistro (OS)|Linkes Auge (OS)|左眼 (OS)|Œil gauche (OS)|Ojo izquierdo (OS)|Lewe oko (OS)|Лево око (OS)',
+    axis:'Axis °|Os °|Asse °|Achse °|轴位 °|Axe °|Eje °|Oś °|Оса °',
+    pd:'Total PD (mm)|Ukupni PD (mm)|DP totale (mm)|Gesamt-PD (mm)|总瞳距 (mm)|Écart pupillaire total (mm)|DP total (mm)|Łączne PD (mm)|Укупни PD (mm)',
+    notes:'Prism, base or prescription notes|Prizma, baza ili napomena o dioptriji|Prisma, base o note sulla prescrizione|Prisma, Basis oder Hinweise zur Verordnung|棱镜、基底方向或处方说明|Prisme, base ou précisions sur l’ordonnance|Prisma, base o notas de la receta|Pryzmat, baza lub uwagi do recepty|Призма, база или напомена о диоптрији',
+    hint:'Copy the signs and values from your prescription. Enter pupil distance (PD) per eye or as a total if provided.|Prepišite predznake i vrijednosti s nalaza. Ako je naveden razmak zjenica (PD), unesite ga po oku ili ukupno.|Copia segni e valori dalla prescrizione. Se indicata, inserisci la distanza pupillare per occhio o totale.|Vorzeichen und Werte aus der Verordnung übernehmen. Falls angegeben, Pupillendistanz (PD) je Auge oder insgesamt eintragen.|请按处方填写正负号和数值。如有瞳距 (PD)，请填写单眼或总瞳距。|Recopiez les signes et valeurs de l’ordonnance. Si l’écart pupillaire est indiqué, renseignez-le par œil ou au total.|Copia los signos y valores de la receta. Si consta la distancia pupilar, indícala por ojo o como total.|Przepisz znaki i wartości z recepty. Rozstaw źrenic (PD) podaj dla każdego oka lub łącznie, jeśli go znasz.|Препишите предзнаке и вредности са налаза. Ако је наведен размак зеница (PD), унесите га по оку или укупно.',
+    invalid:'Check this value. Use up to two decimal places.|Provjerite vrijednost. Unesite do dvije decimale.|Controlla il valore. Usa fino a due decimali.|Wert prüfen. Bis zu zwei Nachkommastellen sind möglich.|请检查数值，最多两位小数。|Vérifiez la valeur. Deux décimales maximum.|Revisa el valor. Usa hasta dos decimales.|Sprawdź wartość. Wpisz maksymalnie dwie cyfry po przecinku.|Проверите вредност. Унесите до две децимале.',
+    axisError:'Enter a whole number from 0 to 180.|Unesite cijeli broj od 0 do 180.|Inserisci un intero da 0 a 180.|Ganze Zahl von 0 bis 180 eingeben.|请输入 0 到 180 的整数。|Saisissez un entier de 0 à 180.|Introduce un número entero de 0 a 180.|Podaj liczbę całkowitą od 0 do 180.|Унесите цео број од 0 до 180.',
+    tooMany:'Check the total pairs and prescription pairs for these wearers.|Provjerite ukupan broj pari i broj pari s dioptrijom za ove korisnike.|Verifica il numero totale di paia e quelle graduate per queste persone.|Bitte Gesamtzahl der Brillen und Anzahl mit Sehstärke prüfen.|请检查眼镜总数和有度数的眼镜数量。|Vérifiez le nombre total de paires et le nombre de paires avec correction.|Revisa el total de pares y el número de pares graduados.|Sprawdź łączną liczbę par i liczbę par z korekcją.|Проверите укупан број пари и број пари са диоптријом за ове кориснике.',
+    required:'Complete this field.|Ispunite ovo polje.|Compila questo campo.|Dieses Feld ausfüllen.|请填写此项。|Remplissez ce champ.|Rellena este campo.|Wypełnij to pole.|Попуните ово поље.',
+    consent:'I explicitly consent to Roller Technic processing my name and any prescription data for this quote, or I confirm that this wearer has explicitly authorised me to submit these details and consented to that processing.|Izričito pristajem da Roller Technic za ovu ponudu obradi moje ime i eventualne podatke o dioptriji ili potvrđujem da me korisnik izričito ovlastio za slanje tih podataka i pristao na njihovu obradu.|Acconsento esplicitamente al trattamento del mio nome e degli eventuali dati della prescrizione da parte di Roller Technic per questo preventivo, oppure confermo che questa persona mi ha autorizzato esplicitamente a inviarli e ha acconsentito al trattamento.|Ich willige ausdrücklich ein, dass Roller Technic meinen Namen und gegebenenfalls meine Verordnungsdaten für dieses Angebot verarbeitet, oder bestätige, dass die genannte Person mich ausdrücklich zur Übermittlung ermächtigt und in die Verarbeitung eingewilligt hat.|我明确同意 Roller Technic 为本次报价处理我的姓名及所提供的处方数据，或确认该佩戴者已明确授权我提交这些资料并同意上述处理。|Je consens expressément au traitement de mon nom et de mes éventuelles données d’ordonnance par Roller Technic pour ce devis, ou je confirme que le porteur m’a expressément autorisé à les transmettre et a consenti à ce traitement.|Doy mi consentimiento explícito para que Roller Technic trate mi nombre y los datos de mi receta para este presupuesto, o confirmo que el usuario me ha autorizado expresamente a enviarlos y ha consentido dicho tratamiento.|Wyraźnie zgadzam się na przetwarzanie przez Roller Technic mojego imienia, nazwiska i ewentualnych danych z recepty na potrzeby tej wyceny lub potwierdzam, że użytkownik wyraźnie upoważnił mnie do ich przekazania i zgodził się na takie przetwarzanie.|Изричито пристајем да Roller Technic за ову понуду обради моје име и евентуалне податке о диоптрији или потврђујем да ме је корисник изричито овластио за слање тих података и пристао на њихову обраду.',
+    privacy:'We delete wearer details and prescriptions after 30 days. To withdraw consent, contact|Podatke korisnika i nalaze brišemo nakon 30 dana. Za povlačenje privole javite se na|Eliminiamo i dati personali e le prescrizioni dopo 30 giorni. Per revocare il consenso, scrivi a|Wir löschen Trägerdaten und Verordnungen nach 30 Tagen. Zum Widerruf Ihrer Einwilligung schreiben Sie an|佩戴者资料及处方将在 30 天后删除。如需撤回同意，请联系|Nous supprimons les données des porteurs et les ordonnances après 30 jours. Pour retirer votre consentement, écrivez à|Eliminamos los datos de los usuarios y las recetas a los 30 días. Para retirar el consentimiento, escribe a|Po 30 dniach usuwamy dane użytkowników i recepty. Aby wycofać zgodę, napisz do|Податке корисника и налазе бришемо након 30 дана. За повлачење пристанка јавите се на'
+  };
+  for (const [key,line] of Object.entries(wearerCopy)) {
+    const values=line.split('|');
+    if(values.length!==languages.length)throw Error('Missing translation for '+key);
+    languages.forEach((code,i)=>{translations[code][key]=values[i];});
+  }
   const fields = ['quantity','prescription','rxCount','lens','model','use','protection','fitting','timing'];
   function format(data,lang,models=[]) {
     if (!data || typeof data!=='object' || Object.keys(data).length!==fields.length ||
@@ -252,7 +275,181 @@
     const delivery=section('delivery','03');
     control(delivery,'fitting');
     control(delivery,'timing');
-    el('p',host,'eq-privacy',t.privacy);
+    // Keep wearer data out of data(), format(), repeat requests and summaries.
+    // No named input here can become part of a regular form submission.
+    const box=section('wear','04');
+    box.classList.add('eq-wearers');
+    el('p',box,'eq-full eq-explain',t.skip);
+    const list=el('div',box,'eq-full eq-list');
+    const actions=el('div',box,'eq-full eq-wear-actions');
+    const add=el('button',actions,'eq-add-wearer','+ '+t.add);
+    add.type='button';
+    const indicator=el('small',actions,'');
+    indicator.setAttribute('aria-live','polite');
+    const notice=el('p',box,'eq-full eq-privacy',t.privacy+' ');
+    el('a',notice,'','info@rollertechnic.hr').href='mailto:info@rollertechnic.hr';
+    const entries=[];
+    let revision=0;
+    function refreshWearers() {
+      add.hidden=entries.length>=150;
+      indicator.textContent=entries.length?entries.length+' / 150':'';
+      notice.hidden=entries.length===0;
+      entries.forEach((entry,i)=>{
+        entry.heading.textContent=t.wearer+' '+(i+1);
+        entry.remove.setAttribute('aria-label',t.remove+' · '+entry.heading.textContent);
+      });
+      ++revision;
+      validateRows();
+    }
+    function clearWearers() {
+      entries.length=0;
+      list.replaceChildren();
+      refreshWearers();
+    }
+    const special=/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/;
+    const decimal=input=>input.value.trim().replace(',','.').replace(/^−/,'-').replace(/^([+-]?)\./,'$10.');
+    function validateRows(){
+      let rx=0,bytes=0,docs=0;
+      entries.forEach(({c},i)=>{
+        const mode=c.mode.value;
+        const limit=prescription.value==='standard'?0:prescription.value==='mix'
+          ? (count.value?count.valueAsNumber:quantity.valueAsNumber-1) : quantity.valueAsNumber;
+        c.name.setCustomValidity(!c.name.value.trim()||special.test(c.name.value)?t.required:i>=quantity.valueAsNumber?t.tooMany:'');
+        c.mode.setCustomValidity(mode!=='name' && ++rx>limit?t.tooMany:'');
+        if(mode==='manual'){
+          c.notes.setCustomValidity(special.test(c.notes.value)?t.invalid:'');
+          for(const side of ['right','left']){
+            const axis=c[side+'-axis'];
+            axis.required=Number(decimal(c[side+'-cyl']))!==0;
+            const v=axis.value.trim();
+            axis.setCustomValidity((!v&&axis.required)||(v&&(!/^\d{1,3}$/.test(v)||+v>180))?t.axisError:'');
+          }
+          for(const [key,input] of Object.entries(c)){
+            if(!/(?:^|-)(sph|cyl|add|pd)$/.test(key))continue;
+            const v=decimal(input);
+            const bad=key.endsWith('pd')?(!/^\d{1,3}(?:\.\d{1,2})?$/.test(v)||+v<=0):!/^[-+]?\d{1,3}(?:\.\d{1,2})?$/.test(v);
+            input.setCustomValidity((v&&bad)||(!v&&input.required)?t.invalid:'');
+          }
+        } else if(mode==='pdf'){
+          const file=c.pdf.files[0];
+          bytes+=file?.size||0;
+          ++docs;
+          c.pdf.setCustomValidity(!file?.size||!/\.pdf$/i.test(file.name)||
+            !['','application/pdf','application/octet-stream'].includes(file.type)||docs>15||bytes>10*1024*1024?t.limits:'');
+        }
+      });
+    }
+    function wearers(){
+      validateRows();
+      const rows=[],files=[];
+      for(const {c} of entries){
+        if(!Object.values(c).every(input=>input.validity.valid))return null;
+        const row={name:c.name.value.trim(),mode:c.mode.value,consent:c.consent.checked};
+        if(row.mode==='pdf')files.push(c.pdf.files[0]);
+        if(row.mode==='manual'){
+          for(const side of ['right','left']){
+            row[side]={};
+            for(const k of ['sph','cyl','axis','add','pd'])row[side][k]=decimal(c[side+'-'+k]);
+          }
+          row.pd=decimal(c.pd);
+          row.notes=c.notes.value.trim();
+        }
+        rows.push(row);
+      }
+      return {rows,files};
+    }
+    function addWearer(){
+      if(entries.length>=150)return;
+      const block=el('div',list,'eq-wearer');
+      const top=el('div',block,'eq-wear-top');
+      const heading=el('strong',top);
+      const remove=el('button',top,'eq-remove-wearer',t.remove);
+      remove.type='button';
+      const person=el('div',block,'eq-fields');
+      const c={};
+      const addField=(container,key,label,tag='input',required=false)=>{
+        const wrap=el('label',container,'eq-field');
+        const title=el('span',wrap,'',label);
+        if(required)el('b',title,'',' *').setAttribute('aria-hidden','true');
+        const input=c[key]=el(tag,wrap);
+        input.autocomplete='off';
+        input.spellcheck=false;
+        input.dataset.wearer=key;
+        input.required=required;
+        return input;
+      };
+      const name=addField(person,'name',t.name,'input',true);
+      name.maxLength=140;
+      const mode=addField(person,'mode',t.mode,'select');
+      for(const value of ['name','manual','pdf'])el('option',mode,'',value==='name'?t.later:t[value]).value=value;
+      const detail=el('div',block,'eq-personal');
+      const agree=el('label',block,'eq-agree');
+      const consent=c.consent=el('input',agree);
+      consent.type='checkbox';
+      consent.required=true;
+      consent.autocomplete='off';
+      consent.dataset.wearer='consent';
+      el('span',agree,'',t.consent);
+      const entry={block,c,heading,remove};
+      entries.push(entry);
+      const rebuild=()=>{
+        consent.checked=false;
+        updateMode(entry);
+        // Discard a replaced prescription and every associated file reference.
+        detail.replaceChildren();
+        for(const k of Object.keys(c))if(!['name','mode','consent'].includes(k))delete c[k];
+        if(mode.value==='pdf'){
+          const file=addField(detail,'pdf',t.file,'input',true);
+          file.type='file';file.accept='.pdf,application/pdf';
+          el('p',detail,'eq-explain',t.limits);
+        }
+        if(mode.value==='manual'){
+          el('p',detail,'eq-explain',t.hint);
+          for(const side of ['right','left']){
+            const group=el('fieldset',detail,'eq-side');
+            el('legend',group,'',t[side]);
+            const inputs=el('div',group,'eq-values');
+            for(const key of ['sph','cyl','axis','add','pd']){
+              const label=key==='axis'?t.axis:key==='pd'?'PD (mm)':key.toUpperCase();
+              const value=addField(inputs,side+'-'+key,label,'input',key==='sph');
+              value.maxLength=7;
+              // Signed optical values need a keyboard with + and −.
+              if(key==='axis'||key==='pd')value.inputMode=key==='axis'?'numeric':'decimal';
+            }
+          }
+          const more=el('div',detail,'eq-fields');
+          const pd=addField(more,'pd',t.pd);
+          pd.inputMode='decimal';pd.maxLength=6;
+          addField(more,'notes',t.notes).maxLength=400;
+        }
+        ++revision;
+        validateRows();
+      };
+      mode.addEventListener('change',rebuild);
+      name.addEventListener('input',()=>{consent.checked=false;});
+      remove.addEventListener('click',()=>{
+        const idx=entries.indexOf(entry);
+        if(idx<0)return;
+        entries.splice(idx,1);
+        block.remove();
+        refreshWearers();
+        (entries[idx]?.c.name||add).focus();
+      });
+      updateMode(entry);
+      refreshWearers();
+      name.focus();
+    }
+    function updateMode({c}) {
+      const standard=prescription.value==='standard';
+      for(const option of c.mode.options)if(option.value!=='name')option.disabled=standard;
+      // If Rx data is already present, keep it visible. Changing the order
+      // to non-prescription must not silently send or discard those details.
+      c.mode.parentElement.hidden=standard&&c.mode.value==='name';
+      c.name.parentElement.classList.toggle('eq-full',c.mode.parentElement.hidden);
+    }
+    add.addEventListener('click',addWearer);
+    refreshWearers();
+
 
     const sync=()=>{
       const mixed=prescription.value==='mix';
@@ -263,6 +460,8 @@
       count.setCustomValidity(mixed && count.valueAsNumber>=quantity.valueAsNumber?t.range:'');
       // Hidden fields must not block a non-mixed order.
       if(!mixed) count.value='';
+      entries.forEach(updateMode);
+      validateRows();
     };
     const data=()=>({
       quantity:quantity.valueAsNumber,
@@ -277,21 +476,28 @@
     });
     const prefill=values=>{
       if(!format(values,lang,models)) return false;
+      clearWearers();
       for (const [key,control] of Object.entries(field)) control.value=key==='lens'&&!values.lens?'unsure':values[key]??'';
       for (const option of options) option.checked=values.protection.includes(option.value);
       sync();
       return true;
     };
-    host.addEventListener('input',sync);
+    const changed=event=>{
+      if(event.target.hasAttribute('data-wearer')){
+        ++revision;
+        if(event.target.dataset.wearer!=='mode')validateRows();
+      }else sync();
+    };
+    host.addEventListener('input',changed);
     host.addEventListener('change',event=>{
       if(event.target===model && model.value && prescription.value!=='mix')
         prescription.value=model.value.startsWith('uvex RX ')?'rx':'standard';
-      sync();
+      changed(event);
     });
-    host.closest('form')?.addEventListener('reset',()=>queueMicrotask(sync));
+    host.closest('form')?.addEventListener('reset',()=>{clearWearers();queueMicrotask(sync);});
     sync();
     return {
-      title:t.title, intro:t.intro, data, prefill,
+      title:t.title, intro:t.intro, data, prefill, wearers, clearWearers, revision:()=>revision,
       quantity:()=>quantity.valueAsNumber, model:()=>model.value,
       message:()=>format(data(),lang,models)
     };
