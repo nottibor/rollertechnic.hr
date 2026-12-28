@@ -145,19 +145,29 @@ body .nav-button.product-page,body .nav-button.cleanup-cta {display:inline-flex;
 .rt-prefs .rt-pop a .rt-language-name {font:inherit;color:inherit}
 .rt-prefs .rt-pop button svg {flex-shrink:0}
 .rt-prefs .rt-pop a,.rt-prefs .rt-pop button {min-height:44px}
-.rt-mobile-prefs {width:100%;padding:4px 4px 6px;font:600 14px/1.4 Inter,Arial,sans-serif;color:var(--pref-ink)}
+.rt-prefs :is(.rt-mobile-label,.rt-mobile-value) {display:none}
+.rt-mobile-prefs {
+ width:100%;margin-top:5px;padding-top:6px;border-top:1px solid var(--pref-line);
+ font:600 14px/1.4 Inter,Arial,sans-serif;color:var(--pref-ink)
+}
+.rt-mobile-prefs summary {
+ display:flex;gap:9px;align-items:center;min-height:46px;padding:9px 18px 9px 12px;
+ list-style:none;border-radius:9px;cursor:pointer;user-select:none
+}
+.rt-mobile-prefs summary::-webkit-details-marker {display:none}
+.rt-mobile-prefs summary:hover,.rt-mobile-prefs details[open] summary {background:var(--pref-on)}
+.rt-mobile-prefs summary :is(.rt-flag,svg[class]) {width:19px;flex:0 0 19px}
+.rt-mobile-prefs summary svg:last-child {display:block;flex:none}
+.rt-mobile-prefs details[open] summary svg:last-child {transform:rotate(180deg)}
+.rt-mobile-prefs .rt-mobile-value {
+ margin-left:auto;color:var(--pref-sub);font-size:13px;font-weight:500;text-align:right;overflow-wrap:anywhere
+}
 .rt-mobile-prefs .rt-pop {
- display:grid;position:static;gap:5px;min-width:0;width:100%;margin:4px 0 0;
- background:none;box-shadow:none;border:0;border-top:1px solid var(--pref-line);
- padding:14px 0 8px;border-radius:0
+ display:grid;position:static;gap:5px;min-width:0;width:100%;margin:0;
+ background:none;box-shadow:none;border:0;padding:6px 0 8px;border-radius:0
 }
-.rt-mobile-prefs .rt-language-options {grid-template-columns:repeat(3,minmax(0,1fr))}
-.rt-mobile-prefs .rt-theme-options {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
-.rt-mobile-prefs .rt-pop strong {
- display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;
- color:var(--pref-ink);font:600 14px/1.4 Inter,Arial,sans-serif;padding:0 2px 5px
-}
-.rt-mobile-prefs .rt-active-language {font-size:13px;color:var(--pref-sub);font-weight:500}
+.rt-mobile-prefs .rt-language-options,.rt-mobile-prefs .rt-theme-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+.rt-mobile-prefs .rt-pop strong {display:none}
 .rt-mobile-prefs .rt-pop :is(a,button) {
  display:flex;gap:6px;justify-content:center;align-items:center;min-height:44px;
  min-width:0;background:var(--pref-on);color:var(--pref-ink);border-radius:9px;
@@ -174,25 +184,51 @@ body .nav-button.product-page,body .nav-button.cleanup-cta {display:inline-flex;
 .rt-mobile-prefs .rt-pop :is([data-selected],[aria-pressed=true]) {
  background:#0b2275;color:#fff;box-shadow:inset 0 0 0 1px #ffffff20
 }
-.rt-mobile-prefs .rt-pop :focus-visible {outline:2px solid var(--pref-ink);outline-offset:2px}
+.rt-mobile-prefs :focus-visible {outline:2px solid var(--pref-ink);outline-offset:2px}
 @media(max-width:360px) {
  .rt-mobile-prefs .rt-theme-options button {flex-direction:column;gap:4px;font-size:12px}
 }
 @media(max-width:991px) {
  .navbar:has(.w-nav-button.w--open) {z-index:2147483002}
- .navbar .nav-menu-5 {max-height:calc(100dvh - 84px);overscroll-behavior:contain;overflow-y:auto}
- .navbar .nav-menu-list {flex-wrap:nowrap;align-items:stretch}
- .navbar .nav-menu-list>.nav-link-4 {border-radius:9px;background-image:none}
+ /* Keep each expanded choice above the fixed portal shortcut. */
+ .navbar .nav-menu-5 {
+  max-height:calc(100dvh - 132px - env(safe-area-inset-bottom,0px));
+  overscroll-behavior:contain;overflow-y:auto;scroll-padding-block:8px
+ }
+ .navbar .nav-menu-list {flex-wrap:nowrap;align-items:stretch;gap:2px}
+ body .navbar .nav-menu-list>.nav-link-4 {border-radius:9px;background-image:none}
  .navbar .nav-menu-list>.nav-link-4.w--current {background:var(--pref-on)}
  .navbar .nav-dropdown-list-regular.w--open {margin-block:3px 6px}
  .navbar .menu-button-5 {border-radius:9px}
  .navbar .nav-menu-list>.nav-link-4,.navbar .nav-dropdown-toggle-5 {min-height:44px}
  .navbar .nav-menu-list .nav-dropdown-toggle-5 {border-radius:9px}
+ .navbar .nav-menu-list .rr-login {gap:9px}
+ .navbar .nav-menu-list .rr-login svg {width:19px;height:19px}
 }
 body :is(.services-section,.layout377_card-large,.layout377_card-small) .nav-button.w-button {
  display:inline-flex;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere
 }
 
+/* Longer product and portal labels still leave room for the wordmark. */
+@media(min-width:992px) and (max-width:1239px) {
+ body .navbar .nav-button-wrapper-4 {gap:5px}
+ body .navbar :is(.nav-link-4,.nav-dropdown-toggle-5,.nav-button-group-3 .nav-button) {
+  font-size:13px;letter-spacing:-.015em
+ }
+ body .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:clamp(5px,calc(2vw - 16px),9px)}
+ body .navbar .rt-prefs summary {padding-inline:4px}
+}
+@media(min-width:992px) and (max-width:1079px) {
+ body .navbar {padding-inline:1.8%}
+ body .navbar .nav-grid-3 {column-gap:14px}
+ body .navbar .rt-prefs summary {min-width:34px}
+ body .navbar .nav-button-wrapper-4 {gap:2px}
+ body .navbar .nav-dropdown-toggle-5 {gap:4px}
+}
+@media(min-width:1240px) {
+ body .navbar .nav-menu-list {gap:0}
+ body .navbar :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:clamp(9px,.75vw,10px)}
+}
 /* Midnight blue with lighter indigo surfaces. */
 html[data-night] {
  color-scheme:dark;

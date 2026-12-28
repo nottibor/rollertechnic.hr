@@ -11,7 +11,7 @@ host='https://rollertechnic.hr'
 urls=[v.text for v in xml.parse('sitemap.xml').findall('.//{*}loc')]
 pages=set(urls)
 codes={'en':'','hr':'/hr','de':'/de','it':'/it','zh-Hans':'/zh','fr':'/fr','pl':'/pl','es':'/es','sr-Cyrl':'/sr'}
-assert len(urls)==len(pages)==len(codes)*51
+assert len(urls)==len(pages)==len(codes)*46
 titles=set()
 descriptions=set()
 links=0
@@ -74,8 +74,20 @@ for url in urls:
         assert image.endswith('/industrial-rollers.jpg'),url
     if key=='/services/sleeve-coverings.html':
         assert image.endswith('/printing-sleeves.jpg'),url
+    glasses = d.select('.navbar a.nav-link-4[href$="/uvex-safety-equipment/uvex.html"],footer a[href$="/uvex-safety-equipment/uvex.html"]')
+    assert len(glasses)==2 and len({a.get_text(strip=True) for a in glasses})==1 and glasses[0].get_text(strip=True)!='uvex',url
     if key.startswith('/uvex-safety-equipment/'):
-        assert image.rsplit('/',1)[1] in {'safety-glasses.jpg','sports-eyewear.jpg','ski-goggles.jpg','sunglasses.jpg'},url
+        assert key=='/uvex-safety-equipment/uvex.html' and image.endswith('/safety-glasses.jpg'),url
+        assert len(d.select('.eye-card[data-group=rx]'))==28 and len(d.select('.eye-card[data-group=plain]'))==6,url
+        assert d.select_one('video[muted][playsinline][src="/videos/uvex-100.mp4"]'),url
+        for el in d.select('.eyewear img, .eyewear video'):
+            assert el['src'].startswith(('/videos/', '/images/')) and Path(el['src'][1:]).is_file(),el['src']
+        quote=BeautifulSoup(Path(codes[lang].strip('/'),'contact-and-quote.html').read_text(),'html.parser')
+        intents=json.loads(quote.select_one('#q-product')['data-products'])
+        for link in d.select('a.eye-quote'):
+            assert intents[link['href'].split('#for-')[1]].startswith('uvex '),url
+    if key=='/services/new-cores-service.html':
+        assert len(d.select('.rt-cores .button-group-3 a[href*="#for-new-cores-service-"]'))==5,url
     titles.add(title)
     descriptions.add(desc)
     alternates={el['hreflang']:el['href'] for el in d.select('head link[hreflang]')}

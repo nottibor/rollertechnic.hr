@@ -9,6 +9,8 @@ import resources
 import seo
 import workshop
 import homebody
+import cores
+import eyewear
 from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
 from pathlib import Path
@@ -372,7 +374,7 @@ def explorer(source, lang, T):
 def build():
     enquiry.publish_logo()
     script_url = consent_script()
-    for asset in ("reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
+    for asset in ("cores.css", "eyewear.css", "eyewear.js", "reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + resources.et.public_asset(asset))
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
@@ -383,6 +385,9 @@ def build():
     editions = {lang: resources.Resources(lang, prefix, tags, version, catalogs[lang]) for lang in names}
     urls = []
     for file, page in sorted(pages.items()):
+        # Keep the old exports in Git. The hosting step redirects those pages.
+        if file in eyewear.LEGACY:
+            continue
         source = page.read_text()
         if page.stem == "sleeve-coverings":
             source = source.replace(
@@ -400,14 +405,6 @@ def build():
             if lang != "en":
                 translate(d, T)
             footer_settings(d, script_url)
-            # The exported first uvex card in each range repeats an unrelated model in its body.
-            if lang == "en" and page.parent.name == "uvex-safety-equipment":
-                for text in d.find_all(
-                    string=re.compile(
-                        r"^uvex .*?\. Contact us to confirm the available version"
-                    )
-                ):
-                    text.replace_with(text.split(". ", 1)[1])
             if lang in ("de", "it") and page.stem == "food-industry":
                 for tag in d.find_all(string=T("- Resistan")):
                     tag.replace_with(str(tag) + " ")
@@ -472,7 +469,12 @@ def build():
             if page.stem == "privacy-policy":
                 enquiry.notice(d, lang)
             editions[lang].augment(d, file)
+            eyewear.navigation(d, lang, file)
+            if file == eyewear.FILE:
+                eyewear.render(d, lang, editions[lang], version)
             editions[lang].quote_links(d, file)
+            if page.stem == "new-cores-service":
+                cores.render(d, lang, path(lang, file), version)
             if file == "index.html":
                 workshop.local_menu(d)
                 hero=d.select_one('.header-section-s')

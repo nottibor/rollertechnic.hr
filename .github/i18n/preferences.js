@@ -24,41 +24,61 @@
       else localStorage.removeItem(key);
     } catch { /* Storage is optional. Links and theme choices still work. */ }
   }
+  // Keep the native disclosures, links, focus and selected states shared across layouts.
+  const themeValue = document.createElement('span');
   const close = except => menus.forEach(menu => { if (menu !== except) menu.open = false; });
   menus.forEach(menu => {
-    menu.addEventListener('toggle', () => { if (menu.open) close(menu); });
-    menu.querySelector('summary').addEventListener('click', () => close(menu));
-  });
-  document.addEventListener('click', event => { if (!prefs.contains(event.target)) close(); });
-  document.addEventListener('focusin', event => { if (!prefs.contains(event.target)) close(); });
-  prefs.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    const open = prefs.querySelector('details[open] summary');
-    if (open) {
+    const summary = menu.querySelector('summary');
+    const label = document.createElement('span');
+    label.className = 'rt-mobile-label';
+    label.textContent = summary.title;
+    const value = menu === themeSummary.parentElement ? themeValue : menu.querySelector('.rt-active-language').cloneNode(true);
+    value.className = 'rt-mobile-value';
+    const arrow = prefs.querySelector('.rt-languages summary svg');
+    if (summary === themeSummary) summary.append(arrow.cloneNode(true));
+    summary.lastElementChild.before(label, value);
+    summary.addEventListener('click', () => close(menu));
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) return;
+      close(menu);
+      // Bring the choices into view inside Webflow's scrollable overlay only.
+      if (mobile.isConnected) {
+        const scroller = list.closest('.w-nav-menu');
+        const box = menu.getBoundingClientRect();
+        const area = scroller.getBoundingClientRect();
+        const offset = Math.min(box.top - area.top - 8, box.bottom - area.bottom + 8);
+        if (offset > 0) scroller.scrollTop += offset;
+      }
+    });
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !menu.open) return;
       event.stopPropagation();
-      open.focus();
       close();
-    }
+      summary.focus();
+    });
   });
+  const closeOutside = event => {
+    if (!menus.some(menu => menu.contains(event.target))) close();
+  };
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
 
-  // Reuse the actual panels and handlers. Webflow moves the nav into its overlay
-  // when opening it, so keep the panels inside the menu list on small screens.
+  // Webflow moves the entire navigation list into its overlay on small screens.
   function layout() {
     const collapsed = narrow.matches && hamburger.hasAttribute('aria-controls');
     if (mobile.isConnected === collapsed) return;
-    const focus = document.activeElement;
+    const focused = menus.find(menu => menu.contains(document.activeElement));
     close();
     if (collapsed) {
-      mobile.append(...panels);
+      mobile.append(...menus);
       list.append(mobile);
       prefs.hidden = true;
-      if (prefs.contains(focus) || mobile.contains(focus)) hamburger.focus();
+      if (focused) hamburger.focus();
     } else {
-      const index = panels.findIndex(panel => panel.contains(focus));
       prefs.hidden = false;
-      panels.forEach((panel, i) => menus[i].append(panel));
+      prefs.append(...menus);
       mobile.remove();
-      if (index >= 0) menus[index].querySelector('summary').focus();
+      if (focused) focused.querySelector('summary').focus();
     }
   }
   // Avoid Webflow redirecting keyboard events meant for preference controls.
@@ -167,6 +187,7 @@
       const active = b.dataset.mode === mode;
       b.setAttribute('aria-pressed', String(active));
       if (active) {
+        themeValue.textContent = b.getAttribute('aria-label');
         themeSummary.title = themeLabel + ' · ' + b.getAttribute('aria-label');
         themeSummary.setAttribute('aria-label', themeSummary.title);
       }
@@ -176,7 +197,7 @@
   modes.forEach(b => b.addEventListener('click', () => {
     save('rt-theme', b.dataset.mode === 'system' ? null : b.dataset.mode);
     apply(b.dataset.mode);
-    if (!mobile.isConnected) themeSummary.focus();
+    themeSummary.focus();
     close();
   }));
   window.addEventListener('storage', e => {

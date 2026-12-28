@@ -309,3 +309,40 @@ for(const [code,prefix] of Object.entries(locales)) test(code+' carries a servic
   assert.ok(!product.disabled&&!product.readOnly);
   assert.equal(product.value,heading);
 });
+
+test('Reopening an eyewear model keeps the active variant and quote destination in sync',t=>{
+  const {w,d,$,run}=page(t,'/hr/uvex-safety-equipment/uvex.html');
+  const dialog=$('#eye-modal');
+  dialog.showModal=()=>dialog.setAttribute('open','');
+  dialog.close=()=>{dialog.removeAttribute('open');dialog.dispatchEvent(new w.Event('close'))};
+  $('video').play=async()=>{};
+  $('video').pause=()=>{};
+  run('eyewear');
+  const search=$('.eye-find input');
+  search.value='6109.259';
+  search.dispatchEvent(new w.Event('input'));
+  const found=d.querySelectorAll('.eye-card:not([hidden])');
+  assert.equal(found.length,1);
+  const summary=found[0].querySelector('summary');
+  function pick(code) {
+    const selected=$('dialog .eye-choice.is-selected');
+    assert.equal(selected.dataset.code,code);
+    const active=d.querySelectorAll('dialog .eye-quote:not([hidden])');
+    assert.equal(active.length,1);
+    assert.equal(active[0].hash,'#for-uvex-'+code);
+    assert.equal($('dialog .eye-preview img').src,selected.querySelector('img').src);
+    return active[0];
+  }
+  for(let i=0;i<2;i++){
+    summary.click();
+    pick('6109259');
+    $('dialog .eye-choice[data-code="6109258"] button').click();
+    const link=pick('6109258');
+    const quote=page(t,link.pathname,[],link.hash);
+    quote.w.fetch=async()=>{throw Error('Unexpected network access')};
+    quote.run('quotes');
+    assert.equal(quote.$('#q-product').value,'uvex RX cd 5525 · 6109.258');
+    $('dialog .eye-close').click();
+    assert.ok(!dialog.open);
+  }
+});

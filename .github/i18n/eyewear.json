@@ -1,0 +1,459 @@
+[
+  {
+    "model": "RX cd 5521 planet",
+    "kind": "bio",
+    "variants": [
+      {
+        "code": "6109257",
+        "image": "frames/32.webp",
+        "size": "54/22"
+      }
+    ]
+  },
+  {
+    "model": "RX ti 5905",
+    "kind": "titanium",
+    "variants": [
+      {
+        "code": "6109405",
+        "image": "frames/18.webp",
+        "size": "57/19"
+      }
+    ]
+  },
+  {
+    "model": "RX sp 5510",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109217",
+        "image": "frames/35.webp",
+        "size": "62/17"
+      },
+      {
+        "code": "6109216",
+        "image": "frames/36.webp",
+        "size": "62/17"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5522",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109250",
+        "image": "frames/39.webp",
+        "size": "58/15"
+      },
+      {
+        "code": "6109250+6118012",
+        "image": "frames/40.webp"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5503",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109219",
+        "image": "frames/01.webp",
+        "size": "50/17"
+      },
+      {
+        "code": "6109203",
+        "image": "frames/01.webp",
+        "size": "54/17"
+      },
+      {
+        "code": "6109204",
+        "image": "frames/02.webp",
+        "size": "54/17"
+      }
+    ]
+  },
+  {
+    "model": "RX cf 9501",
+    "kind": "goggles",
+    "variants": [
+      {
+        "code": "6109501",
+        "image": "frames/41.webp",
+        "size": "61/14"
+      }
+    ]
+  },
+  {
+    "model": "sportstyle",
+    "kind": "standard",
+    "variants": [
+      {
+        "image": "1151251.avif"
+      }
+    ]
+  },
+  {
+    "model": "pheos cx2",
+    "kind": "standard",
+    "variants": [
+      {
+        "image": "15151taegag.avif"
+      }
+    ]
+  },
+  {
+    "model": "megasonic",
+    "kind": "standard_goggles",
+    "variants": [
+      {
+        "image": "hdfhdhdfppppa.avif"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5502",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6108215",
+        "image": "frames/03.webp",
+        "size": "56/15"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5527",
+    "kind": "bio",
+    "variants": [
+      {
+        "code": "6109262",
+        "image": "frames/04.webp",
+        "size": "53/18"
+      },
+      {
+        "code": "6109263",
+        "image": "frames/05.webp",
+        "size": "53/18"
+      },
+      {
+        "code": "6109264",
+        "image": "frames/06.webp",
+        "size": "57/18"
+      },
+      {
+        "code": "6109265",
+        "image": "frames/07.webp",
+        "size": "57/18"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5506",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109210",
+        "image": "frames/08.webp",
+        "size": "56/18"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5114",
+    "kind": "metal",
+    "variants": [
+      {
+        "code": "6109121",
+        "image": "frames/09.webp"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5103",
+    "kind": "metal",
+    "variants": [
+      {
+        "code": "6109104",
+        "image": "frames/10.webp",
+        "size": "53/17"
+      },
+      {
+        "code": "6109105",
+        "image": "frames/10.webp",
+        "size": "55/17"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5112",
+    "kind": "metal",
+    "variants": [
+      {
+        "code": "6109117",
+        "image": "frames/11.webp",
+        "size": "53/17"
+      },
+      {
+        "code": "6109118",
+        "image": "frames/12.webp",
+        "size": "55/17"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5113",
+    "kind": "metal",
+    "variants": [
+      {
+        "code": "6109119",
+        "image": "frames/13.webp",
+        "size": "54/19"
+      },
+      {
+        "code": "6109120",
+        "image": "frames/14.webp",
+        "size": "56/19"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5108",
+    "kind": "metal",
+    "variants": [
+      {
+        "code": "6109113",
+        "image": "frames/15.webp",
+        "size": "56/19"
+      }
+    ]
+  },
+  {
+    "model": "RX bc 5111",
+    "kind": "metal",
+    "variants": [
+      {
+        "code": "6109116",
+        "image": "frames/16.webp",
+        "size": "57/19"
+      }
+    ]
+  },
+  {
+    "model": "RX ti 5904",
+    "kind": "titanium",
+    "variants": [
+      {
+        "code": "6109404",
+        "image": "frames/17.webp",
+        "size": "52/19"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5505",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109208",
+        "image": "frames/19.webp",
+        "size": "55/19"
+      },
+      {
+        "code": "6109209",
+        "image": "frames/19.webp",
+        "size": "57/19"
+      },
+      {
+        "code": "6109208+6118000",
+        "image": "frames/21.webp",
+        "kit": "frames/20.webp"
+      },
+      {
+        "code": "6109209+6118001",
+        "image": "frames/21.webp",
+        "kit": "frames/20.webp"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5514",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109225",
+        "image": "frames/22.webp",
+        "size": "53/18"
+      },
+      {
+        "code": "6109226",
+        "image": "frames/23.webp",
+        "size": "55/18"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5525",
+    "kind": "bio",
+    "variants": [
+      {
+        "code": "6109258",
+        "image": "frames/24.webp",
+        "size": "53/22"
+      },
+      {
+        "code": "6109259",
+        "image": "frames/25.webp",
+        "size": "53/22"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5528",
+    "kind": "bio",
+    "variants": [
+      {
+        "code": "6109266",
+        "image": "frames/26.webp",
+        "size": "56/18"
+      },
+      {
+        "code": "6109267",
+        "image": "frames/26.webp",
+        "size": "59/18"
+      },
+      {
+        "code": "6109266+6118018",
+        "image": "frames/28.webp",
+        "kit": "frames/29.webp"
+      },
+      {
+        "code": "6109267+6118019",
+        "image": "frames/28.webp",
+        "kit": "frames/29.webp"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5526",
+    "kind": "bio",
+    "variants": [
+      {
+        "code": "6109260",
+        "image": "frames/30.webp",
+        "size": "54/18"
+      },
+      {
+        "code": "6109261",
+        "image": "frames/31.webp",
+        "size": "54/18"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5524 planet",
+    "kind": "bio",
+    "variants": [
+      {
+        "code": "6109254",
+        "image": "frames/33.webp",
+        "size": "53/16"
+      },
+      {
+        "code": "6109255",
+        "image": "frames/34.webp",
+        "size": "57/16"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5505 flip-up",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109218",
+        "image": "frames/37.webp",
+        "size": "55/19"
+      }
+    ]
+  },
+  {
+    "model": "RX cd 5505 didymium",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109238",
+        "image": "frames/38.webp"
+      }
+    ]
+  },
+  {
+    "model": "RX cf 5500",
+    "kind": "goggles",
+    "variants": [
+      {
+        "code": "6108200",
+        "image": "frames/42.webp"
+      }
+    ]
+  },
+  {
+    "model": "RX cf 5501",
+    "kind": "goggles",
+    "variants": [
+      {
+        "code": "6108201",
+        "image": "frames/43.webp"
+      }
+    ]
+  },
+  {
+    "model": "RX cb 5581",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109233",
+        "image": "frames/44.webp",
+        "size": "58/14"
+      }
+    ]
+  },
+  {
+    "model": "RX cb 5580",
+    "kind": "plastic",
+    "variants": [
+      {
+        "code": "6109232",
+        "image": "frames/45.webp",
+        "size": "57/14"
+      }
+    ]
+  },
+  {
+    "model": "suXXeed",
+    "kind": "standard",
+    "variants": [
+      {
+        "image": "Uvex-Safety-Glasses-Background-Removed_1.avif"
+      }
+    ]
+  },
+  {
+    "model": "ultrasonic planet",
+    "kind": "standard_goggles",
+    "variants": [
+      {
+        "image": "Uvex-Safety-Glasses-4-Background-Removed_1.avif"
+      }
+    ]
+  },
+  {
+    "model": "super OTG planet",
+    "kind": "otg",
+    "variants": [
+      {
+        "image": "Uvex-Safety-Glasses-2-Background-Removed_1.avif"
+      }
+    ]
+  }
+]
