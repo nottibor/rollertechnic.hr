@@ -313,6 +313,51 @@ def notice(doc, lang):
     date.string = date.get_text().replace("16", "28", 1)
 
 
+def contact_sidebar(doc):
+    """Reuse the translated export's contact links, icons and office address."""
+    panel = doc.select_one('.contact11_content-right')
+    panel.name = 'aside'
+    email, phone, office = panel.select('.contact11_item')
+
+    def section(item, label):
+        icon = item.select_one('svg').extract()
+        icon['aria-hidden'] = 'true'
+        icon['focusable'] = 'false'
+        item.clear()
+        wrapper = doc.new_tag('span', attrs={'class': 'contact11_icon-wrapper'})
+        wrapper.append(icon)
+        item.append(wrapper)
+        details = doc.new_tag('div', attrs={'class': 'rt-contact-body'})
+        title = doc.new_tag('h2')
+        title.string = label.rstrip(' ：:–')
+        details.append(title)
+        item.append(details)
+        return details
+
+    mail = email.select_one('a[href^="mailto:"]').extract()
+    section(email, email.h3.get_text(strip=True)).append(mail)
+
+    numbers = []
+    for link in phone.select('a[href^="tel:"]'):
+        country = link.parent.find(string=True, recursive=False).strip().rstrip(' ：:–')
+        numbers.append((country, link.extract()))
+    telephone = section(phone, phone.h3.get_text(strip=True))
+    rows = doc.new_tag('div', attrs={'class': 'rt-contact-numbers'})
+    for country, link in numbers:
+        label = doc.new_tag('span')
+        label.string = country
+        rows.extend([label, link])
+    telephone.append(rows)
+
+    address = office.strong.parent
+    label = office.strong.extract().get_text(strip=True)
+    street, city = address.get_text(strip=True).split(', ', 1)
+    location = section(office, label)
+    lines = doc.new_tag('address')
+    lines.extend([street, doc.new_tag('br'), city])
+    location.append(lines)
+
+
 def render(doc, lang, destination, privacy, version):
     copy = {k: escape(v) for k, v in COPY[lang].items()}
     star = '<span class="rt-star" aria-hidden="true">*</span>'
@@ -402,6 +447,7 @@ def render(doc, lang, destination, privacy, version):
     if not embed or not embed.parent.select_one('.quote-brief'):
         raise ValueError("Check the quote form embed before publishing")
     embed.parent.replace_with(BeautifulSoup(block, "html.parser").div)
+    contact_sidebar(doc)
     doc.head.append(doc.new_tag("meta",attrs={"name":"referrer","content":"strict-origin-when-cross-origin"}))
     doc.head.append(doc.new_tag("link", rel="stylesheet", href="/css/quotes.css?v=" + version("quotes.css")))
     if ENDPOINT:

@@ -209,7 +209,9 @@ class Resources:
             link.append(login_label)
             return link
         d.select_one('.navbar .nav-menu-list').append(login_link('nav-link-4 w-nav-link rr-login'))
-        d.select_one('#rt-consent').insert_before(login_link('navigation-icon-button rr-login rr-login-float'))
+        d.select_one('#rt-consent').insert_before(login_link(
+            'uui-button is-button-large white reverse-colour w-inline-block rr-login rr-login-float'
+        ))
         for dest in [SOLUTIONS,INDEX,TOOL]:
             a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
             a.string=self.pages[dest][0]

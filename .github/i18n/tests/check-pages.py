@@ -88,7 +88,7 @@ for url in urls:
     portal='https://portal.rollertechnic.hr/'
     login=d.select_one('.navbar .nav-menu-list > a.rr-login')
     footer=d.select_one('.uui-footer04_link-list > a.rr-login')
-    floating=d.select('body > a.navigation-icon-button.rr-login-float')
+    floating=d.select('body > a.uui-button.is-button-large.white.reverse-colour.rr-login-float')
     assert len(floating)==1 and login and footer,url
     assert len(d.select(f'a[href="{portal}"]'))==(4 if key=='/tools/roller-passport.html' else 3),url
     for link in (login,floating[0],footer):
@@ -126,6 +126,10 @@ for url in urls:
     assert [(a['href'],a.get_text(strip=True)) for a in contacts[0].select('a')]==[
         ('mailto:info@rollertechnic.hr','info@rollertechnic.hr'),('tel:+385993097267','+385 99 309 7267')],url
     if key=='/contact-and-quote.html':
+        panel=d.select_one('aside.contact11_content-right')
+        assert len(panel.select('.rt-contact-body h2'))==3 and panel.select_one('address br'),url
+        assert panel.select_one('a[href^="mailto:info@rollertechnic.hr"]'),url
+        assert len(panel.select('.rt-contact-numbers span + a[href^="tel:"]'))==2,url
         assert {a['href'] for a in d.select('.contact11_contact-list a[href^="tel:"]')}=={'tel:+385993097267','tel:+61429505900'},url
     if key=='/tools/roller-downtime.html':
         assert d.select_one('script[src^="/js/downtime.js?v="]'),url
