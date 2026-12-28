@@ -215,3 +215,22 @@ body .rt-site-footer .uui-footer04_legal-list #rt-settings.uui-footer04_link {
  .rt-site-footer .uui-footer04_top-wrapper :is(.uui-footer04_link,.uui-footer04_social-link) {font-size:14px}
  body .rt-site-footer .uui-footer04_legal-list {gap:0 20px;justify-content:center}
 }
+
+/* The new category spans an entire row under the existing paired products. */
+.navbar .products-menu-links .rt-knife-link {white-space:normal}
+body .rt-home-content .content-link-card.rt-knife-tile {
+  grid-column:1/-1;flex-direction:row;align-items:center
+}
+.rt-home-content .rt-knife-tile .wrap-v-tiny {flex:1;min-width:0}
+.rt-home-content .rt-knife-tile .icon-wrapper-small {flex:none}
+body .products-section-main .feature-outline-s.rt-knife-tile {grid-column:1/-1}
+.products-section-main .rt-knife-tile img {
+  width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:11px;order:-1
+}
+@media(min-width:768px) {
+  body .products-section-main .feature-outline-s.rt-knife-tile {
+    display:grid;grid-template-columns:minmax(0,1fr) 32%;column-gap:5%;grid-template-rows:auto 1fr
+  }
+  .products-section-main .rt-knife-tile img {grid-area:1 / 2 / 3 / 3;align-self:center}
+  .products-section-main .rt-knife-tile .wrap-v-between {grid-area:2 / 1}
+}

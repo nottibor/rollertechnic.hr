@@ -1,0 +1,3602 @@
+{
+  "hr": {
+    "title": "Industrijski noževi",
+    "intro": "Od uzdužnog rezanja folije do perforiranja ambalaže. Odaberite nož prema načinu rezanja i usporedite dimenzije s nacrtom stroja.",
+    "range": "Dimenzije",
+    "materials": "Materijali",
+    "industries": "Primjena",
+    "cta": "Zatražite ponudu",
+    "catalogue": "Katalog (PDF)",
+    "advice": "Pošaljite nacrt ili fotografiju s mjerama, oznaku stroja i broj komada. Navedite što režete i kolika je debljina materijala.",
+    "groups": [
+      {
+        "name": "Tanjurasti kružni noževi",
+        "summary": "Tanjurasti profil odvaja rezni rub od ravnine prihvata. Pri zamjeni provjerite i visinu profila.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Tanjurasti profil",
+          "Provrt i debljina prema nacrtu"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Donji kružni noževi",
+        "summary": "Donji nož služi kao protunož pri uzdužnom rezanju. Za odabir provjerite kako naliježe na osovinu i s kojim gornjim nožem radi.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Širina prstena",
+          "Promjer provrta i način učvršćenja"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Kružni noževi",
+        "summary": "Za kontinuirano rezanje materijala u pokretu. Kod jednostranog brušenja na nacrtu označite stranu oštrice.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Jednostrano brušenje",
+          "Obostrano brušenje"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noževi utiskivači",
+        "summary": "Rezni rub pritišće materijal uz podlogu. U upitu navedite treba li utisnuti liniju ili prerezati materijal.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Profil reznog ruba",
+          "Širina traga i vrsta podloge"
+        ],
+        "uses": [
+          "Papir",
+          "Folije",
+          "Ambalaža",
+          "Karton",
+          "Gumeni proizvodi",
+          "Plastične jezgre",
+          "Prehrana"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Perforatorski noževi",
+        "summary": "Razmaci između zuba ostavljaju spojeve koji drže materijal do trganja. Na uzorku označite željenu liniju odvajanja.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Korak zuba",
+          "Duljina reza i neprorezanog dijela"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noževi kružnih škara",
+        "summary": "Par rotirajućih noževa razdvaja materijal na trake. Za provjeru para pošaljite mjere obaju noževa.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Gornji i donji nož",
+          "Debljina noža i promjer provrta"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Ravni noževi",
+        "summary": "Vrsta ruba određuje hoće li nož razdvojiti materijal ili ostaviti liniju za trganje. Na nacrtu označite položaj prihvata.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Glatki ili perforirani rub",
+          "Nazubljeni ili pilasti rub"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Specijalni noževi",
+        "summary": "Za strojeve s posebnim prihvatom ili nestandardnom linijom reza. Pošaljite skicu na kojoj se vidi kako nož ulazi u materijal.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Oblik oštrice po mjeri",
+          "Prihvat i tolerancije prema nacrtu"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noževi za probijanje",
+        "summary": "Za izrezivanje pojedinačnih otvora. Uz dimenzije noža navedite traženi oblik i veličinu otvora u gotovom proizvodu.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Šuplja izvedba s nazubljenim rubom",
+          "Visina noža i oblik prihvata"
+        ],
+        "uses": [
+          "Papir",
+          "Ambalaža",
+          "Metali i folije",
+          "Tekstil",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Prehrana",
+          "Prerada peradi",
+          "Koža",
+          "Tepisi",
+          "Brusni materijali"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Druge oznake"
+    ],
+    "materialNote": "Oznake služe za usporedbu. Prije narudžbe provjerite odgovara li čelik vašoj primjeni. Slične oznake ne jamče zamjenjivost."
+  },
+  "en": {
+    "title": "Industrial knives",
+    "intro": "From slitting film to perforating packaging, choose a knife by cutting method and check its dimensions against your machine drawing.",
+    "range": "Dimensions",
+    "materials": "Materials",
+    "industries": "Applications",
+    "cta": "Request a Quote",
+    "catalogue": "Catalogue (PDF)",
+    "advice": "Send a drawing or a photo with measurements, the machine model and the quantity needed. Tell us what you cut and how thick it is.",
+    "groups": [
+      {
+        "name": "Dished slitter knives",
+        "summary": "The dished profile offsets the cutting edge from the mounting face. Check the dish depth when replacing an existing knife.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Dished profile",
+          "Bore and thickness to drawing"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Bottom slitter knives",
+        "summary": "The bottom knife works against the upper blade during slitting. Check its fit on the shaft and identify the mating top knife.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Ring width",
+          "Bore diameter and fixing method"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Circular knives",
+        "summary": "For continuous cutting of moving material. For a single bevel, mark the ground face on the drawing.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Single bevel",
+          "Double bevel"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Crush and score knives",
+        "summary": "The edge presses the material against an anvil. Specify whether you need a score line or a complete cut.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Edge profile",
+          "Score width and anvil type"
+        ],
+        "uses": [
+          "Paper",
+          "Films and foils",
+          "Packaging",
+          "Board",
+          "Rubber products",
+          "Plastic cores",
+          "Food processing"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Perforating knives",
+        "summary": "Gaps between the teeth leave small ties that hold the material together until it is torn. Mark the tear line on a sample.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Tooth pitch",
+          "Cut length and tie length"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Rotary shear knives",
+        "summary": "Two rotating knives shear material into strips. Send the dimensions of both knives so the pair can be checked.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Upper and lower knife",
+          "Blade thickness and bore diameter"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Straight knives",
+        "summary": "The edge determines whether the blade separates the material or leaves a tear line. Mark the mounting points on your drawing.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Plain or perforating edge",
+          "Serrated or sawtooth edge"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Custom knives",
+        "summary": "For machines with a special mounting or an unusual cut profile. Include a sketch showing how the knife enters the material.",
+        "size": "To drawing",
+        "features": [
+          "Custom blade profile",
+          "Mounting and tolerances to drawing"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Punching knives",
+        "summary": "For cutting individual openings. Include the required shape and size of the finished opening with the knife dimensions.",
+        "size": "To drawing",
+        "features": [
+          "Hollow body with a toothed rim",
+          "Knife height and mounting profile"
+        ],
+        "uses": [
+          "Paper",
+          "Packaging",
+          "Metals and foils",
+          "Textiles",
+          "Plastics",
+          "Rubber products",
+          "Food processing",
+          "Poultry processing",
+          "Leather",
+          "Carpets",
+          "Abrasives"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Other codes"
+    ],
+    "materialNote": "Use these designations as a guide. Confirm the grade for your application before ordering. Similar grades may not be interchangeable."
+  },
+  "it": {
+    "title": "Lame industriali",
+    "intro": "Dal taglio longitudinale dei film alla perforazione degli imballaggi. Scegli la lama in base al tipo di taglio e confronta le misure con il disegno della macchina.",
+    "range": "Dimensioni",
+    "materials": "Materiali",
+    "industries": "Applicazioni",
+    "cta": "Richiedi un preventivo",
+    "catalogue": "Catalogo (PDF)",
+    "advice": "Invia un disegno o una foto con le misure, il modello della macchina e la quantità. Indica il materiale da tagliare e il suo spessore.",
+    "groups": [
+      {
+        "name": "Lame circolari a tazza",
+        "summary": "Il profilo a tazza sposta il filo rispetto al piano di fissaggio. Per una sostituzione, verifica anche la profondità della tazza.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Profilo a tazza",
+          "Foro e spessore su disegno"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Controlame circolari",
+        "summary": "La controlama lavora insieme alla lama superiore nel taglio longitudinale. Verifica il montaggio sull’albero e il tipo di lama superiore.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Larghezza dell’anello",
+          "Diametro del foro e fissaggio"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lame circolari",
+        "summary": "Per il taglio continuo di materiale in movimento. Per le lame a bisello singolo, indica il lato affilato sul disegno.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Bisello singolo",
+          "Doppio bisello"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lame a pressione",
+        "summary": "Il filo preme il materiale contro una superficie di contrasto. Indica se occorre incidere il materiale o tagliarlo completamente.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Profilo del filo",
+          "Larghezza dell’incisione e tipo di contrasto"
+        ],
+        "uses": [
+          "Carta",
+          "Film e lamine",
+          "Imballaggi",
+          "Cartone",
+          "Articoli in gomma",
+          "Anime in plastica",
+          "Alimentare"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lame perforatrici",
+        "summary": "Gli spazi tra i denti lasciano piccoli ponti che tengono unito il materiale fino allo strappo. Segna la linea di strappo su un campione.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Passo dei denti",
+          "Lunghezza del taglio e del ponte"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lame per cesoie circolari",
+        "summary": "Due lame rotanti tagliano il materiale in strisce. Invia le misure di entrambe per verificare l’accoppiamento.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Lama superiore e inferiore",
+          "Spessore e diametro del foro"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lame diritte",
+        "summary": "Il filo determina se la lama separa il materiale o lascia una linea di strappo. Segna i punti di fissaggio sul disegno.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Filo liscio o perforante",
+          "Filo dentato o a sega"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lame speciali",
+        "summary": "Per macchine con attacchi particolari o profili di taglio fuori standard. Allega uno schizzo che mostri come la lama entra nel materiale.",
+        "size": "Su disegno",
+        "features": [
+          "Profilo su misura",
+          "Attacco e tolleranze su disegno"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lame punzonatrici",
+        "summary": "Per praticare singole aperture. Oltre alle misure della lama, indica la forma e le dimensioni del foro finito.",
+        "size": "Su disegno",
+        "features": [
+          "Corpo cavo con bordo dentato",
+          "Altezza e profilo dell’attacco"
+        ],
+        "uses": [
+          "Carta",
+          "Imballaggi",
+          "Metalli e lamine",
+          "Tessuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Alimentare",
+          "Lavorazione del pollame",
+          "Pelle",
+          "Tappeti",
+          "Abrasivi"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Altre sigle"
+    ],
+    "materialNote": "Le sigle sono indicative. Verifica il tipo di acciaio per la tua applicazione prima di ordinare. Acciai simili non sono sempre intercambiabili."
+  },
+  "de": {
+    "title": "Industriemesser",
+    "intro": "Vom Längsschneiden von Folien bis zum Perforieren von Verpackungen. Wählen Sie das Messer nach dem Schnittverfahren aus und vergleichen Sie die Maße mit Ihrer Maschinenzeichnung.",
+    "range": "Abmessungen",
+    "materials": "Werkstoffe",
+    "industries": "Anwendungen",
+    "cta": "Angebot anfordern",
+    "catalogue": "Katalog (PDF)",
+    "advice": "Senden Sie uns eine Zeichnung oder ein Foto mit Maßen sowie den Maschinentyp und die Stückzahl. Geben Sie das Schneidgut und dessen Dicke an.",
+    "groups": [
+      {
+        "name": "Tellermesser",
+        "summary": "Die Tellerform versetzt die Schneide gegenüber der Auflagefläche. Prüfen Sie bei Ersatzmessern auch die Tellertiefe.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Tellerprofil",
+          "Bohrung und Dicke nach Zeichnung"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Kreisuntermesser",
+        "summary": "Beim Längsschneiden dient das Untermesser als Gegenmesser. Prüfen Sie den Sitz auf der Welle und geben Sie das passende Obermesser an.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Ringbreite",
+          "Bohrungsdurchmesser und Befestigung"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Kreismesser",
+        "summary": "Für den kontinuierlichen Schnitt von Materialbahnen. Markieren Sie bei einseitigem Schliff die geschliffene Seite in der Zeichnung.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Einseitiger Schliff",
+          "Beidseitiger Schliff"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Quetsch- und Ritzmesser",
+        "summary": "Die Schneide drückt das Material gegen eine Gegenfläche. Geben Sie an, ob Sie das Material anritzen oder durchtrennen möchten.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Schneidenprofil",
+          "Ritzbreite und Gegenfläche"
+        ],
+        "uses": [
+          "Papier",
+          "Folien",
+          "Verpackungen",
+          "Karton",
+          "Gummiwaren",
+          "Kunststoffhülsen",
+          "Lebensmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Perforiermesser",
+        "summary": "Die Zahnlücken lassen Stege stehen, die das Material bis zum Abreißen zusammenhalten. Markieren Sie die gewünschte Reißlinie auf einem Muster.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Zahnteilung",
+          "Schnitt- und Steglänge"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Kreisscherenmesser",
+        "summary": "Zwei rotierende Messer schneiden das Material in Streifen. Senden Sie die Maße beider Messer, damit wir das Paar prüfen können.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Ober- und Untermesser",
+          "Messerdicke und Bohrungsdurchmesser"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Gerade Messer",
+        "summary": "Die Schneide trennt das Material vollständig oder erzeugt eine Reißlinie. Markieren Sie die Befestigungspunkte in der Zeichnung.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Glatte oder perforierende Schneide",
+          "Zahnung oder Sägezahnprofil"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Sondermesser",
+        "summary": "Für Maschinen mit besonderen Aufnahmen oder Schnittkonturen. Zeigen Sie in einer Skizze, wie das Messer in das Material eintaucht.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Individuelles Schneidenprofil",
+          "Aufnahme und Toleranzen nach Zeichnung"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lochmesser",
+        "summary": "Zum Ausstanzen einzelner Öffnungen. Geben Sie neben den Messermaßen auch Form und Größe der fertigen Öffnung an.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Hohlkörper mit gezahntem Rand",
+          "Messerhöhe und Aufnahmeprofil"
+        ],
+        "uses": [
+          "Papier",
+          "Verpackungen",
+          "Metalle und Folien",
+          "Textilien",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Lebensmittel",
+          "Geflügelverarbeitung",
+          "Leder",
+          "Teppiche",
+          "Schleifmittel"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Weitere Kürzel"
+    ],
+    "materialNote": "Die Bezeichnungen dienen der Orientierung. Prüfen Sie vor der Bestellung die Eignung des Stahls. Ähnliche Sorten sind nicht immer austauschbar."
+  },
+  "zh": {
+    "title": "工业刀具",
+    "intro": "从薄膜分切到包装易撕线加工，您可以按切割方式选择刀具，并对照设备图纸核对尺寸。",
+    "range": "尺寸",
+    "materials": "材料",
+    "industries": "应用领域",
+    "cta": "获取报价",
+    "catalogue": "产品目录 (PDF)",
+    "advice": "请提供图纸或标有尺寸的照片，注明设备型号、所需数量、被切材料及其厚度。",
+    "groups": [
+      {
+        "name": "碟形分切刀",
+        "summary": "碟形结构使刀刃与安装面之间形成高度差。更换刀具时，请同时核对碟深。",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "碟形截面",
+          "内孔及厚度按图确定"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "分切下圆刀",
+        "summary": "分切时，下刀与上刀配合切割材料。请检查下刀与刀轴的配合，并注明上刀型号。",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "刀环宽度",
+          "内孔直径及固定方式"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "圆刀",
+        "summary": "适用于连续切割运动中的材料。选用单面开刃时，请在图纸上标明开刃方向。",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "单面开刃",
+          "双面开刃"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "压切刀",
+        "summary": "刀刃将材料压向承切面。请注明是只需在材料表面划线，还是需要完全切断。",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "刃口形状",
+          "刻线宽度及承切面类型"
+        ],
+        "uses": [
+          "造纸",
+          "薄膜及箔材",
+          "包装",
+          "纸板",
+          "橡胶制品",
+          "塑料管芯",
+          "食品加工"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "易撕线打孔刀",
+        "summary": "刀齿间的空隙会保留连接点，使材料在撕开前保持相连。请在样品上标出易撕线的位置。",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "齿距",
+          "切口长度及连接点长度"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "圆盘剪刀片",
+        "summary": "两片旋转刀片将材料剪成条带。请提供上下刀片的尺寸，以便核对配合。",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "上刀与下刀",
+          "刀片厚度及内孔直径"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "直刀",
+        "summary": "根据刃口形状，直刀可以完全切断材料或形成易撕线。请在图纸上标明安装位置。",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "平刃或打孔刃",
+          "齿形刃或锯齿刃"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "异形刀具",
+        "summary": "适用于有特殊安装要求或切割轮廓的设备。请附上草图，说明刀具如何切入材料。",
+        "size": "按图定制",
+        "features": [
+          "定制刃形",
+          "安装结构和公差按图确定"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "冲孔刀",
+        "summary": "用于冲切单个孔。除刀具尺寸外，请提供成品孔的形状和尺寸。",
+        "size": "按图定制",
+        "features": [
+          "中空刀体，端面带齿",
+          "刀具高度及安装端形状"
+        ],
+        "uses": [
+          "造纸",
+          "包装",
+          "金属及箔材",
+          "纺织",
+          "塑料",
+          "橡胶制品",
+          "食品加工",
+          "禽肉加工",
+          "皮革",
+          "地毯",
+          "磨料"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "其他牌号"
+    ],
+    "materialNote": "表中牌号仅供对照。相近牌号的钢材不一定可以互换，请在订购前确认所选钢材适合实际工况。"
+  },
+  "fr": {
+    "title": "Lames industrielles",
+    "intro": "De la refente de films à la perforation des emballages, choisissez une lame selon le procédé de coupe et comparez ses dimensions au plan de votre machine.",
+    "range": "Dimensions",
+    "materials": "Matériaux",
+    "industries": "Applications",
+    "cta": "Demander un devis",
+    "catalogue": "Catalogue (PDF)",
+    "advice": "Envoyez un plan ou une photo cotée, le modèle de la machine et la quantité souhaitée. Précisez la matière à couper et son épaisseur.",
+    "groups": [
+      {
+        "name": "Lames circulaires en cuvette",
+        "summary": "Le profil en cuvette décale le tranchant par rapport au plan d’appui. Pour un remplacement, vérifiez aussi la profondeur de la cuvette.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Profil en cuvette",
+          "Alésage et épaisseur sur plan"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Contre-lames circulaires",
+        "summary": "La contre-lame travaille avec la lame supérieure lors de la refente. Vérifiez le montage sur l’arbre et indiquez le type de lame supérieure.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Largeur de la bague",
+          "Diamètre d’alésage et fixation"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lames circulaires",
+        "summary": "Pour la coupe continue de matières en mouvement. Dans le cas d’un biseau simple, indiquez la face affûtée sur le plan.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Biseau simple",
+          "Biseau double"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lames de coupe par pression",
+        "summary": "Le tranchant presse la matière contre une enclume. Précisez si vous souhaitez une entaille ou une coupe complète.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Profil du tranchant",
+          "Largeur de l’entaille et type d’enclume"
+        ],
+        "uses": [
+          "Papier",
+          "Films et feuilles",
+          "Emballages",
+          "Carton",
+          "Articles en caoutchouc",
+          "Mandrins en plastique",
+          "Agroalimentaire"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lames de perforation",
+        "summary": "Les intervalles entre les dents laissent des attaches qui maintiennent la matière jusqu’à la déchirure. Tracez la ligne souhaitée sur un échantillon.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Pas des dents",
+          "Longueur de coupe et des attaches"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lames de cisailles circulaires",
+        "summary": "Deux lames rotatives découpent la matière en bandes. Envoyez les cotes des deux lames pour vérifier leur compatibilité.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Lames supérieure et inférieure",
+          "Épaisseur et diamètre d’alésage"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lames droites",
+        "summary": "Selon son profil, le tranchant sépare la matière ou crée une ligne de déchirure. Repérez les points de fixation sur le plan.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Tranchant lisse ou perforant",
+          "Tranchant dentelé ou en dents de scie"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lames spéciales",
+        "summary": "Pour les machines à fixation particulière ou à profil de coupe inhabituel. Joignez un croquis montrant comment la lame pénètre dans la matière.",
+        "size": "Sur plan",
+        "features": [
+          "Profil de lame sur mesure",
+          "Fixation et tolérances sur plan"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Lames de poinçonnage",
+        "summary": "Pour découper des ouvertures individuelles. En plus des cotes de la lame, précisez la forme et les dimensions de l’ouverture finie.",
+        "size": "Sur plan",
+        "features": [
+          "Corps creux à bord denté",
+          "Hauteur et profil de fixation"
+        ],
+        "uses": [
+          "Papier",
+          "Emballages",
+          "Métaux et feuilles métalliques",
+          "Textiles",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Agroalimentaire",
+          "Transformation de la volaille",
+          "Cuir",
+          "Tapis",
+          "Abrasifs"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Autres codes"
+    ],
+    "materialNote": "Ces références sont indicatives. Vérifiez la nuance d’acier adaptée à votre usage avant de commander. Des nuances proches ne sont pas toujours interchangeables."
+  },
+  "es": {
+    "title": "Cuchillas industriales",
+    "intro": "Desde el corte longitudinal de películas hasta la perforación de envases. Elija la cuchilla según el tipo de corte y compare las medidas con el plano de su máquina.",
+    "range": "Dimensiones",
+    "materials": "Materiales",
+    "industries": "Aplicaciones",
+    "cta": "Solicitar presupuesto",
+    "catalogue": "Catálogo (PDF)",
+    "advice": "Envíe un plano o una foto con las medidas, el modelo de máquina y la cantidad necesaria. Indique el material que corta y su espesor.",
+    "groups": [
+      {
+        "name": "Cuchillas circulares de plato",
+        "summary": "El perfil de plato desplaza el filo respecto al plano de apoyo. Al sustituir una cuchilla, compruebe también la profundidad del plato.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Perfil de plato",
+          "Orificio y espesor según plano"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Contracuchillas circulares",
+        "summary": "La contracuchilla trabaja con la cuchilla superior en el corte longitudinal. Compruebe el ajuste en el eje e identifique la cuchilla superior.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Anchura del anillo",
+          "Diámetro interior y fijación"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Cuchillas circulares",
+        "summary": "Para el corte continuo de material en movimiento. Si el bisel es sencillo, indique la cara afilada en el plano.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Bisel sencillo",
+          "Bisel doble"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Cuchillas de corte por presión",
+        "summary": "El filo presiona el material contra un apoyo. Indique si desea marcar una línea o cortar por completo el material.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Perfil del filo",
+          "Anchura de la marca y tipo de apoyo"
+        ],
+        "uses": [
+          "Papel",
+          "Películas y láminas",
+          "Envases y embalajes",
+          "Cartón",
+          "Artículos de caucho",
+          "Mandriles de plástico",
+          "Alimentación"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Cuchillas perforadoras",
+        "summary": "Los huecos entre los dientes dejan pequeños puentes que mantienen unido el material hasta el desgarro. Marque la línea deseada en una muestra.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Paso de los dientes",
+          "Longitud del corte y del puente"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Cuchillas de cizalla circular",
+        "summary": "Dos cuchillas giratorias cortan el material en tiras. Envíe las medidas de ambas para comprobar su compatibilidad.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Cuchilla superior e inferior",
+          "Espesor y diámetro interior"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Cuchillas rectas",
+        "summary": "El filo determina si la cuchilla separa el material o deja una línea de desgarro. Marque los puntos de fijación en el plano.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Filo liso o perforador",
+          "Filo dentado o de sierra"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Cuchillas especiales",
+        "summary": "Para máquinas con anclajes especiales o perfiles de corte no convencionales. Adjunte un croquis que muestre cómo entra la cuchilla en el material.",
+        "size": "Según plano",
+        "features": [
+          "Perfil a medida",
+          "Fijación y tolerancias según plano"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Cuchillas de punzonado",
+        "summary": "Para recortar aberturas individuales. Además de las medidas de la cuchilla, indique la forma y el tamaño de la abertura final.",
+        "size": "Según plano",
+        "features": [
+          "Cuerpo hueco con borde dentado",
+          "Altura y perfil de fijación"
+        ],
+        "uses": [
+          "Papel",
+          "Envases y embalajes",
+          "Metales y láminas",
+          "Textiles",
+          "Plásticos",
+          "Artículos de caucho",
+          "Alimentación",
+          "Procesado de aves",
+          "Cuero",
+          "Alfombras",
+          "Abrasivos"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Otros códigos"
+    ],
+    "materialNote": "Las designaciones son orientativas. Confirme el tipo de acero adecuado antes de hacer el pedido. Los aceros similares no siempre son intercambiables."
+  },
+  "pl": {
+    "title": "Noże przemysłowe",
+    "intro": "Od cięcia wzdłużnego folii po perforację opakowań. Wybierz nóż według sposobu cięcia i porównaj jego wymiary z rysunkiem maszyny.",
+    "range": "Wymiary",
+    "materials": "Materiały",
+    "industries": "Zastosowania",
+    "cta": "Poproś o wycenę",
+    "catalogue": "Katalog (PDF)",
+    "advice": "Prześlij rysunek lub zdjęcie z wymiarami, model maszyny i liczbę sztuk. Podaj rodzaj i grubość ciętego materiału.",
+    "groups": [
+      {
+        "name": "Noże talerzowe",
+        "summary": "Talerzowy profil przesuwa ostrze względem płaszczyzny mocowania. Przy wymianie sprawdź również głębokość talerza.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Profil talerzowy",
+          "Otwór i grubość według rysunku"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Dolne noże krążkowe",
+        "summary": "Przy cięciu wzdłużnym dolny nóż współpracuje z górnym. Sprawdź osadzenie na wale i podaj typ górnego noża.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Szerokość pierścienia",
+          "Średnica otworu i sposób mocowania"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noże krążkowe",
+        "summary": "Do ciągłego cięcia materiału w ruchu. Przy szlifie jednostronnym zaznacz na rysunku ostrzoną stronę.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Szlif jednostronny",
+          "Szlif dwustronny"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noże do cięcia dociskowego",
+        "summary": "Ostrze dociska materiał do podłoża. Określ, czy nóż ma naciąć materiał, czy przeciąć go na całej grubości.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Profil ostrza",
+          "Szerokość nacięcia i rodzaj podłoża"
+        ],
+        "uses": [
+          "Papier",
+          "Folie",
+          "Opakowania",
+          "Tektura",
+          "Wyroby gumowe",
+          "Tuleje z tworzyw sztucznych",
+          "Żywność"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noże perforujące",
+        "summary": "Przerwy między zębami pozostawiają mostki, które utrzymują materiał w całości do chwili rozerwania. Zaznacz linię odrywania na próbce.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Podziałka zębów",
+          "Długość nacięcia i mostka"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noże do nożyc krążkowych",
+        "summary": "Para obracających się noży tnie materiał na pasy. Prześlij wymiary obu noży, aby sprawdzić ich dopasowanie.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Nóż górny i dolny",
+          "Grubość noża i średnica otworu"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noże proste",
+        "summary": "Kształt ostrza decyduje o tym, czy nóż rozdzieli materiał, czy utworzy linię odrywania. Zaznacz punkty mocowania na rysunku.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Ostrze gładkie lub perforujące",
+          "Ostrze ząbkowane lub piłowe"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noże specjalne",
+        "summary": "Do maszyn z nietypowym mocowaniem lub niestandardową linią cięcia. Dołącz szkic pokazujący, jak nóż wchodzi w materiał.",
+        "size": "Według rysunku",
+        "features": [
+          "Indywidualny profil ostrza",
+          "Mocowanie i tolerancje według rysunku"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Noże wykrawające",
+        "summary": "Do wykrawania pojedynczych otworów. Oprócz wymiarów noża podaj kształt i wielkość gotowego otworu.",
+        "size": "Według rysunku",
+        "features": [
+          "Korpus rurowy z zębatą krawędzią",
+          "Wysokość noża i profil mocowania"
+        ],
+        "uses": [
+          "Papier",
+          "Opakowania",
+          "Metale i folie",
+          "Tekstylia",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Żywność",
+          "Przetwórstwo drobiu",
+          "Skóra",
+          "Dywany",
+          "Materiały ścierne"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Inne symbole"
+    ],
+    "materialNote": "Oznaczenia służą do porównania. Przed zamówieniem potwierdź dobór stali do zastosowania. Podobne gatunki nie zawsze można stosować zamiennie."
+  },
+  "sr": {
+    "title": "Индустријски ножеви",
+    "intro": "Од уздужног сечења фолије до перфорирања амбалаже. Изаберите нож према начину сечења и упоредите димензије са цртежом машине.",
+    "range": "Димензије",
+    "materials": "Материјали",
+    "industries": "Примена",
+    "cta": "Затражите понуду",
+    "catalogue": "Каталог (PDF)",
+    "advice": "Пошаљите цртеж или фотографију са мерама, ознаку машине и број комада. Наведите који материјал сечете и колика је његова дебљина.",
+    "groups": [
+      {
+        "name": "Тањирасти кружни ножеви",
+        "summary": "Тањирасти профил одваја резну ивицу од равни прихвата. При замени проверите и висину профила.",
+        "size": "Ø ≤ 220 mm",
+        "features": [
+          "Тањирасти профил",
+          "Отвор и дебљина према цртежу"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Доњи кружни ножеви",
+        "summary": "Доњи нож служи као противнож при уздужном сечењу. Проверите како належе на вратило и са којим горњим ножем ради.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Ширина прстена",
+          "Пречник отвора и начин причвршћивања"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Кружни ножеви",
+        "summary": "За непрекидно сечење материјала у покрету. Код једностраног брушења означите брушену страну на цртежу.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Једнострано брушење",
+          "Обострано брушење"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Ножеви за утискивање",
+        "summary": "Резна ивица притиска материјал уз подлогу. Наведите да ли треба утиснути линију или потпуно пресећи материјал.",
+        "size": "Ø ≤ 320 mm",
+        "features": [
+          "Профил резне ивице",
+          "Ширина трага и врста подлоге"
+        ],
+        "uses": [
+          "Папир",
+          "Фолије",
+          "Амбалажа",
+          "Картон",
+          "Производи од гуме",
+          "Пластична језгра",
+          "Прехрамбена индустрија"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Ножеви за перфорацију",
+        "summary": "Размаци између зубаца остављају спојеве који држе материјал до кидања. На узорку означите жељену линију одвајања.",
+        "size": "Ø ≤ 500 mm",
+        "features": [
+          "Корак зубаца",
+          "Дужина реза и непресеченог дела"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Ножеви за кружне маказе",
+        "summary": "Пар ротирајућих ножева раздваја материјал на траке. За проверу пара пошаљите мере оба ножа.",
+        "size": "Ø ≤ 300 mm",
+        "features": [
+          "Горњи и доњи нож",
+          "Дебљина ножа и пречник отвора"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Равни ножеви",
+        "summary": "Облик оштрице одређује да ли ће нож раздвојити материјал или оставити линију за кидање. На цртежу означите положај прихвата.",
+        "size": "L ≤ 800 mm",
+        "features": [
+          "Глатка или перфорирана ивица",
+          "Назубљена или тестераста ивица"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Специјални ножеви",
+        "summary": "За машине са посебним прихватом или нестандардном линијом реза. Приложите скицу која показује како нож улази у материјал.",
+        "size": "Према цртежу",
+        "features": [
+          "Облик оштрице по мери",
+          "Прихват и толеранције према цртежу"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      },
+      {
+        "name": "Ножеви за пробијање",
+        "summary": "За исецање појединачних отвора. Уз димензије ножа наведите облик и величину отвора на готовом производу.",
+        "size": "Према цртежу",
+        "features": [
+          "Шупље тело са назубљеном ивицом",
+          "Висина ножа и облик прихвата"
+        ],
+        "uses": [
+          "Папир",
+          "Амбалажа",
+          "Метали и фолије",
+          "Текстил",
+          "Пластика",
+          "Производи од гуме",
+          "Прехрамбена индустрија",
+          "Прерада живине",
+          "Кожа",
+          "Теписи",
+          "Брусни материјали"
+        ],
+        "grades": [
+          "1.2067",
+          "1.2080",
+          "1.2379",
+          "1.2842",
+          "1.3343",
+          "1.4034",
+          "1.4112",
+          "ASP2023",
+          "ASP2053"
+        ]
+      }
+    ],
+    "steels": [
+      [
+        "1.2067",
+        "102Cr6",
+        "L3/52100",
+        "SUJ 2",
+        "Y100C6",
+        "—"
+      ],
+      [
+        "1.2080",
+        "X210Cr12",
+        "D3",
+        "SKD 1",
+        "Z200C12",
+        "—"
+      ],
+      [
+        "1.2379",
+        "X153CrMoV12",
+        "D2",
+        "SKD 11",
+        "—",
+        "—"
+      ],
+      [
+        "1.2510",
+        "100MnCrW4",
+        "O1",
+        "SKS 3",
+        "90MCW5",
+        "—"
+      ],
+      [
+        "1.2842",
+        "90MnCrV8",
+        "O2",
+        "—",
+        "90MCV8",
+        "—"
+      ],
+      [
+        "1.3343",
+        "HS-6-5-2C",
+        "M2",
+        "SKH 51",
+        "Z40CSD10",
+        "—"
+      ],
+      [
+        "1.4021",
+        "X20Cr13",
+        "420",
+        "—",
+        "Z20C13",
+        "—"
+      ],
+      [
+        "1.4034",
+        "X46Cr13",
+        "420",
+        "SUS 420 J2",
+        "Z40CM",
+        "—"
+      ],
+      [
+        "1.4112",
+        "X90CrMoV18",
+        "440C mod.",
+        "SUS 440C",
+        "—",
+        "—"
+      ],
+      [
+        "ASP2023",
+        "HS 6-5-3",
+        "M3:2",
+        "SKH53",
+        "—",
+        "SS 2725 · 1.3395"
+      ],
+      [
+        "ASP2053",
+        "HS 4-3-8",
+        "—",
+        "—",
+        "—",
+        "—"
+      ]
+    ],
+    "steelHeaders": [
+      "W.Nr. / ASP",
+      "DIN / EN",
+      "AISI",
+      "JIS",
+      "AFNOR",
+      "Друге ознаке"
+    ],
+    "materialNote": "Ознаке служе за поређење. Пре наручивања проверите да ли челик одговара вашој примени. Сличне ознаке не гарантују заменљивост."
+  }
+}

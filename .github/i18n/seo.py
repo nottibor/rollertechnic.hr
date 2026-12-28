@@ -6,6 +6,7 @@ ORIGIN = "https://rollertechnic.hr"
 
 # The four illustration keys are also used in the engineering catalogue.
 CARDS = {
+    "knives": ("industrial-knives", None),
     "finished": ("industrial-rollers", "Three finished rollers with smooth blue, graphite and turquoise coverings"),
     "grooved": ("grooved-roller", "Black roller with evenly spaced circumferential grooves"),
     "sleeves": ("printing-sleeves", "Three hollow sleeves showing the open bores and outer coverings"),
@@ -33,7 +34,7 @@ def publish(d, file, translate, pic=None, article=False):
     if not path.is_file():
         raise FileNotFoundError(path)
     image = f"{ORIGIN}/{path.as_posix()}"
-    alt = "Roller Technic — " + translate(caption)
+    alt = "Roller Technic — " + (translate(caption) if caption else d.h1.get_text(strip=False).strip())
     canonical = d.head.select_one('link[rel="canonical"]')
     url = canonical["href"]
     title = d.title.get_text(strip=True)

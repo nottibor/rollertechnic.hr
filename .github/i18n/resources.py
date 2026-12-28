@@ -5,6 +5,7 @@ import json
 from bs4 import BeautifulSoup
 import spec
 import seo
+import knives
 import workshop
 import reference
 import engineering as et
@@ -144,6 +145,7 @@ class Resources:
         self.pages={INDEX:self.ui[:2],SOLUTIONS:self.ui[2:4],TOOL:self.ui[4:6]}
         self.short,tools=et.labels(lang)
         self.pages.update(tools)
+        self.pages[knives.FILE] = (knives.DATA[lang]['title'], knives.DATA[lang]['intro'])
         for name, slugs in [('topics',TOPICS),('guides',GUIDES)]:
             rows=json.loads((HERE/(name+'.json')).read_text())
             for key in slugs:
@@ -264,6 +266,7 @@ class Resources:
             if related:
                 d.select_one('.uui-page-padding').insert_before(dom(self.related(related+[TOOL])))
         self.footer(d)
+        knives.navigation(d, self, file)
 
     def footer(self,d):
         # Retain the exported local links, current-page markers, logo and legal controls.
@@ -362,7 +365,12 @@ class Resources:
         tool=file in et.ROUTES[1:]
         parent=et.HUB if tool else (INDEX if guide else SOLUTIONS)
         pic='finished'
-        if file==TOOL:
+        blade=file==knives.FILE
+        if blade:
+            pic='knives'
+            workshop.local_menu(d)
+            d.head.append(d.new_tag('link',rel='stylesheet',href='/css/knives.css?v='+self.version('knives.css')))
+        elif file==TOOL:
             content=spec.render(lang)+self.related([article('measuring-a-roller'),et.MATERIAL,et.BATCH,et.HUB])
             d.head.append(d.new_tag('link',rel='stylesheet',href='/css/spec.css?v='+self.version('spec.css')))
             d.head.append(d.new_tag('script',src='/js/spec.js?v='+self.version('spec.js'),attrs={'defer':''}))
@@ -393,8 +401,13 @@ class Resources:
         lead=f'''<header class="rr-header"><div class="rr-kicker">{sub}</div>
           <h1>{underline(title,lang)}</h1><p>{esc(desc)}</p></header>'''
         d.select_one('body > .rr-related').decompose()
-        d.select_one('.products-section-main').replace_with(dom('<main class="rt-res">'+lead+content+'</main>'))
-        d.body['data-rt-inner']='specification' if file==TOOL else 'engineering'
+        if blade:
+            main=knives.render(self, underline(title,lang), self.url(CONTACT))
+            d.body['data-rt-inner']='industrial-knives'
+        else:
+            main='<main class="rt-res">'+lead+content+'</main>'
+            d.body['data-rt-inner']='specification' if file==TOOL else 'engineering'
+        d.select_one('.products-section-main').replace_with(dom(main))
         d.title.string=head
         d.select_one('link[rel=canonical]')['href']=url
         for a in d.select('a.w--current'):
@@ -404,10 +417,10 @@ class Resources:
             nav=d.select_one('.et-nav')
             nav['class'].append('w--current')
             if file==et.HUB:nav['aria-current']='page'
-        for a in d.select('.rr-menu'):
+        for a in d.select('.rr-menu, .rt-knife-link'):
             if a['href']==self.url(file):a['aria-current']='page'
         tags={**{v:k for k,v in self.tags.items()},'x-default':'en'}
-        for a in d.select('link[hreflang],a[hreflang]'):
+        for a in d.select('link[hreflang],.rt-prefs a[hreflang]'):
             dest=self.url(file,tags[a['hreflang']])
             a['href']=BASE+dest if a.name=='link' else dest
         d.select_one('meta[name="description"]')['content']=desc
@@ -415,7 +428,8 @@ class Resources:
         home=crumbs.a.get_text(strip=True)
         crumbs.clear()
         chain=[(home,'')]
-        if not index:chain.append((self.pages[parent][0],parent))
+        if blade:chain.append((d.select_one('.products-menu-overview').get_text(strip=True), PRODUCTS))
+        elif not index:chain.append((self.pages[parent][0],parent))
         chain.append((title,file))
         trail=[]
         for i,(label,f) in enumerate(chain,1):
@@ -431,7 +445,8 @@ class Resources:
         for item in graph['@graph']:
             if item['@type']=='WebPage':
                 item.update({'@id':url+'#webpage','url':url,'name':head,'description':desc})
-                if index:item['@type']='CollectionPage'
+                if index or blade:item['@type']='CollectionPage'
+                if blade:item['mainEntity']=knives.item_list(lang,url)
                 if guide and not index:item['@type']='TechArticle'
             if item['@type']=='BreadcrumbList':item['itemListElement']=trail
         script.string=json.dumps(graph,ensure_ascii=False).replace('</','<\\/')

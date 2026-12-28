@@ -1,0 +1,149 @@
+"""Industrial knives. All catalogue content and navigation are static HTML."""
+from copy import deepcopy
+from html import escape as esc
+import json
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+FILE = "services/industrial-knives.html"
+DATA = json.loads(Path(__file__).with_name("knife-data.json").read_text())
+SLUGS = ("dished", "bottom", "circular", "crush", "perforating", "rotary-shear", "straight", "custom", "punching")
+HERO = "/images/industrial-knives.webp"
+PDF = {"hr": "/documents/roller-technic-nozevi.pdf", "en": "/documents/roller-technic-knives.pdf"}
+LABELS = {
+    "en": ("Knife types", "Specifications", "Steel comparison", "What to send with your enquiry"),
+    "hr": ("Vrste noževa", "Tehnički podaci", "Usporedba čelika", "Što priložiti upitu"),
+    "it": ("Tipi di coltelli", "Dati tecnici", "Confronto degli acciai", "Cosa allegare alla richiesta"),
+    "de": ("Messertypen", "Technische Daten", "Stahlvergleich", "Angaben für Ihre Anfrage"),
+    "zh": ("刀具类型", "技术参数", "钢材牌号对照", "询价所需资料"),
+    "fr": ("Types de couteaux", "Caractéristiques techniques", "Comparaison des aciers", "Éléments à joindre à votre demande"),
+    "es": ("Tipos de cuchillas", "Datos técnicos", "Comparación de aceros", "Qué incluir en la solicitud"),
+    "pl": ("Rodzaje noży", "Dane techniczne", "Porównanie gatunków stali", "Co dołączyć do zapytania"),
+    "sr": ("Врсте ножева", "Технички подаци", "Поређење челика", "Шта приложити уз упит"),
+}
+
+
+def navigation(d, edition, file):
+    """The products page doubles as the template for the other generated routes."""
+    t = DATA[edition.lang]
+    href = edition.url(FILE)
+    for container, classes in ((".products-menu-links", "products-menu-link w-dropdown-link"),
+                               (".rt-site-footer .uui-footer04_link-list", "uui-footer04_link")):
+        link = d.new_tag("a", href=href, attrs={"class": classes + " rt-knife-link"})
+        link.string = t["title"]
+        items = d.select_one(container)
+        if container == ".products-menu-links":
+            items.select_one(".rr-menu").insert_before(link)
+        else:
+            items.append(link)
+
+    if file == "index.html":
+        grid = d.select_one(".products-section-homepage .content-link-grid")
+        card = deepcopy(grid.select(".content-link-card")[-1])
+        card["href"] = href
+        card["class"].append("rt-knife-tile")
+        card.select_one(".label-small").string = t["title"]
+        icon = card.select_one(".icon-wrapper-small")
+        icon.clear()
+        icon.append(BeautifulSoup('''<svg viewBox="0 0 48 48" aria-hidden="true" class="rt-family-symbol"
+            fill="none" stroke="currentColor" stroke-width="1.65" transform="rotate(-29)">
+            <ellipse cx="24" cy="23" rx="21" ry="15"/><ellipse cx="24" cy="23" rx="8" ry="5.6"/>
+            <ellipse class="rt-cut" cx="24" cy="23" rx="17" ry="12"/>
+            <path d="M3 23v3a21 15 0 0 0 42 0v-3M17 26a8 5.6 0 0 1 14 0"/>
+            </svg>''', 'html5lib').svg)
+        grid.append(card)
+    elif file == "services/services.html":
+        grid = d.select_one(".products-section-main .grid-two-column")
+        card = deepcopy(grid.select(".feature-outline-s")[-1])
+        card.attrs.pop("id", None)
+        card["class"].append("rt-knife-tile")
+        card.h2.string = t["title"]
+        card.select_one(".paragraph-regular").string = t["intro"]
+        card.a["href"] = href
+        card.a["aria-label"] = card.a.get_text(strip=True) + " · " + t["title"]
+        card.append(d.new_tag("img", src=HERO, alt="", loading="lazy", decoding="async"))
+        grid.append(card)
+
+
+def catalogue(lang):
+    t = DATA[lang]
+    language = "hr" if lang == "hr" else "en"
+    caption = esc(t["catalogue"]) + (" · EN" if lang != language else "")
+    return f'''<a class="kn-download" href="{PDF[language]}" hreflang="{language}" type="application/pdf" download>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{caption}</a>'''
+
+
+def render(edition, heading, contact):
+    lang = edition.lang
+    t = DATA[lang]
+    groups, specs, steels, brief = LABELS[lang]
+    cards = []
+    rows = []
+    grades = {}
+    for row in t["steels"]:
+        assert len(row) == len(t["steelHeaders"]) and row[0] not in grades
+        anchor = "steel-" + row[0].lower().replace(".", "-")
+        grades[row[0]] = anchor
+        values = "".join(f"<td>{esc(val)}</td>" for val in row[1:])
+        rows.append(f'<tr id="{anchor}" data-scroll="mid" tabindex="-1"><th scope="row">{esc(row[0])}</th>{values}</tr>')
+    heads = "".join(f'<th scope="col">{esc(val)}</th>' for val in t["steelHeaders"])
+    assert len(t["groups"]) == len(SLUGS)
+    for n, (slug, group) in enumerate(zip(SLUGS, t["groups"]), 1):
+        intent = "industrial-knives-" + slug
+        edition.intents[intent] = t["title"] + " · " + group["name"]
+        assert len(edition.intents[intent]) <= 250
+        features = "".join(f"<li>{esc(val)}</li>" for val in group["features"])
+        uses = ("、" if lang == "zh" else " · ").join(map(esc, group["uses"]))
+        links = "".join(f'<a href="#{grades[val]}">{esc(val)}</a>' for val in group["grades"])
+        cards.append(f'''<article class="kn-card" id="{slug}" data-scroll="mid" tabindex="-1" aria-labelledby="name-{slug}">
+          <div class="kn-visual">
+            <div class="kn-label"><span aria-hidden="true">{n:02d}</span>
+              <span><span class="kn-sr">{esc(t["range"])} </span>{esc(group["size"])}</span></div>
+            <img loading="lazy" src="/images/blade-{n}.svg" width="360" height="240" alt=""/>
+          </div>
+          <h3 id="name-{slug}"><a href="#{slug}">{esc(group["name"])}</a></h3>
+          <p>{esc(group["summary"])}</p>
+          <details>
+            <summary aria-labelledby="spec-{slug} name-{slug}"><span id="spec-{slug}">{specs}</span></summary>
+            <ul>{features}</ul>
+            <dl><dt>{esc(t["industries"])}</dt><dd>{uses}</dd>
+              <dt>{esc(t["materials"])}</dt><dd class="kn-grades">{links}</dd></dl>
+          </details>
+          <a class="kn-ask" href="{contact}#for-{intent}" aria-labelledby="ask-{slug} name-{slug}">
+            <span id="ask-{slug}">{esc(t["cta"])}</span><span aria-hidden="true">↗</span></a>
+        </article>''')
+    quote = f'<a class="uui-button is-button-large white reverse-colour w-inline-block" href="{contact}">{esc(t["cta"])}</a>'
+    return f'''<main class="rt-knives">
+      <header class="kn-hero">
+        <div><h1>{heading}</h1><p>{esc(t["intro"])}</p>
+          <div class="kn-actions">{quote}{catalogue(lang)}</div>
+        </div>
+        <img src="{HERO}" width="1536" height="1024" alt="{esc(t["title"])}" fetchpriority="high" decoding="async">
+      </header>
+      <section id="knives" aria-labelledby="kn-title">
+        <div class="kn-bar"><h2 id="kn-title">{groups}</h2>
+          <a href="#steels">{steels} <span aria-hidden="true">↓</span></a></div>
+        <div class="kn-grid">{"".join(cards)}</div>
+      </section>
+      <section id="steels" data-scroll="mid" tabindex="-1" aria-labelledby="steel-title">
+        <div class="kn-bar"><h2 id="steel-title">{steels}</h2>{catalogue(lang)}</div>
+        <div class="kn-table" tabindex="0" role="region" aria-labelledby="steel-title">
+          <table aria-labelledby="steel-title"><thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table>
+        </div>
+        <p>{esc(t["materialNote"])}</p>
+      </section>
+      <section class="kn-brief">
+        <div><h2>{brief}</h2><p>{esc(t["advice"])}</p></div>{quote}
+      </section>
+    </main>'''
+
+
+def item_list(lang, url):
+    return {"@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": group["name"], "url": url + "#" + slug,
+         "description": group["summary"]}
+        for n, (slug, group) in enumerate(zip(SLUGS, DATA[lang]["groups"]), 1)
+    ]}

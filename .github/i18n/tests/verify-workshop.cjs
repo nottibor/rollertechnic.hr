@@ -8,7 +8,7 @@ const dir=process.env.RT_ROOT||process.cwd();
 const read=file=>readFileSync(join(dir,file),'utf8');
 const release=JSON.parse(read('rt-offline.js').split('\n')[0].slice('const workshop='.length,-1));
 test('Offline packages are limited to public engineering routes and first-party static assets',()=>{
-  assert.equal(Object.keys(release.packs).length,8);
+  assert.deepEqual(Object.keys(release.packs).sort(),['de','en','es','fr','hr','it','pl','sr','zh']);
   assert.ok(release.assets.some(x=>x.endsWith('.wasm')));
   for(const path of release.assets){
     assert.match(path,/^\/(?:rt-[a-z]+\.webmanifest$|(?:fonts|css|js|images)\/[\w.-]+(?:\/[\w.-]+)*(?:\?v=[\w-]+)?$)/);

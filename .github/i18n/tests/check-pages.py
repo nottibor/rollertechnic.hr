@@ -11,7 +11,7 @@ host='https://rollertechnic.hr'
 urls=[v.text for v in xml.parse('sitemap.xml').findall('.//{*}loc')]
 pages=set(urls)
 codes={'en':'','hr':'/hr','de':'/de','it':'/it','zh-Hans':'/zh','fr':'/fr','pl':'/pl','es':'/es','sr-Cyrl':'/sr'}
-assert len(urls)==len(pages)==len(codes)*46
+assert len(urls)==len(pages)==len(codes)*47
 titles=set()
 descriptions=set()
 links=0
@@ -89,6 +89,33 @@ for url in urls:
         for link in d.select('a.eye-quote'):
             assert urlsplit(link['href']).query=='type=glasses',url
             assert intents[link['href'].split('#for-')[1]].startswith('uvex '),url
+    knife_path=codes[lang]+'/services/industrial-knives.html'
+    assert [a['href'] for a in d.select('.navbar a.rt-knife-link,footer a.rt-knife-link')]==[knife_path]*2,url
+    if key in ('/','/services/services.html'):
+        assert d.select_one(f'a.rt-knife-tile[href="{knife_path}"],.rt-knife-tile a[href="{knife_path}"]'),url
+    if name==knife_path:
+        assert image.endswith('/industrial-knives.jpg'),url
+        assert len(d.select('.rt-knives .kn-card details'))==9,url
+        assert len(d.select('.rt-knives tbody tr'))==11,url
+        quote=BeautifulSoup(Path(codes[lang].strip('/'),'contact-and-quote.html').read_text(),'html.parser')
+        intents=json.loads(quote.select_one('#q-product')['data-products'])
+        title=d.h1.get_text(' ',strip=True)
+        assert intents['industrial-knives']==title,url
+        contact=codes[lang]+'/contact-and-quote.html#for-'
+        assert len(d.select(f'.rt-knives a[href="{contact}industrial-knives"]'))==2,url
+        for n,card in enumerate(d.select('.kn-card'),1):
+            intent='industrial-knives-'+card['id']
+            assert card.select_one('.kn-ask')['href']==contact+intent,url
+            assert intents[intent]==title+' · '+card.h3.get_text(strip=True),url
+            assert card.img['src']==f'/images/blade-{n}.svg',url
+        for link in d.select('.rt-knives a[href^="#"]'):
+            assert d.find(id=link['href'][1:]),(url,link['href'])
+        for img in d.select('.rt-knives img'):
+            assert img['src'].startswith('/images/') and Path(img['src'][1:]).is_file(),(url,img['src'])
+        suffix='nozevi' if lang=='hr' else 'knives'
+        pdf='/documents/roller-technic-'+suffix+'.pdf'
+        assert len(d.select(f'.rt-knives a[download][href="{pdf}"]'))==2,url
+        assert Path(pdf[1:]).read_bytes().startswith(b'%PDF-'),pdf
     if key=='/services/new-cores-service.html':
         assert len(d.select('.rt-cores .button-group-3 a[href*="#for-new-cores-service-"]'))==5,url
     titles.add(title)
@@ -134,7 +161,7 @@ for url in urls:
     assert d.select_one('script[src^="/js/rt-consent.js"][defer]')['src']==consent_src,url
     assert not d.select('.sticky-button,.email-button,.phone-button'),url
     assert len(d.select('.rt-site-footer .rr-footer-heading'))==3,url
-    assert len(d.select('.rt-site-footer .uui-footer04_link-list > a'))==6,url
+    assert len(d.select('.rt-site-footer .uui-footer04_link-list > a'))==7,url
     assert d.select_one('.rt-site-footer .rr-reach .uui-footer04_social-link').get_text(strip=True)=='LinkedIn',url
     contacts=d.select('.rt-site-footer .uui-footer04_top-wrapper .rr-footer-contact')
     assert len(contacts)==1,url
