@@ -113,6 +113,19 @@
   appearance:auto;flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0;
   accent-color:var(--eq-button);cursor:pointer
 }
+.rt-eye-form fieldset.eq-after{
+  display:block;min-width:0;min-inline-size:0;margin:0;border:0;padding:0;
+}
+.rt-eye-form .eq-after legend{
+  color:var(--eq-muted);padding:0;font:650 14px/1.5 Inter,Arial,sans-serif;overflow-wrap:anywhere
+}
+.rt-eye-form .eq-wearer .eq-after label.eq-agree{
+  min-height:44px;box-sizing:border-box;padding-block:8px
+}
+.rt-eye-form .eq-agree b{color:var(--eq-alert)}
+.rt-eye-form .eq-agree span{min-width:0;overflow-wrap:anywhere}
+.rt-eye-form .eq-agree input:focus-visible{outline:2px solid var(--eq-focus);outline-offset:2px}
+.rt-eye-form .eq-privacy a.eq-policy{display:block;width:fit-content;max-width:100%;margin-top:6px}
 .rt-eye-form .eq-privacy a{font-weight:610;text-decoration:underline;overflow-wrap:anywhere;color:inherit}
 @container(max-width:510px){
   .rt-eye-form .eq-wearer{padding:12px}

@@ -424,7 +424,18 @@ for(const [code,prefix] of Object.entries(locales))test(code+' optional wearer d
   $('.eq-add-wearer').click();
   assert.equal(get('consent').checked,false);
   assert.equal(get('mode').value,'name');
-  assert.ok($('.eq-privacy').textContent.includes('30')&&$('.eq-privacy a').href==='mailto:info@rollertechnic.hr');
+  assert.ok($('.eq-privacy').textContent.includes('90')&&$('.eq-privacy a').href==='mailto:info@rollertechnic.hr');
+  assert.equal($('.eq-policy').href,host+prefix+'privacy-and-terms/privacy-policy.html#eyewear');
+  assert.equal($('.eq-policy').target,'_blank');
+  assert.ok($('.eq-policy').relList.contains('noreferrer'));
+  assert.ok(get('consent').required);
+  for(const [key,months] of [['support','12'],['repeat','24']]){
+    const option=get(key);
+    assert.equal(option.checked,false);
+    assert.equal(option.required,false);
+    assert.ok(option.closest('label').textContent.includes(months));
+    assert.equal(option.name,'');
+  }
   set(get('name'),'Private Example');
   set(get('mode'),'manual');
   set(get('right-sph'),'−1,25');
@@ -436,6 +447,8 @@ for(const [code,prefix] of Object.entries(locales))test(code+' optional wearer d
   set(get('right-axis'),181);
   await submit();assert.equal(calls.length,0);
   set(get('right-axis'),90);
+  get('support').click();
+  assert.equal(get('repeat').checked,false);
   await submit();assert.equal(calls.length,0);
   get('consent').click();
   $('.eq-add-wearer').click();
@@ -452,11 +465,14 @@ for(const [code,prefix] of Object.entries(locales))test(code+' optional wearer d
   assert.equal(rows[0].name,'Private Example');
   assert.equal(rows[0].mode,'manual');
   assert.equal(rows[0].consent,true);
+  assert.equal(rows[0].policy,2);
+  assert.equal(rows[0].support,true);
+  assert.equal(rows[0].repeat,false);
   assert.deepEqual(rows[0].right,{sph:'-1.25',cyl:'-0.5',axis:'90',add:'',pd:''});
   assert.equal(rows[0].left.sph,'+0.50');
   assert.equal(rows[0].pd,'63.5');
   assert.equal(rows[0].notes,'Private note');
-  assert.deepEqual(rows[1],{name:'Another Example',mode:'name',consent:true});
+  assert.deepEqual(rows[1],{name:'Another Example',mode:'name',consent:true,policy:2,support:false,repeat:false});
   assert.equal(body.get('attachment'),null);
   assert.equal(body.get('prescription'),null);
   assert.equal(JSON.parse(body.get('eyeDetails')).quantity,2);
@@ -486,9 +502,11 @@ test('Wearer consent, prescription values and PDF references clear on mode chang
   assert.ok(!get('mode').parentNode.hidden);
   set(get('mode'),'manual');
   get('consent').click();
+  get('support').click();
+  get('repeat').click();
   set(get('right-sph'),'1.2');
   set(get('mode'),'pdf');
-  assert.equal(get('consent').checked,false);
+  for(const key of ['consent','support','repeat'])assert.equal(get(key).checked,false);
   assert.equal(get('right-sph'),null);
   assert.equal(get('pdf').accept,'.pdf,application/pdf');
   assert.ok(!get('pdf').multiple);
@@ -499,4 +517,48 @@ test('Wearer consent, prescription values and PDF references clear on mode chang
   assert.equal(get('pdf'),null);
   $('.eq-remove-wearer').click();
   assert.equal($('.eq-wearer'),null);
+});
+
+
+test('Private retention choices are independent, reset for a new name and never enter a reused order', t=>{
+  const {w,$,run}=page(t,'/hr/contact-and-quote.html',[],'?type=glasses');
+  run('eye-form');
+  const host=w.document.createElement('div');
+  w.document.body.append(host);
+  const eq=w.RTEyeForm(host,'hr');
+  const set=(input,value)=>{input.value=value;input.dispatchEvent(new w.Event('input',{bubbles:true}));};
+  const get=key=>host.querySelector('[data-wearer="'+key+'"]');
+  set(host.querySelector('[data-eye=quantity]'),'1');
+  host.querySelector('.eq-add-wearer').click();
+  set(get('name'),'Example');
+  get('consent').click();
+  const revision=eq.revision();
+  get('repeat').click();
+  assert.ok(eq.revision()>revision);
+  assert.equal(eq.wearers().rows[0].support,false);
+  assert.equal(eq.wearers().rows[0].repeat,true);
+  get('support').click();
+  assert.equal(eq.wearers().rows[0].support,true);
+  assert.equal(eq.wearers().rows[0].repeat,true);
+  assert.doesNotMatch(JSON.stringify(eq.data())+eq.message(),/Example|support|repeat|policy|consent/);
+  set(get('name'),'Other');
+  for(const key of ['consent','support','repeat'])assert.equal(get(key).checked,false);
+  assert.equal(eq.wearers(),null);
+  get('consent').click();
+  assert.equal(eq.wearers().rows[0].support,false);
+  assert.equal(eq.wearers().rows[0].repeat,false);
+  eq.prefill(eq.data());
+  assert.equal(eq.wearers().rows.length,0);
+  assert.equal(host.querySelector('.eq-privacy').hidden,true);
+});
+
+for(const [code,prefix] of Object.entries(locales))test(code+' policy separates wearer consent and retention from commercial records',t=>{
+  const {$,d}=page(t,prefix+'privacy-and-terms/privacy-policy.html');
+  assert.equal(d.querySelectorAll('h2#eyewear').length,1);
+  const periods=[...d.querySelectorAll('h2#eyewear + p + p + ul > li')];
+  assert.equal(periods.length,4);
+  for(const [i,n] of [90,90,12,24].entries())assert.ok(periods[i].textContent.includes(String(n)));
+  const legacy=$('h2#eyewear + p + p + ul + p');
+  assert.ok(legacy.textContent.includes('30'));
+  assert.equal(legacy.nextElementSibling.querySelector('a').href,'mailto:info@rollertechnic.hr');
 });

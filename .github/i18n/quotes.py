@@ -309,17 +309,149 @@ INBOX_NOTICE = {
 }
 
 
+# Keep the dedicated section linked from the portal and public form separate
+# from ordinary commercial correspondence and accounting retention.
 EYE_NOTICE = {
-    "en": "Group quotes do not require individual details. Roller Technic uses optional wearer names and prescription values or PDFs only to prepare your safety glasses quote, with each wearer's explicit consent. Share this notice with them first and obtain their permission. We store these details encrypted and separately on Cloudflare for 30 days, with access restricted to the portal administrator. They are excluded from email and automatically deleted. To withdraw consent, contact info@rollertechnic.hr.",
-    "hr": "Za okvirnu skupnu ponudu nisu potrebni pojedinačni podaci. Roller Technic koristi imena korisnika naočala i podatke o dioptriji ili PDF nalaze samo za pripremu ponude za zaštitne naočale, uz izričitu privolu svake osobe. Prije slanja upoznajte svaku osobu s ovom obavijesti i zatražite njezino dopuštenje. Podatke čuvamo odvojeno i šifrirano na Cloudflareu 30 dana. Pristup ima samo administrator portala. Ne šaljemo ih e-poštom i automatski ih brišemo. Privolu možete povući na info@rollertechnic.hr.",
-    "it": "Per un preventivo di gruppo non servono dati individuali. Roller Technic usa i nomi dei portatori e i valori della prescrizione o il PDF facoltativi solo per preparare il preventivo degli occhiali di protezione, con il consenso esplicito di ogni interessato. Prima di inviarli, mostra questa informativa a ciascuno e chiedi il permesso. Conserviamo i dati separatamente e cifrati su Cloudflare per 30 giorni. Solo l’amministratore del portale può accedervi. Non li inviamo per e-mail e li cancelliamo automaticamente. Per revocare il consenso, scrivi a info@rollertechnic.hr.",
-    "de": "Für ein Gruppenangebot sind keine individuellen Angaben erforderlich. Roller Technic verwendet optionale Namen, Korrektionswerte oder PDF-Verordnungen mit ausdrücklicher Einwilligung jeder betroffenen Person nur für das Schutzbrillenangebot. Bitte zeigen Sie jeder Person vorher diesen Hinweis und holen Sie ihre Zustimmung ein. Diese Daten werden separat und verschlüsselt bei Cloudflare für 30 Tage gespeichert und automatisch gelöscht. Nur der Portaladministrator hat Zugriff. Wir versenden diese Daten nicht per E-Mail. Widerruf der Einwilligung unter info@rollertechnic.hr.",
-    "fr": "Un devis de groupe ne nécessite pas de données individuelles. Avec le consentement explicite de chaque porteur, Roller Technic utilise les noms et les corrections ou ordonnances PDF facultatifs uniquement pour établir le devis de lunettes de protection. Présentez au préalable cette notice à chaque personne et demandez son autorisation. Ces données sont chiffrées et conservées séparément sur Cloudflare pendant 30 jours puis supprimées automatiquement. Seul l’administrateur du portail y a accès. Elles ne sont pas envoyées par e-mail. Pour retirer votre consentement, écrivez à info@rollertechnic.hr.",
-    "es": "Los presupuestos de grupo no requieren datos individuales. Con el consentimiento explícito de cada persona, Roller Technic solo utiliza los nombres y las graduaciones o recetas en PDF opcionales para preparar el presupuesto de gafas de protección. Muestre este aviso a cada persona y pida su permiso antes de enviar los datos. Se guardan cifrados y por separado en Cloudflare durante 30 días y se eliminan automáticamente. Solo el administrador del portal tiene acceso. No se envían por correo electrónico. Para retirar el consentimiento, escriba a info@rollertechnic.hr.",
-    "pl": "Do wyceny grupowej nie są potrzebne dane poszczególnych osób. Roller Technic wykorzystuje opcjonalne imiona i nazwiska oraz parametry korekcji lub recepty PDF wyłącznie do wyceny okularów ochronnych, za wyraźną zgodą każdej osoby. Przed wysłaniem danych pokaż każdej osobie tę informację i uzyskaj jej zgodę. Dane są przechowywane osobno w postaci zaszyfrowanej w Cloudflare przez 30 dni i automatycznie usuwane. Dostęp ma tylko administrator portalu. Nie wysyłamy tych danych e-mailem. Zgodę można wycofać pod adresem info@rollertechnic.hr.",
-    "zh": "团体报价无需提供个人信息。经每位佩戴者明确同意，Roller Technic 仅将自愿提供的姓名和验光数据或 PDF 处方用于安全眼镜报价。请先向每位佩戴者出示本说明并获得其授权。这些资料单独加密保存在 Cloudflare 上，仅门户管理员可以访问，不通过电子邮件发送，30 天后自动删除。如需撤回同意，请联系 info@rollertechnic.hr。",
-    "sr": "За групну понуду нису потребни појединачни подаци. Roller Technic користи имена корисника и податке о диоптрији или PDF налазе само за израду понуде за заштитне наочаре, уз изричит пристанак сваке особе. Пре слања покажите ово обавештење свакој особи и прибавите њену дозволу. Податке чувамо одвојено и шифровано на платформи Cloudflare 30 дана и аутоматски их бришемо. Приступ има само администратор портала. Податке не шаљемо е-поштом. Пристанак можете повући на info@rollertechnic.hr.",
+    "en": (
+        "Safety glasses and prescriptions",
+        "You can request a group estimate without identifying anyone. If you add a wearer on our website or in the customer portal, Roller Technic d.o.o. processes their name and any prescription values, notes or PDF with their explicit consent to prepare the quote and fulfil the order if accepted. Before submitting for someone else, show them this notice and obtain their authorisation and explicit consent for each selected use.",
+        "We store these details separately and encrypted on Cloudflare. Only the portal administrator can access them in the portal. They are excluded from email notifications. Use only the dedicated fields for prescriptions.",
+        [
+            "If the quote is not accepted, we automatically delete the details 90 days after submission.",
+            "For an accepted order we keep them until delivery, with a review every 90 days. We delete them on recording delivery unless a separate option below applies.",
+            "With separate explicit consent and only where needed, we may keep them for adjustments or complaints for up to 12 months from delivery.",
+            "With separate explicit consent we may keep and use them for repeat orders for up to 24 months from delivery.",
+        ],
+        "Each extension is voluntary and applies only if the administrator records the corresponding need. Refusing either has no effect on the quote or order. If both apply, the periods run concurrently and each use ends at its own deadline. We automatically delete the details when the last applicable period ends. Details submitted under the former 30-day notice keep their original deadline.",
+        "To withdraw any consent or request earlier deletion, email {email}. Withdrawal does not affect the lawfulness of earlier processing. The ordinary enquiry and order records remain subject to the separate rules above.",
+    ),
+    "hr": (
+        "Zaštitne naočale i podaci o dioptriji",
+        "Za okvirnu skupnu ponudu nisu potrebna imena. Ako na stranici ili u portalu za kupce dodate korisnika naočala, Roller Technic d.o.o. uz njegovu izričitu privolu obrađuje ime i prezime te eventualne podatke o dioptriji, napomene ili PDF nalaz radi izrade ponude i izvršenja narudžbe ako je ponuda prihvaćena. Prije slanja tuđih podataka pokažite osobi ovu obavijest i zatražite njezino ovlaštenje i izričitu privolu za svaku odabranu svrhu.",
+        "Podatke čuvamo odvojeno i šifrirano na Cloudflareu. U portalu im može pristupiti samo administrator. Ne uključujemo ih u obavijesti e-poštom. Nalaze šaljite isključivo u za to predviđenim poljima.",
+        [
+            "Ako ponuda nije prihvaćena, podatke automatski brišemo 90 dana nakon slanja upita.",
+            "Za prihvaćene narudžbe podatke čuvamo do isporuke i svakih 90 dana provjeravamo jesu li još potrebni. Brišemo ih pri evidentiranju isporuke ako se ne primjenjuje jedna od dodatnih mogućnosti u nastavku.",
+            "Uz zasebnu izričitu privolu i samo prema potrebi podatke možemo čuvati za prilagodbe ili reklamacije do 12 mjeseci od isporuke.",
+            "Uz zasebnu izričitu privolu podatke možemo čuvati i koristiti za ponovne narudžbe do 24 mjeseca od isporuke.",
+        ],
+        "Obje su dodatne privole dobrovoljne. Odbijanje ne utječe na ponudu ni narudžbu. Rok produljujemo samo ako administrator evidentira odgovarajuću potrebu. Ako se primjenjuju oba roka, teku istodobno i svaka uporaba prestaje istekom svojeg roka. Podatke automatski brišemo kad istekne posljednji primjenjivi rok. Za podatke poslane prema prethodnoj obavijesti ostaje izvorni rok od 30 dana.",
+        "Za povlačenje bilo koje privole ili ranije brisanje pišite na {email}. Povlačenje ne utječe na zakonitost prethodne obrade. Za poslovne podatke o upitu i narudžbi vrijede zasebna pravila navedena iznad.",
+    ),
+    "it": (
+        "Occhiali di protezione e prescrizioni",
+        "Puoi chiedere un preventivo di gruppo senza indicare nomi. Se aggiungi una persona sul sito o nel portale clienti, Roller Technic d.o.o. tratta, con il suo consenso esplicito, nome e cognome ed eventuali dati della prescrizione, note o PDF per preparare il preventivo ed eseguire l’ordine se accettato. Prima di inviare dati altrui, mostra questa informativa alla persona e ottieni la sua autorizzazione e il suo consenso esplicito per ogni uso selezionato.",
+        "Conserviamo i dati separatamente e in forma cifrata su Cloudflare. Nel portale vi accede solo l’amministratore. Le notifiche e-mail non contengono questi dati. Per le prescrizioni usa soltanto i campi dedicati.",
+        [
+            "Se il preventivo non viene accettato, cancelliamo automaticamente i dati 90 giorni dopo l’invio della richiesta.",
+            "Per gli ordini accettati conserviamo i dati fino alla consegna e ne verifichiamo la necessità ogni 90 giorni. Li cancelliamo quando registriamo la consegna, salvo le opzioni seguenti.",
+            "Con un consenso esplicito separato e solo se necessario, possiamo conservarli per regolazioni o reclami fino a 12 mesi dalla consegna.",
+            "Con un consenso esplicito separato, possiamo conservarli e usarli per riordini fino a 24 mesi dalla consegna.",
+        ],
+        "Entrambe le opzioni sono facoltative. Rifiutarle non incide sul preventivo o sull’ordine. La proroga si applica solo se l’amministratore registra la relativa necessità. Se valgono entrambe, i termini decorrono insieme e ogni uso cessa alla propria scadenza. Cancelliamo automaticamente i dati all’ultima scadenza applicabile. Per i dati inviati con la precedente informativa resta il termine originario di 30 giorni.",
+        "Per revocare qualsiasi consenso o chiedere la cancellazione anticipata, scrivi a {email}. La revoca non pregiudica la liceità del trattamento precedente. Per i dati commerciali relativi a richieste e ordini valgono le regole separate indicate sopra.",
+    ),
+    "de": (
+        "Schutzbrillen und Korrektionswerte",
+        "Ein Gruppenangebot ist ohne Namen möglich. Fügen Sie auf der Website oder im Kundenportal eine Person hinzu, verarbeitet Roller Technic d.o.o. mit deren ausdrücklicher Einwilligung ihren Namen und gegebenenfalls Korrektionswerte, Anmerkungen oder eine PDF-Verordnung für das Angebot und bei Annahme für die Bestellung. Zeigen Sie der Person vorher diesen Hinweis und holen Sie ihre Erlaubnis zur Übermittlung und ihre ausdrückliche Einwilligung für jeden gewählten Zweck ein.",
+        "Wir speichern diese Daten getrennt und verschlüsselt bei Cloudflare. Im Portal hat nur der Administrator Zugriff. Die Daten sind nicht in E-Mail-Benachrichtigungen enthalten. Nutzen Sie für Verordnungen nur die vorgesehenen Felder.",
+        [
+            "Wird das Angebot nicht angenommen, löschen wir die Daten automatisch 90 Tage nach der Anfrage.",
+            "Bei angenommenen Aufträgen speichern wir die Daten bis zur Lieferung und prüfen alle 90 Tage, ob sie noch benötigt werden. Mit Erfassung der Lieferung löschen wir sie, sofern keine der folgenden Optionen gilt.",
+            "Mit gesonderter ausdrücklicher Einwilligung können wir die Daten bei Bedarf für Anpassungen oder Reklamationen bis zu 12 Monate ab Lieferung speichern.",
+            "Mit gesonderter ausdrücklicher Einwilligung können wir sie für Nachbestellungen bis zu 24 Monate ab Lieferung speichern und nutzen.",
+        ],
+        "Beide Optionen sind freiwillig. Eine Ablehnung hat keinen Einfluss auf Angebot oder Bestellung. Eine Verlängerung setzt voraus, dass der Administrator den jeweiligen Bedarf erfasst. Gelten beide Fristen, laufen sie parallel und jede Nutzung endet mit ihrer eigenen Frist. Nach Ablauf der letzten anwendbaren Frist löschen wir die Daten automatisch. Für Daten, die unter dem früheren Hinweis übermittelt wurden, gilt die ursprüngliche Frist von 30 Tagen.",
+        "Für den Widerruf einer Einwilligung oder eine frühere Löschung schreiben Sie an {email}. Der Widerruf berührt die Rechtmäßigkeit der bisherigen Verarbeitung nicht. Für geschäftliche Anfrage- und Bestelldaten gelten die oben genannten gesonderten Regeln.",
+    ),
+    "zh": (
+        "安全眼镜与验光处方",
+        "团体估价无需提供姓名。若您在网站或客户门户中添加佩戴者，Roller Technic d.o.o. 将在获得佩戴者明确同意后，使用姓名及所提供的验光数据、备注或 PDF 处方进行报价，并在报价获接受后履行订单。代他人提交前，请先向其出示本声明，取得其授权及对每项所选用途的明确同意。",
+        "这些资料在 Cloudflare 上单独加密保存，在门户内仅管理员可以访问。电子邮件通知不含这些资料。请仅使用指定字段提交处方。",
+        [
+            "若报价未被接受，我们会在询价提交 90 天后自动删除资料。",
+            "若报价获接受，我们会将资料保留至交付，并每 90 天核查一次是否仍需保留。登记交付时即删除资料，除非适用下列选项。",
+            "经另行明确同意，在调整眼镜或处理投诉确有需要时，我们可将资料保留至交付后最多 12 个月。",
+            "经另行明确同意，我们可保留资料用于再次订购，最长期限为交付后 24 个月。",
+        ],
+        "两项选择均为自愿，拒绝不会影响报价或订单。仅在管理员记录相应用途的实际需求后才会延长保存期限。若两项均适用，期限同时起算，每种用途在各自期限届满时停止。最后一个适用期限届满后，资料将自动删除。依据旧声明提交的资料仍适用原来的 30 天期限。",
+        "如需撤回任一同意或申请提前删除，请联系 {email}。撤回不影响此前处理的合法性。一般询价及订单记录适用上文所述的单独规定。",
+    ),
+    "fr": (
+        "Lunettes de protection et ordonnances",
+        "Un devis de groupe ne nécessite aucun nom. Si vous ajoutez un porteur sur le site ou le portail client, Roller Technic d.o.o. traite son nom et, le cas échéant, sa correction, ses notes ou son ordonnance PDF avec son consentement explicite pour établir le devis et, s’il est accepté, exécuter la commande. Avant tout envoi pour un tiers, présentez-lui cette notice et obtenez son autorisation et son consentement explicite pour chaque usage choisi.",
+        "Nous conservons ces données séparément et sous forme chiffrée chez Cloudflare. Seul l’administrateur y a accès dans le portail. Elles ne figurent pas dans les notifications par e-mail. Utilisez uniquement les champs prévus pour les ordonnances.",
+        [
+            "Si le devis n’est pas accepté, nous supprimons automatiquement les données 90 jours après l’envoi de la demande.",
+            "Pour une commande acceptée, nous les conservons jusqu’à la livraison et vérifions leur nécessité tous les 90 jours. Nous les supprimons à l’enregistrement de la livraison sauf si une des options suivantes s’applique.",
+            "Avec un consentement explicite distinct, nous pouvons les conserver si nécessaire pour les ajustements ou réclamations pendant 12 mois au maximum après la livraison.",
+            "Avec un consentement explicite distinct, nous pouvons les conserver et les utiliser pour de nouvelles commandes pendant 24 mois au maximum après la livraison.",
+        ],
+        "Ces deux choix sont facultatifs. Un refus ne change ni le devis ni la commande. Toute prolongation exige que l’administrateur enregistre le besoin correspondant. Les délais courent en parallèle si les deux s’appliquent et chaque usage cesse à sa propre échéance. Les données sont automatiquement supprimées à la dernière échéance applicable. Les données transmises sous l’ancienne notice gardent leur délai initial de 30 jours.",
+        "Pour retirer un consentement ou demander un effacement anticipé, écrivez à {email}. Le retrait ne remet pas en cause la licéité du traitement antérieur. Les données commerciales des demandes et commandes relèvent des règles distinctes ci-dessus.",
+    ),
+    "es": (
+        "Gafas de seguridad y graduación",
+        "Puedes solicitar un presupuesto de grupo sin dar nombres. Si añades a una persona en la web o el portal de clientes, Roller Technic d.o.o. trata su nombre y apellidos y, si se facilitan, su graduación, notas o receta en PDF con su consentimiento explícito para preparar el presupuesto y tramitar el pedido si se acepta. Antes de enviar datos de otra persona, muéstrale este aviso y obtén su autorización y su consentimiento explícito para cada uso elegido.",
+        "Guardamos estos datos por separado y cifrados en Cloudflare. Solo el administrador puede acceder a ellos en el portal. No se incluyen en las notificaciones por correo electrónico. Envía las recetas solo a través de los campos específicos.",
+        [
+            "Si no se acepta el presupuesto, eliminamos automáticamente los datos 90 días después de enviar la solicitud.",
+            "En pedidos aceptados los conservamos hasta la entrega y revisamos cada 90 días si siguen siendo necesarios. Los eliminamos al registrar la entrega salvo que se aplique alguna de las opciones siguientes.",
+            "Con un consentimiento explícito aparte y solo si es necesario, podemos conservarlos para ajustes o reclamaciones hasta 12 meses desde la entrega.",
+            "Con un consentimiento explícito aparte, podemos conservarlos y usarlos para repetir pedidos hasta 24 meses desde la entrega.",
+        ],
+        "Ambas opciones son voluntarias. Rechazarlas no afecta al presupuesto ni al pedido. Solo se amplía el plazo si el administrador registra la necesidad correspondiente. Si se aplican ambos plazos, transcurren en paralelo y cada uso termina al vencer su plazo. Eliminamos automáticamente los datos al vencer el último plazo aplicable. Los datos enviados bajo el aviso anterior mantienen su plazo original de 30 días.",
+        "Para retirar cualquier consentimiento o solicitar la eliminación anticipada, escribe a {email}. La retirada no afecta a la licitud del tratamiento previo. Los datos comerciales de las consultas y pedidos se rigen por las reglas específicas anteriores.",
+    ),
+    "pl": (
+        "Okulary ochronne i dane z recepty",
+        "Wycena grupowa nie wymaga imion ani nazwisk. Jeśli dodasz użytkownika na stronie lub w portalu klienta, Roller Technic d.o.o. za jego wyraźną zgodą przetwarza imię i nazwisko oraz ewentualne parametry korekcji, uwagi lub receptę w PDF w celu przygotowania oferty i realizacji zamówienia po jej przyjęciu. Przed wysłaniem cudzych danych pokaż tej osobie tę informację i uzyskaj jej upoważnienie oraz wyraźną zgodę na każdy wybrany cel.",
+        "Dane przechowujemy oddzielnie i w postaci zaszyfrowanej w Cloudflare. W portalu ma do nich dostęp tylko administrator. Powiadomienia e-mail nie zawierają tych danych. Recepty przesyłaj wyłącznie przez przeznaczone do tego pola.",
+        [
+            "Jeśli oferta nie zostanie przyjęta, automatycznie usuwamy dane 90 dni po wysłaniu zapytania.",
+            "Po przyjęciu oferty przechowujemy dane do dostawy i co 90 dni sprawdzamy, czy są potrzebne. Usuwamy je przy rejestracji dostawy, chyba że ma zastosowanie jedna z poniższych opcji.",
+            "Za odrębną wyraźną zgodą możemy w razie potrzeby przechowywać dane do dopasowania okularów lub obsługi reklamacji do 12 miesięcy od dostawy.",
+            "Za odrębną wyraźną zgodą możemy przechowywać dane i wykorzystywać je do ponownych zamówień do 24 miesięcy od dostawy.",
+        ],
+        "Obie zgody są dobrowolne. Odmowa nie wpływa na wycenę ani zamówienie. Przedłużenie okresu wymaga odnotowania odpowiedniej potrzeby przez administratora. Jeśli obowiązują oba terminy, biegną równolegle i każdy cel wygasa z upływem właściwego terminu. Dane usuwamy automatycznie po upływie ostatniego właściwego terminu. Dane przesłane na podstawie poprzedniej informacji zachowują pierwotny termin 30 dni.",
+        "Aby wycofać dowolną zgodę lub poprosić o wcześniejsze usunięcie, napisz na {email}. Wycofanie zgody nie wpływa na zgodność z prawem wcześniejszego przetwarzania. Do danych handlowych związanych z zapytaniami i zamówieniami stosujemy odrębne zasady opisane powyżej.",
+    ),
+    "sr": (
+        "Заштитне наочаре и подаци о диоптрији",
+        "За оквирну групну понуду нису потребна имена. Ако на сајту или порталу за купце додате корисника наочара, Roller Technic d.o.o. уз његов изричит пристанак обрађује име и презиме и евентуалне податке о диоптрији, напомене или PDF налаз ради израде понуде и извршења наруџбине ако је понуда прихваћена. Пре слања туђих података покажите тој особи ово обавештење и затражите њено овлашћење и изричит пристанак за сваку изабрану сврху.",
+        "Податке чувамо одвојено и шифровано на платформи Cloudflare. У порталу им може приступити само администратор. Не укључујемо их у обавештења е-поштом. Налазе шаљите искључиво путем предвиђених поља.",
+        [
+            "Ако понуда није прихваћена, податке аутоматски бришемо 90 дана након слања упита.",
+            "За прихваћене наруџбине податке чувамо до испоруке и сваких 90 дана проверавамо да ли су и даље потребни. Бришемо их при евидентирању испоруке осим ако се не примењује нека од следећих могућности.",
+            "Уз посебан изричит пристанак и само по потреби можемо их чувати за подешавања или рекламације до 12 месеци од испоруке.",
+            "Уз посебан изричит пристанак можемо их чувати и користити за поновљене наруџбине до 24 месеца од испоруке.",
+        ],
+        "Оба додатна пристанка су добровољна. Одбијање не утиче на понуду ни наруџбину. Рок продужавамо само ако администратор забележи одговарајућу потребу. Ако важе оба рока, теку истовремено и свака употреба престаје истеком свог рока. Податке аутоматски бришемо кад истекне последњи применљиви рок. За податке послате према претходном обавештењу остаје првобитни рок од 30 дана.",
+        "За повлачење било ког пристанка или раније брисање пишите на {email}. Повлачење не утиче на законитост претходне обраде. За пословне податке о упитима и наруџбинама важе засебна правила наведена изнад.",
+    ),
 }
+
+
+def eyewear_notice(doc, lang, anchor):
+    title, purpose, storage, periods, options, rights = EYE_NOTICE[lang]
+    heading = doc.new_tag("h2", id="eyewear", style="scroll-margin-top:110px")
+    heading.string = title
+    paragraphs = []
+    for value in (purpose, storage, options):
+        para = doc.new_tag("p")
+        para.string = value
+        paragraphs.append(para)
+    schedule = doc.new_tag("ul")
+    for period in periods:
+        item = doc.new_tag("li")
+        item.string = period
+        schedule.append(item)
+    withdrawal = doc.new_tag("p")
+    before, after = rights.split("{email}")
+    email = doc.new_tag("a", href="mailto:info@rollertechnic.hr")
+    email.string = "info@rollertechnic.hr"
+    withdrawal.extend([before, email, after])
+    anchor.insert_after(heading, *paragraphs[:2], schedule, paragraphs[2], withdrawal)
 
 
 def notice(doc, lang):
@@ -332,7 +464,9 @@ def notice(doc, lang):
     if ENDPOINT:
         link = doc.new_tag("a", href=ADDENDUM, rel="noreferrer")
         link.string = copy["addendum"]
-        sentence.replace_with(before + copy["notice"] + " " + INBOX_NOTICE[lang] + " " + EYE_NOTICE[lang] + " ", link, stop + after)
+        paragraph = sentence.find_parent("p")
+        sentence.replace_with(before + copy["notice"] + " " + INBOX_NOTICE[lang] + " ", link, stop + after)
+        eyewear_notice(doc, lang, paragraph)
     else:
         sentence.replace_with(before + after.lstrip())
     date = doc.select_one(".text-size-medium-4")

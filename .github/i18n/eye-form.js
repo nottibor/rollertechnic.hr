@@ -171,8 +171,12 @@
     axisError:'Enter a whole number from 0 to 180.|Unesite cijeli broj od 0 do 180.|Inserisci un intero da 0 a 180.|Ganze Zahl von 0 bis 180 eingeben.|请输入 0 到 180 的整数。|Saisissez un entier de 0 à 180.|Introduce un número entero de 0 a 180.|Podaj liczbę całkowitą od 0 do 180.|Унесите цео број од 0 до 180.',
     tooMany:'Check the total pairs and prescription pairs for these wearers.|Provjerite ukupan broj pari i broj pari s dioptrijom za ove korisnike.|Verifica il numero totale di paia e quelle graduate per queste persone.|Bitte Gesamtzahl der Brillen und Anzahl mit Sehstärke prüfen.|请检查眼镜总数和有度数的眼镜数量。|Vérifiez le nombre total de paires et le nombre de paires avec correction.|Revisa el total de pares y el número de pares graduados.|Sprawdź łączną liczbę par i liczbę par z korekcją.|Проверите укупан број пари и број пари са диоптријом за ове кориснике.',
     required:'Complete this field.|Ispunite ovo polje.|Compila questo campo.|Dieses Feld ausfüllen.|请填写此项。|Remplissez ce champ.|Rellena este campo.|Wypełnij to pole.|Попуните ово поље.',
-    consent:'I explicitly consent to Roller Technic processing my name and any prescription data for this quote, or I confirm that this wearer has explicitly authorised me to submit these details and consented to that processing.|Izričito pristajem da Roller Technic za ovu ponudu obradi moje ime i eventualne podatke o dioptriji ili potvrđujem da me korisnik izričito ovlastio za slanje tih podataka i pristao na njihovu obradu.|Acconsento esplicitamente al trattamento del mio nome e degli eventuali dati della prescrizione da parte di Roller Technic per questo preventivo, oppure confermo che questa persona mi ha autorizzato esplicitamente a inviarli e ha acconsentito al trattamento.|Ich willige ausdrücklich ein, dass Roller Technic meinen Namen und gegebenenfalls meine Verordnungsdaten für dieses Angebot verarbeitet, oder bestätige, dass die genannte Person mich ausdrücklich zur Übermittlung ermächtigt und in die Verarbeitung eingewilligt hat.|我明确同意 Roller Technic 为本次报价处理我的姓名及所提供的处方数据，或确认该佩戴者已明确授权我提交这些资料并同意上述处理。|Je consens expressément au traitement de mon nom et de mes éventuelles données d’ordonnance par Roller Technic pour ce devis, ou je confirme que le porteur m’a expressément autorisé à les transmettre et a consenti à ce traitement.|Doy mi consentimiento explícito para que Roller Technic trate mi nombre y los datos de mi receta para este presupuesto, o confirmo que el usuario me ha autorizado expresamente a enviarlos y ha consentido dicho tratamiento.|Wyraźnie zgadzam się na przetwarzanie przez Roller Technic mojego imienia, nazwiska i ewentualnych danych z recepty na potrzeby tej wyceny lub potwierdzam, że użytkownik wyraźnie upoważnił mnie do ich przekazania i zgodził się na takie przetwarzanie.|Изричито пристајем да Roller Technic за ову понуду обради моје име и евентуалне податке о диоптрији или потврђујем да ме је корисник изричито овластио за слање тих података и пристао на њихову обраду.',
-    privacy:'We delete wearer details and prescriptions after 30 days. To withdraw consent, contact|Podatke korisnika i nalaze brišemo nakon 30 dana. Za povlačenje privole javite se na|Eliminiamo i dati personali e le prescrizioni dopo 30 giorni. Per revocare il consenso, scrivi a|Wir löschen Trägerdaten und Verordnungen nach 30 Tagen. Zum Widerruf Ihrer Einwilligung schreiben Sie an|佩戴者资料及处方将在 30 天后删除。如需撤回同意，请联系|Nous supprimons les données des porteurs et les ordonnances après 30 jours. Pour retirer votre consentement, écrivez à|Eliminamos los datos de los usuarios y las recetas a los 30 días. Para retirar el consentimiento, escribe a|Po 30 dniach usuwamy dane użytkowników i recepty. Aby wycofać zgodę, napisz do|Податке корисника и налазе бришемо након 30 дана. За повлачење пристанка јавите се на'
+    consent:'I explicitly consent to Roller Technic using my name and any prescription for this quote and to fulfil the order if accepted. If submitting for someone else, I confirm they authorised me and explicitly consented to each use I select.|Izričito pristajem da Roller Technic koristi moje ime i podatke o dioptriji za ponudu i izvršenje narudžbe ako prihvatim ponudu. Ako šaljem tuđe podatke, potvrđujem da me ta osoba ovlastila i dala izričitu privolu za svaku odabranu svrhu.|Acconsento esplicitamente all’uso del mio nome e dei dati della prescrizione da parte di Roller Technic per il preventivo e, se accettato, per eseguire l’ordine. Se invio i dati per conto di altri, confermo di avere l’autorizzazione e il consenso esplicito della persona per ogni uso selezionato.|Ich willige ausdrücklich ein, dass Roller Technic meinen Namen und gegebenenfalls meine Sehstärken für das Angebot und bei Annahme für die Ausführung der Bestellung nutzt. Handle ich für eine andere Person, bestätige ich ihre Vollmacht und ihre ausdrückliche Einwilligung für jeden gewählten Zweck.|我明确同意 Roller Technic 使用我的姓名及所提供的处方数据来报价，并在报价获接受后履行订单。如代他人提交，我确认已获得佩戴者的授权及其对每项所选用途的明确同意。|Je consens expressément à ce que Roller Technic utilise mon nom et les données de mon ordonnance pour établir le devis et, en cas d’acceptation, exécuter la commande. Si j’agis pour un tiers, je confirme avoir son autorisation et son consentement explicite pour chaque usage choisi.|Consiento expresamente que Roller Technic use mi nombre y los datos de mi receta para el presupuesto y, si se acepta, para tramitar el pedido. Si actúo en nombre de otra persona, confirmo que me ha autorizado y ha dado su consentimiento explícito para cada uso seleccionado.|Wyraźnie zgadzam się, aby Roller Technic wykorzystywał moje imię, nazwisko i dane z recepty do wyceny, a po jej przyjęciu do realizacji zamówienia. Jeśli działam w imieniu innej osoby, potwierdzam, że mam jej upoważnienie oraz wyraźną zgodę na każdy wybrany cel.|Изричито пристајем да Roller Technic користи моје име и податке о диоптрији за понуду и извршење наруџбине ако се понуда прихвати. Ако шаљем туђе податке, потврђујем да ме је та особа овластила и дала изричит пристанак за сваку изабрану сврху.',
+    after:'After delivery (optional)|Nakon isporuke (neobavezno)|Dopo la consegna (facoltativo)|Nach der Lieferung (optional)|交付后（可选）|Après la livraison (facultatif)|Tras la entrega (opcional)|Po dostawie (opcjonalnie)|После испоруке (необавезно)',
+    support:'I agree to keep these details if needed for adjustments or complaints for up to 12 months after delivery.|Pristajem na čuvanje ovih podataka prema potrebi za prilagodbe ili reklamacije do 12 mjeseci od isporuke.|Acconsento a conservare questi dati se necessari per regolazioni o reclami fino a 12 mesi dalla consegna.|Ich willige in die Speicherung dieser Daten für nötige Anpassungen oder Reklamationen für bis zu 12 Monate ab Lieferung ein.|我同意在需要时保留这些资料，以便调整眼镜或处理投诉，交付后最长保留 12 个月。|J’accepte la conservation de ces données si nécessaire pour les ajustements ou réclamations jusqu’à 12 mois après la livraison.|Acepto que se guarden estos datos si son necesarios para ajustes o reclamaciones hasta 12 meses después de la entrega.|Zgadzam się na przechowywanie tych danych w razie potrzeby do dopasowania okularów lub obsługi reklamacji do 12 miesięcy od dostawy.|Пристајем на чување ових података ако су потребни за подешавања или рекламације до 12 месеци од испоруке.',
+    repeat:'I agree to store and reuse these details for repeat orders for up to 24 months after delivery.|Pristajem na čuvanje i ponovnu uporabu ovih podataka za ponovne narudžbe do 24 mjeseca od isporuke.|Acconsento alla conservazione e al riutilizzo di questi dati per riordini fino a 24 mesi dalla consegna.|Ich willige in die Speicherung und Nutzung dieser Daten für Nachbestellungen für bis zu 24 Monate ab Lieferung ein.|我同意保留这些资料并用于再次订购，交付后最长保留 24 个月。|J’accepte la conservation et la réutilisation de ces données pour de nouvelles commandes jusqu’à 24 mois après la livraison.|Acepto que se conserven y reutilicen estos datos para repetir pedidos hasta 24 meses después de la entrega.|Zgadzam się na przechowywanie i ponowne wykorzystanie tych danych na potrzeby kolejnych zamówień do 24 miesięcy od dostawy.|Пристајем на чување и поновно коришћење ових података за поновљене наруџбине до 24 месеца од испоруке.',
+    privacy:'We delete wearer details 90 days after submission or, if the quote is accepted, at delivery. The optional choices below let us keep them longer and do not affect your quote or order. To withdraw consent or request earlier deletion, contact|Podatke korisnika brišemo 90 dana nakon slanja upita. Ako prihvatite ponudu, brišemo ih pri isporuci. Neobavezne privole u nastavku dopuštaju dulje čuvanje i ne utječu na ponudu ni narudžbu. Za povlačenje privole ili ranije brisanje pišite na|Eliminiamo i dati personali dopo 90 giorni dall’invio o, se il preventivo è accettato, alla consegna. I consensi facoltativi qui sotto consentono di conservarli più a lungo e non incidono sul preventivo o sull’ordine. Per revocare il consenso o chiedere la cancellazione anticipata, scrivi a|Wir löschen die Daten 90 Tage nach der Anfrage oder bei Annahme des Angebots mit der Lieferung. Die folgenden freiwilligen Einwilligungen ermöglichen eine längere Speicherung und haben keinen Einfluss auf Angebot oder Bestellung. Für Widerruf oder vorzeitige Löschung schreiben Sie an|提交 90 天后我们会删除佩戴者资料。若报价获接受，则在交付时删除。下方的自愿选项允许延长保存时间，不影响报价或订单。如需撤回同意或提前删除，请联系|Nous supprimons les données des porteurs 90 jours après l’envoi ou, si le devis est accepté, à la livraison. Les choix facultatifs ci-dessous permettent une conservation plus longue sans incidence sur le devis ni sur la commande. Pour retirer votre consentement ou demander un effacement anticipé, écrivez à|Eliminamos los datos 90 días después del envío o, si se acepta el presupuesto, en el momento de la entrega. Las opciones voluntarias de abajo permiten conservarlos más tiempo y no afectan al presupuesto ni al pedido. Para retirar el consentimiento o solicitar la eliminación anticipada, escribe a|Usuwamy dane użytkowników po 90 dniach od wysłania zapytania lub, po przyjęciu oferty, w chwili dostawy. Poniższe dobrowolne zgody pozwalają przechowywać je dłużej i nie wpływają na wycenę ani zamówienie. Aby wycofać zgodę lub poprosić o wcześniejsze usunięcie, napisz na|Податке корисника бришемо 90 дана након слања упита или, ако је понуда прихваћена, при испоруци. Необавезни избори у наставку омогућавају дуже чување и не утичу на понуду ни наруџбину. За повлачење пристанка или раније брисање пишите на',
+    policyLink:'Privacy policy|Pravila privatnosti|Informativa sulla privacy|Datenschutzerklärung|隐私政策|Politique de confidentialité|Política de privacidad|Polityka prywatności|Политика приватности'
   };
   for (const [key,line] of Object.entries(wearerCopy)) {
     const values=line.split('|');
@@ -280,14 +284,20 @@
     const box=section('wear','04');
     box.classList.add('eq-wearers');
     el('p',box,'eq-full eq-explain',t.skip);
+    // The same notice is accessible in the signed-in portal and the public form.
+    const notice=el('p',box,'eq-full eq-privacy',t.privacy+' ');
+    el('a',notice,'','info@rollertechnic.hr').href='mailto:info@rollertechnic.hr';
+    const more=el('a',notice,'eq-policy',t.policyLink);
+    const code=languages.find(code=>translations[code]===t);
+    more.href='https://rollertechnic.hr/'+(code==='en'?'':code+'/')+'privacy-and-terms/privacy-policy.html#eyewear';
+    more.target='_blank';
+    more.rel='noopener noreferrer';
     const list=el('div',box,'eq-full eq-list');
     const actions=el('div',box,'eq-full eq-wear-actions');
     const add=el('button',actions,'eq-add-wearer','+ '+t.add);
     add.type='button';
     const indicator=el('small',actions,'');
     indicator.setAttribute('aria-live','polite');
-    const notice=el('p',box,'eq-full eq-privacy',t.privacy+' ');
-    el('a',notice,'','info@rollertechnic.hr').href='mailto:info@rollertechnic.hr';
     const entries=[];
     let revision=0;
     function refreshWearers() {
@@ -344,7 +354,8 @@
       const rows=[],files=[];
       for(const {c} of entries){
         if(!Object.values(c).every(input=>input.validity.valid))return null;
-        const row={name:c.name.value.trim(),mode:c.mode.value,consent:c.consent.checked};
+        const row={name:c.name.value.trim(),mode:c.mode.value,consent:c.consent.checked,
+          policy:2,support:c.support.checked,repeat:c.repeat.checked};
         if(row.mode==='pdf')files.push(c.pdf.files[0]);
         if(row.mode==='manual'){
           for(const side of ['right','left']){
@@ -383,21 +394,31 @@
       const mode=addField(person,'mode',t.mode,'select');
       for(const value of ['name','manual','pdf'])el('option',mode,'',value==='name'?t.later:t[value]).value=value;
       const detail=el('div',block,'eq-personal');
-      const agree=el('label',block,'eq-agree');
-      const consent=c.consent=el('input',agree);
-      consent.type='checkbox';
-      consent.required=true;
-      consent.autocomplete='off';
-      consent.dataset.wearer='consent';
-      el('span',agree,'',t.consent);
+      const permission=(container,key,required=false)=>{
+        const agree=el('label',container,'eq-agree');
+        const control=c[key]=el('input',agree);
+        control.type='checkbox';
+        control.autocomplete='off';
+        control.dataset.wearer=key;
+        control.required=required;
+        control.checked=false;
+        const caption=el('span',agree,'',t[key]);
+        if(required)el('b',caption,'',' *').setAttribute('aria-hidden','true');
+      };
+      permission(block,'consent',true);
+      const options=el('fieldset',block,'eq-after');
+      el('legend',options,'',t.after);
+      permission(options,'support');
+      permission(options,'repeat');
+      const clearPermissions=()=>{c.consent.checked=c.support.checked=c.repeat.checked=false;};
       const entry={block,c,heading,remove};
       entries.push(entry);
       const rebuild=()=>{
-        consent.checked=false;
+        clearPermissions();
         updateMode(entry);
         // Discard a replaced prescription and every associated file reference.
         detail.replaceChildren();
-        for(const k of Object.keys(c))if(!['name','mode','consent'].includes(k))delete c[k];
+        for(const k of Object.keys(c))if(!['name','mode','consent','support','repeat'].includes(k))delete c[k];
         if(mode.value==='pdf'){
           const file=addField(detail,'pdf',t.file,'input',true);
           file.type='file';file.accept='.pdf,application/pdf';
@@ -426,7 +447,8 @@
         validateRows();
       };
       mode.addEventListener('change',rebuild);
-      name.addEventListener('input',()=>{consent.checked=false;});
+      name.addEventListener('input',clearPermissions);
+      name.addEventListener('change',clearPermissions);
       remove.addEventListener('click',()=>{
         const idx=entries.indexOf(entry);
         if(idx<0)return;
