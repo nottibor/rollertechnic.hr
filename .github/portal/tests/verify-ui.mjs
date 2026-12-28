@@ -48,7 +48,7 @@ async function fixture(t,path='/',options={},denied=false,delivery='sent',browse
     Object.defineProperty(w.navigator,'languages',{value:browserLanguages});
     Object.defineProperty(w.navigator,'language',{value:browserLanguages[0]});
   }
-  w.eval(get('locales.js')+'\n'+get('fleet-ui.js')+'\n'+get('app.js'));
+  w.eval(get('locales.js')+'\n'+get('fleet-ui.js')+'\n'+get('../i18n/eye-form.js')+'\n'+get('board.js')+'\n'+get('safety.js')+'\n'+get('app.js'));
   await tick();
   return {w,q,act,submit,set,posts,state};
 }
@@ -291,6 +291,7 @@ test('A roller created from a company row stays scoped to the selected company',
   act('roller-2');
   assert.equal(q('dialog [name=companyId]'),null);
   assert.match(q('dialog').textContent,/Example C/);
+  set('[name=construction]','roller');
   set('[name=ref]','R-100');
   await submit();
   assert.equal(posts[0][1].companyId,'company-c');
@@ -533,6 +534,7 @@ test('Customer from public site starts one unapproved passport in the signed-in 
   assert.equal(q('dialog [name=companyId],dialog [name=internal]'),null);
   assert.match(q('dialog').textContent,/Demo A/);
   assert.equal(w.location.search,'');
+  set('[name=construction]','roller');
   set('[name=ref]','R-001');
   await submit();
   assert.equal(posts.length,1);
@@ -594,11 +596,11 @@ test('Admin reports compare closed durations only, keep company and operation fi
   set('#language','hr');
   assert.deepEqual(list(),['1','2','5,5','2']);
   q('#download-jobs').click();
-  assert.match(await read(csv),/"Kupac";"Oznaka valjka"/);
+  assert.match(await read(csv),/"Kupac";"Oznaka proizvoda"/);
   set('#language','sr');
   assert.deepEqual(list(),['1','2','5,5','2']);
   q('#download-jobs').click();
-  assert.match(await read(csv),/"Клијент";"Ознака ваљка"/);
+  assert.match(await read(csv),/"Клијент";"Ознака производа"/);
   set('#language','hr');
   assert.equal(posts.length,0);
   set('#rep-supplier','vworkshop a');
@@ -612,7 +614,7 @@ test('All localized UI labels include every translated catalog',()=>{
   const catalogs=Function(get('locales.js')+'\nreturn portalMessages')();
   const keys=[...get('app.js').matchAll(/\bt\(\s*'([^']+)'\s*,/g)].map(m=>m[1]);
   assert.ok(keys.length>290);
-  for(const language of ['it','de','sr']){
+  for(const language of ['it','de','sr','zh','fr','es','pl']){
     for(const key of keys){
       const label=catalogs[language][key];
       assert.ok(label?.trim(),language+' missing '+key);
@@ -622,28 +624,32 @@ test('All localized UI labels include every translated catalog',()=>{
   }
 });
 for(const [code,locale,title,nav,action] of [
-  ['de','de-AT','Walzenpässe','Durchlaufzeiten','Neue Walze'],
-  ['it','it-CH','Passaporti dei rulli','Tempi di consegna','Nuovo rullo'],
-  ['sr','sr-Cyrl-RS','Пасоши ваљака','Рокови','Нови ваљак']
+  ['de','de-AT','Produktpässe','Durchlaufzeiten','Produkt hinzufügen'],
+  ['it','it-CH','Passaporti dei prodotti','Tempi di consegna','Aggiungi prodotto'],
+  ['zh','zh-CN','产品档案','交付周期','添加产品'],
+  ['fr','fr-CA','Passeports produits','Délais','Ajouter un produit'],
+  ['es','es-MX','Pasaportes de productos','Plazos','Añadir producto'],
+  ['pl','pl-PL','Paszporty produktów','Czas realizacji','Dodaj produkt'],
+  ['sr','sr-Cyrl-RS','Пасоши производа','Рокови','Додај производ']
 ])test('Sidebar, settings, customer links and invites in '+code,async t=>{
   const {w,q,set,act,posts}=await fixture(t,'/',{},false,'sent',[locale,'en-US']);
-  assert.equal(w.document.documentElement.lang,code==='sr'?'sr-Cyrl':code);
+  assert.equal(w.document.documentElement.lang,code==='sr'?'sr-Cyrl':code==='zh'?'zh-Hans':code);
   assert.equal(q('h1').textContent.trim(),title);
   assert.equal(q('nav a[href="/#turnaround"]').textContent,nav);
   assert.equal(q('.profile span').textContent.startsWith('pilot@example.test'),true);
   assert.equal(q('#foot a').href,'https://rollertechnic.hr/'+code+'/');
   assert.equal(q('[data-action="new"]').textContent,action);
-  assert.equal(q('#language-options').querySelectorAll('button[lang]').length,5);
-  assert.equal(q('#language .pref-value').textContent,({it:'🇮🇹',de:'🇩🇪',sr:'🇷🇸'})[code]);
-  assert.equal(q('#language-options [aria-pressed=true]').textContent,({it:'Lingua del browser',de:'Browsersprache',sr:'Језик прегледача'})[code]);
+  assert.equal(q('#language-options').querySelectorAll('button[lang]').length,9);
+  assert.equal(q('#language .pref-value').textContent,({it:'🇮🇹',de:'🇩🇪',zh:'🇨🇳',fr:'🇫🇷',es:'🇪🇸',pl:'🇵🇱',sr:'🇷🇸'})[code]);
+  assert.equal(q('#language-options [aria-pressed=true]').textContent,({it:'Lingua del browser',de:'Browsersprache',zh:'浏览器语言',fr:'Langue du navigateur',es:'Idioma del navegador',pl:'Język przeglądarki',sr:'Језик прегледача'})[code]);
   set('#language','hr');
   assert.equal(w.localStorage.getItem('rt-portal-lang'),'hr');
-  assert.equal(q('h1').textContent.trim(),'Putovnice valjaka');
+  assert.equal(q('h1').textContent.trim(),'Putovnice proizvoda');
   assert.equal(posts.length,0);
   const access=await fixture(t,'/#access',{},false,'sent',['nl-NL',locale]);
   access.act('grant-0');
   assert.equal(access.q('[name="language"]').value,code);
-  assert.equal(access.q('[name="language"]').options.length,5);
+  assert.equal(access.q('[name="language"]').options.length,9);
   const customer=await fixture(t,'/',{admin:false},false,'sent',[locale]);
   assert.ok(customer.q('.client-links a[href="/#passports"]'));
   assert.equal(customer.q('a[href="/#turnaround"],a[href="/#access"]'),null);
@@ -748,7 +754,7 @@ test('Customers can resize or fold by dragging without saving any identity or ch
 });
 
 test('Preference menus share the website choices, remember changes and restore browser language',async t=>{
-  const {q,w,set,posts}=await fixture(t,'/',{admin:false},false,'sent',['es-ES','de-AT']);
+  const {q,w,set,posts}=await fixture(t,'/',{admin:false},false,'sent',['nl-NL','de-AT']);
   const selected=id=>q('#'+id+'-options button[aria-pressed=true]').value;
   assert.equal(q('#mast select'),null);
   assert.equal(q('#language').getAttribute('aria-label'),'Sprache · Deutsch');
@@ -756,7 +762,8 @@ test('Preference menus share the website choices, remember changes and restore b
   assert.ok(q('#language-options [value=auto] svg'));
   assert.equal(q('#language-options [value=auto] .pref-flag'),null);
   for(const [code,flag,name] of [
-    ['en','🇬🇧','English'],['hr','🇭🇷','Hrvatski'],['de','🇩🇪','Deutsch'],['it','🇮🇹','Italiano'],['sr','🇷🇸','Српски (ћирилица)']
+    ['en','🇬🇧','English'],['hr','🇭🇷','Hrvatski'],['it','🇮🇹','Italiano'],['de','🇩🇪','Deutsch'],
+    ['zh','🇨🇳','简体中文'],['fr','🇫🇷','Français'],['es','🇪🇸','Español'],['pl','🇵🇱','Polski'],['sr','🇷🇸','Српски (ћирилица)']
   ]){
     const button=q('#language-options [value='+code+']');
     assert.equal(button.querySelector('.pref-flag[aria-hidden=true]').textContent,flag);
@@ -764,7 +771,7 @@ test('Preference menus share the website choices, remember changes and restore b
   }
   assert.equal(selected('language'),'auto');
   assert.equal(selected('theme'),'auto');
-  assert.deepEqual([...q('#language-options').querySelectorAll('[lang]')].map(b=>b.lang),['en','hr','de','it','sr-Cyrl']);
+  assert.deepEqual([...q('#language-options').querySelectorAll('[lang]')].map(b=>b.lang),['en','hr','it','de','zh-Hans','fr','es','pl','sr-Cyrl']);
   set('#language','hr');
   assert.equal(q('#language-options button[value=auto]').textContent,'Jezik preglednika');
   assert.equal(selected('language'),'hr');
@@ -1031,8 +1038,84 @@ test('Clearing an assignment uses its saved version and leaves the passport inta
 });
 test('Fleet empty state and location controls remain localized in all portal languages',async t=>{
   const {q,set}=await fixture(t,'/#fleet',{rollers:[],admin:false});
-  for(const [code,fragment] of Object.entries({hr:'Još nema putovnica',it:'Nessun passaporto',de:'Noch keine Pässe',sr:'Још нема пасоша',en:'No passports yet'})){
+  for(const [code,fragment] of Object.entries({hr:'Još nema putovnica',it:'Nessun passaporto',de:'Noch keine Pässe',sr:'Још нема пасоша',fr:'Aucun passeport',es:'Aún no hay pasaportes',zh:'暂无产品档案',pl:'Brak paszportów',en:'No passports yet'})){
     set('#language',code);
     assert.ok(q('#view').textContent.includes(fragment));
   }
+});
+
+test('New product entry starts type-neutral and sends only relevant measurements for each product',async t=>{
+  for(const [type,name] of Object.entries({roller:'Roller',sleeve:'Sleeve',seal:'Seal',component:'Component',other:'Other'})){
+    const {q,act,set,submit,posts}=await fixture(t,'/',{admin:false,rollers:[]});
+    assert.equal(q('h1').textContent.trim(),'Product passports');
+    assert.equal(q('[data-action=new]').textContent,'Add product');
+    assert.equal(q('.empty .roller'),null);
+    act('new');
+    assert.ok(q('[name=construction]').required);
+    assert.ok(q('[name=diameter]').disabled);
+    set('[name=ref]','XYZ');
+    await submit();
+    assert.equal(posts.length,0);
+    set('[name=construction]','roller');
+    set('[name=diameter]','100');
+    set('[name=innerDiameter]','70');
+    set('[name=construction]',type);
+    assert.equal(q('[name=construction] option:checked').textContent,name);
+    const special=type==='roller'||type==='sleeve';
+    assert.equal(q('[name=innerDiameter]').disabled,!special);
+    assert.equal(q('#round-help').hidden,!special);
+    assert.equal(q('[name=cover]').closest('label').textContent,special?'Covering / compound':'Material');
+    set('[name=size]',special?'Ø100 × 250':'20 × 30 × 4');
+    await submit();
+    assert.equal(posts.length,1);
+    const [url,payload]=posts[0];
+    assert.equal(url,'/api/rollers');
+    assert.equal(payload.construction,type);
+    assert.equal(payload.diameter,special?'100':undefined);
+    assert.equal(payload.innerDiameter,special?'70':undefined);
+    assert.equal(payload.companyId,'company-a');
+  }
+});
+test('A part has no fabricated cylinder in its passport, approval, enquiry or Fleet',async t=>{
+  const seal={...record,ref:'T-504',construction:'seal',diameter:'',size:'23 × 45 × 5'};
+  const {q,act,posts}=await fixture(t,'/r/abc-123',{rollers:[seal]});
+  assert.equal(q('#geometry,.twin-switch'),null);
+  assert.equal(q('.part-type h2').textContent,'Seal');
+  assert.doesNotMatch(q('#view').textContent,/Current diameter|Bore Ø|Roller reference|Core Ø/);
+  for(const action of ['quote','approve']){
+    act(action);
+    assert.match(q('#modal').textContent,/Product type · Seal/);
+    assert.match(q('#modal').textContent,/Material · EPDM/);
+    assert.doesNotMatch(q('#modal').textContent,/Construction · Roller/);
+    act('close');
+  }
+  assert.equal(posts.length,0);
+  const mixed=[seal,{...seal,id:'part',construction:'component'},{...seal,id:'box',construction:'other'}, {...seal,id:'roll',construction:'roller'}];
+  const fleet=await fixture(t,'/#fleet',{rollers:mixed});
+  for(const type of ['seal','component','other','roller'])assert.ok(fleet.q('.fm-body[data-product="'+type+'"]'));
+  const dash=await fixture(t,'/',{rollers:mixed});
+  dash.set('#search','seal');
+  assert.equal(dash.q('.row[href]').pathname,'/r/abc-123');
+  assert.equal(dash.q('.row .thumb use'),null);
+  dash.set('#language','hr');
+  dash.set('#search','brtva');
+  assert.equal(dash.q('.row[href]').pathname,'/r/abc-123');
+});
+test('Reclassifying an older roller explicitly confirms omitted dimensions before saving the new revision',async t=>{
+  const {q,act,set,submit,posts}=await fixture(t,'/r/abc-123',{rollers:[approvedRoller]});
+  act('edit');
+  set('[name=construction]','component');
+  assert.equal(q('#part-change').hidden,false);
+  await submit();
+  assert.equal(posts.length,0);
+  set('[name=construction]','roller');
+  assert.equal(q('[name=diameter]').value,'72');
+  assert.equal(q('#part-change').hidden,true);
+  set('[name=construction]','component');
+  q('#part-change input').click();
+  await submit();
+  assert.equal(posts[0][0],'/api/rollers/abc-123');
+  assert.equal(posts[0][1].construction,'component');
+  assert.equal(posts[0][1].revision,2);
+  assert.ok(!('diameter' in posts[0][1]));
 });

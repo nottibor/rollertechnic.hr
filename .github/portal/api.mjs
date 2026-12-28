@@ -4,6 +4,7 @@ import {containsRestricted,restrictedText,technicalOnly} from './operational.mjs
 import {fleetDDL,readFleet,saveFleet} from './fleet.mjs';
 import {mailDDL,preferences,applyPreferences,enqueueRequest,enqueueUpdate,dispatch,reminders,languageValid} from './notifications.mjs';
 import {sendInvitation} from './invitation.mjs';
+import {enquiryDDL,board,move,glasses,createGlasses} from './enquiries.mjs';
 const schema = [
   'CREATE TABLE IF NOT EXISTS rt_companies (id TEXT PRIMARY KEY, name TEXT NOT NULL, nameKey TEXT UNIQUE NOT NULL)',
   'CREATE TABLE IF NOT EXISTS rt_members (email TEXT PRIMARY KEY, companyId TEXT NOT NULL REFERENCES rt_companies, active INTEGER NOT NULL)',
@@ -50,7 +51,7 @@ const schema = [
     expected TEXT NOT NULL, actor TEXT NOT NULL, createdAt TEXT NOT NULL, UNIQUE(jobId,version)
   )`,
   'CREATE UNIQUE INDEX IF NOT EXISTS rt_job_step ON rt_progress(jobId,step) WHERE step>0',
-  ...mailDDL,...fleetDDL,
+  ...mailDDL,...fleetDDL,...enquiryDDL,
   'CREATE INDEX IF NOT EXISTS rt_portal_ops_v2 ON rt_ops(due)'
 ];
 
@@ -90,14 +91,19 @@ function date(value,required=false) {
         new Date(s).toISOString().slice(0,10)===s,400,'Check the date.');
   return s;
 }
+// Keep the existing JSON key and IDs so old passports, QR links and jobs stay valid.
+const roundTypes=['roller','sleeve'];
+const otherTypes=['seal','component','other'];
 function spec(body) {
   const out = {ref:field(body.ref,90,true)};
   for (const k of ['machine','cover','hardness','size','diameter']) out[k]=field(body[k],160);
   // Optional measurements live inside the existing immutable specification.
   // They cannot change without creating a new revision for engineering review.
-  out.construction=field(body.construction,6);
-  check(['','roller','sleeve'].includes(out.construction));
+  out.construction=field(body.construction,9);
+  check(!out.construction||roundTypes.includes(out.construction)||otherTypes.includes(out.construction));
   out.innerDiameter=field(body.innerDiameter,11);
+  // Free-form dimensions go in size. Reject stale twin data on a category change.
+  if(otherTypes.includes(out.construction))check(!out.diameter&&!out.innerDiameter);
   if(out.innerDiameter){
     const inner=Number(out.innerDiameter.replace(',','.'));
     check(out.construction && /^\d{1,6}(?:[.,]\d{1,4})?$/.test(out.innerDiameter) && inner>0);
@@ -160,12 +166,12 @@ async function documentInput(request,max) {
 
 async function initialize(db,admin,email) {
   const markers=await db.prepare("SELECT COUNT(*) AS n, MAX(name='rt_open_job') AS jobs, "+
-    "MAX(name='rt_portal_ops_v2') AS ops FROM sqlite_master WHERE type='index' AND "+
-    "name IN ('rt_mail_log','rt_pending_requests','rt_open_job','rt_portal_ops_v2')").first();
-  if(markers?.n===4)return true;
+    "MAX(name='rt_portal_ops_v2') AS ops,MAX(name='rt_inbox_v1') AS inbox FROM sqlite_master WHERE type='index' AND "+
+    "name IN ('rt_mail_log','rt_pending_requests','rt_open_job','rt_portal_ops_v2','rt_inbox_v1')").first();
+  if(markers?.n===5)return true;
   if(!admin){
     // Never initialise a fresh database through a non-admin request.
-    const prior=markers?.n-Number(markers?.ops);
+    const prior=markers?.n-Number(markers?.ops)-Number(markers?.inbox);
     if(prior===2 && !markers.jobs)return false;
     check(prior===3 && await db.prepare(activeCompany).bind(email).first(),403,denied);
   }
@@ -212,7 +218,10 @@ function readSpec(raw) {
   const item=JSON.parse(raw);
   const safe=Object.fromEntries(['ref','machine','cover','hardness','size','diameter','status','due']
     .map(k=>[k,typeof item[k]==='string'&&!restrictedText(item[k])?item[k]:'']));
-  if(['roller','sleeve'].includes(item.construction)){
+  if(otherTypes.includes(item.construction)){
+    safe.construction=item.construction;
+    safe.diameter='';
+  }else if(roundTypes.includes(item.construction)){
     safe.construction=item.construction;
     if(typeof item.innerDiameter==='string'&&/^\d{1,6}(?:[.,]\d{1,4})?$/.test(item.innerDiameter))
       safe.innerDiameter=item.innerDiameter;
@@ -261,7 +270,7 @@ async function membership(ctx,path,body){
   check(typeof active==='boolean');
   if(active){
     check(path!=='/api/members'||body.invite===true,400,'Confirm the invitation.');
-    check(['hr','en','de','it','sr'].includes(body.language));
+    check(languageValid(body.language));
     check(inviteEnabled(env),503,'Email invitations are unavailable.');
   }
   const stamp=now(), id=uuid(), language=active?body.language:'', status=active?'pending':'';
@@ -450,7 +459,7 @@ async function download(ctx,id) {
   const name=encodeURIComponent(f.name).replace(/['()*]/g,x=>'%'+x.charCodeAt(0).toString(16));
   return new Response(body,{headers:{...privateHeaders,
     'Content-Type':'application/octet-stream',
-    'Content-Disposition':"attachment; filename=\"roller-document.pdf\"; filename*=UTF-8''"+name,
+    'Content-Disposition':"attachment; filename=\"product-document.pdf\"; filename*=UTF-8''"+name,
     'Content-Security-Policy':"default-src 'none'; sandbox",
     'Cross-Origin-Resource-Policy':'same-origin'
   }});
@@ -643,7 +652,7 @@ async function post(ctx,path,request) {
   }
   if(!create && await operationalEdit(ctx,record,field(companyId,36,true),body)) return done(record);
   const [write]=await db.batch(saveSpec(q,record,field(companyId,36,true),body,email,create,ctx));
-  conflict(write,'Duplicate roller ID, unknown company or outdated revision. Refresh and retry.');
+  conflict(write,'Duplicate product reference, unknown company or outdated revision. Refresh and retry.');
   return done(record);
 }
 
@@ -667,15 +676,20 @@ export async function api(request,env,identity,execution) {
     if(!admin) check(await q(activeCompany,email).first(),403,denied);
     const scope=col=>admin?col+' '+visibleCompany:col+'=('+activeCompany+')';
     const ctx={env,db,q,admin,email,scope,jobsReady,args:admin?[]:[email]};
+    if(path==='/api/board'||path.startsWith('/api/board/'))check(admin,403,denied);
     if (request.method==='GET') {
+      if(path==='/api/board')return json(await board(ctx,check));
+      if(path==='/api/glasses')return json(await glasses(ctx));
       if(path==='/api/state') return await state(ctx);
       const id=path.match(/^\/api\/files\/([a-f0-9-]{36})$/)?.[1];
       if(id) return await download(ctx,id);
       throw new Failure(404,missing);
     }
     check(request.method==='POST',405,'Method not allowed.');
-    const result=await post(ctx,path,request);
-    if(result.ok && inviteEnabled(env) && execution && /\/(?:requests|progress|jobs|files|close)$/.test(path))
+    const card=path.match(/^\/api\/board\/([pgw]-[0-9a-f-]{36})$/);
+    if(card)return json(await move(ctx,card[1],await input(request),{check,field}));
+    const result=path==='/api/glasses'?json(await createGlasses(ctx,await input(request),check)):await post(ctx,path,request);
+    if(result.ok && inviteEnabled(env) && execution && /\/(?:requests|progress|jobs|files|close|glasses)$/.test(path))
       execution.waitUntil(dispatch(env,4).catch(()=>{}));
     return result;
   } catch (error) {

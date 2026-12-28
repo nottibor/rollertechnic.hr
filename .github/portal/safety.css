@@ -1,0 +1,64 @@
+/* The portal and public catalogue share the same questionnaire controls. */
+.sg-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(278px,1fr);gap:18px;align-items:start;container:sg / inline-size}
+.sg-form,.sg-side,.sg-history,.sg-previous{min-width:0}
+.sg-form{scroll-margin-block:18px}
+.sg-intro,.sg-history p,.sg-receipt p,.sg-summary{font-size:15px;line-height:1.55;color:var(--sub)}
+.sg-intro{margin:8px 0 20px}
+.sg-body{min-width:0;gap:22px;margin:0}
+.sg-body>label select{max-width:100%;text-overflow:ellipsis}
+.sg-account,.sg-confirmed{display:flex;align-items:center;gap:12px}
+.sg-account{padding:13px 16px;border-radius:10px;background:var(--accent);color:var(--blue)}
+.sg-account .ic{width:22px;height:22px}
+.sg-account small{margin:0}
+.sg-fields{width:100%;max-width:100%;min-width:0}
+.sg-error{font-size:14px;font-weight:600;color:var(--alert)}
+.sg-error:empty{display:none}
+.sg-submit{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:20px}
+.sg-submit small,.sg-history small{margin:0}
+.sg-submit button{flex:none;min-height:44px}
+.sg-side{display:grid;gap:16px}
+.sg-preview{background:radial-gradient(ellipse at 80% 0,var(--accent),var(--paper) 75%)}
+.sg-count{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sg-count span{font-size:14px;font-weight:650;color:var(--sub)}
+.sg-count strong{display:block;font-size:clamp(36px,3.5vw,50px);line-height:1.15;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.sg-count>.ic{height:66px;width:66px;stroke-width:1.3;color:var(--blue)}
+.sg-split,.sg-model{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:14px;line-height:1.45}
+.sg-split{display:grid;gap:7px}
+.sg-split>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--sub)}
+.sg-split b{font-size:16px;color:var(--blue);font-variant-numeric:tabular-nums}
+.sg-model{display:block}
+.sg-previous h2{font-size:21px}
+.sg-history p{margin:10px 0 0}
+.sg-history details{background:none;padding:0;border:none;border-radius:0;border-top:1px solid var(--line);margin-top:14px}
+.sg-history details+details{margin:0}
+.sg-history details:last-child:not([open]){margin-bottom:-12px}
+.sg-history summary{display:flex;align-items:center;gap:10px;list-style:none;padding:14px 0}
+.sg-history summary::-webkit-details-marker{display:none}
+.sg-history summary strong{display:block;margin-top:3px;line-height:1.45}
+.sg-history summary>b{white-space:nowrap;color:var(--blue);background:var(--accent);padding:4px 8px;border-radius:6px;margin-left:auto;font-size:13px}
+.sg-history summary .ic{transform:rotate(90deg);height:15px;width:15px}
+.sg-history details[open] .ic:last-child{transform:rotate(-90deg)}
+.sg-summary{white-space:pre-line;overflow-wrap:anywhere;padding:14px;border-radius:10px;background:var(--wash)}
+.sg-history .sg-summary{font-size:14px;margin:0 0 12px}
+.sg-history button{margin:0 0 14px}
+.sg-receipt{grid-column:1/-1;width:min(100%,760px);outline:none}
+.sg-confirmed .ic{height:34px;width:34px;background:var(--mint);padding:6px;border-radius:50%;color:var(--green)}
+.sg-receipt .sg-summary{color:var(--ink);line-height:1.8}
+.sg-review{display:none}
+.sg-review>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:15px;font-weight:650}
+.sg-review .sg-split,.sg-review .sg-model{margin-top:10px;padding-top:10px}
+@container sg (max-width:850px){
+  .sg-layout>.sg-form,.sg-layout>.sg-side{grid-column:1/-1}
+  .sg-preview{display:none}
+  .sg-review:not(:empty){display:block;margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px}
+}
+@media(max-width:991px){
+  .sg-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sg-preview{display:none}
+  .sg-review:not(:empty){display:block;margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:14px}
+}
+@media(max-width:570px){
+  .sg-submit{display:grid;grid-template-columns:minmax(0,1fr);text-align:center}
+  .sg-form.box,.sg-previous.box,.sg-receipt.box{padding:16px}
+  .sg-account{padding:12px}
+}

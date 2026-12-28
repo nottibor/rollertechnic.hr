@@ -23,16 +23,16 @@ const assets={
   '/images/favicon.png':await binary(resolve(repo,'images/favicon.png'),'image/png'),
   '/images/webclip.png':await binary(resolve(repo,'images/webclip.png'),'image/png'),
   '/index.html':['text/html',(await read('index.html')).replaceAll('<script src=', '<script data-cfasync="false" src=')],
-  '/app.js':['text/javascript',await min(await read('locales.js')+'\n'+await read('fleet-ui.js')+'\n'+await read('app.js'))],
+  '/app.js':['text/javascript',await min(await read('locales.js')+'\n'+await read('fleet-ui.js')+'\n'+await read('../i18n/eye-form.js')+'\n'+await read('board.js')+'\n'+await read('safety.js')+'\n'+await read('app.js'))],
   '/import.js':['text/javascript',await min(await read('import.js'))],
   '/qr.js':['text/javascript',await min(await read(resolve(repo,'.github/i18n/qr.js')))],
   '/logo.svg':['image/svg+xml',await read(resolve(repo,'images/logo-new-colors.svg'))],
-  '/style.css':['text/css',await min(await read('style.css')+'\n'+await read('fleet.css'),'css')]
+  '/style.css':['text/css',await min(await read('style.css')+'\n'+await read('fleet.css')+'\n'+await read('../i18n/eye-form.css')+'\n'+await read('safety.css')+'\n'+await read('board.css'),'css')]
 };
 const config={origin:'https://portal.rollertechnic.hr',issuer:'https://'+team+'.cloudflareaccess.com',audience,administrator,assets};
 const license=await read('node_modules/jose/LICENSE.md');
-const out=await build({stdin:{contents:'import {application} from "./worker.mjs"; export default application('+JSON.stringify(config)+');',resolveDir:here},
- bundle:true,format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'inline',
+const out=await build({stdin:{contents:'import {application} from "./worker.mjs"; export {QuoteIntake} from "./intake.mjs"; export default application('+JSON.stringify(config)+');',resolveDir:here},
+ bundle:true,external:['cloudflare:workers'],format:'esm',platform:'browser',target:'es2022',minify:true,legalComments:'inline',
  banner:{js:'/*! jose · '+license+' */'},write:false});
 await mkdir(resolve(here,'dist'),{recursive:true});
 await writeFile(resolve(here,'dist/worker.mjs'),out.outputFiles[0].contents);

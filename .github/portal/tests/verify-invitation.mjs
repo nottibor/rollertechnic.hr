@@ -9,7 +9,18 @@ const sample = {
   company:'Test & Co. <img src="other">', to:"o'neil+team@example.test", language:'hr',
 };
 
-for (const language of ['hr','en','sr']) {
+const phrases = {
+  zh: [/诚邀您使用/, /产品档案/, /一次性验证码/, /无需密码/],
+  fr: [/Votre invitation/, /passeports produits/, /code à usage unique/, /Aucun mot de passe/],
+  es: [/Su invitación/, /pasaportes de productos/, /código de un solo uso/, /No necesita contraseña/],
+  pl: [/Zaproszenie/, /paszportów produktów/, /jednorazowy kod/, /Hasło nie jest potrzebne/],
+  hr: [/Pozivnica/, /putovnice proizvoda/, /svakoj prijavi.+jednokratni kod/i, /Lozinka vam nije potrebna/, /niste očekivali ovu pozivnicu/],
+  en: [/Your invitation/, /product passports/, /each time you sign in.+one-time code/i, /No password is required/, /weren’t expecting this invitation/],
+  de: [/Ihre Einladung/, /Produktpässen/, /jeder Anmeldung.+Einmalcode/, /Passwort ist nicht erforderlich/, /Einladung nicht erwartet haben/],
+  it: [/Il tuo invito/, /passaporti dei prodotti/, /ogni accesso.+codice monouso/, /Non serve una password/, /non ti aspettavi questo invito/],
+  sr: [/Позивница/u, /пасоше производа/u, /свакој пријави.+једнократни код/u, /Лозинка вам није потребна/u, /нисте очекивали ову позивницу/u]
+};
+for (const [language,[subject,...body]] of Object.entries(phrases)) {
   test('Invitation is scoped to one approved address and localized in HTML and text ('+language+')',async()=>{
     let attempted;
     const result=await sendInvitation({...sample, language},async(url,options)=>{
@@ -33,10 +44,10 @@ for (const language of ['hr','en','sr']) {
     assert.deepEqual(msg.to,[sample.to]);
     assert.equal(msg.cc,undefined);
     assert.equal(msg.bcc,undefined);
-    assert.match(msg.subject,language==='sr'?/Позивница/:language==='hr'?/Pozivnica/:/Your invitation/);
+    assert.match(msg.subject,subject);
     const dom=new JSDOM(msg.html);
     const doc=dom.window.document;
-    assert.equal(doc.documentElement.lang,language==='sr'?'sr-Cyrl':language);
+    assert.equal(doc.documentElement.lang,language==='sr'?'sr-Cyrl':language==='zh'?'zh-Hans':language);
     assert.equal(doc.title,msg.subject);
     assert.equal(doc.querySelectorAll('img').length,1);
     assert.equal(doc.querySelector('img').src,'https://rollertechnic.hr/images/rt-mail-logo.png');
@@ -46,9 +57,7 @@ for (const language of ['hr','en','sr']) {
     for (const content of [doc.body.textContent,msg.text]) {
       assert.ok(content.includes(sample.company));
       assert.ok(content.includes(sample.to));
-      assert.match(content,language==='sr'?/свакој пријави.+једнократни код/u:language==='hr'?/svakoj prijavi.+jednokratni kod/i:/each time you sign in.+one-time code/i);
-      assert.match(content,language==='sr'?/Лозинка вам није потребна/u:language==='hr'?/Lozinka vam nije potrebna/:/No password is required/);
-      assert.match(content,language==='sr'?/нисте очекивали ову позивницу/u:language==='hr'?/niste očekivali ovu pozivnicu/:/weren’t expecting this invitation/);
+      for (const phrase of body) assert.match(content,phrase);
       assert.doesNotMatch(content,/€|cijen[ae]|račun|ponud[ae]|price|cost|invoice|quote|margin/i);
     }
     dom.window.close();

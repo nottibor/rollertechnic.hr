@@ -213,9 +213,23 @@ ${contents.after}
   return {subject, html, text};
 }
 
+// Fixed translations only. Never reflect a visitor's text into a receipt.
+const eyewear = {
+  en:['Safety glasses','Please keep employee names, prescriptions and eye reports out of email. We will arrange fitting separately.'],
+  hr:['Zaštitne naočale','Nemojte e-poštom slati imena zaposlenika, podatke o dioptriji ni nalaze. Termin za probu dogovorit ćemo zasebno.'],
+  it:['Occhiali protettivi','Non inviate per e-mail nomi dei dipendenti, prescrizioni o referti oculistici. Concorderemo la prova separatamente.'],
+  de:['Schutzbrillen','Bitte senden Sie keine Namen von Beschäftigten, Brillenrezepte oder Augenbefunde per E-Mail. Wir vereinbaren die Anprobe separat.'],
+  fr:['Lunettes de protection','Merci de ne pas envoyer de noms de salariés, d’ordonnances ou de bilans visuels par e-mail. Nous organiserons les essayages séparément.'],
+  es:['Gafas de seguridad','No envíe por correo electrónico nombres de empleados, recetas ni informes oftalmológicos. Coordinaremos la prueba por separado.'],
+  pl:['Okulary ochronne','Prosimy nie przesyłać e-mailem nazwisk pracowników, recept ani wyników badań wzroku. Przymiarkę ustalimy osobno.'],
+  zh:['防护眼镜','请勿通过电子邮件发送员工姓名、配镜处方或视力检查报告。我们将另行安排试戴。'],
+  sr:['Заштитне наочаре','Не шаљите имена запослених, диоптрију или налазе имејлом. Пробу ћемо договорити засебно.']
+};
+
 function customerMail(data, ref) {
   const lang = language(data.lang);
-  const t = copy[lang];
+  const [label,guide] = eyewear[lang];
+  const t = data.glasses ? {...copy[lang],subject:label+' · '+copy[lang].subject,prompt:label,reply:guide} : copy[lang];
   const content = {
     before: `<tr><td class="inset text" align="left" style="padding:22px 40px 0;${font};color:${body};font-size:17px;line-height:27px">${t.intro}</td></tr>`,
     after: `<strong class="strong" style="color:${ink};font-size:17px">${t.prompt}</strong><br>${t.reply}`,
@@ -227,6 +241,7 @@ function customerMail(data, ref) {
 function officeMail(data, ref) {
   const lang = language(data.lang);
   const t = copy[lang];
+  const board = 'https://portal.rollertechnic.hr/#board/'+ref;
   const details = [
     [t.name, lang === 'zh' ? data.last + data.first : [data.first, data.last].filter(Boolean).join(' ')],
     [t.company, data.company], [t.email, data.email], [t.phone, data.phone],
@@ -241,7 +256,8 @@ function officeMail(data, ref) {
 <td class="cell text" valign="top" style="padding:6px 0;${font};font-size:16px;line-height:23px;color:${ink};${wrap}">${lines(value)}</td>
 </tr>`).join('')}</table>`;
   return render(lang, `Roller Technic • ${t.office} · ${ref}`, t.officeTitle, t.officePreview,
-    ref, data.files.length, {before:'', after}, {after:details.map(pair => pair.join('\n')).join('\n\n')});
+    ref, data.files.length, {before:'', after:after+`<p><a href="${board}" style="color:${navy}">My Roller Technic ↗</a></p>`},
+      {after:details.map(pair => pair.join('\n')).join('\n\n')+'\n\n'+board});
 }
 
 const ORIGINS = new Set(['https://rollertechnic.hr', 'https://www.rollertechnic.hr']);
@@ -308,6 +324,14 @@ function decode(form) {
 }
 
 // Base64 uses only JSON-safe ASCII. Avoid stringify/escape/copy of the entire 14 MB string.
+function encodeAttachment(bytes) {
+  if(typeof bytes.toBase64==='function')return bytes.toBase64();
+  // Each non-final segment is divisible by three so padding is only added once.
+  const parts=[];
+  for(let i=0;i<bytes.length;i+=24576)
+    parts.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))));
+  return parts.join('');
+}
 async function officeBody(mail, files) {
   if (!files.length) return JSON.stringify(mail);
   const parts = [JSON.stringify(mail).slice(0,-1), ',"attachments":['];
@@ -315,7 +339,7 @@ async function officeBody(mail, files) {
     const file = files[i];
     if (i) parts.push(',');
     parts.push('{"filename":', JSON.stringify(file.name), ',"content":"',
-      new Uint8Array(await file.arrayBuffer()).toBase64(), '"}');
+      encodeAttachment(new Uint8Array(await file.arrayBuffer())), '"}');
   }
   parts.push(']}');
   return new Blob(parts,{type:'application/json'});
@@ -338,6 +362,19 @@ async function submitMail(key, id, body) {
     } catch { /* Recover from an uncertain provider response with the same idempotency key. */ }
   }
   return 'delivery';
+}
+
+// Store only office-accepted, verified requests. Retries reuse both the email
+// idempotency key and the D1 primary key. Files stay in the office inbox.
+async function record(env, data, id) {
+  const card={id,kind:data.glasses?'glasses':'web',quantity:data.quantity,
+    name:[data.first,data.last].join(' '),email:data.email,company:data.company,
+    phone:data.phone,title:data.product,note:data.message,attachments:data.files.length};
+  for(const wait of [0,350,1200]) {
+    if(wait)await pause(wait);
+    try {if(await env.INTAKE.record(card))return true;} catch { /* transient */ }
+  }
+  return false;
 }
 
 export default {
@@ -386,11 +423,19 @@ export default {
       const requested = url.searchParams.get('locale');
       if (data.lang === 'en' && ['zh','es','fr','pl','sr'].includes(requested)) data.lang = requested;
       const id = data.requestId.toLowerCase();
+      data.glasses=url.searchParams.get('type')==='glasses';
+      data.quantity=null;
+      if(data.glasses){
+        const count=Number(data.message.split('\n',1)[0].match(/: ([0-9]{1,4})$/)?.[1]);
+        if(data.files.length || !count || !data.product.startsWith('uvex'))return fail('validation');
+        data.quantity=count;
+      }
       const reference = 'RT-' + id.replaceAll('-','').slice(0,12).toUpperCase();
       const office = await submitMail(env.RESEND_API_KEY,'rt-office/'+id, await officeBody({
         from:FROM, to:[OFFICE], reply_to:data.email, ...officeMail(data,reference)
       }, form.getAll('attachment')));
       if (office !== 'ok') return fail(office,office === 'rate' ? 429 : office === 'conflict' ? 409 : 502);
+      if(!await record(env,data,id))return fail('unavailable',503);
       let confirmation = false;
       try {
         confirmation = await submitMail(env.RESEND_API_KEY,'rt-customer/'+id, JSON.stringify({

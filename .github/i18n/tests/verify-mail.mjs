@@ -7,7 +7,7 @@ import {Buffer} from 'node:buffer';
 if (!Uint8Array.prototype.toBase64) Object.defineProperty(Uint8Array.prototype, 'toBase64', {
   value() { return Buffer.from(this).toString('base64'); },
 });
-const env = {RESEND_API_KEY:'mock-only', TURNSTILE_SECRET:'mock-only'};
+const env = {INTAKE:{record:async card=>card.attachments===2 && card.kind==='web' && !card.files}, RESEND_API_KEY:'mock-only', TURNSTILE_SECRET:'mock-only'};
 const customer = 'example+technical@example.invalid';
 const office = 'info@rollertechnic.hr';
 const origin = 'https://rollertechnic.hr';

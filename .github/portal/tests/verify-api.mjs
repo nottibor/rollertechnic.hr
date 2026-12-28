@@ -568,10 +568,15 @@ test('German, Italian and Serbian invitations use the selected locale in both fo
     await f.admin('members',{companyId,email:a,active:true,invite:true,language},400);
   }
   assert.equal(f.mail.length,0);
-  for(const [email,language,code,subject] of [[a,'de','Einmalcode','Einladung'],[b,'it','codice monouso','invito'],['rs@example.test','sr','једнократни код','Позивница']]){
+  for(const [email,language,code,subject] of [[a,'de','Einmalcode','Einladung'],[b,'it','codice monouso','invito'],
+    ['fr@example.test','fr','code à usage unique','invitation'],
+    ['pl@example.test','pl','jednorazowy kod','Zaproszenie'],
+    ['zh@example.test','zh','一次性验证码','诚邀您使用'],
+    ['es@example.test','es','código de un solo uso','invitación'],
+    ['rs@example.test','sr','једнократни код','Позивница']]){
     await f.admin('members',{companyId,email,active:true,invite:true,language});
     const message=f.mail.at(-1);
-    assert.ok(message.html.includes('lang="'+(language==='sr'?'sr-Cyrl':language)+'"'));
+    assert.ok(message.html.includes('lang="'+(language==='sr'?'sr-Cyrl':language==='zh'?'zh-Hans':language)+'"'));
     assert.ok(message.html.includes(code)&&message.text.includes(code));
     assert.ok(message.subject.includes(subject));
     assert.deepEqual(message.to,[email]);
@@ -584,6 +589,50 @@ import {dispatch} from '../notifications.mjs';
 
 const subscriptions=(change={})=>({stage:true,shipping:true,service:true,docs:true,language:'de',...change});
 const latest=async(f,ref,person=a)=>(await f.read(person)).rollers.find(x=>x.id===ref);
+test('Seals, components and other products keep free-form dimensions, company scope and private fields',async t=>{
+  const f=fixture(t),{companyId,other}=await pilot(f);
+  for(const construction of ['seal','component','other']){
+    const body={construction,ref:'Item '+construction,machine:'Station 7',size:'85 × 100 × 6 mm',cover:'NBR',hardness:'70 Shore A'};
+    await f.read(a,'rollers',{...body,companyId:other},403);
+    await f.read(a,'rollers',{...body,cover:'20 EUR'},422);
+    await f.read(a,'rollers',{...body,diameter:'99'},400);
+    await f.admin('rollers',{...body,companyId,innerDiameter:'85'},400);
+    const {id}=await f.read(a,'rollers',body);
+    const item=await latest(f,id);
+    for(const [key,value] of Object.entries(body))assert.equal(item[key],value);
+    assert.equal(item.companyId,companyId);
+    assert.equal(item.approvedBy,'');
+    assert.equal(item.diameter,'');
+    assert.equal(item.innerDiameter,undefined);
+    assert.equal(item.internal,undefined);
+    assert.equal(await latest(f,id,b),undefined);
+  }
+  const {id}=await f.admin('rollers',{companyId,ref:'Spacer',construction:'component'});
+  assert.equal((await latest(f,id)).size,'');
+  await f.admin('rollers',{companyId,ref:'Test',construction:'unknown'},400);
+});
+test('Product type changes require review and preserve prior approvals, IDs and job history',async t=>{
+  const f=fixture(t),{companyId}=await pilot(f);
+  const source={companyId,ref:'Seal 12',construction:'roller',diameter:'93',innerDiameter:'81'};
+  const {id}=await f.admin('rollers',source),url='rollers/'+id;
+  await f.admin(url+'/approve',{revision:1});
+  await f.read(a,url+'/jobs',{kind:'service',sent:'2024-04-01'});
+  await f.admin(url,{...source,revision:1,construction:'seal'},400);
+  await f.admin(url,{companyId,ref:source.ref,revision:1,construction:'seal',size:'93 × 81 × 7'});
+  const item=await latest(f,id);
+  assert.equal(item.construction,'seal');
+  assert.equal(item.revision,2);
+  assert.equal(item.approvedBy,'');
+  assert.equal(item.jobs[0].sent,'2024-04-01');
+  await f.read(a,url+'/requests',{revision:1,quantity:2},409);
+  await f.read(a,url+'/requests',{revision:2,quantity:2},409);
+  await f.admin(url+'/approve',{revision:2});
+  await f.admin(url,{...item,due:'2027-01-27'});
+  assert.equal((await latest(f,id)).approvedBy,'Roller Technic');
+  await f.read(a,url+'/requests',{revision:2,quantity:2});
+  const archived=f.db.prepare('SELECT spec FROM rt_specs JOIN rt_approvals USING (rollerId,revision) WHERE rollerId=? AND revision=1').get(id);
+  assert.equal(JSON.parse(archived.spec).innerDiameter,'81');
+});
 test('Operational status and due dates keep approval, stale edits conflict, drawings and specifications still require review',async t=>{
   const f=fixture(t),{r}=await pilot(f),url='rollers/'+r.id;
   await f.admin(url+'/approve',{revision:1});
@@ -669,7 +718,7 @@ test('No opt-in by default. New documents, milestones and shipments go only to a
   assert.deepEqual((await f.read(a)).notifications,subscriptions({stage:false,docs:false,service:false,shipping:false,language:'en'}));
   await f.read(b,'notifications',subscriptions());
   await f.read(a,'notifications',{...subscriptions(),email:b},400);
-  await f.read(a,'notifications',subscriptions({language:'fr'}),400);
+  await f.read(a,'notifications',subscriptions({language:'xx'}),400);
   const url='rollers/'+r.id;
   const {id}=await f.admin(url+'/jobs',{sent:'2026-04-02',kind:'production',supplier:'Po Box',expected:'2026-04-21'});
   const dest='jobs/'+id+'/progress';
@@ -763,4 +812,142 @@ test('Fleet locations stay within the account and never supersede technical appr
   await f.admin('members',{companyId,email:a,active:false});
   await f.read(a,loc,{...assignment,version:2},403);
   assert.equal(f.db.prepare('SELECT count(*) AS n FROM rt_fleet').get().n,3);
+});
+
+for (const [language,title] of Object.entries({
+  fr:'Votre produit est arrivé à l’atelier',es:'Su producto ha llegado al taller',
+  pl:'Twój produkt dotarł do warsztatu',zh:'您的产品已送达车间'
+})) test('Production updates honor the saved recipient language in HTML and text ('+language+')',async t=>{
+  const f=fixture(t),{r}=await pilot(f);
+  t.mock.method(Date,'now',()=>Date.parse('2026-04-15T10:00:00Z'));
+  await f.read(a,'notifications',subscriptions({language}));
+  assert.equal((await f.read(a)).notifications.language,language);
+  f.mail.length=0;
+  const {id}=await f.admin('rollers/'+r.id+'/jobs',{sent:'2026-04-02',kind:'production'});
+  await f.admin('jobs/'+id+'/progress',{stage:'arrival',date:'2026-04-15',version:0});
+  await dispatch(f.env);
+  const msg=f.mail.find(m=>m.subject.includes(title));
+  assert.ok(msg?.html.includes(title) && msg.text.includes(title));
+  assert.ok(msg.html.includes('lang="'+(language==='zh'?'zh-Hans':language)+'"'));
+  assert.deepEqual(msg.to,[a]);
+});
+
+import {ingest} from '../enquiries.mjs';
+import publicQuotes from '../../quote-worker.mjs';
+const detail={quantity:120,prescription:'mix',rxCount:40,lens:'mixed',model:'',
+  use:'factory',protection:['impact','fog'],fitting:'site',timing:'annual'};
+const eyePayload=(companyId,values={})=>({companyId,requestId:crypto.randomUUID(),
+  language:'hr',details:{...detail,...values}});
+
+test('Board reflects repeat and technical requests, private notes, closure and optimistic moves',async t=>{
+  const f=fixture(t),{r}=await pilot(f);
+  await f.admin('rollers/'+r.id+'/approve',{revision:1});
+  const ask=kind=>f.read(a,'rollers/'+r.id+'/requests',{kind,quantity:5,note:'Blue finish',revision:1});
+  const spec=await ask('spec');
+  const repeat=await ask('repeat');
+  const list=async()=> (await f.admin('board')).cards;
+  const cards=await list();
+  assert.equal(cards.length,2);
+  assert.ok(cards.every(c=>c.stage==='new'&&c.rollerId===r.id&&c.company==='Factory A'&&c.email===a&&c.title===r.ref&&c.quantity===5));
+  assert.deepEqual(cards.map(c=>c.kind).sort(),['repeat','spec']);
+  const key='p-'+repeat.id,route='board/'+key;
+  const move={version:0,stage:'review',memo:'Confirm with technician'};
+  await f.read(a,'board',undefined,403);
+  await f.read(a,route,move,403);
+  await f.admin('board/p-'+crypto.randomUUID(),move,409);
+  await f.admin(route,{...move,stage:'closed'},400);
+  await f.admin(route,{...move,memo:'100 EUR'},422);
+  assert.equal((await f.admin(route,move)).version,1);
+  await f.admin(route,move,409);
+  assert.equal((await list()).find(c=>c.id===key).memo,move.memo);
+  assert.ok(!JSON.stringify(await f.read(a)).includes(move.memo));
+  assert.ok(!JSON.stringify(await f.read(a,'glasses')).includes(move.memo));
+  await f.admin('requests/'+spec.id+'/close',{});
+  assert.equal((await list()).find(c=>c.kind==='spec').stage,'done');
+  await f.admin(route,{...move,version:1,stage:'done'});
+  assert.equal((await f.read(a)).rollers.find(x=>x.id===r.id).requests.find(x=>x.id===repeat.id).closed,false);
+});
+
+test('Glasses support 100+ mixed pairs, isolated history and idempotent receipts, with no passport required',async t=>{
+  const f=fixture(t),{companyId,other}=await pilot(f);
+  const start=await f.read(a,'glasses');
+  assert.equal(start.models.length,54);assert.equal(start.requests.length,0);
+  const payload=eyePayload(companyId,{model:start.models.find(x=>x.includes('6109.259'))});
+  assert.ok(payload.details.model);
+  await f.read(b,'glasses',payload,403);
+  await f.read('unapproved@example.test','glasses',payload,403);
+  for(const values of [{quantity:10000},{quantity:1},{rxCount:120},{rxCount:-1},{model:'unknown'},{employee:'X'},{diopter:'secret'},{lens:'other'},{fitting:'bad'}])
+    await f.read(a,'glasses',eyePayload(companyId,values),400);
+  const result=await f.read(a,'glasses',payload);
+  assert.equal((await f.read(a,'glasses',payload)).id,result.id);
+  await f.read(a,'glasses',{...payload,details:detail},409);
+  assert.equal((await f.read(b,'glasses')).requests.length,0);
+  const mine=(await f.read(a,'glasses')).requests;
+  assert.equal(mine.length,1);
+  assert.deepEqual(mine[0].details,payload.details);
+  assert.ok(mine[0].note.includes('120') && mine[0].note.includes('40'));
+  const [card]=(await f.admin('board')).cards;
+  assert.equal(card.quantity,120);assert.equal(card.kind,'glasses');
+  assert.equal(card.source,'portal');assert.equal(card.email,a);assert.equal(card.title,payload.details.model);
+  assert.equal(f.db.prepare('SELECT count(*) n FROM rt_eye_mail').get().n,2);
+  f.mail.length=0;
+  await dispatch(f.env);
+  assert.equal(f.mail.length,2);
+  assert.ok(f.mail.find(m=>m.to.includes(a)).text.includes('/#glasses'));
+  assert.ok(f.mail.find(m=>m.to.includes('owner@example.test')).text.includes('/#board/'+card.reference));
+  await dispatch(f.env);
+  assert.equal(f.mail.length,2);
+  await f.admin('members',{companyId,active:false,email:a});
+  await f.read(a,'glasses',undefined,403);
+  const {id}=await f.admin('companies',{name:'New location'});
+  await f.admin('glasses',eyePayload(id));
+  assert.ok((await f.admin('board')).cards.some(c=>c.company==='New location'));
+  assert.ok((await f.read(b)).companies.every(c=>c.id===other));
+});
+
+test('Website enquiries reach private board exactly once only after verified office delivery, including attachments and all nine eyewear languages',async t=>{
+  const f=fixture(t),{companyId}=await pilot(f);
+  const requests=[], cards=[];
+  const env={TURNSTILE_SECRET:'fake',RESEND_API_KEY:'fake',INTAKE:{record:item=>{cards.push(item);return ingest(f.env.DB,item);}}};
+  let valid=true,mailOK=true;
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    if(String(url).includes('siteverify'))return Response.json({success:valid,hostname:'rollertechnic.hr',action:'quote'});
+    assert.equal(String(url),'https://api.resend.com/emails');
+    requests.push(JSON.parse(typeof options.body==='string'?options.body:await options.body.text()));
+    return Response.json(mailOK?{id:'test'}:{},{status:mailOK?200:400});
+  });
+  const send=(lang,glasses,id=crypto.randomUUID(),attachment=false)=>{
+    const extra=['zh','fr','pl','sr','es'].includes(lang);
+    const qs=new URLSearchParams();if(extra)qs.set('locale',lang);if(glasses)qs.set('type','glasses');
+    const data=new FormData();
+    for(const [k,v] of Object.entries({email:'sample@example.test',first:'Sample',last:'Visitor',phone:'12345',company:'Visitor Co.',
+      product:glasses?'uvex · Safety glasses':'New core',lang:extra?'en':lang,requestId:id,
+      message:glasses?globalThis.RTEyeForm.format(detail,lang,[]):'Machined shaft\n100 EUR'}))data.append(k,v);
+    if(attachment)data.append('attachment',new Blob(['drawing']),'test.pdf');
+    return publicQuotes.fetch(new Request('https://quote.example.test/quote?'+qs,{method:'POST',body:data,
+      headers:{origin:'https://rollertechnic.hr','x-turnstile-token':'test'}}),env);
+  };
+  valid=false;assert.equal((await send('hr',true)).status,403);valid=true;
+  assert.equal((await send('en',true,crypto.randomUUID(),true)).status,400);
+  mailOK=false;assert.equal((await send('hr',false)).status,502);mailOK=true;
+  assert.equal(cards.length,0);requests.length=0;
+  const id=crypto.randomUUID();
+  for(let i=0;i<2;i++)assert.equal((await send('hr',false,id,true)).status,200);
+  const [card]=(await f.admin('board')).cards;
+  assert.equal(card.id,'w-'+id);assert.equal(card.attachments,1);
+  assert.ok(card.note.includes('Machined shaft'));assert.ok(!card.note.includes('EUR'));
+  assert.ok(requests[0].html.includes('/#board/'+card.reference));
+  assert.ok(!requests[1].html.includes('#board'));assert.ok(!JSON.stringify(cards).includes('test.pdf'));
+  for(const lang of ['en','hr','de','it','zh','fr','pl','es','sr']){
+    const result=await (await send(lang,true)).json();
+    assert.equal(result.ok,true);
+    assert.equal(result.confirmation,true);
+    assert.ok(requests.at(-1).text.includes(globalThis.RTEyeForm.copy(lang).title));
+  }
+  const list=(await f.admin('board')).cards;
+  assert.equal(list.length,10);
+  assert.equal(list.filter(x=>x.kind==='glasses'&&x.source==='website'&&x.quantity===120).length,9);
+  assert.ok(!JSON.stringify(await f.read(a)).includes('Visitor Co.'));
+  assert.equal((await f.read(a,'glasses')).requests.length,0);
+  assert.ok(companyId);
 });

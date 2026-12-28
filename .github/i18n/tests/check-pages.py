@@ -84,7 +84,10 @@ for url in urls:
             assert el['src'].startswith(('/videos/', '/images/')) and Path(el['src'][1:]).is_file(),el['src']
         quote=BeautifulSoup(Path(codes[lang].strip('/'),'contact-and-quote.html').read_text(),'html.parser')
         intents=json.loads(quote.select_one('#q-product')['data-products'])
+        assert len(d.select('a.eye-quote'))==54,url
+        assert d.select_one('.eye-actions a[href$="contact-and-quote.html?type=glasses"]'),url
         for link in d.select('a.eye-quote'):
+            assert urlsplit(link['href']).query=='type=glasses',url
             assert intents[link['href'].split('#for-')[1]].startswith('uvex '),url
     if key=='/services/new-cores-service.html':
         assert len(d.select('.rt-cores .button-group-3 a[href*="#for-new-cores-service-"]'))==5,url

@@ -338,11 +338,63 @@ test('Reopening an eyewear model keeps the active variant and quote destination 
     pick('6109259');
     $('dialog .eye-choice[data-code="6109258"] button').click();
     const link=pick('6109258');
-    const quote=page(t,link.pathname,[],link.hash);
+    assert.equal(link.search,'?type=glasses');
+    const quote=page(t,link.pathname,[],link.search+link.hash);
     quote.w.fetch=async()=>{throw Error('Unexpected network access')};
-    quote.run('quotes');
-    assert.equal(quote.$('#q-product').value,'uvex RX cd 5525 · 6109.258');
+    quote.run('eye-form');quote.run('quotes');
+    assert.equal(quote.$('[data-eye=model]').value,'uvex RX cd 5525 · 6109.258');
     $('dialog .eye-close').click();
     assert.ok(!dialog.open);
   }
+});
+
+for(const [code,prefix] of Object.entries(locales))test(code+' dedicated glasses enquiry validates teams and submits only procurement choices',async t=>{
+  const {w,d,$,run}=page(t,prefix+'contact-and-quote.html',[],'?type=glasses#for-uvex-6109259');
+  const calls=[];
+  let check;
+  w.turnstile={
+    render:(s,opt)=>{check=opt;return 'challenge';},
+    execute:()=>check.callback('local-token'),
+    remove:()=>{}
+  };
+  w.fetch=async(url,request)=>{
+    calls.push({...request,url:new URL(url)});
+    return {ok:true,json:async()=>({ok:true,reference:'TEST',confirmation:true})};
+  };
+  run('eye-form');run('quotes');
+  const form=$('#rt-enquiry');
+  assert.equal($('h1').textContent.trim(),w.RTEyeForm.copy(code).title);
+  assert.ok(!form.hidden && !$('#rt-files') && !$('#q-message') && !$('#q-product'));
+  assert.equal($('.rt-quote-kind').search,'');
+  const field=k=>$('[data-eye="'+k+'"]');
+  const set=(el,value)=>{el.value=value;el.dispatchEvent(new w.Event('input',{bubbles:true}));};
+  const submit=()=>form.dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  assert.equal(field('model').value,'uvex RX cd 5525 · 6109.259');
+  assert.equal(field('model').options.length,55);
+  assert.equal(field('prescription').value,'rx');
+  for(const [k,v] of Object.entries({first:'Test',last:'Contact',email:'test@example.com'}))set($('#q-'+k),v);
+  set(field('prescription'),'mix');
+  assert.ok(!field('rxCount').parentElement.hidden);
+  set(field('quantity'),1);submit();await flush();assert.equal(calls.length,0);
+  set(field('quantity'),120);set(field('rxCount'),120);submit();await flush();assert.equal(calls.length,0);
+  set(field('rxCount'),45);set(field('lens'),'progressive');
+  set(field('use'),'factory');set(field('fitting'),'site');set(field('timing'),'annual');
+  $('[data-eye=protection][value=dust]').click();
+  submit();submit();await flush();
+  assert.equal(calls.length,1);
+  const {body,url}=calls[0],copy=w.RTEyeForm.copy(code);
+  assert.equal(url.searchParams.get('type'),'glasses');
+  assert.equal(url.searchParams.get('locale'),[zh,'fr','es','pl','sr-Cyrl'].includes(code)?code.split('-')[0]:null);
+  assert.equal(body.get('product'),'uvex RX cd 5525 · 6109.259');
+  assert.equal(body.get('attachment'),null);
+  const summary=body.get('message');
+  assert.ok(summary.startsWith(copy.quantity+': 120\n'));
+  for(const item of [copy.rxCount+': 45',copy.options.lens[1],copy.options.protection[1],copy.options.fitting[0],copy.options.timing[3]])assert.ok(summary.includes(item));
+  assert.ok(form.hidden&&!$('#sent').hidden);
+  $('#q-another').click();
+  assert.equal(field('quantity').value,'');
+  assert.equal(field('prescription').value,'rx');
+  assert.ok(field('rxCount').parentElement.hidden);
+  set(field('prescription'),'standard');
+  assert.ok(field('lens').parentElement.hidden);
 });

@@ -154,3 +154,10 @@ html[data-night] body .rt-quote #sent a.rt-send {color:white!important}
 }
 .rt-quote #q-fallback {overflow-wrap:anywhere}
 .rt-quote .rt-file-error {overflow-wrap:anywhere}
+.rt-glasses-quote .rt-form-heading{
+  margin:23px 0 0;padding-top:20px;border-top:1px solid var(--q-edge);
+}
+.rt-glasses-quote .rt-form-heading #q-title{font-size:20px;letter-spacing:-.022em;color:var(--q-text)}
+.rt-glasses-quote .rt-fields{margin-top:16px}
+body .section_contact11 .et-batch-link{flex-wrap:wrap;gap:10px}
+body .section_contact11 .et-batch-link .rr-go span{font:600 17px/1 Inter,Arial,sans-serif}

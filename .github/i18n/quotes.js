@@ -20,9 +20,56 @@
     const key = location.hash.slice(5);
     if (Object.prototype.hasOwnProperty.call(catalogue,key)) product.value = catalogue[key];
   }
+  // Keep both form types on the existing localized URL. Only a catalogue
+  // identifier survives in the URL. No team information enters browser storage.
+  let glasses;
+  if (!batch && product?.dataset.products) {
+    const selected = new URLSearchParams(location.search).get('type')==='glasses' ||
+      /^#for-uvex(?:-|$)/.test(location.hash);
+    const fields = window.RTEyeForm;
+    if (selected && !fields) return; // Never show an upload box on a glasses enquiry.
+    if (fields) {
+      const t=fields.copy(lang);
+      const heading=document.querySelector('h1');
+      const lead=heading.parentElement.querySelector('.cleanup-lead');
+      const alt=document.createElement('a');
+      alt.className='rt-quote-kind rr-go';
+      alt.textContent=selected?t.regular:t.title;
+      const arrow=document.createElement('span');
+      arrow.setAttribute('aria-hidden','true');
+      arrow.textContent='↗';
+      alt.append(arrow);
+      alt.href=location.pathname+(selected?'':'?type=glasses');
+      const other=document.querySelector('.et-batch-link');
+      if (selected) other.replaceChildren(alt);
+      else other.append(alt);
+      if (selected) {
+        const products=JSON.parse(product.dataset.products);
+        const models=Object.keys(products).filter(k=>k.startsWith('uvex-')).map(k=>products[k]);
+        const host=document.createElement('div');
+        const titles=form.querySelector('.rt-form-heading');
+        titles.before(host);
+        glasses=fields(host,lang,models.includes(product.value)?product.value:'',models);
+        product.closest('.rt-field').remove();
+        form.querySelector('#q-message').closest('.rt-field').remove();
+        form.querySelector('#rt-files').closest('.rt-field').remove();
+        form.querySelector('#q-company').closest('.rt-field').classList.add('rt-wide');
+        form.querySelector('#q-title').textContent=t.contact;
+        const mark=heading.querySelector('.rt-mark');
+        const split=t.title.lastIndexOf(' ')+1;
+        if (mark) {
+          mark.replaceChildren(t.title.slice(split), ...mark.querySelectorAll('svg'));
+          heading.replaceChildren(t.title.slice(0,split),mark);
+        } else heading.textContent=t.title;
+        lead.textContent=t.intro;
+        document.title=t.title+' · '+document.title;
+        form.classList.add('rt-glasses-quote');
+      }
+    }
+  }
   const picker = form.querySelector('#rt-files');
   const formats = form.querySelector('#q-formats');
-  const accepted = new Set(picker.accept.split(','));
+  const accepted = new Set(picker?.accept.split(','));
   const drop = form.querySelector('.rt-drop');
   const list = form.querySelector('.rt-files');
   const status = form.querySelector('.rt-file-state');
@@ -42,6 +89,7 @@
   let previous = null;
 
   function render() {
+    if (!picker) return;
     const total = files.reduce((sum, f) => sum + f.size, 0);
     const badFile = files.find(file => !file.size || file.name.length > 240 ||
       /[\\/\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(file.name) ||
@@ -84,15 +132,15 @@
     picker.value = '';
     render();
   }
-  picker.addEventListener('change', () => add(picker.files));
-  drop.addEventListener('dragover', event => {
+  picker?.addEventListener('change', () => add(picker.files));
+  drop?.addEventListener('dragover', event => {
     event.preventDefault();
     if (!sending) drop.classList.add('is-dragging');
   });
-  drop.addEventListener('dragleave', event => {
+  drop?.addEventListener('dragleave', event => {
     if (!drop.contains(event.relatedTarget)) drop.classList.remove('is-dragging');
   });
-  drop.addEventListener('drop', event => {
+  drop?.addEventListener('drop', event => {
     event.preventDefault();
     drop.classList.remove('is-dragging');
     add(event.dataTransfer.files);
@@ -106,7 +154,7 @@
   });
 
   // Localize native validation messages without giving up browser focus handling.
-  const required = form.querySelectorAll('[required]');
+  const required = form.querySelectorAll('[required]:not([data-eye])');
   const email = /^[A-Z0-9_+'%.-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+$/i;
   function validate(input) {
     input.setCustomValidity('');
@@ -166,7 +214,8 @@
   function payload(message) {
     const body = new FormData();
     for (const key of ['first', 'last', 'email', 'phone', 'company', 'product', 'message']) {
-      body.append(key, key === 'message' ? message : form.querySelector('#q-' + key).value.trim());
+      if (key==='product' && glasses) body.append(key,glasses.model() || 'uvex · '+glasses.title);
+      else body.append(key, key === 'message' ? message : form.querySelector('#q-' + key).value.trim());
     }
     // Pass new locales separately so older Workers can still accept each enquiry.
     body.append('lang', receiptLocale ? 'en' : lang);
@@ -187,7 +236,10 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 120000);
     try {
-      const response = await fetch(receiptLocale ? endpoint + '?locale='+receiptLocale : endpoint, {
+      const destination=new URL(endpoint);
+      if (receiptLocale) destination.searchParams.set('locale',receiptLocale);
+      if (glasses) destination.searchParams.set('type','glasses');
+      const response = await fetch(destination.href, {
         method: 'POST', body, signal: controller.signal,
         headers: {'X-Turnstile-Token': token},
         credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
@@ -205,7 +257,7 @@
   function busy(state) {
     sending = state;
     batch?.busy(state);
-    for (const control of form.querySelectorAll('input, textarea, button')) control.disabled = state;
+    for (const control of form.querySelectorAll('input, textarea, button, .rt-eye-form select')) control.disabled = state;
     form.setAttribute('aria-busy', String(state));
     button.setAttribute('aria-disabled', String(state));
     buttonLabel.textContent = state ? labels.sending : send;
@@ -215,11 +267,11 @@
     event.preventDefault();
     if (sending || form.hidden) return;
     alert.hidden = true;
-    const extra = form.querySelector('#q-message').value.trim();
-    const message = batch ? batch.message(extra) : extra;
-    if (message === null) return;
+    const extra = form.querySelector('#q-message')?.value.trim();
+    const message = glasses ? glasses.message() : batch ? batch.message(extra) : extra;
+    if (batch && message === null) return;
     required.forEach(validate);
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || message === null) return;
 
     busy(true);
     try {
@@ -240,7 +292,7 @@
       const code = exception.message;
       alert.querySelector('strong').textContent =
         Object.prototype.hasOwnProperty.call(errors, code) ? errors[code] : errors.unavailable;
-      if (code === 'file') formats.hidden = false;
+      if (code === 'file' && formats) formats.hidden = false;
       alert.hidden = false;
       alert.focus();
     } finally {
@@ -250,7 +302,7 @@
   document.querySelector('#q-another').addEventListener('click', () => {
     receipt.hidden = true;
     form.hidden = false;
-    form.querySelector('#q-first').focus();
+    form.querySelector(glasses?'[data-eye=model]':'#q-first').focus();
   });
   document.querySelector('#q-fallback').hidden = true;
   form.hidden = false;

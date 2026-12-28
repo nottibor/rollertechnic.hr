@@ -3,11 +3,55 @@ const portal = 'https://portal.rollertechnic.hr/';
 const logo = 'https://rollertechnic.hr/images/rt-mail-logo.png';
 const office = 'info@rollertechnic.hr';
 const copy = {
+  zh: {
+    "subject": "诚邀您使用 My Roller Technic",
+    "preview": "使用邮箱和一次性验证码即可登录，无需密码。",
+    "welcome": "欢迎使用",
+    "intro": "诚邀您查看产品档案、维保记录和证书。所属公司为",
+    "first": "打开门户，输入以下邮箱地址。",
+    "second": "每次登录时，我们都会向您的邮箱发送一次性验证码。请在门户中输入验证码，无需密码。",
+    "action": "打开门户",
+    "advice": "请勿向他人透露验证码。如果此邀请出乎您的意料，请回复此邮件告知我们。",
+    "country": "克罗地亚"
+  },
+  fr: {
+    "subject": "Votre invitation à My Roller Technic",
+    "preview": "Connectez-vous avec votre adresse e-mail et un code à usage unique. Aucun mot de passe n’est nécessaire.",
+    "welcome": "Bienvenue sur",
+    "intro": "Nous vous invitons à consulter les passeports produits, l’historique des interventions et les certificats de l’entreprise",
+    "first": "Ouvrez le portail et saisissez cette adresse e-mail.",
+    "second": "À chaque connexion, nous vous enverrons un code à usage unique par e-mail. Saisissez-le dans le portail. Aucun mot de passe n’est nécessaire.",
+    "action": "Ouvrir le portail",
+    "advice": "Ne communiquez jamais votre code. Si vous n’attendiez pas cette invitation, prévenez-nous en répondant à cet e-mail.",
+    "country": "Croatie"
+  },
+  es: {
+    "subject": "Su invitación a My Roller Technic",
+    "preview": "Acceda con su correo electrónico y un código de un solo uso. No necesita contraseña.",
+    "welcome": "Le damos la bienvenida a",
+    "intro": "Le invitamos a consultar los pasaportes de productos, el historial de mantenimiento y los certificados de la empresa",
+    "first": "Abra el portal e introduzca esta dirección de correo electrónico.",
+    "second": "Cada vez que inicie sesión, recibirá un código de un solo uso por correo electrónico. Introdúzcalo en el portal. No necesita contraseña.",
+    "action": "Abrir portal",
+    "advice": "No comparta nunca su código. Si no esperaba esta invitación, avísenos respondiendo a este correo.",
+    "country": "Croacia"
+  },
+  pl: {
+    "subject": "Zaproszenie do portalu My Roller Technic",
+    "preview": "Zaloguj się za pomocą adresu e-mail i jednorazowego kodu. Hasło nie jest potrzebne.",
+    "welcome": "Witamy w portalu",
+    "intro": "Zapraszamy do przeglądania paszportów produktów, historii serwisowej i certyfikatów firmy",
+    "first": "Otwórz portal i wpisz ten adres e-mail.",
+    "second": "Przy każdym logowaniu wyślemy Ci e-mailem jednorazowy kod. Wpisz go w portalu. Hasło nie jest potrzebne.",
+    "action": "Otwórz portal",
+    "advice": "Nikomu nie udostępniaj kodu. Jeśli to zaproszenie trafiło do Ciebie przez pomyłkę, poinformuj nas o tym w odpowiedzi na tę wiadomość.",
+    "country": "Chorwacja"
+  },
   de: {
     "subject": "Ihre Einladung zu My Roller Technic",
     "preview": "Melden Sie sich mit Ihrer E-Mail-Adresse und einem Einmalcode an. Sie brauchen kein Passwort.",
     "welcome": "Willkommen bei",
-    "intro": "Sie erhalten Zugang zu den Walzenpässen, der Servicehistorie und den Zertifikaten der Firma",
+    "intro": "Sie erhalten Zugang zu den Produktpässen, der Servicehistorie und den Zertifikaten der Firma",
     "first": "Öffnen Sie das Portal und geben Sie diese E-Mail-Adresse ein.",
     "second": "Bei jeder Anmeldung senden wir Ihnen per E-Mail einen Einmalcode. Geben Sie ihn im Portal ein. Ein Passwort ist nicht erforderlich.",
     "action": "Portal öffnen",
@@ -18,7 +62,7 @@ const copy = {
     "subject": "Il tuo invito a My Roller Technic",
     "preview": "Accedi con la tua email e un codice monouso. Non serve una password.",
     "welcome": "Ti diamo il benvenuto su",
-    "intro": "Ti invitiamo a consultare i passaporti dei rulli, lo storico degli interventi e i certificati dell’azienda",
+    "intro": "Ti invitiamo a consultare i passaporti dei prodotti, lo storico degli interventi e i certificati dell’azienda",
     "first": "Apri il portale e inserisci questo indirizzo email.",
     "second": "A ogni accesso riceverai via email un codice monouso. Inseriscilo nel portale. Non serve una password.",
     "action": "Apri il portale",
@@ -29,7 +73,7 @@ const copy = {
     subject: 'Позивница за портал My Roller Technic',
     preview: 'За пријаву су вам потребни само имејл адреса и једнократни код.',
     welcome: 'Добро дошли на портал',
-    intro: 'Позивамо вас да прегледате пасоше ваљака, историју сервиса и сертификате компаније',
+    intro: 'Позивамо вас да прегледате пасоше производа, историју сервиса и сертификате компаније',
     first: 'Отворите портал и унесите ову имејл адресу.',
     second: 'При свакој пријави шаљемо вам једнократни код на ову адресу. Унесите га на порталу. Лозинка вам није потребна.',
     action: 'Отвори портал',
@@ -40,7 +84,7 @@ const copy = {
     subject: 'Pozivnica za portal My Roller Technic',
     preview: 'Za prijavu su vam potrebni samo adresa e-pošte i jednokratni kod.',
     welcome: 'Dobro došli na portal',
-    intro: 'Pozivamo vas da pregledate putovnice valjaka, povijest servisa i certifikate za tvrtku',
+    intro: 'Pozivamo vas da pregledate putovnice proizvoda, povijest servisa i certifikate za tvrtku',
     first: 'Otvorite portal i unesite ovu adresu e-pošte.',
     second: 'Pri svakoj prijavi na tu adresu šaljemo jednokratni kod. Unesite ga na portalu. Lozinka vam nije potrebna.',
     action: 'Otvori portal',
@@ -51,7 +95,7 @@ const copy = {
     subject: 'Your invitation to My Roller Technic',
     preview: 'Sign in with your email address and a one-time code. No password needed.',
     welcome: 'Welcome to',
-    intro: 'You’re invited to view roller passports, service history and certificates for',
+    intro: 'You’re invited to view product passports, service history and certificates for',
     first: 'Open the portal and enter this email address.',
     second: 'Each time you sign in, we’ll email you a one-time code. Enter it in the portal. No password is required.',
     action: 'Open portal',
@@ -70,7 +114,7 @@ const wrap = 'overflow-wrap:anywhere;word-break:break-word;word-wrap:break-word'
 function invitation(to, company, language) {
   const t = copy[language];
   const address = 'Motovunska 9a, 52440 Poreč, ' + t.country;
-  const intro = name => t.intro + ' ' + name + (company.endsWith('.') ? '' : '.');
+  const intro = name => t.intro + ' ' + name + (/[.。]$/.test(company) ? '' : language==='zh' ? '。' : '.');
   const text = [
     t.welcome + ' My Roller Technic',
     intro(company),
@@ -82,7 +126,7 @@ function invitation(to, company, language) {
   ].join('\n\n');
 
   const html = `<!doctype html>
-<html lang="${language==='sr'?'sr-Cyrl':language}">
+<html lang="${language==='sr'?'sr-Cyrl':language==='zh'?'zh-Hans':language}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

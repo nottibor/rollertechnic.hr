@@ -296,6 +296,19 @@ COPY = {
 }
 
 
+INBOX_NOTICE = {
+    "en": "We store enquiry details and contact information in a private Cloudflare database for follow-up. We do not copy attachments to this board.",
+    "hr": "Podatke iz upita i kontaktne podatke čuvamo u privatnoj bazi na Cloudflareu kako bismo pratili vaš upit. Privitke ne kopiramo na ploču s upitima.",
+    "it": "Conserviamo i dati della richiesta e i recapiti in un database privato su Cloudflare per dare seguito alla richiesta. Gli allegati non vengono copiati nella bacheca.",
+    "de": "Für die Bearbeitung speichern wir Anfrage- und Kontaktdaten in einer privaten Datenbank bei Cloudflare. Anhänge werden nicht in die Anfrageübersicht kopiert.",
+    "fr": "Nous conservons les détails de votre demande et vos coordonnées dans une base de données privée chez Cloudflare pour en assurer le suivi. Les pièces jointes ne sont pas copiées dans le tableau de suivi.",
+    "es": "Guardamos los datos de contacto y de la consulta en una base de datos privada en Cloudflare para su seguimiento. No copiamos los archivos adjuntos al tablero.",
+    "pl": "Dane kontaktowe i treść zapytania przechowujemy w prywatnej bazie danych w Cloudflare w celu obsługi zgłoszenia. Nie kopiujemy załączników na tablicę zapytań.",
+    "zh": "我们将询价内容和联系方式保存在 Cloudflare 的私有数据库中，以便跟进。我们不会将附件复制到询价看板。",
+    "sr": "Податке о упиту и контакту чувамо у приватној бази на платформи Cloudflare ради праћења упита. Прилоге не копирамо на таблу са упитима.",
+}
+
+
 def notice(doc, lang):
     copy = COPY[lang]
     sentence = doc.find(string=lambda s: s and copy["old"] in s)
@@ -306,7 +319,7 @@ def notice(doc, lang):
     if ENDPOINT:
         link = doc.new_tag("a", href=ADDENDUM, rel="noreferrer")
         link.string = copy["addendum"]
-        sentence.replace_with(before + copy["notice"] + " ", link, stop + after)
+        sentence.replace_with(before + copy["notice"] + " " + INBOX_NOTICE[lang] + " ", link, stop + after)
     else:
         sentence.replace_with(before + after.lstrip())
     date = doc.select_one(".text-size-medium-4")
@@ -451,6 +464,8 @@ def render(doc, lang, destination, privacy, version):
     doc.head.append(doc.new_tag("meta",attrs={"name":"referrer","content":"strict-origin-when-cross-origin"}))
     doc.head.append(doc.new_tag("link", rel="stylesheet", href="/css/quotes.css?v=" + version("quotes.css")))
     if ENDPOINT:
+        doc.head.append(doc.new_tag("link", rel="stylesheet", href="/css/eye-form.css?v=" + version("eye-form.css")))
+        doc.head.append(doc.new_tag("script", src="/js/eye-form.js?v=" + version("eye-form.js"), attrs={"defer":"", "data-cfasync":"false"}))
         doc.head.append(doc.new_tag("script", src="/js/quotes.js?v=" + version("quotes.js"), attrs={"defer":"", "data-cfasync":"false"}))
     assert not doc.select('iframe[data-tally-src]') and 'tally.so/' not in str(doc)
 

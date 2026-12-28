@@ -82,7 +82,9 @@ def render(d, lang, edition, version):
     t = labels(lang)
     t.update(standard=t['nav'], standard_goggles=t['goggles'])
     quote = d.select_one('.navbar a[href*="contact-and-quote.html"]').get_text(strip=True)
-    contact = edition.url(CONTACT)
+    contact = edition.url(CONTACT) + '?type=glasses'
+    for link in d.find_all('a', href=edition.url(CONTACT)):
+        link['href'] = contact
     d.title.string = t['seo'] + ' | uvex · Roller Technic'
     d.select_one('meta[name="description"]')['content'] = INTRO[lang]
     d.select_one('.site-breadcrumb [aria-current]').string = t['nav']

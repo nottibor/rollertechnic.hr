@@ -80,8 +80,12 @@ export function application({origin,issuer,audience,administrator,assets},keys,h
               '<p lang="en">Access is unavailable. Sign in with the email address that received your invitation.</p>'+
               '<p lang="de">Kein Zugriff. Melden Sie sich mit der E-Mail-Adresse an, an die Ihre Einladung gesendet wurde.</p>'+
               '<p lang="it">Accesso non autorizzato. Accedi con l’indirizzo email a cui è stato inviato l’invito.</p>'+
+              '<p lang="zh-Hans">无权访问。请使用收到邀请的邮箱地址登录。</p>'+
+              '<p lang="fr">Accès refusé. Connectez-vous avec l’adresse e-mail qui a reçu votre invitation.</p>'+
+              '<p lang="es">Acceso denegado. Inicie sesión con la dirección de correo que recibió la invitación.</p>'+
+              '<p lang="pl">Brak dostępu. Zaloguj się adresem e-mail, na który wysłano zaproszenie.</p>'+
               '<p lang="sr-Cyrl">Приступ није одобрен. Пријавите се имејл адресом на коју сте примили позивницу.</p>'+
-              '<a href="/logout">Odjava / Sign out / Abmelden / Esci / Одјава</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
+              '<a href="/logout">Odjava / Sign out / Abmelden / Esci / 退出登录 / Déconnexion / Cerrar sesión / Wyloguj się / Одјава</a></main></html>',{status:403,headers:{'Content-Type':'text/html; charset=utf-8'}}));
           }
         }
         const [type,body,encoding]=assets[file];

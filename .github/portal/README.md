@@ -57,3 +57,13 @@ The upgrade adds tables and indexes for operational records, enquiries, job mile
 Older deployments must remove the legacy empty column from rt_specs before using the revised write path. Check all revisions and use a verified recovery point.
 
 The Worker checks the host, signed application JWT, audience, issuer, identity and expiry. Company authorization is checked in the API and file queries. A first administrator request or scheduled run initializes the schema. An active member may also trigger the upgrade of an existing jobs database. Before expanding the pilot, agree on retention, exercise a private restore, review administrator access and test a second company's denied access to the first company's records.
+
+## Private enquiries and team eyewear
+
+The administrator can open **Enquiries** at /#board. Website and portal submissions appear automatically. Drag cards or open one to select its column and add a private note. Automatic refresh pauses during edits and while the tab is hidden. Moving cards never emails customers, closes passport enquiries, changes approval status or starts work. Reference links in office emails open a filtered board. Website attachments stay in email. The board omits lines flagged by the existing commercial information checks.
+
+**Safety glasses** at /#glasses is available to active members without a product passport. Each member sees their own recent requests for the current company and can reuse the selections. The administrator can submit on behalf of a company without sending messages to members. Collect group counts and fitting preferences only. Arrange individual measurements separately. The public link is /contact-and-quote.html?type=glasses with the usual localized prefix.
+
+Deploy the portal first with its existing bindings, Access configuration and schedule. The initial authenticated request or schedule adds the tables and index. Bind INTAKE on the separate quote Worker (../quote-worker.mjs) as a service pointing to the portal's named QuoteIntake entrypoint. This gives it a single RPC submission method with no public HTTP endpoint or customer read access. Keep the existing quote secrets. The Worker sends the office email with the existing idempotency key, then records the verified enquiry before confirming success. On any delivery problem use the RT reference to reconcile office mail and cards. No mailboxes or historical website emails are imported. Disable or revert the intake integration on the quote Worker before removing the named entrypoint.
+
+Keep ../i18n/eye-form.js, ../i18n/eye-form.css and ../i18n/eyewear.json alongside the portal source for builds. Tests intercept mail and use fictional tenants in memory.

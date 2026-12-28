@@ -1,35 +1,37 @@
 // No customer names, filter values or machine locations are stored in the browser.
-function makeFleet({text,icon,heading,ask,request,openJob,workDay,sleeveShape,saveText,btn,context}) {
+function makeFleet({text,icon,heading,ask,request,openJob,workDay,sleeveShape,productName,saveText,btn,context}) {
   const dictionary={
-    plant:['Plant','Pogon','Werk','Stabilimento','Погон'],
-    line:['Production line','Proizvodna linija','Produktionslinie','Linea di produzione','Производна линија'],
-    machine:['Machine','Stroj','Maschine','Macchina','Машина'],
-    station:['Position','Pozicija','Position','Posizione','Позиција'],
-    spare:['Spare in stock','Rezerva na skladištu','Ersatz auf Lager','Ricambio a magazzino','Резерва на залихама'],
-    installed:['In use','U radu','Im Einsatz','In uso','У раду'],
-    offline:['Out of use','Izvan uporabe','Außer Betrieb','Fuori uso','Ван употребе'],
-    inspection:['Inspection','Pregled','Prüfung','Controllo','Преглед'],
-    ready:['Ready','Spreman','Bereit','Pronto','Спреман'],
-    urgent:['Service due','Potreban servis','Service fällig','Manutenzione necessaria','Потребан сервис'],
-    soon:['Service within 30 days','Servis u 30 dana','Service in 30 Tagen','Manutenzione entro 30 giorni','Сервис у наредних 30 дана'],
-    job:['Service or manufacture','Servis ili izrada','Service oder Fertigung','Manutenzione o produzione','Сервис или израда'],
-    assign:['Assign position','Dodijeli poziciju','Position zuweisen','Assegna posizione','Додели позицију'],
-    edit:['Change position','Promijeni poziciju','Position ändern','Cambia posizione','Промени позицију'],
-    remove:['Remove assignment only','Ukloni samo dodijeljenu poziciju','Nur Zuordnung entfernen','Rimuovi solo assegnazione','Уклони само додељену позицију'],
-    noPlace:['Unassigned','Neraspoređeno','Nicht zugeordnet','Non assegnato','Нераспоређено'],
-    caption:['Schematic layout, not a machine drawing.','Shematski prikaz, nije nacrt stroja.','Schematische Ansicht, keine Maschinenzeichnung.','Schema indicativo, non un disegno macchina.','Шематски приказ, није цртеж машине.'],
-    intro:['Select a roller to assign it to its actual plant, line and machine.','Odaberite valjak i dodijelite mu pogon, liniju i stroj.','Walze auswählen und Werk, Linie und Maschine zuweisen.','Seleziona un rullo per assegnarlo a stabilimento, linea e macchina.','Изаберите ваљак и доделите му погон, линију и машину.'],
-    angle:['Viewing angle','Kut gledanja','Blickwinkel','Angolo di vista','Угао гледања'],
-    empty:['No passports yet.','Još nema putovnica.','Noch keine Pässe.','Nessun passaporto.','Још нема пасоша.'],
-    go:['Open passport','Otvori putovnicu','Pass öffnen','Apri passaporto','Отвори пасош'],
-    location:['Location','Položaj','Standort','Ubicazione','Положај'],
-    note:['Location changes leave the approved specification unchanged.','Promjena pozicije ne mijenja odobrenu specifikaciju.','Die freigegebene Spezifikation bleibt unverändert.','La specifica approvata rimane invariata.','Промена положаја не мења одобрену спецификацију.'],
-    conflict:['Position occupied or assignment changed. Refresh and check the position.','Pozicija je zauzeta ili promijenjena. Osvježite prikaz i provjerite poziciju.','Position belegt oder geändert. Bitte aktualisieren und prüfen.','Posizione occupata o modificata. Aggiorna e verifica.','Позиција је заузета или промењена. Освежите приказ и проверите позицију.'],
-    previous:['Previous group','Prethodna grupa','Vorherige Gruppe','Gruppo precedente','Претходна група'],
-    next:['Next group','Sljedeća grupa','Nächste Gruppe','Gruppo successivo','Следећа група'],
-    all:['All passports','Sve putovnice','Alle Pässe','Tutti i passaporti','Сви пасоши']
+    plant:['Plant','Pogon','Werk','Stabilimento','Погон',"工厂","Usine","Planta","Zakład"],
+    line:['Production line','Proizvodna linija','Produktionslinie','Linea di produzione','Производна линија',"生产线","Ligne de production","Línea de producción","Linia produkcyjna"],
+    machine:['Machine','Stroj','Maschine','Macchina','Машина',"设备","Machine","Máquina","Maszyna"],
+    station:['Position','Pozicija','Position','Posizione','Позиција',"安装位置","Position","Posición","Pozycja"],
+    spare:['Spare in stock','Rezerva na skladištu','Ersatz auf Lager','Ricambio a magazzino','Резерва на залихама',"在库备件","Pièce de rechange en stock","Repuesto en stock","Część zapasowa w magazynie"],
+    installed:['In use','U radu','Im Einsatz','In uso','У раду',"使用中","En service","En uso","W użyciu"],
+    offline:['Out of use','Izvan uporabe','Außer Betrieb','Fuori uso','Ван употребе',"已停用","Hors service","Fuera de uso","Poza eksploatacją"],
+    inspection:['Inspection','Pregled','Prüfung','Controllo','Преглед',"检查中","En inspection","En inspección","W trakcie kontroli"],
+    ready:['Ready','Spreman','Bereit','Pronto','Спреман',"可投入使用","Prêt","Listo","Gotowy do użycia"],
+    urgent:['Service due','Potreban servis','Service fällig','Manutenzione necessaria','Потребан сервис',"保养到期","Entretien à effectuer","Mantenimiento pendiente","Wymagany serwis"],
+    soon:['Service within 30 days','Servis u 30 dana','Service in 30 Tagen','Manutenzione entro 30 giorni','Сервис у наредних 30 дана',"30 天内需保养","Entretien à prévoir sous 30 jours","Mantenimiento en los próximos 30 días","Serwis w ciągu 30 dni"],
+    job:['Service or manufacture','Servis ili izrada','Service oder Fertigung','Manutenzione o produzione','Сервис или израда',"维保或生产","Entretien ou fabrication","Mantenimiento o fabricación","Serwis lub produkcja"],
+    assign:['Assign position','Dodijeli poziciju','Position zuweisen','Assegna posizione','Додели позицију',"分配安装位置","Attribuer une position","Asignar posición","Przypisz pozycję"],
+    edit:['Change position','Promijeni poziciju','Position ändern','Cambia posizione','Промени позицију',"更改安装位置","Modifier la position","Cambiar posición","Zmień pozycję"],
+    remove:['Remove assignment only','Ukloni samo dodijeljenu poziciju','Nur Zuordnung entfernen','Rimuovi solo assegnazione','Уклони само додељену позицију',"仅解除位置分配","Retirer uniquement l’affectation","Quitar solo la asignación","Usuń tylko przypisanie"],
+    noPlace:['Unassigned','Neraspoređeno','Nicht zugeordnet','Non assegnato','Нераспоређено',"未分配","Sans affectation","Sin asignar","Nie przypisano"],
+    caption:['Schematic layout, not a machine drawing.','Shematski prikaz, nije nacrt stroja.','Schematische Ansicht, keine Maschinenzeichnung.','Schema indicativo, non un disegno macchina.','Шематски приказ, није цртеж машине.',"示意图仅展示设备部件的布局。","Vue schématique. Ne pas utiliser comme plan de la machine.","Vista esquemática. No sustituye al plano de la máquina.","Schemat poglądowy rozmieszczenia elementów maszyny."],
+    intro:['Select a product to assign it to a plant, line and machine.','Odaberite proizvod i dodijelite mu pogon, liniju i stroj.','Produkt auswählen und Werk, Linie und Maschine zuweisen.','Seleziona un prodotto per assegnarlo a stabilimento, linea e macchina.','Изаберите производ и доделите му погон, линију и машину.',"请选择产品，并为其指定工厂、生产线和设备。","Sélectionnez un produit pour l’affecter à une usine, une ligne et une machine.","Seleccione un producto para asignarlo a una planta, una línea y una máquina.","Wybierz produkt, aby przypisać go do zakładu, linii i maszyny."],
+    angle:['Viewing angle','Kut gledanja','Blickwinkel','Angolo di vista','Угао гледања',"视角","Angle de vue","Ángulo de visión","Kąt widzenia"],
+    empty:['No passports yet.','Još nema putovnica.','Noch keine Pässe.','Nessun passaporto.','Још нема пасоша.',"暂无产品档案。","Aucun passeport pour le moment.","Aún no hay pasaportes.","Brak paszportów."],
+    go:['Open passport','Otvori putovnicu','Pass öffnen','Apri passaporto','Отвори пасош',"打开产品档案","Ouvrir le passeport","Abrir pasaporte","Otwórz paszport"],
+    location:['Location','Položaj','Standort','Ubicazione','Положај',"位置","Emplacement","Ubicación","Lokalizacja"],
+    note:['Location changes leave the approved specification unchanged.','Promjena pozicije ne mijenja odobrenu specifikaciju.','Die freigegebene Spezifikation bleibt unverändert.','La specifica approvata rimane invariata.','Промена положаја не мења одобрену спецификацију.',"位置变更不会影响已批准的技术规格。","Le changement d’emplacement ne modifie pas la spécification approuvée.","El cambio de ubicación no modifica la especificación aprobada.","Zmiana pozycji nie wpływa na zatwierdzoną specyfikację."],
+    conflict:['Position occupied or assignment changed. Refresh and check the position.','Pozicija je zauzeta ili promijenjena. Osvježite prikaz i provjerite poziciju.','Position belegt oder geändert. Bitte aktualisieren und prüfen.','Posizione occupata o modificata. Aggiorna e verifica.','Позиција је заузета или промењена. Освежите приказ и проверите позицију.',"位置已被占用或分配已更改。请刷新页面并核对位置。","Position occupée ou affectation modifiée. Actualisez la page et vérifiez la position.","La posición está ocupada o la asignación ha cambiado. Actualice la página y compruebe la posición.","Pozycja jest zajęta lub przypisanie uległo zmianie. Odśwież stronę i sprawdź pozycję."],
+    previous:['Previous group','Prethodna grupa','Vorherige Gruppe','Gruppo precedente','Претходна група',"上一组","Groupe précédent","Grupo anterior","Poprzednia grupa"],
+    next:['Next group','Sljedeća grupa','Nächste Gruppe','Gruppo successivo','Следећа група',"下一组","Groupe suivant","Grupo siguiente","Następna grupa"],
+    all:['All passports','Sve putovnice','Alle Pässe','Tutti i passaporti','Сви пасоши',"全部产品档案","Tous les passeports","Todos los pasaportes","Wszystkie paszporty"]
   };
-  const tr=k=>dictionary[k][['en','hr','de','it','sr'].indexOf(context().lang)];
+  const tr=k=>dictionary[k][['en','hr','de','it','sr','zh','fr','es','pl'].indexOf(context().lang)];
+  const nonCylindrical=r=>['seal','component','other'].includes(r.construction);
+  const typeLabel=r=>r.construction?productName(r.construction):'';
   const fields=['plant','line','machine','station'];
   const pin=()=>icon('fleet');
   const nav=()=>'<a href="/#fleet" '+(active()?'aria-current="page"':'')+'>'+pin()+'<span class="rail-name">Fleet</span></a>';
@@ -75,8 +77,8 @@ function makeFleet({text,icon,heading,ask,request,openJob,workDay,sleeveShape,sa
       btn('locate',tr(action(r)),'edit')+'</div><p>'+text(value)+'</p>'+(r.fleet?.spare?'<strong>'+tr('spare')+'</strong>':'')+'</section>';
   }
 
-  // Orthographic projection of parallel shafts in a two-level rack. All cylinders share
-  // the same viewing basis and the end-face aspect varies with the camera yaw.
+  // Schematic symbols share the same projection as the shafts. No dimensions
+  // are inferred from the symbol or from a legacy product reference.
   function machine(rows,focus,offset){
     const theta=angle*Math.PI/180,phi=.34;
     const s=Math.sin(theta),c=Math.cos(theta),p=Math.sin(phi),q=Math.cos(phi);
@@ -92,6 +94,27 @@ function makeFleet({text,icon,heading,ask,request,openJob,workDay,sleeveShape,sa
     };
     const grad=(id,colors)=>'<linearGradient id="fm-'+id+'" x2="0%" y2="100%">'+colors.map((col,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+col+'"/>').join('')+'</linearGradient>';
     const paths=(a,b)=>'<path d="M'+a+'L'+b+'" stroke="#889ab6" stroke-width="19"/><path d="M'+a+'L'+b+'" stroke="#cbd6e8" stroke-width="10"/>';
+    function symbol(type,col){
+      const paint='url(#fm-'+col+')',edge=col==='red'?'#94201c':'#162966';
+      if(type==='other'){
+        // An isometric package for an item of unknown shape.
+        const corner=(x,y,z)=>[(x*s+z*c)*27,(x*c*p-y*q-z*s*p)*27];
+        const face=(points,fill)=>'<polygon points="'+points.join(' ')+'" fill="'+fill+'" stroke="#edf4fd" stroke-width="1.2"/>';
+        const a=corner(-1,1,-1),b=corner(1,1,-1),d=corner(1,1,1),base=corner(1,-1,-1);
+        return face([a,b,base,corner(-1,-1,-1)],edge)+face([b,d,corner(1,-1,1),base],paint)+
+          face([a,b,d,corner(-1,1,1)],paint)+face([corner(-1,1,-.16),corner(-1,1,.16),corner(1,1,.16),corner(1,1,-.16)],'#e8efff');
+      }
+      // Open ring for seals and a toothed wheel for components.
+      const ring=type==='seal';
+      const points=Array.from({length:40},(_,i)=>{
+        const radius=ring?40:i%4<2?41:32,rad=i*Math.PI/20;
+        return [radius*Math.cos(rad),radius*Math.sin(rad)];
+      });
+      const h=ring?23:11;
+      const outline='M'+points.join('L')+'Z M'+h+' 0a'+h+' '+h+' 0 1 1 -'+(2*h)+' 0a'+h+' '+h+' 0 1 1 '+(2*h)+' 0Z';
+      const face=(x,fill)=>'<path transform="translate('+(x*axial)+' 0) scale('+(c*q)+' 1)" d="'+outline+'" fill-rule="evenodd" fill="'+fill+'"/>';
+      return face(-4,edge)+face(2,edge)+face(8,paint)+'<ellipse cx="'+8*axial+'" rx="'+(c*q*(h+2))+'" ry="'+(h+2)+'" fill="none" stroke="#e0edff" stroke-opacity=".75" stroke-width="2"/>';
+    }
     const n=rows.length;
     let rails='',bodies='',labels='';
     for(const x of [-142,142]){
@@ -99,20 +122,21 @@ function makeFleet({text,icon,heading,ask,request,openJob,workDay,sleeveShape,sa
     }
     for(let i=n-1;i>=0;i--){
       const r=rows[i],chosen=r===focus,xy=point(i,0);
-      const sleeve=sleeveShape(r);
+      const compact=nonCylindrical(r),sleeve=!compact&&sleeveShape(r);
       if(!(i%2)){
         const z=(Math.floor(i/2)-(count-1)/2)*182;
         rails+=paths(xyz(-142,-130,z),xyz(-142,89,z))+paths(xyz(-142,-130,z),xyz(142,-130,z));
       }
       const col=chosen?'red':'blue';
-      const [bx,by]=point(i,178);
-      bodies+='<g class="fm-body" data-slot="'+i+'" transform="translate('+xy+') rotate('+turn+')">'+
-        (sleeve?'':cylinder(-159,-97,10,'steel','#94a7be'))+cylinder(-113,113,34,col,chosen?'#ae2e29':'#1f367b')+
+      const [bx,by]=point(i,compact?146:178);
+      const product=compact?r.construction:sleeve?'sleeve':'roller';
+      bodies+='<g class="fm-body" data-slot="'+i+'" data-product="'+product+'" transform="translate('+xy+') rotate('+(product==='other'?0:turn)+')">'+
+        (compact?symbol(product,col):(sleeve?'':cylinder(-159,-97,10,'steel','#94a7be'))+cylinder(-113,113,34,col,chosen?'#ae2e29':'#1f367b')+
         cylinder(113,114,27,'steel','#d0d8e5')+
         (sleeve?'<ellipse cx="'+(114*axial)+'" cy="0" rx="'+(20*c*q)+'" ry="20" fill="#142240"/>':
           cylinder(114,136,14,'steel','#7085a2')+cylinder(136,158,10,'steel','#aebcce')+
-          '<ellipse cx="'+(158*axial)+'" rx="'+(4*c*q)+'" ry="4" fill="#35486a"/>')+'</g>';
-      labels+='<g class="fm-button fm-'+status(r)+'" role="button" tabindex="0" aria-pressed="'+chosen+'" aria-label="'+text(key(i)+' · '+r.ref+' · '+tr(status(r)))+'" data-slot="'+i+'" transform="translate('+bx+' '+by+')">'+
+          '<ellipse cx="'+(158*axial)+'" rx="'+(4*c*q)+'" ry="4" fill="#35486a"/>'))+'</g>';
+      labels+='<g class="fm-button fm-'+status(r)+'" role="button" tabindex="0" aria-pressed="'+chosen+'" aria-label="'+text([key(i),typeLabel(r),r.ref,tr(status(r))].filter(Boolean).join(' · '))+'" data-slot="'+i+'" transform="translate('+bx+' '+by+')">'+
         '<circle r="23" fill="var(--paper)" stroke="currentColor" stroke-width="3"/><text text-anchor="middle" y="7" fill="currentColor" font-size="19" font-weight="750">'+key(i)+'</text></g>';
     }
     return '<svg class="fm-machine" role="group" aria-label="'+tr('machine')+'" viewBox="0 0 760 448"><defs>'+
@@ -150,7 +174,7 @@ function makeFleet({text,icon,heading,ask,request,openJob,workDay,sleeveShape,sa
     const pager=group.length>6?'<div class="fm-pager"><button id="fm-prev" '+(!first?'disabled':'')+' aria-label="'+tr('previous')+'">←</button>'+
       (first+1)+'–'+(first+rows.length)+' / '+group.length+'<button id="fm-next" '+(first+6>=group.length?'disabled':'')+' aria-label="'+tr('next')+'">→</button></div>':'';
     const place=selected.fleet?.plant;
-    const meta=r=>[r.fleet?.station,r.fleet?.spare&&status(r)!=='spare'?tr('spare'):'',r.cover,r.size||(r.diameter?'Ø '+r.diameter+' mm':'')].filter(Boolean).map(text).join(' · ');
+    const meta=r=>[r.fleet?.station,typeLabel(r),r.fleet?.spare&&status(r)!=='spare'?tr('spare'):'',r.cover,r.size||(!nonCylindrical(r)&&r.diameter?'Ø '+r.diameter+' mm':'')].filter(Boolean).map(text).join(' · ');
     const info=r=>'<span class="fm-summary"><span><strong>'+text(r.ref)+'</strong><small>'+meta(r)+'</small></span>'+badge(r)+'</span>';
     view.innerHTML=title+'<div class="fm-filters">'+filters+'</div>'+
       '<div class="fm-board"><section class="panel box fm-stage"><div class="spread"><h2>'+text(selected.fleet?.machine||tr('noPlace'))+'</h2><span class="hint">'+text(company?.name)+'</span></div>'+
