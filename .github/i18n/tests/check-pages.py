@@ -118,9 +118,13 @@ for url in urls:
             assert d.find(id=link['href'][1:]),(url,link['href'])
         for img in d.select('.rt-knives img'):
             assert img['src'].startswith('/images/') and Path(img['src'][1:]).is_file(),(url,img['src'])
-        suffix='nozevi' if lang=='hr' else 'knives'
+        suffix={'hr':'nozevi','en':'knives'}.get(lang,'knives-'+codes[lang].strip('/'))
         pdf='/documents/roller-technic-'+suffix+'.pdf'
-        assert len(d.select(f'.rt-knives a[download][href="{pdf}"]'))==2,url
+        downloads=d.select('.rt-knives a[download]')
+        assert len(downloads)==2,url
+        for link in downloads:
+            assert link['href']==pdf and link['hreflang']==lang and link['type']=='application/pdf',url
+            assert link.get_text(strip=True) and '· EN' not in link.get_text(strip=True),url
         assert Path(pdf[1:]).read_bytes().startswith(b'%PDF-'),pdf
     if key=='/services/new-cores-service.html':
         assert len(d.select('.rt-cores .button-group-3 a[href*="#for-new-cores-service-"]'))==5,url

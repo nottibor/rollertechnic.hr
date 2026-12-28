@@ -14,7 +14,11 @@ SLUGS = (
     "cutting-sleeves", "custom-circular",
 )
 HERO = "/images/industrial-knives.webp"
-PDF = {"hr": "/documents/roller-technic-nozevi.pdf", "en": "/documents/roller-technic-knives.pdf"}
+PDF = {
+    "hr": "/documents/roller-technic-nozevi.pdf",
+    "en": "/documents/roller-technic-knives.pdf",
+    **{lang: f"/documents/roller-technic-knives-{lang}.pdf" for lang in ("it", "de", "zh", "fr", "es", "pl", "sr")},
+}
 LABELS = {
     "en": ("Knife types", "Specifications", "Steel comparison", "What to send with your enquiry"),
     "hr": ("Vrste noževa", "Tehnički podaci", "Usporedba čelika", "Što priložiti upitu"),
@@ -104,9 +108,9 @@ def navigation(d, edition, file):
 
 def catalogue(lang):
     t = DATA[lang]
-    language = "hr" if lang == "hr" else "en"
-    caption = esc(t["catalogue"]) + (" · EN" if lang != language else "")
-    return f'''<a class="kn-download" href="{PDF[language]}" hreflang="{language}" type="application/pdf" download>
+    language = {"zh": "zh-Hans", "sr": "sr-Cyrl"}.get(lang, lang)
+    caption = esc(t["catalogue"])
+    return f'''<a class="kn-download" href="{PDF[lang]}" hreflang="{language}" type="application/pdf" download>
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{caption}</a>'''
