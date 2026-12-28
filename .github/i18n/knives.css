@@ -116,3 +116,60 @@ html:lang(zh) .rt-knives :is(h1,h2,h3) {letter-spacing:0}
   .rt-knives .kn-visual img {max-width:275px}
   .rt-knives .kn-grades a {padding:9px 12px}
 }
+
+/* A single disclosure keeps the cards visible without making people scroll
+   through the full range to reach a specific item on a phone. */
+.rt-knives .kn-index {
+  background:var(--pref-bg);border:var(--edge);border-radius:12px;
+  margin:0 0 20px;padding:0 var(--inset)
+}
+.kn-index summary {gap:10px}
+.kn-index summary b {
+  color:var(--pref-sub);font-size:14px;line-height:1.5;
+  padding:2px 7px;border-radius:6px;background:var(--pref-on);margin-right:auto
+}
+.kn-index summary:after {margin-left:auto}
+.rt-knives .kn-index nav {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;
+  padding-block:24px 18px;border-top:var(--edge)
+}
+.kn-index nav>div:first-child {grid-column:span 2}
+.rt-knives .kn-index h3 {font:690 16px/1.35 var(--face);margin-bottom:10px;letter-spacing:-.02em}
+.rt-knives .kn-index ul {padding:0;list-style:none;margin:0}
+.kn-index nav>div:first-child ul {display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:1fr;column-gap:16px}
+.rt-knives .kn-index li {margin:0}
+.kn-index li a {
+  display:flex;align-items:center;gap:10px;font-size:14px;font-weight:570;
+  min-height:44px;line-height:1.35;padding:7px 5px;border-radius:7px
+}
+.kn-index li a:is(:hover,:focus-visible) {background:var(--pref-on)}
+.kn-index li span {color:var(--pref-sub);font-weight:600;font-variant-numeric:tabular-nums}
+.rt-knives .kn-services {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  gap:20px;border-top:var(--edge);align-items:start;padding-top:var(--gap)
+}
+.rt-knives .kn-services h2 {font-size:clamp(24px,2.5vw,32px)}
+.rt-knives .kn-services p {max-width:70ch;font-size:17px}
+@media(min-width:1024px) {
+  /* Let the last made-to-order family use the full remaining row. */
+  .rt-knives .kn-card:last-child:nth-child(3n+1) {
+    grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+    grid-template-rows:auto 1fr auto auto;column-gap:calc(20px + var(--inset))
+  }
+  .rt-knives .kn-card:last-child .kn-visual {
+    grid-area:1 / 1 / 5 / 2;align-self:start;margin-bottom:0
+  }
+  .rt-knives .kn-card:last-child h3 {margin-top:8px}
+}
+@media(max-width:1023px) {
+  .rt-knives .kn-index nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767px) {
+  .rt-knives .kn-index {margin-bottom:14px}
+  .rt-knives .kn-services {grid-template-columns:100%;gap:12px}
+}
+@media(max-width:630px) {
+  .rt-knives .kn-index nav {grid-template-columns:100%;gap:18px}
+  .kn-index nav>div:first-child {grid-column:auto}
+  .kn-index nav>div:first-child ul {display:block}
+}

@@ -8,7 +8,11 @@ from bs4 import BeautifulSoup
 
 FILE = "services/industrial-knives.html"
 DATA = json.loads(Path(__file__).with_name("knife-data.json").read_text())
-SLUGS = ("dished", "bottom", "circular", "crush", "perforating", "rotary-shear", "straight", "custom", "punching")
+SLUGS = (
+    "dished", "bottom", "circular", "crush", "perforating", "rotary-shear", "straight", "custom",
+    "punching", "shear-pairs", "embossing", "granulator", "perforating-blades", "plezer",
+    "cutting-sleeves", "custom-circular",
+)
 HERO = "/images/industrial-knives.webp"
 PDF = {"hr": "/documents/roller-technic-nozevi.pdf", "en": "/documents/roller-technic-knives.pdf"}
 LABELS = {
@@ -22,6 +26,38 @@ LABELS = {
     "pl": ("Rodzaje noży", "Dane techniczne", "Porównanie gatunków stali", "Co dołączyć do zapytania"),
     "sr": ("Врсте ножева", "Технички подаци", "Поређење челика", "Шта приложити уз упит"),
 }
+
+
+# The catalogue numbers are shared by the illustrations, printed index and links.
+INDEX = ((1, 2, 3, 4, 5, 6, 15, 16), (7, 10, 12, 13), (8, 9, 11, 14))
+INDEX_LABELS = {
+    "en": ("Jump to a knife type", "Circular knives and sleeves", "Blades and shears", "Special tools"),
+    "hr": ("Odaberite vrstu noža", "Kružni noževi i tuljci", "Oštrice i škare", "Posebni alati"),
+    "it": ("Vai al tipo di lama", "Lame circolari e manicotti", "Lame e cesoie", "Utensili speciali"),
+    "de": ("Messertyp auswählen", "Kreismesser und Schneidhülsen", "Klingen und Scheren", "Sonderwerkzeuge"),
+    "zh": ("按刀具类型查找", "圆刀与切割套筒", "刀片与剪切刀具", "专用工具"),
+    "fr": ("Choisir un type de lame", "Lames circulaires et manchons", "Lames et cisailles", "Outils spéciaux"),
+    "es": ("Elegir tipo de cuchilla", "Cuchillas circulares y manguitos", "Hojas y cizallas", "Herramientas especiales"),
+    "pl": ("Wybierz typ noża", "Noże krążkowe i tuleje", "Ostrza i nożyce", "Narzędzia specjalne"),
+    "sr": ("Изаберите врсту ножа", "Кружни ножеви и чауре", "Сечива и маказе", "Посебни алати"),
+}
+
+
+def family_index(lang):
+    action, *categories = INDEX_LABELS[lang]
+    groups = DATA[lang]["groups"]
+    assert sorted(n for entries in INDEX for n in entries) == list(range(1, len(groups) + 1))
+    columns = []
+    for title, entries in zip(categories, INDEX):
+        links = "".join(
+            f'<li><a href="#{SLUGS[n-1]}"><span aria-hidden="true">{n:02d}</span>'
+            f'{esc(groups[n-1]["name"])}</a></li>' for n in entries
+        )
+        columns.append(f'<div><h3>{title}</h3><ul>{links}</ul></div>')
+    return f'''<details class="kn-index">
+      <summary><span>{action}</span><b>{len(groups)}</b></summary>
+      <nav aria-label="{action}">{"".join(columns)}</nav>
+    </details>'''
 
 
 def navigation(d, edition, file):
@@ -98,6 +134,7 @@ def render(edition, heading, contact):
         features = "".join(f"<li>{esc(val)}</li>" for val in group["features"])
         uses = ("、" if lang == "zh" else " · ").join(map(esc, group["uses"]))
         links = "".join(f'<a href="#{grades[val]}">{esc(val)}</a>' for val in group["grades"])
+        materials = f'<dt>{esc(t["materials"])}</dt><dd class="kn-grades">{links}</dd>' if links else ""
         cards.append(f'''<article class="kn-card" id="{slug}" data-scroll="mid" tabindex="-1" aria-labelledby="name-{slug}">
           <div class="kn-visual">
             <div class="kn-label"><span aria-hidden="true">{n:02d}</span>
@@ -109,8 +146,7 @@ def render(edition, heading, contact):
           <details>
             <summary aria-labelledby="spec-{slug} name-{slug}"><span id="spec-{slug}">{specs}</span></summary>
             <ul>{features}</ul>
-            <dl><dt>{esc(t["industries"])}</dt><dd>{uses}</dd>
-              <dt>{esc(t["materials"])}</dt><dd class="kn-grades">{links}</dd></dl>
+            <dl><dt>{esc(t["industries"])}</dt><dd>{uses}</dd>{materials}</dl>
           </details>
           <a class="kn-ask" href="{contact}#for-{intent}" aria-labelledby="ask-{slug} name-{slug}">
             <span id="ask-{slug}">{esc(t["cta"])}</span><span aria-hidden="true">↗</span></a>
@@ -126,6 +162,7 @@ def render(edition, heading, contact):
       <section id="knives" aria-labelledby="kn-title">
         <div class="kn-bar"><h2 id="kn-title">{groups}</h2>
           <a href="#steels">{steels} <span aria-hidden="true">↓</span></a></div>
+        {family_index(lang)}
         <div class="kn-grid">{"".join(cards)}</div>
       </section>
       <section id="steels" data-scroll="mid" tabindex="-1" aria-labelledby="steel-title">
@@ -134,6 +171,10 @@ def render(edition, heading, contact):
           <table aria-labelledby="steel-title"><thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table>
         </div>
         <p>{esc(t["materialNote"])}</p>
+      </section>
+      <section class="kn-services" aria-labelledby="service-title">
+        <h2 id="service-title">{esc(t["services"]["title"])}</h2>
+        <p>{esc(t["services"]["text"])}</p>
       </section>
       <section class="kn-brief">
         <div><h2>{brief}</h2><p>{esc(t["advice"])}</p></div>{quote}

@@ -95,7 +95,11 @@ for url in urls:
         assert d.select_one(f'a.rt-knife-tile[href="{knife_path}"],.rt-knife-tile a[href="{knife_path}"]'),url
     if name==knife_path:
         assert image.endswith('/industrial-knives.jpg'),url
-        assert len(d.select('.rt-knives .kn-card details'))==9,url
+        knife_cards=d.select('.rt-knives .kn-card')
+        assert len(knife_cards)==len(d.select('.rt-knives .kn-card details'))==16,url
+        anchors=[a['href'] for a in d.select('.kn-index nav a')]
+        assert sorted(anchors)==sorted('#'+card['id'] for card in knife_cards),url
+        assert d.select_one('.kn-services h2').get_text(strip=True) and d.select_one('.kn-services p').get_text(strip=True),url
         assert len(d.select('.rt-knives tbody tr'))==11,url
         quote=BeautifulSoup(Path(codes[lang].strip('/'),'contact-and-quote.html').read_text(),'html.parser')
         intents=json.loads(quote.select_one('#q-product')['data-products'])
@@ -103,11 +107,13 @@ for url in urls:
         assert intents['industrial-knives']==title,url
         contact=codes[lang]+'/contact-and-quote.html#for-'
         assert len(d.select(f'.rt-knives a[href="{contact}industrial-knives"]'))==2,url
-        for n,card in enumerate(d.select('.kn-card'),1):
+        for n,card in enumerate(knife_cards,1):
             intent='industrial-knives-'+card['id']
             assert card.select_one('.kn-ask')['href']==contact+intent,url
             assert intents[intent]==title+' · '+card.h3.get_text(strip=True),url
             assert card.img['src']==f'/images/blade-{n}.svg',url
+            assert all(el.get_text(strip=True) for el in card.select('dd')),url
+            assert bool(card.select('.kn-grades a'))==(n<=9),url
         for link in d.select('.rt-knives a[href^="#"]'):
             assert d.find(id=link['href'][1:]),(url,link['href'])
         for img in d.select('.rt-knives img'):

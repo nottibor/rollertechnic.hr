@@ -44,7 +44,7 @@
       },
       {
         "name": "Donji kružni noževi",
-        "summary": "Donji nož služi kao protunož pri uzdužnom rezanju. Za odabir provjerite kako naliježe na osovinu i s kojim gornjim nožem radi.",
+        "summary": "Donji nož služi kao protunož pri rezanju ili obrezivanju trake. Uz mjere navedite profil, tvrdoću i tip gornjeg noža.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Širina prstena",
@@ -61,7 +61,11 @@
           "Prerada peradi",
           "Koža",
           "Tepisi",
-          "Brusni materijali"
+          "Brusni materijali",
+          "Karton",
+          "Laminati",
+          "Netkani materijali",
+          "Kompoziti"
         ],
         "grades": [
           "1.2067",
@@ -77,7 +81,7 @@
       },
       {
         "name": "Kružni noževi",
-        "summary": "Za kontinuirano rezanje materijala u pokretu. Kod jednostranog brušenja na nacrtu označite stranu oštrice.",
+        "summary": "Za uzdužno i poprečno rezanje ili obrezivanje rubova. Pri jednostranom brušenju označite stranu oštrice.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Jednostrano brušenje",
@@ -94,7 +98,12 @@
           "Prerada peradi",
           "Koža",
           "Tepisi",
-          "Brusni materijali"
+          "Brusni materijali",
+          "Karton",
+          "Laminati",
+          "Netkani materijali",
+          "Kompoziti",
+          "Aluminijske i bakrene folije"
         ],
         "grades": [
           "1.2067",
@@ -136,8 +145,8 @@
         ]
       },
       {
-        "name": "Perforatorski noževi",
-        "summary": "Razmaci između zuba ostavljaju spojeve koji drže materijal do trganja. Na uzorku označite željenu liniju odvajanja.",
+        "name": "Kružni perforatori",
+        "summary": "Rotacijski nož uz protovaljak stvara liniju za trganje ili ventilacijske otvore. Navedeni promjer vrijedi za kružnu izvedbu.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Korak zuba",
@@ -154,7 +163,12 @@
           "Prerada peradi",
           "Koža",
           "Tepisi",
-          "Brusni materijali"
+          "Brusni materijali",
+          "Papirna konfekcija",
+          "Etikete",
+          "Samoljepljive trake",
+          "Netkani materijali",
+          "Higijenski proizvodi"
         ],
         "grades": [
           "1.2067",
@@ -170,7 +184,7 @@
       },
       {
         "name": "Noževi kružnih škara",
-        "summary": "Par rotirajućih noževa razdvaja materijal na trake. Za provjeru para pošaljite mjere obaju noževa.",
+        "summary": "Rotirajući gornji nož reže uz nepomičan ili sporiji donji nož. Za provjeru para navedite preklop i kut rezanja.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Gornji i donji nož",
@@ -187,7 +201,12 @@
           "Prerada peradi",
           "Koža",
           "Tepisi",
-          "Brusni materijali"
+          "Brusni materijali",
+          "Karton",
+          "Aluminijske i bakrene folije",
+          "Netkani materijali",
+          "Laminati",
+          "Premotavanje"
         ],
         "grades": [
           "1.2067",
@@ -201,7 +220,7 @@
       },
       {
         "name": "Ravni noževi",
-        "summary": "Vrsta ruba određuje hoće li nož razdvojiti materijal ili ostaviti liniju za trganje. Na nacrtu označite položaj prihvata.",
+        "summary": "Za giljotine, poprečne rezače i leteće škare. Na nacrtu označite prihvat i tolerancije ravnosti i paralelnosti.",
         "size": "L ≤ 800 mm",
         "features": [
           "Glatki ili perforirani rub",
@@ -218,7 +237,13 @@
           "Prerada peradi",
           "Koža",
           "Tepisi",
-          "Brusni materijali"
+          "Brusni materijali",
+          "Karton",
+          "Netkani materijali",
+          "Kompoziti",
+          "Laminati",
+          "Drvo",
+          "Izolacija"
         ],
         "grades": [
           "1.2067",
@@ -234,7 +259,7 @@
       },
       {
         "name": "Specijalni noževi",
-        "summary": "Za strojeve s posebnim prihvatom ili nestandardnom linijom reza. Pošaljite skicu na kojoj se vidi kako nož ulazi u materijal.",
+        "summary": "Pojedinačni noževi i male serije za složene rezove ili ograničen prostor. Za procjenu pošaljite nacrt, podatke o materijalu i opterećenju.",
         "size": "Prema nacrtu",
         "features": [
           "Oblik oštrice po mjeri",
@@ -251,7 +276,12 @@
           "Prerada peradi",
           "Koža",
           "Tepisi",
-          "Brusni materijali"
+          "Brusni materijali",
+          "Laminati",
+          "Kompoziti",
+          "Ojačani tekstil",
+          "Farmacija",
+          "Recikliranje"
         ],
         "grades": [
           "1.2067",
@@ -297,6 +327,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Škarske oštrice i protuoštrice",
+        "summary": "Pomična oštrica prolazi uz protuoštricu i odvaja materijal smicanjem. Za provjeru zazora pošaljite presjek para.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Ravne ili profilirane oštrice",
+          "Paralelnost i zazor"
+        ],
+        "uses": [
+          "Papir",
+          "Karton",
+          "Plastika",
+          "Folije",
+          "Ambalaža",
+          "Laminati",
+          "Tekstil",
+          "Netkani materijali",
+          "Gumeni proizvodi",
+          "Kompoziti",
+          "Metali i folije"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Alati za utiskivanje",
+        "summary": "Pritisak oblikuje reljef, logotip ili teksturu bez uklanjanja materijala. Navedite dubinu i razmak uzorka.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Par matrica za utiskivanje",
+          "Profilirani valjci ili kotači"
+        ],
+        "uses": [
+          "Ambalaža",
+          "Papir",
+          "Papirna konfekcija",
+          "Plastika",
+          "Folije",
+          "Tekstil",
+          "Netkani materijali",
+          "Automobilska industrija",
+          "Laminati"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Noževi za drobilice",
+        "summary": "Rotorski i statorski noževi usitnjavaju materijal u drobilicama i granulatorima. Navedite ulazni materijal i željenu granulaciju.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Pomični nož ili fiksni protunož",
+          "Kut zahvata i profil brida"
+        ],
+        "uses": [
+          "Recikliranje",
+          "Obrada otpada",
+          "Plastika",
+          "Gumeni proizvodi",
+          "Papir",
+          "Karton",
+          "Tekstil",
+          "Drvo",
+          "Prehrana",
+          "Metali i folije",
+          "Automobilska industrija",
+          "Elektronički otpad"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Perforacijske oštrice",
+        "summary": "Niz kratkih rezova određuje gdje će se materijal poderati. Za ravnu oštricu navedite duljinu i željenu silu trganja.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Ravna ili rotacijska izvedba",
+          "Oblik, dubina i korak zuba",
+          "Alatni i nehrđajući čelici te čelici iz praha"
+        ],
+        "uses": [
+          "Ambalaža",
+          "Papir",
+          "Papirna konfekcija",
+          "Folije",
+          "Etikete",
+          "Samoljepljive trake",
+          "Netkani materijali",
+          "Higijenski proizvodi",
+          "Tekstil"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Plezer noževi",
+        "summary": "Vrh ulazi između slojeva trake i razdvaja ih bez potpunog presijecanja. Na uzorku označite slojeve koje želite odvojiti.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Oblik vrha i kut razdvajanja",
+          "Završna obrada klizne površine"
+        ],
+        "uses": [
+          "Papir",
+          "Karton",
+          "Ambalaža",
+          "Laminati",
+          "Folije",
+          "Netkani materijali",
+          "Tekstil",
+          "Premazane folije",
+          "Kompoziti",
+          "Premotavanje"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Rezni tuljci",
+        "summary": "Jedan ili više reznih bridova na tuljku omogućuje obrezivanje ili istodobno rezanje više traka. Navedite razmak rezova.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Kaljeni cilindri ili brušeni prstenovi",
+          "Tuljci s izmjenjivim noževima"
+        ],
+        "uses": [
+          "Papir",
+          "Karton",
+          "Ambalaža",
+          "Folije",
+          "Aluminijske i bakrene folije",
+          "Netkani materijali",
+          "Tekstil",
+          "Etikete",
+          "Samoljepljive trake",
+          "Kartonske jezgre"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Specijalni kružni noževi",
+        "summary": "Za ljepljive slojeve, visoke temperature ili nestandardne prihvate. Uz nacrt navedite radnu brzinu i temperaturu.",
+        "size": "Prema nacrtu",
+        "features": [
+          "Promjer, debljina i profil zuba",
+          "Rasterećenja i prevlake po primjeni",
+          "Alatni, nehrđajući i brzorezni čelici te čelici iz praha"
+        ],
+        "uses": [
+          "Laminati",
+          "Kompoziti",
+          "Premazane folije",
+          "Samoljepljive trake",
+          "Ojačani tekstil",
+          "Netkani materijali",
+          "Tekstil",
+          "Ambalaža"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -397,7 +582,11 @@
       "AFNOR",
       "Druge oznake"
     ],
-    "materialNote": "Oznake služe za usporedbu. Prije narudžbe provjerite odgovara li čelik vašoj primjeni. Slične oznake ne jamče zamjenjivost."
+    "materialNote": "Oznake služe za usporedbu. Prije narudžbe provjerite odgovara li čelik vašoj primjeni. Slične oznake ne jamče zamjenjivost.",
+    "services": {
+      "title": "Oštrenje i obnova",
+      "text": "Uz nove noževe, uključujući one za tisak i poljoprivredu, nudimo pregled postojećih. Procjenjujemo mogućnost oštrenja, prebrušavanja i obnove prema izvornim kutovima i tolerancijama s nacrta te preporučujemo razmak između brušenja."
+    }
   },
   "en": {
     "title": "Industrial knives",
@@ -444,7 +633,7 @@
       },
       {
         "name": "Bottom slitter knives",
-        "summary": "The bottom knife works against the upper blade during slitting. Check its fit on the shaft and identify the mating top knife.",
+        "summary": "The bottom knife supports the cut during slitting or trimming. Include the profile, hardness and type of upper knife with your dimensions.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Ring width",
@@ -461,7 +650,11 @@
           "Poultry processing",
           "Leather",
           "Carpets",
-          "Abrasives"
+          "Abrasives",
+          "Board",
+          "Laminates",
+          "Nonwovens",
+          "Composites"
         ],
         "grades": [
           "1.2067",
@@ -477,7 +670,7 @@
       },
       {
         "name": "Circular knives",
-        "summary": "For continuous cutting of moving material. For a single bevel, mark the ground face on the drawing.",
+        "summary": "For slitting, cross-cutting or trimming. For a single bevel, mark the ground face on the drawing.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Single bevel",
@@ -494,7 +687,12 @@
           "Poultry processing",
           "Leather",
           "Carpets",
-          "Abrasives"
+          "Abrasives",
+          "Board",
+          "Laminates",
+          "Nonwovens",
+          "Composites",
+          "Aluminium and copper foil"
         ],
         "grades": [
           "1.2067",
@@ -536,8 +734,8 @@
         ]
       },
       {
-        "name": "Perforating knives",
-        "summary": "Gaps between the teeth leave small ties that hold the material together until it is torn. Mark the tear line on a sample.",
+        "name": "Rotary perforators",
+        "summary": "A wheel working against an anvil roll creates tear lines or vents. The diameter limit applies to the circular version.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Tooth pitch",
@@ -554,7 +752,12 @@
           "Poultry processing",
           "Leather",
           "Carpets",
-          "Abrasives"
+          "Abrasives",
+          "Tissue",
+          "Labels",
+          "Adhesive tapes",
+          "Nonwovens",
+          "Hygiene products"
         ],
         "grades": [
           "1.2067",
@@ -570,7 +773,7 @@
       },
       {
         "name": "Rotary shear knives",
-        "summary": "Two rotating knives shear material into strips. Send the dimensions of both knives so the pair can be checked.",
+        "summary": "The upper knife rotates against a stationary or slower bottom knife. Specify the overlap and cutting angle for the pair.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Upper and lower knife",
@@ -587,7 +790,12 @@
           "Poultry processing",
           "Leather",
           "Carpets",
-          "Abrasives"
+          "Abrasives",
+          "Board",
+          "Aluminium and copper foil",
+          "Nonwovens",
+          "Laminates",
+          "Rewinding"
         ],
         "grades": [
           "1.2067",
@@ -601,7 +809,7 @@
       },
       {
         "name": "Straight knives",
-        "summary": "The edge determines whether the blade separates the material or leaves a tear line. Mark the mounting points on your drawing.",
+        "summary": "For guillotines, cross-cutters and flying shears. Mark the mounting points and flatness and parallelism tolerances on the drawing.",
         "size": "L ≤ 800 mm",
         "features": [
           "Plain or perforating edge",
@@ -618,7 +826,13 @@
           "Poultry processing",
           "Leather",
           "Carpets",
-          "Abrasives"
+          "Abrasives",
+          "Board",
+          "Nonwovens",
+          "Composites",
+          "Laminates",
+          "Wood",
+          "Insulation"
         ],
         "grades": [
           "1.2067",
@@ -634,7 +848,7 @@
       },
       {
         "name": "Custom knives",
-        "summary": "For machines with a special mounting or an unusual cut profile. Include a sketch showing how the knife enters the material.",
+        "summary": "One-offs and short runs for complex cuts or tight installations. Send a drawing, the material specification and load for assessment.",
         "size": "To drawing",
         "features": [
           "Custom blade profile",
@@ -651,7 +865,12 @@
           "Poultry processing",
           "Leather",
           "Carpets",
-          "Abrasives"
+          "Abrasives",
+          "Laminates",
+          "Composites",
+          "Reinforced textiles",
+          "Pharmaceuticals",
+          "Recycling"
         ],
         "grades": [
           "1.2067",
@@ -697,6 +916,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Shear blades and counterblades",
+        "summary": "A moving blade passes the counterblade to shear the material. Send a cross-section of the pair to check clearance.",
+        "size": "To drawing",
+        "features": [
+          "Straight or profiled blades",
+          "Parallelism and clearance"
+        ],
+        "uses": [
+          "Paper",
+          "Board",
+          "Plastics",
+          "Films and foils",
+          "Packaging",
+          "Laminates",
+          "Textiles",
+          "Nonwovens",
+          "Rubber products",
+          "Composites",
+          "Metals and foils"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Embossing tools",
+        "summary": "Pressure forms a raised or recessed logo, pattern or texture without removing material. Specify the depth and repeat distance.",
+        "size": "To drawing",
+        "features": [
+          "Matched dies",
+          "Profiled rollers or wheels"
+        ],
+        "uses": [
+          "Packaging",
+          "Paper",
+          "Tissue",
+          "Plastics",
+          "Films and foils",
+          "Textiles",
+          "Nonwovens",
+          "Automotive",
+          "Laminates"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Shredder knives",
+        "summary": "Rotor and stator knives reduce material in shredders and granulators. Specify the feedstock and target particle size.",
+        "size": "To drawing",
+        "features": [
+          "Moving blade or fixed counterblade",
+          "Bite angle and edge profile"
+        ],
+        "uses": [
+          "Recycling",
+          "Waste processing",
+          "Plastics",
+          "Rubber products",
+          "Paper",
+          "Board",
+          "Textiles",
+          "Wood",
+          "Food processing",
+          "Metals and foils",
+          "Automotive",
+          "Electronic waste"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Perforating blades",
+        "summary": "Short cuts define a tear line. For straight blades, specify the length and required tear force.",
+        "size": "To drawing",
+        "features": [
+          "Straight or rotary design",
+          "Tooth shape, depth and pitch",
+          "Tool, stainless and powder metallurgy steels"
+        ],
+        "uses": [
+          "Packaging",
+          "Paper",
+          "Tissue",
+          "Films and foils",
+          "Labels",
+          "Adhesive tapes",
+          "Nonwovens",
+          "Hygiene products",
+          "Textiles"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Plezer knives",
+        "summary": "The tip opens layers of a moving web without cutting all the way through. Mark the layers to separate on a sample.",
+        "size": "To drawing",
+        "features": [
+          "Tip shape and separation angle",
+          "Sliding surface finish"
+        ],
+        "uses": [
+          "Paper",
+          "Board",
+          "Packaging",
+          "Laminates",
+          "Films and foils",
+          "Nonwovens",
+          "Textiles",
+          "Coated films",
+          "Composites",
+          "Rewinding"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Cutting sleeves",
+        "summary": "One or more edges on a shaft-mounted sleeve trim or slit several strips at once. Specify the spacing between cuts.",
+        "size": "To drawing",
+        "features": [
+          "Hardened cylinders or ground rings",
+          "Sleeves with replaceable knives"
+        ],
+        "uses": [
+          "Paper",
+          "Board",
+          "Packaging",
+          "Films and foils",
+          "Aluminium and copper foil",
+          "Nonwovens",
+          "Textiles",
+          "Labels",
+          "Adhesive tapes",
+          "Cardboard cores"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Custom circular knives",
+        "summary": "For sticky coatings, high temperatures or non-standard mounts. Include the operating speed and temperature with your drawing.",
+        "size": "To drawing",
+        "features": [
+          "Diameter, thickness and tooth profile",
+          "Reliefs and coatings to suit the job",
+          "Tool, stainless, high-speed and powder metallurgy steels"
+        ],
+        "uses": [
+          "Laminates",
+          "Composites",
+          "Coated films",
+          "Adhesive tapes",
+          "Reinforced textiles",
+          "Nonwovens",
+          "Textiles",
+          "Packaging"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -797,7 +1171,11 @@
       "AFNOR",
       "Other codes"
     ],
-    "materialNote": "Use these designations as a guide. Confirm the grade for your application before ordering. Similar grades may not be interchangeable."
+    "materialNote": "Use these designations as a guide. Confirm the grade for your application before ordering. Similar grades may not be interchangeable.",
+    "services": {
+      "title": "Sharpening and reconditioning",
+      "text": "We supply new knives for applications including printing and agriculture. After inspection we assess sharpening, regrinding or reconditioning to the original angles and drawing tolerances and recommend regrinding intervals."
+    }
   },
   "it": {
     "title": "Lame industriali",
@@ -844,7 +1222,7 @@
       },
       {
         "name": "Controlame circolari",
-        "summary": "La controlama lavora insieme alla lama superiore nel taglio longitudinale. Verifica il montaggio sull’albero e il tipo di lama superiore.",
+        "summary": "La controlama sostiene il taglio durante la rifilatura o il taglio longitudinale. Indica profilo, durezza e tipo di lama superiore.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Larghezza dell’anello",
@@ -861,7 +1239,11 @@
           "Lavorazione del pollame",
           "Pelle",
           "Tappeti",
-          "Abrasivi"
+          "Abrasivi",
+          "Cartone",
+          "Laminati",
+          "Tessuti non tessuti",
+          "Compositi"
         ],
         "grades": [
           "1.2067",
@@ -877,7 +1259,7 @@
       },
       {
         "name": "Lame circolari",
-        "summary": "Per il taglio continuo di materiale in movimento. Per le lame a bisello singolo, indica il lato affilato sul disegno.",
+        "summary": "Per tagli longitudinali, trasversali e rifilatura. Con il bisello singolo, indica sul disegno il lato affilato.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Bisello singolo",
@@ -894,7 +1276,12 @@
           "Lavorazione del pollame",
           "Pelle",
           "Tappeti",
-          "Abrasivi"
+          "Abrasivi",
+          "Cartone",
+          "Laminati",
+          "Tessuti non tessuti",
+          "Compositi",
+          "Fogli di alluminio e rame"
         ],
         "grades": [
           "1.2067",
@@ -936,8 +1323,8 @@
         ]
       },
       {
-        "name": "Lame perforatrici",
-        "summary": "Gli spazi tra i denti lasciano piccoli ponti che tengono unito il materiale fino allo strappo. Segna la linea di strappo su un campione.",
+        "name": "Perforatori rotativi",
+        "summary": "La ruota lavora contro un rullo e crea linee di strappo o fori di ventilazione. Il diametro indicato vale per la versione circolare.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Passo dei denti",
@@ -954,7 +1341,12 @@
           "Lavorazione del pollame",
           "Pelle",
           "Tappeti",
-          "Abrasivi"
+          "Abrasivi",
+          "Carta tissue",
+          "Etichette",
+          "Nastri adesivi",
+          "Tessuti non tessuti",
+          "Prodotti igienici"
         ],
         "grades": [
           "1.2067",
@@ -970,7 +1362,7 @@
       },
       {
         "name": "Lame per cesoie circolari",
-        "summary": "Due lame rotanti tagliano il materiale in strisce. Invia le misure di entrambe per verificare l’accoppiamento.",
+        "summary": "La lama superiore ruota contro una lama inferiore fissa o più lenta. Specifica sovrapposizione e angolo di taglio.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Lama superiore e inferiore",
@@ -987,7 +1379,12 @@
           "Lavorazione del pollame",
           "Pelle",
           "Tappeti",
-          "Abrasivi"
+          "Abrasivi",
+          "Cartone",
+          "Fogli di alluminio e rame",
+          "Tessuti non tessuti",
+          "Laminati",
+          "Riavvolgimento"
         ],
         "grades": [
           "1.2067",
@@ -1001,7 +1398,7 @@
       },
       {
         "name": "Lame diritte",
-        "summary": "Il filo determina se la lama separa il materiale o lascia una linea di strappo. Segna i punti di fissaggio sul disegno.",
+        "summary": "Per ghigliottine, taglierine trasversali e cesoie volanti. Indica sul disegno attacchi e tolleranze di planarità e parallelismo.",
         "size": "L ≤ 800 mm",
         "features": [
           "Filo liscio o perforante",
@@ -1018,7 +1415,13 @@
           "Lavorazione del pollame",
           "Pelle",
           "Tappeti",
-          "Abrasivi"
+          "Abrasivi",
+          "Cartone",
+          "Tessuti non tessuti",
+          "Compositi",
+          "Laminati",
+          "Legno",
+          "Isolanti"
         ],
         "grades": [
           "1.2067",
@@ -1034,7 +1437,7 @@
       },
       {
         "name": "Lame speciali",
-        "summary": "Per macchine con attacchi particolari o profili di taglio fuori standard. Allega uno schizzo che mostri come la lama entra nel materiale.",
+        "summary": "Pezzi unici o piccole serie per tagli complessi o spazi ridotti. Per la valutazione invia disegno, materiale e carico di lavoro.",
         "size": "Su disegno",
         "features": [
           "Profilo su misura",
@@ -1051,7 +1454,12 @@
           "Lavorazione del pollame",
           "Pelle",
           "Tappeti",
-          "Abrasivi"
+          "Abrasivi",
+          "Laminati",
+          "Compositi",
+          "Tessuti rinforzati",
+          "Farmaceutica",
+          "Riciclaggio"
         ],
         "grades": [
           "1.2067",
@@ -1097,6 +1505,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Lame e controlame per cesoie",
+        "summary": "La lama mobile passa accanto alla controlama per tranciare il materiale. Invia una sezione della coppia per verificare il gioco.",
+        "size": "Su disegno",
+        "features": [
+          "Lame diritte o profilate",
+          "Parallelismo e gioco"
+        ],
+        "uses": [
+          "Carta",
+          "Cartone",
+          "Materie plastiche",
+          "Film e lamine",
+          "Imballaggi",
+          "Laminati",
+          "Tessuti",
+          "Tessuti non tessuti",
+          "Articoli in gomma",
+          "Compositi",
+          "Metalli e lamine"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Utensili per goffratura",
+        "summary": "La pressione crea motivi, loghi o texture in rilievo o incavati senza asportare materiale. Indica profondità e passo.",
+        "size": "Su disegno",
+        "features": [
+          "Matrici accoppiate",
+          "Rulli o ruote profilati"
+        ],
+        "uses": [
+          "Imballaggi",
+          "Carta",
+          "Carta tissue",
+          "Materie plastiche",
+          "Film e lamine",
+          "Tessuti",
+          "Tessuti non tessuti",
+          "Automotive",
+          "Laminati"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lame per trituratori",
+        "summary": "Le lame del rotore e dello statore riducono il materiale in trituratori e granulatori. Indica il materiale e la pezzatura finale.",
+        "size": "Su disegno",
+        "features": [
+          "Lama mobile o controlama fissa",
+          "Angolo di presa e profilo del filo"
+        ],
+        "uses": [
+          "Riciclaggio",
+          "Trattamento rifiuti",
+          "Materie plastiche",
+          "Articoli in gomma",
+          "Carta",
+          "Cartone",
+          "Tessuti",
+          "Legno",
+          "Alimentare",
+          "Metalli e lamine",
+          "Automotive",
+          "Rifiuti elettronici"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lame per perforazione",
+        "summary": "Una serie di tagli brevi definisce la linea di strappo. Per una lama diritta indica la lunghezza e la forza di strappo richiesta.",
+        "size": "Su disegno",
+        "features": [
+          "Modello diritto o rotativo",
+          "Forma, profondità e passo dei denti",
+          "Acciai da utensili, inox e da polveri"
+        ],
+        "uses": [
+          "Imballaggi",
+          "Carta",
+          "Carta tissue",
+          "Film e lamine",
+          "Etichette",
+          "Nastri adesivi",
+          "Tessuti non tessuti",
+          "Prodotti igienici",
+          "Tessuti"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lame Plezer",
+        "summary": "La punta separa gli strati del nastro senza reciderlo del tutto. Indica su un campione quali strati separare.",
+        "size": "Su disegno",
+        "features": [
+          "Forma della punta e angolo di separazione",
+          "Finitura della superficie di scorrimento"
+        ],
+        "uses": [
+          "Carta",
+          "Cartone",
+          "Imballaggi",
+          "Laminati",
+          "Film e lamine",
+          "Tessuti non tessuti",
+          "Tessuti",
+          "Film rivestiti",
+          "Compositi",
+          "Riavvolgimento"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Manicotti di taglio",
+        "summary": "Uno o più fili sul manicotto rifilano i bordi o tagliano più strisce insieme. Specifica la distanza tra i tagli.",
+        "size": "Su disegno",
+        "features": [
+          "Cilindri temprati o anelli rettificati",
+          "Manicotti con lame sostituibili"
+        ],
+        "uses": [
+          "Carta",
+          "Cartone",
+          "Imballaggi",
+          "Film e lamine",
+          "Fogli di alluminio e rame",
+          "Tessuti non tessuti",
+          "Tessuti",
+          "Etichette",
+          "Nastri adesivi",
+          "Anime di cartone"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lame circolari speciali",
+        "summary": "Per rivestimenti adesivi, temperature elevate o attacchi speciali. Allega al disegno velocità e temperatura di esercizio.",
+        "size": "Su disegno",
+        "features": [
+          "Diametro, spessore e profilo dei denti",
+          "Scarichi e rivestimenti su misura",
+          "Acciai da utensili, inox, rapidi e da polveri"
+        ],
+        "uses": [
+          "Laminati",
+          "Compositi",
+          "Film rivestiti",
+          "Nastri adesivi",
+          "Tessuti rinforzati",
+          "Tessuti non tessuti",
+          "Tessuti",
+          "Imballaggi"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -1197,7 +1760,11 @@
       "AFNOR",
       "Altre sigle"
     ],
-    "materialNote": "Le sigle sono indicative. Verifica il tipo di acciaio per la tua applicazione prima di ordinare. Acciai simili non sono sempre intercambiabili."
+    "materialNote": "Le sigle sono indicative. Verifica il tipo di acciaio per la tua applicazione prima di ordinare. Acciai simili non sono sempre intercambiabili.",
+    "services": {
+      "title": "Affilatura e ripristino",
+      "text": "Forniamo lame nuove anche per la stampa e l’agricoltura. Dopo l’ispezione valutiamo affilatura, rettifica e ripristino secondo gli angoli e le tolleranze originali del disegno e consigliamo gli intervalli di rettifica."
+    }
   },
   "de": {
     "title": "Industriemesser",
@@ -1244,7 +1811,7 @@
       },
       {
         "name": "Kreisuntermesser",
-        "summary": "Beim Längsschneiden dient das Untermesser als Gegenmesser. Prüfen Sie den Sitz auf der Welle und geben Sie das passende Obermesser an.",
+        "summary": "Das Untermesser bildet die Gegenkante beim Längs- und Randbeschnitt. Geben Sie Profil, Härte und Obermessertyp an.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Ringbreite",
@@ -1261,7 +1828,11 @@
           "Geflügelverarbeitung",
           "Leder",
           "Teppiche",
-          "Schleifmittel"
+          "Schleifmittel",
+          "Karton",
+          "Laminate",
+          "Vliesstoffe",
+          "Verbundstoffe"
         ],
         "grades": [
           "1.2067",
@@ -1277,7 +1848,7 @@
       },
       {
         "name": "Kreismesser",
-        "summary": "Für den kontinuierlichen Schnitt von Materialbahnen. Markieren Sie bei einseitigem Schliff die geschliffene Seite in der Zeichnung.",
+        "summary": "Für Längs-, Quer- und Randbeschnitt. Markieren Sie bei einseitigem Schliff die geschliffene Seite in der Zeichnung.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Einseitiger Schliff",
@@ -1294,7 +1865,12 @@
           "Geflügelverarbeitung",
           "Leder",
           "Teppiche",
-          "Schleifmittel"
+          "Schleifmittel",
+          "Karton",
+          "Laminate",
+          "Vliesstoffe",
+          "Verbundstoffe",
+          "Aluminium- und Kupferfolien"
         ],
         "grades": [
           "1.2067",
@@ -1336,8 +1912,8 @@
         ]
       },
       {
-        "name": "Perforiermesser",
-        "summary": "Die Zahnlücken lassen Stege stehen, die das Material bis zum Abreißen zusammenhalten. Markieren Sie die gewünschte Reißlinie auf einem Muster.",
+        "name": "Rotationsperforierer",
+        "summary": "Das Rad erzeugt an einer Gegenwalze Reißlinien oder Lüftungsöffnungen. Der Durchmesser gilt für die runde Ausführung.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Zahnteilung",
@@ -1354,7 +1930,12 @@
           "Geflügelverarbeitung",
           "Leder",
           "Teppiche",
-          "Schleifmittel"
+          "Schleifmittel",
+          "Hygienepapier",
+          "Etiketten",
+          "Klebebänder",
+          "Vliesstoffe",
+          "Hygieneprodukte"
         ],
         "grades": [
           "1.2067",
@@ -1370,7 +1951,7 @@
       },
       {
         "name": "Kreisscherenmesser",
-        "summary": "Zwei rotierende Messer schneiden das Material in Streifen. Senden Sie die Maße beider Messer, damit wir das Paar prüfen können.",
+        "summary": "Das Obermesser rotiert am festen oder langsamer drehenden Untermesser. Geben Sie Überlappung und Schnittwinkel an.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Ober- und Untermesser",
@@ -1387,7 +1968,12 @@
           "Geflügelverarbeitung",
           "Leder",
           "Teppiche",
-          "Schleifmittel"
+          "Schleifmittel",
+          "Karton",
+          "Aluminium- und Kupferfolien",
+          "Vliesstoffe",
+          "Laminate",
+          "Umrollen"
         ],
         "grades": [
           "1.2067",
@@ -1401,7 +1987,7 @@
       },
       {
         "name": "Gerade Messer",
-        "summary": "Die Schneide trennt das Material vollständig oder erzeugt eine Reißlinie. Markieren Sie die Befestigungspunkte in der Zeichnung.",
+        "summary": "Für Guillotinen, Querschneider und fliegende Scheren. Vermerken Sie Aufnahme, Ebenheits- und Parallelitätstoleranzen in der Zeichnung.",
         "size": "L ≤ 800 mm",
         "features": [
           "Glatte oder perforierende Schneide",
@@ -1418,7 +2004,13 @@
           "Geflügelverarbeitung",
           "Leder",
           "Teppiche",
-          "Schleifmittel"
+          "Schleifmittel",
+          "Karton",
+          "Vliesstoffe",
+          "Verbundstoffe",
+          "Laminate",
+          "Holz",
+          "Dämmstoffe"
         ],
         "grades": [
           "1.2067",
@@ -1434,7 +2026,7 @@
       },
       {
         "name": "Sondermesser",
-        "summary": "Für Maschinen mit besonderen Aufnahmen oder Schnittkonturen. Zeigen Sie in einer Skizze, wie das Messer in das Material eintaucht.",
+        "summary": "Einzelstücke oder Kleinserien für komplexe Schnitte oder enge Bauräume. Senden Sie Zeichnung, Schneidgut und Belastungsdaten zur Prüfung.",
         "size": "Nach Zeichnung",
         "features": [
           "Individuelles Schneidenprofil",
@@ -1451,7 +2043,12 @@
           "Geflügelverarbeitung",
           "Leder",
           "Teppiche",
-          "Schleifmittel"
+          "Schleifmittel",
+          "Laminate",
+          "Verbundstoffe",
+          "Verstärkte Textilien",
+          "Pharmaindustrie",
+          "Recycling"
         ],
         "grades": [
           "1.2067",
@@ -1497,6 +2094,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Scheren- und Gegenmesser",
+        "summary": "Das bewegliche Messer schert das Material am Gegenmesser ab. Für die Prüfung des Schneidspalts benötigen wir einen Querschnitt des Paars.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Gerade oder profilierte Messer",
+          "Parallelität und Schneidspalt"
+        ],
+        "uses": [
+          "Papier",
+          "Karton",
+          "Kunststoffe",
+          "Folien",
+          "Verpackungen",
+          "Laminate",
+          "Textilien",
+          "Vliesstoffe",
+          "Gummiwaren",
+          "Verbundstoffe",
+          "Metalle und Folien"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Prägewerkzeuge",
+        "summary": "Druck formt erhabene oder vertiefte Logos, Muster und Strukturen ohne Materialabtrag. Geben Sie Prägetiefe und Rapport an.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Stempel und Matrize",
+          "Profilwalzen oder Prägeräder"
+        ],
+        "uses": [
+          "Verpackungen",
+          "Papier",
+          "Hygienepapier",
+          "Kunststoffe",
+          "Folien",
+          "Textilien",
+          "Vliesstoffe",
+          "Automobilindustrie",
+          "Laminate"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Schreddermesser",
+        "summary": "Rotor- und Statormesser zerkleinern Material in Schreddern und Granulatoren. Geben Sie Ausgangsmaterial und Zielkorngröße an.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Rotormesser oder festes Gegenmesser",
+          "Einzugswinkel und Schneidenprofil"
+        ],
+        "uses": [
+          "Recycling",
+          "Abfallverwertung",
+          "Kunststoffe",
+          "Gummiwaren",
+          "Papier",
+          "Karton",
+          "Textilien",
+          "Holz",
+          "Lebensmittel",
+          "Metalle und Folien",
+          "Automobilindustrie",
+          "Elektroschrott"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Perforierklingen",
+        "summary": "Kurze Schnitte bilden eine Reißlinie. Geben Sie für gerade Klingen die Länge und die gewünschte Reißkraft an.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Gerade oder rotierende Ausführung",
+          "Zahnform, Tiefe und Teilung",
+          "Werkzeugstahl, rostfreier Stahl und PM-Stahl"
+        ],
+        "uses": [
+          "Verpackungen",
+          "Papier",
+          "Hygienepapier",
+          "Folien",
+          "Etiketten",
+          "Klebebänder",
+          "Vliesstoffe",
+          "Hygieneprodukte",
+          "Textilien"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Plezer-Messer",
+        "summary": "Die Spitze trennt Schichten einer laufenden Bahn, ohne sie ganz zu durchschneiden. Markieren Sie die zu trennenden Schichten am Muster.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Spitzenform und Trennwinkel",
+          "Gleitflächenfinish"
+        ],
+        "uses": [
+          "Papier",
+          "Karton",
+          "Verpackungen",
+          "Laminate",
+          "Folien",
+          "Vliesstoffe",
+          "Textilien",
+          "Beschichtete Folien",
+          "Verbundstoffe",
+          "Umrollen"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Schneidhülsen",
+        "summary": "Eine oder mehrere Schneiden auf der Hülse besäumen die Bahn oder schneiden mehrere Streifen zugleich. Geben Sie den Schnittabstand an.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Gehärtete Zylinder oder geschliffene Ringe",
+          "Hülsen mit Wechselmessern"
+        ],
+        "uses": [
+          "Papier",
+          "Karton",
+          "Verpackungen",
+          "Folien",
+          "Aluminium- und Kupferfolien",
+          "Vliesstoffe",
+          "Textilien",
+          "Etiketten",
+          "Klebebänder",
+          "Papphülsen"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Sonderkreismesser",
+        "summary": "Für klebrige Schichten, hohe Temperaturen oder Sonderaufnahmen. Ergänzen Sie die Zeichnung um Geschwindigkeit und Betriebstemperatur.",
+        "size": "Nach Zeichnung",
+        "features": [
+          "Durchmesser, Dicke und Zahnprofil",
+          "Freistiche und Beschichtungen nach Bedarf",
+          "Werkzeugstahl, rostfreier Stahl, Schnellarbeitsstahl und PM-Stahl"
+        ],
+        "uses": [
+          "Laminate",
+          "Verbundstoffe",
+          "Beschichtete Folien",
+          "Klebebänder",
+          "Verstärkte Textilien",
+          "Vliesstoffe",
+          "Textilien",
+          "Verpackungen"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -1597,7 +2349,11 @@
       "AFNOR",
       "Weitere Kürzel"
     ],
-    "materialNote": "Die Bezeichnungen dienen der Orientierung. Prüfen Sie vor der Bestellung die Eignung des Stahls. Ähnliche Sorten sind nicht immer austauschbar."
+    "materialNote": "Die Bezeichnungen dienen der Orientierung. Prüfen Sie vor der Bestellung die Eignung des Stahls. Ähnliche Sorten sind nicht immer austauschbar.",
+    "services": {
+      "title": "Schärfen und Aufarbeiten",
+      "text": "Wir liefern neue Messer auch für Druck und Landwirtschaft. Nach der Prüfung bewerten wir Schärfen, Nachschleifen und Aufarbeiten nach den ursprünglichen Winkeln und Zeichnungstoleranzen und empfehlen Schleifintervalle."
+    }
   },
   "zh": {
     "title": "工业刀具",
@@ -1644,7 +2400,7 @@
       },
       {
         "name": "分切下圆刀",
-        "summary": "分切时，下刀与上刀配合切割材料。请检查下刀与刀轴的配合，并注明上刀型号。",
+        "summary": "分切或修边时，下刀与上刀配合。请在提供尺寸时注明下刀截面形状、硬度及上刀型号。",
         "size": "Ø ≤ 320 mm",
         "features": [
           "刀环宽度",
@@ -1661,7 +2417,11 @@
           "禽肉加工",
           "皮革",
           "地毯",
-          "磨料"
+          "磨料",
+          "纸板",
+          "层压材料",
+          "无纺布",
+          "复合材料"
         ],
         "grades": [
           "1.2067",
@@ -1677,7 +2437,7 @@
       },
       {
         "name": "圆刀",
-        "summary": "适用于连续切割运动中的材料。选用单面开刃时，请在图纸上标明开刃方向。",
+        "summary": "适用于纵切、横切与修边。选用单面开刃时，请在图纸上标明开刃方向。",
         "size": "Ø ≤ 300 mm",
         "features": [
           "单面开刃",
@@ -1694,7 +2454,12 @@
           "禽肉加工",
           "皮革",
           "地毯",
-          "磨料"
+          "磨料",
+          "纸板",
+          "层压材料",
+          "无纺布",
+          "复合材料",
+          "铝箔及铜箔"
         ],
         "grades": [
           "1.2067",
@@ -1736,8 +2501,8 @@
         ]
       },
       {
-        "name": "易撕线打孔刀",
-        "summary": "刀齿间的空隙会保留连接点，使材料在撕开前保持相连。请在样品上标出易撕线的位置。",
+        "name": "旋转打孔刀",
+        "summary": "刀轮与承切辊配合，加工易撕线或通气孔。所列直径上限仅适用于圆形刀具。",
         "size": "Ø ≤ 500 mm",
         "features": [
           "齿距",
@@ -1754,7 +2519,12 @@
           "禽肉加工",
           "皮革",
           "地毯",
-          "磨料"
+          "磨料",
+          "生活用纸",
+          "标签",
+          "胶带",
+          "无纺布",
+          "卫生用品"
         ],
         "grades": [
           "1.2067",
@@ -1770,7 +2540,7 @@
       },
       {
         "name": "圆盘剪刀片",
-        "summary": "两片旋转刀片将材料剪成条带。请提供上下刀片的尺寸，以便核对配合。",
+        "summary": "上刀旋转，下刀固定或以较低速度转动。请提供刀片重叠量和剪切角度。",
         "size": "Ø ≤ 300 mm",
         "features": [
           "上刀与下刀",
@@ -1787,7 +2557,12 @@
           "禽肉加工",
           "皮革",
           "地毯",
-          "磨料"
+          "磨料",
+          "纸板",
+          "铝箔及铜箔",
+          "无纺布",
+          "层压材料",
+          "复卷"
         ],
         "grades": [
           "1.2067",
@@ -1801,7 +2576,7 @@
       },
       {
         "name": "直刀",
-        "summary": "根据刃口形状，直刀可以完全切断材料或形成易撕线。请在图纸上标明安装位置。",
+        "summary": "适用于闸刀、横切机和飞剪。请在图纸上标明安装位置、平面度及平行度公差。",
         "size": "L ≤ 800 mm",
         "features": [
           "平刃或打孔刃",
@@ -1818,7 +2593,13 @@
           "禽肉加工",
           "皮革",
           "地毯",
-          "磨料"
+          "磨料",
+          "纸板",
+          "无纺布",
+          "复合材料",
+          "层压材料",
+          "木材",
+          "隔热材料"
         ],
         "grades": [
           "1.2067",
@@ -1834,7 +2615,7 @@
       },
       {
         "name": "异形刀具",
-        "summary": "适用于有特殊安装要求或切割轮廓的设备。请附上草图，说明刀具如何切入材料。",
+        "summary": "适用于复杂切割或安装空间受限的设备，可按单件或小批量评估。请提供图纸、材料和负载信息。",
         "size": "按图定制",
         "features": [
           "定制刃形",
@@ -1851,7 +2632,12 @@
           "禽肉加工",
           "皮革",
           "地毯",
-          "磨料"
+          "磨料",
+          "层压材料",
+          "复合材料",
+          "增强织物",
+          "制药",
+          "回收利用"
         ],
         "grades": [
           "1.2067",
@@ -1897,6 +2683,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "剪切刀与底刀",
+        "summary": "动刀沿底刀剪切材料。请提供刀具配对剖面图，以便核对间隙。",
+        "size": "按图定制",
+        "features": [
+          "直刃或异形刃",
+          "平行度和剪切间隙"
+        ],
+        "uses": [
+          "造纸",
+          "纸板",
+          "塑料",
+          "薄膜及箔材",
+          "包装",
+          "层压材料",
+          "纺织",
+          "无纺布",
+          "橡胶制品",
+          "复合材料",
+          "金属及箔材"
+        ],
+        "grades": []
+      },
+      {
+        "name": "压花工具",
+        "summary": "通过压力形成凸起或凹陷的标识、图案或纹理，无需去除材料。请注明压花深度和重复间距。",
+        "size": "按图定制",
+        "features": [
+          "配对凹凸模",
+          "成型辊或压花轮"
+        ],
+        "uses": [
+          "包装",
+          "造纸",
+          "生活用纸",
+          "塑料",
+          "薄膜及箔材",
+          "纺织",
+          "无纺布",
+          "汽车工业",
+          "层压材料"
+        ],
+        "grades": []
+      },
+      {
+        "name": "破碎机刀片",
+        "summary": "动刀和定刀用于破碎机与粉碎机。请说明进料种类及目标颗粒尺寸。",
+        "size": "按图定制",
+        "features": [
+          "动刀或固定底刀",
+          "咬入角和刃口形状"
+        ],
+        "uses": [
+          "回收利用",
+          "废物处理",
+          "塑料",
+          "橡胶制品",
+          "造纸",
+          "纸板",
+          "纺织",
+          "木材",
+          "食品加工",
+          "金属及箔材",
+          "汽车工业",
+          "电子废料"
+        ],
+        "grades": []
+      },
+      {
+        "name": "打孔刀片",
+        "summary": "一系列短切口形成易撕线。选用直刀片时，请注明刀片长度及所需撕裂力。",
+        "size": "按图定制",
+        "features": [
+          "直刀或旋转刀",
+          "齿形、齿深和齿距",
+          "工具钢、不锈钢和粉末冶金钢"
+        ],
+        "uses": [
+          "包装",
+          "造纸",
+          "生活用纸",
+          "薄膜及箔材",
+          "标签",
+          "胶带",
+          "无纺布",
+          "卫生用品",
+          "纺织"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Plezer 分层刀",
+        "summary": "刀尖进入卷材的层间并将其分离，无需切穿整幅材料。请在样品上标明要分开的层。",
+        "size": "按图定制",
+        "features": [
+          "刀尖形状及分离角度",
+          "滑动面精加工"
+        ],
+        "uses": [
+          "造纸",
+          "纸板",
+          "包装",
+          "层压材料",
+          "薄膜及箔材",
+          "无纺布",
+          "纺织",
+          "涂层薄膜",
+          "复合材料",
+          "复卷"
+        ],
+        "grades": []
+      },
+      {
+        "name": "切割刀套",
+        "summary": "轴上的刀套可带一个或多个刃口，用于修边或同时分切多条材料。请注明切口间距。",
+        "size": "按图定制",
+        "features": [
+          "淬硬圆柱或磨削刀环",
+          "可更换刀片的刀套"
+        ],
+        "uses": [
+          "造纸",
+          "纸板",
+          "包装",
+          "薄膜及箔材",
+          "铝箔及铜箔",
+          "无纺布",
+          "纺织",
+          "标签",
+          "胶带",
+          "纸管芯"
+        ],
+        "grades": []
+      },
+      {
+        "name": "定制圆刀",
+        "summary": "适用于黏性涂层、高温或非标准安装结构。请随图纸提供运行速度和温度。",
+        "size": "按图定制",
+        "features": [
+          "外径、厚度和齿形",
+          "按工况选择退刀槽和涂层",
+          "工具钢、不锈钢、高速钢和粉末冶金钢"
+        ],
+        "uses": [
+          "层压材料",
+          "复合材料",
+          "涂层薄膜",
+          "胶带",
+          "增强织物",
+          "无纺布",
+          "纺织",
+          "包装"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -1997,7 +2938,11 @@
       "AFNOR",
       "其他牌号"
     ],
-    "materialNote": "表中牌号仅供对照。相近牌号的钢材不一定可以互换，请在订购前确认所选钢材适合实际工况。"
+    "materialNote": "表中牌号仅供对照。相近牌号的钢材不一定可以互换，请在订购前确认所选钢材适合实际工况。",
+    "services": {
+      "title": "刃磨与修复",
+      "text": "我们供应新刀具，应用领域包括印刷和农业。检查旧刀后，我们会根据图纸中的原始角度和公差，评估刃磨、重磨及修复的可行性，并建议重磨周期。"
+    }
   },
   "fr": {
     "title": "Lames industrielles",
@@ -2044,7 +2989,7 @@
       },
       {
         "name": "Contre-lames circulaires",
-        "summary": "La contre-lame travaille avec la lame supérieure lors de la refente. Vérifiez le montage sur l’arbre et indiquez le type de lame supérieure.",
+        "summary": "La contre-lame sert d’appui pour la refente et le rognage. Indiquez le profil, la dureté et le type de lame supérieure.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Largeur de la bague",
@@ -2061,7 +3006,11 @@
           "Transformation de la volaille",
           "Cuir",
           "Tapis",
-          "Abrasifs"
+          "Abrasifs",
+          "Carton",
+          "Stratifiés",
+          "Non-tissés",
+          "Composites"
         ],
         "grades": [
           "1.2067",
@@ -2077,7 +3026,7 @@
       },
       {
         "name": "Lames circulaires",
-        "summary": "Pour la coupe continue de matières en mouvement. Dans le cas d’un biseau simple, indiquez la face affûtée sur le plan.",
+        "summary": "Pour la refente, la coupe transversale et le rognage. En cas de biseau simple, indiquez la face affûtée sur le plan.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Biseau simple",
@@ -2094,7 +3043,12 @@
           "Transformation de la volaille",
           "Cuir",
           "Tapis",
-          "Abrasifs"
+          "Abrasifs",
+          "Carton",
+          "Stratifiés",
+          "Non-tissés",
+          "Composites",
+          "Feuilles d’aluminium et de cuivre"
         ],
         "grades": [
           "1.2067",
@@ -2136,8 +3090,8 @@
         ]
       },
       {
-        "name": "Lames de perforation",
-        "summary": "Les intervalles entre les dents laissent des attaches qui maintiennent la matière jusqu’à la déchirure. Tracez la ligne souhaitée sur un échantillon.",
+        "name": "Perforateurs rotatifs",
+        "summary": "La molette crée des lignes de déchirure ou des évents contre un rouleau d’appui. Le diamètre indiqué concerne la version circulaire.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Pas des dents",
@@ -2154,7 +3108,12 @@
           "Transformation de la volaille",
           "Cuir",
           "Tapis",
-          "Abrasifs"
+          "Abrasifs",
+          "Papier absorbant",
+          "Étiquettes",
+          "Rubans adhésifs",
+          "Non-tissés",
+          "Produits d’hygiène"
         ],
         "grades": [
           "1.2067",
@@ -2170,7 +3129,7 @@
       },
       {
         "name": "Lames de cisailles circulaires",
-        "summary": "Deux lames rotatives découpent la matière en bandes. Envoyez les cotes des deux lames pour vérifier leur compatibilité.",
+        "summary": "La lame supérieure tourne contre une lame inférieure fixe ou plus lente. Précisez le recouvrement et l’angle de coupe.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Lames supérieure et inférieure",
@@ -2187,7 +3146,12 @@
           "Transformation de la volaille",
           "Cuir",
           "Tapis",
-          "Abrasifs"
+          "Abrasifs",
+          "Carton",
+          "Feuilles d’aluminium et de cuivre",
+          "Non-tissés",
+          "Stratifiés",
+          "Rebobinage"
         ],
         "grades": [
           "1.2067",
@@ -2201,7 +3165,7 @@
       },
       {
         "name": "Lames droites",
-        "summary": "Selon son profil, le tranchant sépare la matière ou crée une ligne de déchirure. Repérez les points de fixation sur le plan.",
+        "summary": "Pour massicots, coupeuses transversales et cisailles volantes. Indiquez les fixations et les tolérances de planéité et de parallélisme.",
         "size": "L ≤ 800 mm",
         "features": [
           "Tranchant lisse ou perforant",
@@ -2218,7 +3182,13 @@
           "Transformation de la volaille",
           "Cuir",
           "Tapis",
-          "Abrasifs"
+          "Abrasifs",
+          "Carton",
+          "Non-tissés",
+          "Composites",
+          "Stratifiés",
+          "Bois",
+          "Isolants"
         ],
         "grades": [
           "1.2067",
@@ -2234,7 +3204,7 @@
       },
       {
         "name": "Lames spéciales",
-        "summary": "Pour les machines à fixation particulière ou à profil de coupe inhabituel. Joignez un croquis montrant comment la lame pénètre dans la matière.",
+        "summary": "Pièces uniques ou petites séries pour coupes complexes ou espaces réduits. Pour l’étude, envoyez le plan, la matière et les charges prévues.",
         "size": "Sur plan",
         "features": [
           "Profil de lame sur mesure",
@@ -2251,7 +3221,12 @@
           "Transformation de la volaille",
           "Cuir",
           "Tapis",
-          "Abrasifs"
+          "Abrasifs",
+          "Stratifiés",
+          "Composites",
+          "Textiles renforcés",
+          "Pharmacie",
+          "Recyclage"
         ],
         "grades": [
           "1.2067",
@@ -2297,6 +3272,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Lames et contre-lames de cisaille",
+        "summary": "La lame mobile cisaille la matière le long de la contre-lame. Envoyez une vue en coupe de la paire pour vérifier le jeu.",
+        "size": "Sur plan",
+        "features": [
+          "Lames droites ou profilées",
+          "Parallélisme et jeu"
+        ],
+        "uses": [
+          "Papier",
+          "Carton",
+          "Plastiques",
+          "Films et feuilles",
+          "Emballages",
+          "Stratifiés",
+          "Textiles",
+          "Non-tissés",
+          "Articles en caoutchouc",
+          "Composites",
+          "Métaux et feuilles métalliques"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Outils de gaufrage",
+        "summary": "La pression crée des motifs, logos ou textures en creux ou en relief sans enlever de matière. Indiquez la profondeur et le pas.",
+        "size": "Sur plan",
+        "features": [
+          "Poinçon et matrice",
+          "Rouleaux ou molettes profilés"
+        ],
+        "uses": [
+          "Emballages",
+          "Papier",
+          "Papier absorbant",
+          "Plastiques",
+          "Films et feuilles",
+          "Textiles",
+          "Non-tissés",
+          "Automobile",
+          "Stratifiés"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lames de broyeur",
+        "summary": "Les lames du rotor et du stator fragmentent la matière dans les broyeurs et granulateurs. Précisez la matière et la granulométrie visée.",
+        "size": "Sur plan",
+        "features": [
+          "Lame mobile ou contre-lame fixe",
+          "Angle de prise et profil du tranchant"
+        ],
+        "uses": [
+          "Recyclage",
+          "Traitement des déchets",
+          "Plastiques",
+          "Articles en caoutchouc",
+          "Papier",
+          "Carton",
+          "Textiles",
+          "Bois",
+          "Agroalimentaire",
+          "Métaux et feuilles métalliques",
+          "Automobile",
+          "Déchets électroniques"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lames de perforation",
+        "summary": "Une série de petites coupes forme une ligne de déchirure. Pour une lame droite, précisez sa longueur et la force de déchirure souhaitée.",
+        "size": "Sur plan",
+        "features": [
+          "Version droite ou rotative",
+          "Forme, profondeur et pas des dents",
+          "Aciers à outils, inox et aciers issus de poudres"
+        ],
+        "uses": [
+          "Emballages",
+          "Papier",
+          "Papier absorbant",
+          "Films et feuilles",
+          "Étiquettes",
+          "Rubans adhésifs",
+          "Non-tissés",
+          "Produits d’hygiène",
+          "Textiles"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lames Plezer",
+        "summary": "La pointe écarte les couches d’une bande sans la couper de part en part. Identifiez les couches à séparer sur un échantillon.",
+        "size": "Sur plan",
+        "features": [
+          "Forme de pointe et angle de séparation",
+          "Finition de la surface de glissement"
+        ],
+        "uses": [
+          "Papier",
+          "Carton",
+          "Emballages",
+          "Stratifiés",
+          "Films et feuilles",
+          "Non-tissés",
+          "Textiles",
+          "Films enduits",
+          "Composites",
+          "Rebobinage"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Manchons de coupe",
+        "summary": "Un ou plusieurs tranchants sur le manchon rognent les bords ou découpent plusieurs bandes à la fois. Précisez l’écart entre les coupes.",
+        "size": "Sur plan",
+        "features": [
+          "Cylindres trempés ou bagues rectifiées",
+          "Manchons à lames interchangeables"
+        ],
+        "uses": [
+          "Papier",
+          "Carton",
+          "Emballages",
+          "Films et feuilles",
+          "Feuilles d’aluminium et de cuivre",
+          "Non-tissés",
+          "Textiles",
+          "Étiquettes",
+          "Rubans adhésifs",
+          "Mandrins en carton"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lames circulaires spéciales",
+        "summary": "Pour les enduits adhésifs, températures élevées ou fixations spéciales. Joignez au plan la vitesse et la température de service.",
+        "size": "Sur plan",
+        "features": [
+          "Diamètre, épaisseur et profil des dents",
+          "Dégagements et revêtements adaptés",
+          "Aciers à outils, inox, aciers rapides et aciers issus de poudres"
+        ],
+        "uses": [
+          "Stratifiés",
+          "Composites",
+          "Films enduits",
+          "Rubans adhésifs",
+          "Textiles renforcés",
+          "Non-tissés",
+          "Textiles",
+          "Emballages"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -2397,7 +3527,11 @@
       "AFNOR",
       "Autres codes"
     ],
-    "materialNote": "Ces références sont indicatives. Vérifiez la nuance d’acier adaptée à votre usage avant de commander. Des nuances proches ne sont pas toujours interchangeables."
+    "materialNote": "Ces références sont indicatives. Vérifiez la nuance d’acier adaptée à votre usage avant de commander. Des nuances proches ne sont pas toujours interchangeables.",
+    "services": {
+      "title": "Affûtage et remise en état",
+      "text": "Nous fournissons des lames neuves, notamment pour l’imprimerie et l’agriculture. Après examen, nous évaluons l’affûtage, la rectification et la remise en état selon les angles et tolérances du plan d’origine et conseillons une fréquence de rectification."
+    }
   },
   "es": {
     "title": "Cuchillas industriales",
@@ -2444,7 +3578,7 @@
       },
       {
         "name": "Contracuchillas circulares",
-        "summary": "La contracuchilla trabaja con la cuchilla superior en el corte longitudinal. Compruebe el ajuste en el eje e identifique la cuchilla superior.",
+        "summary": "La contracuchilla sirve de apoyo en el corte longitudinal y el recorte. Indique el perfil, la dureza y el tipo de cuchilla superior.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Anchura del anillo",
@@ -2461,7 +3595,11 @@
           "Procesado de aves",
           "Cuero",
           "Alfombras",
-          "Abrasivos"
+          "Abrasivos",
+          "Cartón",
+          "Laminados",
+          "No tejidos",
+          "Materiales compuestos"
         ],
         "grades": [
           "1.2067",
@@ -2477,7 +3615,7 @@
       },
       {
         "name": "Cuchillas circulares",
-        "summary": "Para el corte continuo de material en movimiento. Si el bisel es sencillo, indique la cara afilada en el plano.",
+        "summary": "Para corte longitudinal, transversal y recorte. Con bisel sencillo, marque la cara afilada en el plano.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Bisel sencillo",
@@ -2494,7 +3632,12 @@
           "Procesado de aves",
           "Cuero",
           "Alfombras",
-          "Abrasivos"
+          "Abrasivos",
+          "Cartón",
+          "Laminados",
+          "No tejidos",
+          "Materiales compuestos",
+          "Láminas de aluminio y cobre"
         ],
         "grades": [
           "1.2067",
@@ -2536,8 +3679,8 @@
         ]
       },
       {
-        "name": "Cuchillas perforadoras",
-        "summary": "Los huecos entre los dientes dejan pequeños puentes que mantienen unido el material hasta el desgarro. Marque la línea deseada en una muestra.",
+        "name": "Perforadores rotativos",
+        "summary": "La rueda forma líneas de desgarro o respiraderos contra un rodillo de apoyo. El diámetro indicado corresponde a la versión circular.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Paso de los dientes",
@@ -2554,7 +3697,12 @@
           "Procesado de aves",
           "Cuero",
           "Alfombras",
-          "Abrasivos"
+          "Abrasivos",
+          "Papel tisú",
+          "Etiquetas",
+          "Cintas adhesivas",
+          "No tejidos",
+          "Productos de higiene"
         ],
         "grades": [
           "1.2067",
@@ -2570,7 +3718,7 @@
       },
       {
         "name": "Cuchillas de cizalla circular",
-        "summary": "Dos cuchillas giratorias cortan el material en tiras. Envíe las medidas de ambas para comprobar su compatibilidad.",
+        "summary": "La cuchilla superior gira contra la inferior, fija o más lenta. Indique el solape y el ángulo de corte.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Cuchilla superior e inferior",
@@ -2587,7 +3735,12 @@
           "Procesado de aves",
           "Cuero",
           "Alfombras",
-          "Abrasivos"
+          "Abrasivos",
+          "Cartón",
+          "Láminas de aluminio y cobre",
+          "No tejidos",
+          "Laminados",
+          "Rebobinado"
         ],
         "grades": [
           "1.2067",
@@ -2601,7 +3754,7 @@
       },
       {
         "name": "Cuchillas rectas",
-        "summary": "El filo determina si la cuchilla separa el material o deja una línea de desgarro. Marque los puntos de fijación en el plano.",
+        "summary": "Para guillotinas, cortadoras transversales y cizallas volantes. Indique fijaciones y tolerancias de planitud y paralelismo.",
         "size": "L ≤ 800 mm",
         "features": [
           "Filo liso o perforador",
@@ -2618,7 +3771,13 @@
           "Procesado de aves",
           "Cuero",
           "Alfombras",
-          "Abrasivos"
+          "Abrasivos",
+          "Cartón",
+          "No tejidos",
+          "Materiales compuestos",
+          "Laminados",
+          "Madera",
+          "Aislantes"
         ],
         "grades": [
           "1.2067",
@@ -2634,7 +3793,7 @@
       },
       {
         "name": "Cuchillas especiales",
-        "summary": "Para máquinas con anclajes especiales o perfiles de corte no convencionales. Adjunte un croquis que muestre cómo entra la cuchilla en el material.",
+        "summary": "Piezas únicas o series cortas para cortes complejos o espacios reducidos. Para su evaluación, envíe el plano, el material y la carga prevista.",
         "size": "Según plano",
         "features": [
           "Perfil a medida",
@@ -2651,7 +3810,12 @@
           "Procesado de aves",
           "Cuero",
           "Alfombras",
-          "Abrasivos"
+          "Abrasivos",
+          "Laminados",
+          "Materiales compuestos",
+          "Tejidos reforzados",
+          "Farmacia",
+          "Reciclaje"
         ],
         "grades": [
           "1.2067",
@@ -2697,6 +3861,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Cuchillas y contracuchillas de cizalla",
+        "summary": "La cuchilla móvil pasa junto a la contracuchilla y corta por cizallamiento. Envíe una sección del par para comprobar la holgura.",
+        "size": "Según plano",
+        "features": [
+          "Cuchillas rectas o perfiladas",
+          "Paralelismo y holgura"
+        ],
+        "uses": [
+          "Papel",
+          "Cartón",
+          "Plásticos",
+          "Películas y láminas",
+          "Envases y embalajes",
+          "Laminados",
+          "Textiles",
+          "No tejidos",
+          "Artículos de caucho",
+          "Materiales compuestos",
+          "Metales y láminas"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Herramientas de gofrado",
+        "summary": "La presión forma motivos, logotipos o texturas en relieve o en hueco sin retirar material. Indique la profundidad y el paso.",
+        "size": "Según plano",
+        "features": [
+          "Matrices emparejadas",
+          "Rodillos o ruedas perfilados"
+        ],
+        "uses": [
+          "Envases y embalajes",
+          "Papel",
+          "Papel tisú",
+          "Plásticos",
+          "Películas y láminas",
+          "Textiles",
+          "No tejidos",
+          "Automoción",
+          "Laminados"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Cuchillas de trituración",
+        "summary": "Las cuchillas del rotor y del estator fragmentan el material en trituradoras y granuladoras. Indique el material y el tamaño final.",
+        "size": "Según plano",
+        "features": [
+          "Cuchilla móvil o contracuchilla fija",
+          "Ángulo de agarre y perfil del filo"
+        ],
+        "uses": [
+          "Reciclaje",
+          "Tratamiento de residuos",
+          "Plásticos",
+          "Artículos de caucho",
+          "Papel",
+          "Cartón",
+          "Textiles",
+          "Madera",
+          "Alimentación",
+          "Metales y láminas",
+          "Automoción",
+          "Residuos electrónicos"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Cuchillas perforadoras",
+        "summary": "Una serie de cortes cortos marca la línea de desgarro. Para cuchillas rectas indique la longitud y la fuerza de desgarro deseada.",
+        "size": "Según plano",
+        "features": [
+          "Diseño recto o rotativo",
+          "Forma, profundidad y paso de los dientes",
+          "Aceros para herramientas, inoxidables y pulvimetalúrgicos"
+        ],
+        "uses": [
+          "Envases y embalajes",
+          "Papel",
+          "Papel tisú",
+          "Películas y láminas",
+          "Etiquetas",
+          "Cintas adhesivas",
+          "No tejidos",
+          "Productos de higiene",
+          "Textiles"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Cuchillas Plezer",
+        "summary": "La punta separa las capas de la banda sin cortarla por completo. Marque en una muestra las capas que desea separar.",
+        "size": "Según plano",
+        "features": [
+          "Forma de punta y ángulo de separación",
+          "Acabado de la superficie de deslizamiento"
+        ],
+        "uses": [
+          "Papel",
+          "Cartón",
+          "Envases y embalajes",
+          "Laminados",
+          "Películas y láminas",
+          "No tejidos",
+          "Textiles",
+          "Películas recubiertas",
+          "Materiales compuestos",
+          "Rebobinado"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Manguitos de corte",
+        "summary": "Uno o varios filos en el manguito recortan los bordes o cortan varias tiras a la vez. Indique la distancia entre cortes.",
+        "size": "Según plano",
+        "features": [
+          "Cilindros templados o anillos rectificados",
+          "Manguitos con cuchillas intercambiables"
+        ],
+        "uses": [
+          "Papel",
+          "Cartón",
+          "Envases y embalajes",
+          "Películas y láminas",
+          "Láminas de aluminio y cobre",
+          "No tejidos",
+          "Textiles",
+          "Etiquetas",
+          "Cintas adhesivas",
+          "Mandriles de cartón"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Cuchillas circulares especiales",
+        "summary": "Para recubrimientos adhesivos, altas temperaturas o fijaciones especiales. Adjunte al plano la velocidad y temperatura de trabajo.",
+        "size": "Según plano",
+        "features": [
+          "Diámetro, espesor y perfil de dientes",
+          "Rebajes y recubrimientos según el uso",
+          "Aceros para herramientas, inoxidables, rápidos y pulvimetalúrgicos"
+        ],
+        "uses": [
+          "Laminados",
+          "Materiales compuestos",
+          "Películas recubiertas",
+          "Cintas adhesivas",
+          "Tejidos reforzados",
+          "No tejidos",
+          "Textiles",
+          "Envases y embalajes"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -2797,7 +4116,11 @@
       "AFNOR",
       "Otros códigos"
     ],
-    "materialNote": "Las designaciones son orientativas. Confirme el tipo de acero adecuado antes de hacer el pedido. Los aceros similares no siempre son intercambiables."
+    "materialNote": "Las designaciones son orientativas. Confirme el tipo de acero adecuado antes de hacer el pedido. Los aceros similares no siempre son intercambiables.",
+    "services": {
+      "title": "Afilado y reacondicionamiento",
+      "text": "Suministramos cuchillas nuevas también para imprentas y agricultura. Tras la inspección evaluamos el afilado, rectificado y reacondicionamiento según los ángulos y tolerancias del plano original y recomendamos intervalos de rectificado."
+    }
   },
   "pl": {
     "title": "Noże przemysłowe",
@@ -2844,7 +4167,7 @@
       },
       {
         "name": "Dolne noże krążkowe",
-        "summary": "Przy cięciu wzdłużnym dolny nóż współpracuje z górnym. Sprawdź osadzenie na wale i podaj typ górnego noża.",
+        "summary": "Dolny nóż podpiera materiał przy cięciu wzdłużnym i obcinaniu krawędzi. Podaj profil, twardość i typ górnego noża.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Szerokość pierścienia",
@@ -2861,7 +4184,11 @@
           "Przetwórstwo drobiu",
           "Skóra",
           "Dywany",
-          "Materiały ścierne"
+          "Materiały ścierne",
+          "Tektura",
+          "Laminaty",
+          "Włókniny",
+          "Kompozyty"
         ],
         "grades": [
           "1.2067",
@@ -2877,7 +4204,7 @@
       },
       {
         "name": "Noże krążkowe",
-        "summary": "Do ciągłego cięcia materiału w ruchu. Przy szlifie jednostronnym zaznacz na rysunku ostrzoną stronę.",
+        "summary": "Do cięcia wzdłużnego, poprzecznego i przycinania krawędzi. Przy szlifie jednostronnym zaznacz ostrzoną stronę.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Szlif jednostronny",
@@ -2894,7 +4221,12 @@
           "Przetwórstwo drobiu",
           "Skóra",
           "Dywany",
-          "Materiały ścierne"
+          "Materiały ścierne",
+          "Tektura",
+          "Laminaty",
+          "Włókniny",
+          "Kompozyty",
+          "Folie aluminiowe i miedziane"
         ],
         "grades": [
           "1.2067",
@@ -2936,8 +4268,8 @@
         ]
       },
       {
-        "name": "Noże perforujące",
-        "summary": "Przerwy między zębami pozostawiają mostki, które utrzymują materiał w całości do chwili rozerwania. Zaznacz linię odrywania na próbce.",
+        "name": "Perforatory obrotowe",
+        "summary": "Koło współpracuje z wałkiem oporowym, tworząc linię odrywania lub otwory wentylacyjne. Średnica dotyczy wersji krążkowej.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Podziałka zębów",
@@ -2954,7 +4286,12 @@
           "Przetwórstwo drobiu",
           "Skóra",
           "Dywany",
-          "Materiały ścierne"
+          "Materiały ścierne",
+          "Bibułka",
+          "Etykiety",
+          "Taśmy samoprzylepne",
+          "Włókniny",
+          "Artykuły higieniczne"
         ],
         "grades": [
           "1.2067",
@@ -2970,7 +4307,7 @@
       },
       {
         "name": "Noże do nożyc krążkowych",
-        "summary": "Para obracających się noży tnie materiał na pasy. Prześlij wymiary obu noży, aby sprawdzić ich dopasowanie.",
+        "summary": "Górny nóż obraca się przy nieruchomym lub wolniejszym nożu dolnym. Podaj zakładkę i kąt cięcia.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Nóż górny i dolny",
@@ -2987,7 +4324,12 @@
           "Przetwórstwo drobiu",
           "Skóra",
           "Dywany",
-          "Materiały ścierne"
+          "Materiały ścierne",
+          "Tektura",
+          "Folie aluminiowe i miedziane",
+          "Włókniny",
+          "Laminaty",
+          "Przewijanie"
         ],
         "grades": [
           "1.2067",
@@ -3001,7 +4343,7 @@
       },
       {
         "name": "Noże proste",
-        "summary": "Kształt ostrza decyduje o tym, czy nóż rozdzieli materiał, czy utworzy linię odrywania. Zaznacz punkty mocowania na rysunku.",
+        "summary": "Do gilotyn, przecinarek poprzecznych i nożyc latających. Zaznacz mocowania i tolerancje płaskości oraz równoległości.",
         "size": "L ≤ 800 mm",
         "features": [
           "Ostrze gładkie lub perforujące",
@@ -3018,7 +4360,13 @@
           "Przetwórstwo drobiu",
           "Skóra",
           "Dywany",
-          "Materiały ścierne"
+          "Materiały ścierne",
+          "Tektura",
+          "Włókniny",
+          "Kompozyty",
+          "Laminaty",
+          "Drewno",
+          "Izolacje"
         ],
         "grades": [
           "1.2067",
@@ -3034,7 +4382,7 @@
       },
       {
         "name": "Noże specjalne",
-        "summary": "Do maszyn z nietypowym mocowaniem lub niestandardową linią cięcia. Dołącz szkic pokazujący, jak nóż wchodzi w materiał.",
+        "summary": "Pojedyncze sztuki i krótkie serie do złożonych cięć lub ciasnej zabudowy. Do oceny prześlij rysunek, rodzaj materiału i obciążenie.",
         "size": "Według rysunku",
         "features": [
           "Indywidualny profil ostrza",
@@ -3051,7 +4399,12 @@
           "Przetwórstwo drobiu",
           "Skóra",
           "Dywany",
-          "Materiały ścierne"
+          "Materiały ścierne",
+          "Laminaty",
+          "Kompozyty",
+          "Tkaniny zbrojone",
+          "Farmacja",
+          "Recykling"
         ],
         "grades": [
           "1.2067",
@@ -3097,6 +4450,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Noże i przeciwnoże do nożyc",
+        "summary": "Ruchome ostrze ścina materiał przy przeciwnożu. Prześlij przekrój pary, aby sprawdzić luz.",
+        "size": "Według rysunku",
+        "features": [
+          "Ostrza proste lub profilowane",
+          "Równoległość i luz"
+        ],
+        "uses": [
+          "Papier",
+          "Tektura",
+          "Tworzywa sztuczne",
+          "Folie",
+          "Opakowania",
+          "Laminaty",
+          "Tekstylia",
+          "Włókniny",
+          "Wyroby gumowe",
+          "Kompozyty",
+          "Metale i folie"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Narzędzia do tłoczenia",
+        "summary": "Nacisk tworzy wypukłe lub wklęsłe wzory, logo lub fakturę bez usuwania materiału. Podaj głębokość i rozstaw wzoru.",
+        "size": "Według rysunku",
+        "features": [
+          "Stempel i matryca",
+          "Profilowane wałki lub koła"
+        ],
+        "uses": [
+          "Opakowania",
+          "Papier",
+          "Bibułka",
+          "Tworzywa sztuczne",
+          "Folie",
+          "Tekstylia",
+          "Włókniny",
+          "Motoryzacja",
+          "Laminaty"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Noże do rozdrabniaczy",
+        "summary": "Noże wirnika i stojana rozdrabniają surowiec w młynach i granulatorach. Podaj rodzaj wsadu i docelową granulację.",
+        "size": "Według rysunku",
+        "features": [
+          "Nóż ruchomy lub stały przeciwnóż",
+          "Kąt chwytu i profil ostrza"
+        ],
+        "uses": [
+          "Recykling",
+          "Przetwarzanie odpadów",
+          "Tworzywa sztuczne",
+          "Wyroby gumowe",
+          "Papier",
+          "Tektura",
+          "Tekstylia",
+          "Drewno",
+          "Żywność",
+          "Metale i folie",
+          "Motoryzacja",
+          "Elektroodpady"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Ostrza perforujące",
+        "summary": "Krótkie nacięcia wyznaczają linię odrywania. Dla prostych ostrzy podaj długość i wymaganą siłę rozrywania.",
+        "size": "Według rysunku",
+        "features": [
+          "Wersja prosta lub obrotowa",
+          "Kształt, głębokość i podziałka zębów",
+          "Stale narzędziowe, nierdzewne i proszkowe"
+        ],
+        "uses": [
+          "Opakowania",
+          "Papier",
+          "Bibułka",
+          "Folie",
+          "Etykiety",
+          "Taśmy samoprzylepne",
+          "Włókniny",
+          "Artykuły higieniczne",
+          "Tekstylia"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Noże Plezer",
+        "summary": "Końcówka rozdziela warstwy przesuwającej się wstęgi bez przecinania jej na wylot. Zaznacz na próbce warstwy do rozdzielenia.",
+        "size": "Według rysunku",
+        "features": [
+          "Kształt końcówki i kąt rozdzielania",
+          "Wykończenie powierzchni ślizgowej"
+        ],
+        "uses": [
+          "Papier",
+          "Tektura",
+          "Opakowania",
+          "Laminaty",
+          "Folie",
+          "Włókniny",
+          "Tekstylia",
+          "Folie powlekane",
+          "Kompozyty",
+          "Przewijanie"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Tuleje tnące",
+        "summary": "Jedna lub kilka krawędzi na tulei przycina brzegi albo tnie kilka pasów naraz. Podaj rozstaw cięć.",
+        "size": "Według rysunku",
+        "features": [
+          "Hartowane cylindry lub szlifowane pierścienie",
+          "Tuleje z wymiennymi nożami"
+        ],
+        "uses": [
+          "Papier",
+          "Tektura",
+          "Opakowania",
+          "Folie",
+          "Folie aluminiowe i miedziane",
+          "Włókniny",
+          "Tekstylia",
+          "Etykiety",
+          "Taśmy samoprzylepne",
+          "Tuleje kartonowe"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Specjalne noże krążkowe",
+        "summary": "Do powłok klejących, wysokich temperatur lub specjalnych mocowań. Do rysunku dołącz prędkość i temperaturę pracy.",
+        "size": "Według rysunku",
+        "features": [
+          "Średnica, grubość i profil zębów",
+          "Podcięcia i powłoki według zastosowania",
+          "Stale narzędziowe, nierdzewne, szybkotnące i proszkowe"
+        ],
+        "uses": [
+          "Laminaty",
+          "Kompozyty",
+          "Folie powlekane",
+          "Taśmy samoprzylepne",
+          "Tkaniny zbrojone",
+          "Włókniny",
+          "Tekstylia",
+          "Opakowania"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -3197,7 +4705,11 @@
       "AFNOR",
       "Inne symbole"
     ],
-    "materialNote": "Oznaczenia służą do porównania. Przed zamówieniem potwierdź dobór stali do zastosowania. Podobne gatunki nie zawsze można stosować zamiennie."
+    "materialNote": "Oznaczenia służą do porównania. Przed zamówieniem potwierdź dobór stali do zastosowania. Podobne gatunki nie zawsze można stosować zamiennie.",
+    "services": {
+      "title": "Ostrzenie i regeneracja",
+      "text": "Dostarczamy nowe noże także dla poligrafii i rolnictwa. Po oględzinach oceniamy możliwość ostrzenia, szlifowania i regeneracji zgodnie z kątami i tolerancjami z rysunku oraz zalecamy częstotliwość szlifowania."
+    }
   },
   "sr": {
     "title": "Индустријски ножеви",
@@ -3244,7 +4756,7 @@
       },
       {
         "name": "Доњи кружни ножеви",
-        "summary": "Доњи нож служи као противнож при уздужном сечењу. Проверите како належе на вратило и са којим горњим ножем ради.",
+        "summary": "Доњи нож служи као противнож при сечењу или обрезивању траке. Уз мере наведите профил, тврдоћу и тип горњег ножа.",
         "size": "Ø ≤ 320 mm",
         "features": [
           "Ширина прстена",
@@ -3261,7 +4773,11 @@
           "Прерада живине",
           "Кожа",
           "Теписи",
-          "Брусни материјали"
+          "Брусни материјали",
+          "Картон",
+          "Ламинати",
+          "Неткани материјали",
+          "Композити"
         ],
         "grades": [
           "1.2067",
@@ -3277,7 +4793,7 @@
       },
       {
         "name": "Кружни ножеви",
-        "summary": "За непрекидно сечење материјала у покрету. Код једностраног брушења означите брушену страну на цртежу.",
+        "summary": "За уздужно и попречно сечење и обрезивање ивица. Код једностраног брушења означите брушену страну.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Једнострано брушење",
@@ -3294,7 +4810,12 @@
           "Прерада живине",
           "Кожа",
           "Теписи",
-          "Брусни материјали"
+          "Брусни материјали",
+          "Картон",
+          "Ламинати",
+          "Неткани материјали",
+          "Композити",
+          "Алуминијумске и бакарне фолије"
         ],
         "grades": [
           "1.2067",
@@ -3336,8 +4857,8 @@
         ]
       },
       {
-        "name": "Ножеви за перфорацију",
-        "summary": "Размаци између зубаца остављају спојеве који држе материјал до кидања. На узорку означите жељену линију одвајања.",
+        "name": "Кружни перфоратори",
+        "summary": "Точак уз потпорни ваљак прави линију за кидање или вентилационе отворе. Наведени пречник важи за кружну изведбу.",
         "size": "Ø ≤ 500 mm",
         "features": [
           "Корак зубаца",
@@ -3354,7 +4875,12 @@
           "Прерада живине",
           "Кожа",
           "Теписи",
-          "Брусни материјали"
+          "Брусни материјали",
+          "Папирна галантерија",
+          "Етикете",
+          "Самолепљиве траке",
+          "Неткани материјали",
+          "Хигијенски производи"
         ],
         "grades": [
           "1.2067",
@@ -3370,7 +4896,7 @@
       },
       {
         "name": "Ножеви за кружне маказе",
-        "summary": "Пар ротирајућих ножева раздваја материјал на траке. За проверу пара пошаљите мере оба ножа.",
+        "summary": "Горњи нож се окреће уз непомични или спорији доњи нож. Наведите преклоп и угао сечења.",
         "size": "Ø ≤ 300 mm",
         "features": [
           "Горњи и доњи нож",
@@ -3387,7 +4913,12 @@
           "Прерада живине",
           "Кожа",
           "Теписи",
-          "Брусни материјали"
+          "Брусни материјали",
+          "Картон",
+          "Алуминијумске и бакарне фолије",
+          "Неткани материјали",
+          "Ламинати",
+          "Премотавање"
         ],
         "grades": [
           "1.2067",
@@ -3401,7 +4932,7 @@
       },
       {
         "name": "Равни ножеви",
-        "summary": "Облик оштрице одређује да ли ће нож раздвојити материјал или оставити линију за кидање. На цртежу означите положај прихвата.",
+        "summary": "За гиљотине, попречне резаче и летеће маказе. Означите прихват и толеранције равности и паралелности на цртежу.",
         "size": "L ≤ 800 mm",
         "features": [
           "Глатка или перфорирана ивица",
@@ -3418,7 +4949,13 @@
           "Прерада живине",
           "Кожа",
           "Теписи",
-          "Брусни материјали"
+          "Брусни материјали",
+          "Картон",
+          "Неткани материјали",
+          "Композити",
+          "Ламинати",
+          "Дрво",
+          "Изолација"
         ],
         "grades": [
           "1.2067",
@@ -3434,7 +4971,7 @@
       },
       {
         "name": "Специјални ножеви",
-        "summary": "За машине са посебним прихватом или нестандардном линијом реза. Приложите скицу која показује како нож улази у материјал.",
+        "summary": "Појединачни ножеви и мале серије за сложене резове или скучен простор. За процену пошаљите цртеж, материјал и оптерећење.",
         "size": "Према цртежу",
         "features": [
           "Облик оштрице по мери",
@@ -3451,7 +4988,12 @@
           "Прерада живине",
           "Кожа",
           "Теписи",
-          "Брусни материјали"
+          "Брусни материјали",
+          "Ламинати",
+          "Композити",
+          "Ојачани текстил",
+          "Фармација",
+          "Рециклажа"
         ],
         "grades": [
           "1.2067",
@@ -3497,6 +5039,161 @@
           "ASP2023",
           "ASP2053"
         ]
+      },
+      {
+        "name": "Оштрице и противоштрице за маказе",
+        "summary": "Покретна оштрица пролази уз противоштрицу и сече материјал смицањем. За проверу зазора пошаљите пресек пара.",
+        "size": "Према цртежу",
+        "features": [
+          "Равне или профилисане оштрице",
+          "Паралелност и зазор"
+        ],
+        "uses": [
+          "Папир",
+          "Картон",
+          "Пластика",
+          "Фолије",
+          "Амбалажа",
+          "Ламинати",
+          "Текстил",
+          "Неткани материјали",
+          "Производи од гуме",
+          "Композити",
+          "Метали и фолије"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Алати за утискивање",
+        "summary": "Притисак обликује рељеф, логотип или текстуру без уклањања материјала. Наведите дубину и размак шаре.",
+        "size": "Према цртежу",
+        "features": [
+          "Упарене матрице",
+          "Профилисани ваљци или точкови"
+        ],
+        "uses": [
+          "Амбалажа",
+          "Папир",
+          "Папирна галантерија",
+          "Пластика",
+          "Фолије",
+          "Текстил",
+          "Неткани материјали",
+          "Аутомобилска индустрија",
+          "Ламинати"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Ножеви за дробилице",
+        "summary": "Роторски и статорски ножеви уситњавају материјал у дробилицама и гранулаторима. Наведите улазни материјал и жељену гранулацију.",
+        "size": "Према цртежу",
+        "features": [
+          "Покретни нож или фиксни противнож",
+          "Угао захвата и профил оштрице"
+        ],
+        "uses": [
+          "Рециклажа",
+          "Обрада отпада",
+          "Пластика",
+          "Производи од гуме",
+          "Папир",
+          "Картон",
+          "Текстил",
+          "Дрво",
+          "Прехрамбена индустрија",
+          "Метали и фолије",
+          "Аутомобилска индустрија",
+          "Електронски отпад"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Оштрице за перфорацију",
+        "summary": "Низ кратких резова одређује линију кидања. За равну оштрицу наведите дужину и потребну силу кидања.",
+        "size": "Према цртежу",
+        "features": [
+          "Равна или ротациона изведба",
+          "Облик, дубина и корак зубаца",
+          "Алатни и нерђајући челици и челици из праха"
+        ],
+        "uses": [
+          "Амбалажа",
+          "Папир",
+          "Папирна галантерија",
+          "Фолије",
+          "Етикете",
+          "Самолепљиве траке",
+          "Неткани материјали",
+          "Хигијенски производи",
+          "Текстил"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Плезер ножеви",
+        "summary": "Врх улази између слојева траке и раздваја их без потпуног пресецања. На узорку означите слојеве за раздвајање.",
+        "size": "Према цртежу",
+        "features": [
+          "Облик врха и угао раздвајања",
+          "Завршна обрада клизне површине"
+        ],
+        "uses": [
+          "Папир",
+          "Картон",
+          "Амбалажа",
+          "Ламинати",
+          "Фолије",
+          "Неткани материјали",
+          "Текстил",
+          "Обложене фолије",
+          "Композити",
+          "Премотавање"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Резне чауре",
+        "summary": "Једна или више резних ивица на чаури омогућава обрезивање или истовремено сечење више трака. Наведите размак резова.",
+        "size": "Према цртежу",
+        "features": [
+          "Каљени цилиндри или брушени прстенови",
+          "Чауре са заменљивим ножевима"
+        ],
+        "uses": [
+          "Папир",
+          "Картон",
+          "Амбалажа",
+          "Фолије",
+          "Алуминијумске и бакарне фолије",
+          "Неткани материјали",
+          "Текстил",
+          "Етикете",
+          "Самолепљиве траке",
+          "Картонска језгра"
+        ],
+        "grades": []
+      },
+      {
+        "name": "Специјални кружни ножеви",
+        "summary": "За лепљиве слојеве, високе температуре или посебне прихвате. Уз цртеж наведите радну брзину и температуру.",
+        "size": "Према цртежу",
+        "features": [
+          "Пречник, дебљина и профил зубаца",
+          "Растерећења и превлаке према намени",
+          "Алатни, нерђајући и брзорезни челици и челици из праха"
+        ],
+        "uses": [
+          "Ламинати",
+          "Композити",
+          "Обложене фолије",
+          "Самолепљиве траке",
+          "Ојачани текстил",
+          "Неткани материјали",
+          "Текстил",
+          "Амбалажа"
+        ],
+        "grades": []
       }
     ],
     "steels": [
@@ -3597,6 +5294,10 @@
       "AFNOR",
       "Друге ознаке"
     ],
-    "materialNote": "Ознаке служе за поређење. Пре наручивања проверите да ли челик одговара вашој примени. Сличне ознаке не гарантују заменљивост."
+    "materialNote": "Ознаке служе за поређење. Пре наручивања проверите да ли челик одговара вашој примени. Сличне ознаке не гарантују заменљивост.",
+    "services": {
+      "title": "Оштрење и обнова",
+      "text": "Поред нових ножева, укључујући оне за штампу и пољопривреду, нудимо и преглед постојећих. Процењујемо могућност оштрења, брушења и обнове према изворним угловима и толеранцијама са цртежа и препоручујемо размак између брушења."
+    }
   }
 }
