@@ -378,7 +378,6 @@ class Resources:
         company=file==about.FILE
         if company:
             d.head.append(d.new_tag('link',rel='stylesheet',href='/css/about.css?v='+self.version('about.css')))
-            d.head.append(d.new_tag('script',src='/js/about.js?v='+self.version('about.js'),attrs={'defer':''}))
         elif blade:
             d.head.append(d.new_tag('link',rel='stylesheet',href='/css/bladeconfig.css?v='+self.version('bladeconfig.css')))
             d.head.append(d.new_tag('script',src='/js/bladeconfig.js?v='+self.version('bladeconfig.js'),attrs={'defer':'','data-cfasync':'false'}))

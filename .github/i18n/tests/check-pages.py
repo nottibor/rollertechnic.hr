@@ -91,6 +91,11 @@ for url in urls:
             assert intents[link['href'].split('#for-')[1]].startswith('uvex '),url
     knife_path=codes[lang]+'/services/industrial-knives.html'
     assert [a['href'] for a in d.select('.navbar a.rt-knife-link,footer a.rt-knife-link')]==[knife_path]*2,url
+    if key=='/about.html':
+        story=d.select_one('main.rt-story')
+        assert story and len(story.select('.rt-path article'))==3,url
+        assert story.select_one('a[href="'+codes[lang]+'/contact-and-quote.html"]'),url
+        assert not d.select('.rt-region, .rt-map, script[src*="/js/about.js"]'),url
     if key in ('/','/services/services.html'):
         assert d.select_one(f'a.rt-knife-tile[href="{knife_path}"],.rt-knife-tile a[href="{knife_path}"]'),url
     assert d.select_one('script[src^="/js/finder.js?v="]'),url
