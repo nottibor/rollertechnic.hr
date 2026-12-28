@@ -310,6 +310,26 @@ for(const [code,prefix] of Object.entries(locales)) test(code+' carries a servic
   assert.equal(product.value,heading);
 });
 
+for(const [code,prefix] of Object.entries(locales)) test(code+' keeps the knife quote, guide and return link in the same language', t=>{
+  const source=page(t,prefix+'services/industrial-knives.html');
+  const guide=source.$('.kn-brief p').textContent;
+  const title=source.$('h1').textContent.trim();
+  for(const selector of ['.kn-actions a','.kn-card#cutting-sleeves .kn-ask']){
+    const link=source.$(selector);
+    const {w,d,$,run}=page(t,link.pathname,[],link.hash);
+    w.fetch=async()=>{throw Error('Unexpected network access')};
+    run('eye-form');
+    run('quotes');
+    assert.equal($('h1').parentElement.querySelector('.cleanup-lead').textContent,guide);
+    assert.equal($('#q-product').placeholder,title);
+    assert.ok(d.title.includes($('#q-product').value));
+    const back=$('.et-batch-link a');
+    assert.equal(back.pathname,prefix+'services/industrial-knives.html');
+    assert.equal(back.hash,selector.includes('sleeves')?'#cutting-sleeves':'');
+    assert.ok($('#rt-files') && $('#q-message') && !$('.rt-glasses-quote'));
+  }
+});
+
 test('Reopening an eyewear model keeps the active variant and quote destination in sync',t=>{
   const {w,d,$,run}=page(t,'/hr/uvex-safety-equipment/uvex.html');
   const dialog=$('#eye-modal');

@@ -464,7 +464,10 @@ class Resources:
         urls=[self.create(file,template) for file in self.pages]
         contact=Path(self.url(CONTACT).lstrip('/'))
         d=BeautifulSoup(contact.read_text(),'html.parser')
-        d.select_one('#q-product')['data-products']=json.dumps(self.intents,ensure_ascii=False)
+        product=d.select_one('#q-product')
+        product['data-products']=json.dumps(self.intents,ensure_ascii=False)
+        product['data-knife-guide']=knives.DATA[self.lang]['advice']
+        product['data-knife-page']=self.url(knives.FILE)
         contact.write_text(str(d))
         return urls
 

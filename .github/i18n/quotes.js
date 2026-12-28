@@ -26,9 +26,30 @@
   if (!batch && product?.dataset.products) {
     const selected = new URLSearchParams(location.search).get('type')==='glasses' ||
       /^#for-uvex(?:-|$)/.test(location.hash);
+    const intent=location.hash.slice(5);
+    const knife=!selected && product.dataset.knifeGuide && /^industrial-knives(?:-|$)/.test(intent)
+      && Object.prototype.hasOwnProperty.call(JSON.parse(product.dataset.products),intent);
+    if (knife) {
+      const catalogue=JSON.parse(product.dataset.products);
+      const heading=document.querySelector('h1');
+      const lead=heading.parentElement.querySelector('.cleanup-lead');
+      lead.textContent=product.dataset.knifeGuide;
+      document.title=heading.textContent.trim()+' · '+catalogue[intent]+' | Roller Technic';
+      product.placeholder=catalogue['industrial-knives'];
+      const back=document.createElement('a');
+      back.className='rr-go';
+      const slug=intent.slice('industrial-knives-'.length);
+      back.href=product.dataset.knifePage+(slug?'#'+slug:'');
+      back.textContent=catalogue['industrial-knives'];
+      const arrow=document.createElement('span');
+      arrow.setAttribute('aria-hidden','true');
+      arrow.textContent='↗';
+      back.append(arrow);
+      document.querySelector('.et-batch-link')?.replaceChildren(back);
+    }
     const fields = window.RTEyeForm;
     if (selected && !fields) return; // Never show an upload box on a glasses enquiry.
-    if (fields) {
+    if (fields && !knife) {
       const t=fields.copy(lang);
       const heading=document.querySelector('h1');
       const lead=heading.parentElement.querySelector('.cleanup-lead');
