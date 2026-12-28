@@ -54,6 +54,13 @@ for url in urls:
     assert name.startswith(codes[lang]+'/')
     by_lang[lang].add(url)
     key=name[len(codes[lang]):]
+    if key=='/':
+        content=d.select_one('.rt-home-content')
+        assert content and d.select_one('link[href^="/css/homebody.css?v="]'),url
+        assert d.select_one('[data-rt-hero] .rt-hero-rollers') and d.select_one('.header-logo-grid'),url
+        sections=['.products-section-homepage','.section_gallery8','#industries','#roller-layers',
+                  '.rr-feature','.cleanup-uvex','.cta-section-bottom-page']
+        assert content.find_all(recursive=False)==[content.select_one(k) for k in sections],url
     assert d.select_one('link[rel=canonical]')['href']==url,url
     assert d.select_one('meta[property="og:url"]')['content']==url
     title=d.title.get_text(strip=True)
@@ -111,7 +118,10 @@ for url in urls:
     assert len(d.select('script[src^="/js/rt-consent.js"]'))==1,url
     assert d.select_one('script[src^="/js/rt-consent.js"][defer]')['src']==consent_src,url
     assert not d.select('.sticky-button,.email-button,.phone-button'),url
-    contacts=d.select('.uui-footer04_top-wrapper + .rr-footer-contact')
+    assert len(d.select('.rt-site-footer .rr-footer-heading'))==3,url
+    assert len(d.select('.rt-site-footer .uui-footer04_link-list > a'))==6,url
+    assert d.select_one('.rt-site-footer .rr-reach .uui-footer04_social-link').get_text(strip=True)=='LinkedIn',url
+    contacts=d.select('.rt-site-footer .uui-footer04_top-wrapper .rr-footer-contact')
     assert len(contacts)==1,url
     assert [(a['href'],a.get_text(strip=True)) for a in contacts[0].select('a')]==[
         ('mailto:info@rollertechnic.hr','info@rollertechnic.hr'),('tel:+385993097267','+385 99 309 7267')],url

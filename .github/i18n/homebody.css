@@ -1,0 +1,158 @@
+/* Page rhythm below the existing hero and client strip. */
+.rt-home-content {
+  --space:clamp(56px,7.25vw,102px);
+  --gutter:clamp(24px,3vw,38px);
+  --heading:clamp(32px,3.55vw,48px);
+  --copy:clamp(16px,1.35vw,18px);
+  --linework:var(--pref-line);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space);
+  width:min(90%,1200px);margin:clamp(38px,5vw,72px) auto var(--space);
+  font-family:Inter,Arial,sans-serif;overflow-wrap:anywhere
+}
+body .rt-home-content>section,body .rt-home-content>#industries,
+body .rt-home-content>.cta-section-bottom-page {
+  width:100%;max-width:none;padding:0;margin:0;min-width:0;text-align:left
+}
+.rt-home-content .container-x-small,.rt-home-content .fn-container {max-width:none;padding:0}
+.rt-home-content .title-center-x-large,.rt-home-content .rt-explorer-heading,
+.rt-home-content .section_gallery8 .rt-photo-intro,.rt-home-content #industries .rt-photo-intro {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);
+  align-items:end;gap:13px 5%;margin:0 0 var(--gutter);max-width:none;text-align:left
+}
+html body .rt-home-content :is(.title-caption,.rt-photo-intro>span,.rt-eyebrow) {
+  grid-column:1;display:flex;align-items:center;gap:12px;
+  font:650 13px/1.45 Inter,Arial,sans-serif;color:var(--pref-sub)!important;
+  letter-spacing:.065em;text-transform:uppercase
+}
+html body .rt-home-content :is(.title-caption,.rt-photo-intro>span,.rt-eyebrow)::before {
+  content:"";width:26px;height:5px;transform:skew(-23deg);flex:none;
+  background:linear-gradient(to right,var(--pref-ink) 59%,transparent 59% 68%,var(--pref-accent) 68%);
+  border-radius:0;margin:0;box-shadow:none
+}
+body .rt-home-content :is(.title-center-x-large,.rt-photo-intro,.rt-explorer-heading,.rr-feature,.fn-cta-banner) h2 {
+  font:730 var(--heading)/1.12 Inter,Arial,sans-serif;max-width:none;
+  text-align:left;letter-spacing:-.04em;color:var(--pref-ink);text-wrap:balance;margin:0
+}
+body .rt-home-content :is(.title-center-x-large,.rt-photo-intro,.rt-explorer-heading,.rr-feature,.fn-cta-banner) p {
+  font:400 var(--copy)/1.55 Inter,Arial,sans-serif;text-wrap:pretty;margin:0;
+  color:var(--body,#3e4453)
+}
+.rt-home-content #industries .rt-photo-intro p,.rt-home-content .rt-explorer-heading p {
+  max-width:none;margin:0
+}
+@media(min-width:768px){
+  .rt-home-content :is(.rt-explorer-heading,.rt-photo-intro)>p {grid-area:1/2/3/3}
+}
+@media(min-width:768px) and (max-width:970px){
+  .rt-home-content .title-center-x-large .max-width-medium {grid-area:1/2/3/3}
+}
+.rt-home-content .rt-product-switch {grid-column:1/-1;margin-top:12px}
+.rt-home-content .rt-product-switch button {min-width:0}
+.rt-home-content #industries .rt-directory {
+  display:flex;width:fit-content;min-height:42px;margin:26px auto 0
+}
+
+/* Four product families together, with their gallery immediately below. */
+.rt-home-content .container-x-small {
+  display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:6%;
+  margin:0;padding:clamp(32px,4vw,54px) 0;border-block:1px solid var(--linework)
+}
+.rt-home-content .title-center-x-large {grid-template-columns:100%;margin:0}
+.rt-home-content .products-section-homepage .content-link-grid {
+  border:0;padding:0;margin:0;min-width:0;gap:14px
+}
+.rt-home-content .content-link-card.raised {
+  padding:clamp(18px,1.7vw,24px);align-items:stretch;gap:18px;
+  text-align:left;justify-content:space-between;position:relative
+}
+.rt-home-content .content-link-card .icon-wrapper-small {
+  color:var(--pref-ink);height:44px;width:44px;background:none!important
+}
+.rt-home-content .rt-family-symbol {width:100%;height:auto}
+.rt-home-content .rt-cut {stroke:var(--pref-accent)}
+.rt-home-content .content-link-title {gap:12px;justify-content:space-between}
+.rt-home-content .content-link-title .label-small {
+  color:var(--pref-ink);font:660 clamp(17px,1.42vw,20px)/1.25 Inter,Arial,sans-serif;
+  letter-spacing:-.022em;min-width:0
+}
+.rt-home-content .content-link-title .bold-text {font:inherit;color:inherit}
+.rt-home-content .content-link-title .link-arrow {flex:none;opacity:1!important}
+.rt-home-content .content-link-title svg {width:100%;height:100%}
+.rt-home-content .link-arrow path {fill:var(--pref-accent)}
+
+/* Match the construction panel to the technical tools and references. */
+body .rt-home-content>.rr-feature {
+  margin-top:calc(18px - var(--space));
+  padding:clamp(22px,3.6vw,48px);grid-template-columns:.95fr 1fr;gap:5%
+}
+body .rt-home-content .rr-feature h2 {font-size:calc(var(--heading)*.8);margin-bottom:14px}
+.rt-home-content .rr-feature a {min-width:0}
+.rt-home-content .rr-feature a span {flex:none}
+.rt-home-content .rt-up-right {display:block;width:18px;height:18px}
+
+/* Keep eyewear distinct from the roller range. */
+html body .rt-home-content>.cleanup-section.cleanup-uvex {
+  background:transparent!important;border:0!important;border-block:1px solid var(--linework)!important;
+  border-radius:0;box-shadow:none!important;padding:var(--gutter) 0
+}
+.rt-home-content .cleanup-uvex .cleanup-container {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);gap:10px 5%;
+  width:100%;max-width:none;align-items:center
+}
+.rt-home-content .cleanup-uvex h2 {
+  color:var(--pref-ink);font:700 clamp(22px,2vw,28px)/1.2 Inter,Arial,sans-serif;
+  margin:0;letter-spacing:-.028em
+}
+.rt-home-content .cleanup-uvex p {color:var(--body,#3e4453);margin:0;max-width:72ch;line-height:1.55}
+.rt-home-content .cleanup-uvex .cleanup-cta {grid-area:1/2/3/3;margin:0;padding-inline:16px}
+
+/* A blueprint closes the page with a clear route to an enquiry. */
+body .rt-home-content .cta-section-bottom-page.overflow-none {background:none;overflow:visible}
+html body .rt-home-content .cta-section-bottom-page .fn-cta-banner {
+  background:radial-gradient(circle at 88% 5%,#304fa1,transparent 60%),#0b2275!important;
+  padding:clamp(30px,4.5vw,66px);display:grid;grid-template-columns:1.1fr 1fr;gap:4%;
+  border-radius:16px;overflow:hidden;isolation:isolate
+}
+.rt-home-content .fn-cta-banner::before {
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.085;
+  background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);
+  background-size:26px 26px;mask-image:linear-gradient(100deg,transparent 25%,black)
+}
+.rt-home-content .fn-cta-banner-column {gap:20px;text-align:left;align-items:start;max-width:none}
+html body .rt-home-content .fn-cta-banner h2 {color:white!important}
+html body .rt-home-content .fn-cta-banner p {color:#e7edff!important}
+.rt-home-content .fn-cta-banner .nav-button {
+  display:inline-flex;padding-inline:20px;min-height:42px;max-width:100%;white-space:normal;
+  color:#0b2275!important;background:white!important;box-shadow:none;border:0;
+  font:680 16px/1.35 Inter,Arial,sans-serif;margin-top:6px
+}
+.rt-home-content .fn-cta-banner .nav-button:is(:hover,:focus-visible) {background:#e4ebff!important}
+.rt-home-content .fn-cta-banner .nav-button:focus-visible {outline-color:white}
+.rt-home-content .rt-blueprint {display:block;width:100%;color:#ebf3ff;pointer-events:none}
+html:lang(zh) body .rt-home-content :is(h2,.label-small) {letter-spacing:0;line-height:1.3}
+
+@media(max-width:970px){
+  .rt-home-content .container-x-small {grid-template-columns:100%;gap:var(--gutter)}
+  .rt-home-content .title-center-x-large {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .rt-home-content .content-link-card.raised {flex-direction:row;align-items:center;gap:14px}
+  .rt-home-content .wrap-v-tiny {flex:1;min-width:0}
+  .rt-home-content .content-link-card .icon-wrapper-small {flex:none;width:36px;height:36px}
+  .rt-home-content .rt-explorer-heading h2 em {max-width:100%}
+}
+@media(max-width:767px){
+  .rt-home-content {--heading:clamp(29px,7.7vw,36px);width:90%;margin-top:26px}
+  .rt-home-content .title-center-x-large,.rt-home-content .rt-explorer-heading,
+  .rt-home-content .section_gallery8 .rt-photo-intro,.rt-home-content #industries .rt-photo-intro,
+  body .rt-home-content>.rr-feature,.rt-home-content .cleanup-uvex .cleanup-container,
+  html body .rt-home-content .cta-section-bottom-page .fn-cta-banner {grid-template-columns:100%;gap:12px}
+  html body .rt-home-content :is(.title-caption,.rt-photo-intro>span,.rt-eyebrow) {font-size:11px;gap:9px}
+  .rt-home-content .products-section-homepage .content-link-grid {gap:10px}
+  .rt-home-content .content-link-card.raised {padding:14px 17px}
+  .rt-home-content .content-link-title .label-small {font-size:16px}
+  body .rt-home-content>.rr-feature {gap:20px}
+  .rt-home-content .cleanup-uvex .cleanup-cta {grid-area:auto;margin-top:6px}
+  html body .rt-home-content .cta-section-bottom-page .fn-cta-banner {padding:clamp(22px,6vw,38px);gap:18px}
+  .rt-home-content .fn-cta-banner-column {gap:15px}
+  .rt-home-content .rt-blueprint {max-width:310px;margin:auto}
+  .rt-home-content .fn-cta-banner::before {mask-image:linear-gradient(transparent 28%,black)}
+}

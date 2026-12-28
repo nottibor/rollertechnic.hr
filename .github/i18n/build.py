@@ -8,6 +8,7 @@ import quotes as enquiry
 import resources
 import seo
 import workshop
+import homebody
 from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
 from pathlib import Path
@@ -371,7 +372,7 @@ def explorer(source, lang, T):
 def build():
     enquiry.publish_logo()
     script_url = consent_script()
-    for asset in ("reference.css", "reference.js", "motion.css", "motion.js", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
+    for asset in ("reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + resources.et.public_asset(asset))
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
@@ -482,6 +483,8 @@ def build():
                 }))
                 d.head.append(d.new_tag("link",rel="stylesheet",href="/css/motion.css?v="+version("motion.css")))
                 d.body.append(d.new_tag("script",src="/js/motion.js?v="+version("motion.js"),attrs={"defer":"","data-cfasync":"false"}))
+                homebody.apply(d, lang)
+                d.head.append(d.new_tag("link",rel="stylesheet",href="/css/homebody.css?v="+version("homebody.css")))
             # Remove the unused, hidden Webflow template logo.
             for logo in d.select('img.uui-logo_image[src="/images/untitled-ui-logo.png"]'):
                 logo.decompose()

@@ -12,6 +12,17 @@ import engineering as et
 HERE = Path(__file__).parent
 BASE = 'https://rollertechnic.hr'
 PORTAL = 'https://portal.rollertechnic.hr/'
+FOOTER_LABELS = {
+    'en': ('Explore', 'Resources', 'Contact'),
+    'hr': ('Ponuda', 'Resursi', 'Kontakt'),
+    'it': ('Esplora', 'Risorse', 'Contatti'),
+    'de': ('Entdecken', 'Ressourcen', 'Kontakt'),
+    'zh': ('探索', '资源', '联系我们'),
+    'fr': ('Découvrir', 'Ressources', 'Contact'),
+    'es': ('Explorar', 'Recursos', 'Contacto'),
+    'pl': ('Oferta', 'Zasoby', 'Kontakt'),
+    'sr': ('Понуда', 'Ресурси', 'Контакт'),
+}
 PORTAL_LABELS = {
     'en': 'Client login',
     'hr': 'Prijava za kupce',
@@ -250,23 +261,34 @@ class Resources:
             if file.startswith('industries/'):related.append(et.MACHINE)
             if related:
                 d.select_one('.uui-page-padding').insert_before(dom(self.related(related+[TOOL])))
-        for selector in ['.uui-footer04_link-list','.footer-section .uui-footer04_link-list']:
-            foot=d.select_one(selector)
-            if foot:
-                a=d.new_tag('a',href=self.url(INDEX),attrs={'class':'uui-footer04_link w-inline-block rr-footer'})
-                a.string=ui[0]
-                foot.append(a)
-                hub=d.new_tag('a',href=self.url(et.HUB),attrs={'class':'uui-footer04_link w-inline-block rr-footer'})
-                hub.string=self.pages[et.HUB][0]
-                foot.append(hub)
-                portal=d.new_tag('a',href=PORTAL,attrs={
-                    'class':'uui-footer04_link w-inline-block rr-footer rr-login',
-                    'referrerpolicy':'no-referrer'
-                })
-                portal.string=login_label
-                foot.append(portal)
-                break
-        d.select_one('.uui-footer04_top-wrapper').insert_after(dom('''
+        self.footer(d)
+
+    def footer(self,d):
+        # Retain the exported local links, current-page markers, logo and legal controls.
+        top=d.select_one('.uui-footer04_top-wrapper')
+        root=top.find_parent(class_='uui-page-padding')
+        if root.parent.name!='footer':
+            root.name='footer'
+        root['class'].append('rt-site-footer')
+        intro,library,contact=FOOTER_LABELS[self.lang]
+        def heading(title):
+            tag=d.new_tag('h2',attrs={'class':'rr-footer-heading'})
+            tag.string=title
+            return tag
+        explore=top.select_one('.uui-footer04_link-list')
+        explore.insert(0,heading(intro))
+        tools=d.new_tag('div',attrs={'class':'uui-footer04_link-list'})
+        tools.append(heading(library))
+        for url,label in [(self.url(et.HUB),self.pages[et.HUB][0]),
+                          (self.url(INDEX),self.ui[0]),(PORTAL,PORTAL_LABELS[self.lang])]:
+            a=d.new_tag('a',href=url,attrs={'class':['uui-footer04_link','rr-footer']})
+            if url==PORTAL:
+                a['class'].append('rr-login')
+                a['referrerpolicy']='no-referrer'
+            a.string=label
+            tools.append(a)
+        top.append(tools)
+        address=dom('''
           <address class="rr-footer-contact">
             <a class="uui-footer04_link" href="mailto:info@rollertechnic.hr">
               <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none"
@@ -278,7 +300,16 @@ class Resources:
                 stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 4.5 6.5 2l4 5-2.3 2.6a14 14 0 0 0 6.2 6.2L17 13.5l5 4-2.5 3.5C12 22 2 12 3 4.5Z"/>
               </svg>+385 99 309 7267</a>
-          </address>''').address)
+          </address>''').address
+        reach=d.new_tag('div',attrs={'class':'rr-reach'})
+        reach.append(heading(contact))
+        reach.append(address)
+        social=top.select_one('.uui-footer04_social-list').extract()
+        linkedin=social.select_one('a')
+        linkedin['rel']='noopener noreferrer'
+        linkedin.append('LinkedIn')
+        reach.append(social)
+        top.append(reach)
 
     def listing(self,keys):
         cards=[]
