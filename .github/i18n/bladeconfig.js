@@ -476,6 +476,7 @@
       fallback.hidden=false;copy.focus();copy.select();
       return;
     }
+    document.dispatchEvent(new Event('rt:spec-attached'));
     location.assign(url);
   }
   controlsActions.append(button(cfg.cta+' ↗',request,'bc-action'),button(t.print,()=>{if(valid())printBrief(c,cfg);}));

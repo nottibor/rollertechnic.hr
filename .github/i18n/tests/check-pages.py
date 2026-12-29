@@ -11,7 +11,7 @@ host='https://rollertechnic.hr'
 urls=[v.text for v in xml.parse('sitemap.xml').findall('.//{*}loc')]
 pages=set(urls)
 codes={'en':'','hr':'/hr','de':'/de','it':'/it','zh-Hans':'/zh','fr':'/fr','pl':'/pl','es':'/es','sr-Cyrl':'/sr'}
-assert len(urls)==len(pages)==len(codes)*(47+16+1)
+assert len(urls)==len(pages)==len(codes)*(47+16+1+3)
 titles=set()
 descriptions=set()
 links=0
@@ -152,6 +152,25 @@ for url in urls:
             assert link['href']==pdf and link['hreflang']==lang and link['type']=='application/pdf',url
             assert link.get_text(strip=True) and '· EN' not in link.get_text(strip=True),url
         assert Path(pdf[1:]).read_bytes().startswith(b'%PDF-'),pdf
+    if key=='/services/roller-applications.html':
+        nodes=json.loads(d.select_one('script[type="application/ld+json"]').string)['@graph']
+        listing=next(node for node in nodes if node['@type']=='CollectionPage')['mainEntity']
+        assert listing['numberOfItems']==len(d.select('.rr-grid > .rr-card'))==13,url
+        assert [x['url'] for x in listing['itemListElement']]==[host+a['href'] for a in d.select('.rr-grid > .rr-card')],url
+    if key in ('/services/replacement-roller-from-sample.html','/services/corrugated-board-feed-rollers.html',
+               '/services/printing-roller-repeat-marks.html'):
+        assert len(d.select('.rr-check li')) == 3,url
+        intent = file.stem
+        target = codes[lang] + '/contact-and-quote.html#for-' + intent
+        assert d.select_one('.rr-check a[href="'+target+'"]'),url
+        quote = BeautifulSoup(Path(codes[lang].strip('/'),'contact-and-quote.html').read_text(),'html.parser')
+        assert json.loads(quote.select_one('#q-product')['data-products'])[intent] == d.h1.get_text(' ',strip=True),url
+        assert any(record[0]==name and record[5]==target for record in json.loads(Path(
+            'js/finder-'+(codes[lang][1:] or 'en')+'.json').read_text())),url
+        nodes = json.loads(d.select_one('script[type="application/ld+json"]').string)['@graph']
+        service = next(node for node in nodes if node['@type']=='WebPage')['mainEntity']
+        assert service['@type']=='Service' and service['provider']['@id']==host+'/#organization',url
+        assert service['url']==url and service['description']==desc,url
     if key=='/services/new-cores-service.html':
         assert len(d.select('.rt-cores .button-group-3 a[href*="#for-new-cores-service-"]'))==5,url
     titles.add(title)
@@ -182,6 +201,7 @@ for url in urls:
         assert any('А'<=c<='я' for c in d.title.get_text()),url
     assert not d.select('[name=robots][content*=noindex]'),url
     if key=='/privacy-and-terms/privacy-policy.html':
+        assert 'PostHog' in d.select_one('.rt-counts-notice').get_text(),url
         assert 'Tally' not in d.get_text() and 'rt_analytics_v1' in d.get_text(),url
     # Settings sit next to the local privacy link. Only the login shortcut floats.
     assert not d.select('.et-quick,.et-trail'),url
@@ -231,7 +251,7 @@ for url in urls:
     if d.select_one('.rt-res'):
         assert len(d.select('.rr-related'))==1
         assert d.select_one('.site-breadcrumb [aria-current=page]').get_text(strip=True)
-        assert len(d.select('.rr-card')) in [0,8,10]
+        assert len(d.select('.rr-card')) in [0,8,13]
         assert d.select_one('script[type="application/ld+json"]')
     for sc in d.select('script[type="application/ld+json"]'):
         for entity in json.loads(sc.string)['@graph']:

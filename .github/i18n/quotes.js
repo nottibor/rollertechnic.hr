@@ -330,6 +330,7 @@
       reference.hidden = !result.reference;
       reference.querySelector('strong').textContent = result.reference || '';
       receipt.hidden = false;
+      if (!glasses) document.dispatchEvent(new Event('rt:quote-sent'));
       receipt.focus();
     } catch (exception) {
       const code = exception.message;

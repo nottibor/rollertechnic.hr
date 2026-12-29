@@ -54,7 +54,10 @@ TOPICS = {
     'lamination-nip-rollers': ('industries/flexible-packaging.html','shore-hardness','finished'),
     'silicone-rollers': (RUBBER,'delamination','silicone'),
     'roller-repair': (REPAIR,'delamination','grooved'),
-    'heatset-rollers': ('industries/offset-industry.html','shore-hardness','finished')
+    'heatset-rollers': ('industries/offset-industry.html','shore-hardness','finished'),
+    'replacement-roller-from-sample': (REPAIR,'measuring-a-roller','finished'),
+    'corrugated-board-feed-rollers': ('industries/board-packaging.html','rubber-vs-polyurethane','grooved'),
+    'printing-roller-repeat-marks': ('industries/label-printing-industry.html','cracking-and-swelling','finished')
 }
 GUIDES = {
     'measuring-a-roller':'roller-regrinding',
@@ -357,6 +360,20 @@ class Resources:
             'printing-sleeve-life':et.DOWNTIME,'regrind-or-recover':et.BATCH,
             'shore-hardness':et.MACHINE,'measuring-a-roller':et.PASS,
         }[guide])
+        if key == 'printing-roller-repeat-marks':
+            trail = [et.DEFECT, article('measuring-a-roller'), article('roller-repair'), TOOL]
+        elif key == 'corrugated-board-feed-rollers':
+            trail = [et.BATCH, et.MATERIAL, article(guide), SOLUTIONS]
+        elif key == 'replacement-roller-from-sample':
+            trail = [article(guide), article('roller-repair'), SOLUTIONS, TOOL]
+        elif key == 'measuring-a-roller':
+            trail.append(article('replacement-roller-from-sample'))
+        elif key == 'aluminium-varnishing-rollers':
+            trail.extend([article('epdm-vs-nbr'), et.MATERIAL])
+        elif key == 'epdm-rollers':
+            trail.append(article('aluminium-varnishing-rollers'))
+        elif key == 'rubber-roller-refurbishment':
+            trail.append(article('replacement-roller-from-sample'))
         copy=f'''<div class="rr-article"><article>
          <h2>{h2}</h2><p>{p}</p><h2>{h3}</h2><p>{q}</p>
          {self.button(parent,parent_title)}
@@ -399,7 +416,7 @@ class Resources:
                 et.HUB:[INDEX,SOLUTIONS],
                 et.MACHINE:[TOOL,et.MATERIAL,et.DEFECT],
                 et.MATERIAL:[article('epdm-vs-nbr'),article('rubber-vs-polyurethane'),TOOL],
-                et.DEFECT:[article('cracking-and-swelling'),article('regrind-or-recover'),et.MATERIAL],
+                et.DEFECT:[article('printing-roller-repeat-marks'),article('cracking-and-swelling'),article('regrind-or-recover'),et.MATERIAL],
                 et.DOWNTIME:[article('printing-sleeve-life'),et.BATCH,et.PASS],
                 et.BATCH:[article('measuring-a-roller'),et.PASS,TOOL],
                 et.PASS:[article('measuring-a-roller'),et.BATCH,TOOL],
@@ -477,12 +494,27 @@ class Resources:
             if item['@type']=='WebPage':
                 item.update({'@id':url+'#webpage','url':url,'name':head,'description':desc})
                 if index or file==knives.FILE:item['@type']='CollectionPage'
+                if file==SOLUTIONS:
+                    item['mainEntity']={
+                        '@type':'ItemList','name':title,'numberOfItems':len(TOPICS),
+                        'itemListElement':[
+                            {'@type':'ListItem','position':i,'name':self.pages[article(slug)][0],
+                             'url':BASE+self.url(article(slug))}
+                            for i,slug in enumerate(TOPICS,1)
+                        ]
+                    }
                 if file==knives.FILE:item['mainEntity']=knives.item_list(lang,url)
                 if specific:item['mainEntity']=knives.entity(lang,file,url)
                 if company:
                     item['@type']='AboutPage'
                     item['mainEntity']={'@id':BASE+'/#organization'}
                 if guide and not index:item['@type']='TechArticle'
+                if file.startswith('services/') and Path(file).stem in TOPICS:
+                    item['mainEntity']={
+                        '@type':'Service','@id':url+'#service','url':url,
+                        'name':title,'description':desc,
+                        'provider':{'@id':BASE+'/#organization'}
+                    }
             if item['@type']=='BreadcrumbList':item['itemListElement']=trail
         script.string=json.dumps(graph,ensure_ascii=False).replace('</','<\\/')
         out=Path(self.pre[lang].lstrip('/'))/file

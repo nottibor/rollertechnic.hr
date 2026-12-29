@@ -6,6 +6,7 @@ the lookup key. Keep the original HTML paths and shared media in the site root.
 import re, json
 import quotes as enquiry
 import resources
+import consent
 import seo
 import workshop
 import homebody
@@ -312,26 +313,6 @@ def preferences(d, lang, file, T):
     )
 
 
-def consent_script():
-    """Only restore focus to the footer when it opened the preferences panel."""
-    asset = Path("js/rt-consent.js")
-    source = asset.read_text()
-    # The Pages preparation step supplies the analytics code. Preserve its
-    # consent checks, cookie and event handling, and patch just the focus flow.
-    for original, replacement in (
-        ("function refresh() {", "let fromFooter = false;\n  function refresh() {\n    fromFooter = false;"),
-        ("panel.querySelector('button').focus();",
-         "fromFooter = true;\n    panel.querySelector('button').focus({preventScroll: true});"),
-        ("settings.focus();",
-         "if (fromFooter) settings.focus({preventScroll: true});\n      fromFooter = false;"),
-    ):
-        if source.count(original) != 1:
-            raise ValueError("Check the consent focus flow in the Pages preparation step")
-        source = source.replace(original, replacement)
-    asset.write_text(source)
-    return "/js/rt-consent.js?v=" + sha256(asset.read_bytes()).hexdigest()[:12]
-
-
 def footer_settings(d, script_url):
     settings = d.select_one("button#rt-settings")
     settings.clear()
@@ -376,7 +357,6 @@ def explorer(source, lang, T):
 
 def build():
     enquiry.publish_logo()
-    script_url = consent_script()
     for asset in ("about.css", "technical.css", "technical.js", "finder.css", "finder.js", "families.css", "bladeconfig.css", "bladeconfig.js", "knives.css", "eye-form.css", "eye-form.js", "cores.css", "eyewear.css", "eyewear.js", "reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + resources.et.public_asset(asset))
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
@@ -386,6 +366,7 @@ def build():
     for lang, T in catalogs.items():
         explorer(original, lang, T)
     editions = {lang: resources.Resources(lang, prefix, tags, version, catalogs[lang]) for lang in names}
+    script_url = consent.publish(set(pages) | set(editions["en"].pages), names)
     urls = []
     for file, page in sorted(pages.items()):
         # Keep the old exports in Git. The hosting step redirects those pages.
@@ -409,6 +390,7 @@ def build():
             if lang != "en":
                 translate(d, T)
             footer_settings(d, script_url)
+            consent.label(d, lang, page.stem == "privacy-policy")
             if lang in ("de", "it") and page.stem == "food-industry":
                 for tag in d.find_all(string=T("- Resistan")):
                     tag.replace_with(str(tag) + " ")

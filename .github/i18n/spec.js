@@ -650,6 +650,7 @@
       get('text').select();
       return;
     }
+    document.dispatchEvent(new Event('rt:spec-attached'));
     location.assign(t.goto+'#roller-spec');
   });
   update();

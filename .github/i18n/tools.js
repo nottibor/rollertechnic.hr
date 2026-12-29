@@ -30,6 +30,7 @@
           sessionStorage.setItem('rt-roller-spec-v1',JSON.stringify({
             lang: document.documentElement.lang, text, until: Date.now() + 300000
           }));
+          document.dispatchEvent(new Event('rt:spec-attached'));
           location.assign(t.contact + '#roller-spec');
         } catch {
           actions.querySelector('.et-manual')?.remove();

@@ -183,7 +183,8 @@ for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, va
   const {d,w,$,run}=page(t,prefix+'contact-and-quote.html');
   const form=$('#rt-enquiry'),send=$('#rt-enquiry button[type=submit]'),receipt=$('#sent');
   assert.ok(form.hidden&&!$('#q-fallback').hidden&&receipt.hidden);
-  const calls=[], widgets=[],removed=[];
+  const calls=[], widgets=[],removed=[], receipts=[];
+  d.addEventListener('rt:quote-sent', e=>receipts.push(e.detail));
   w.turnstile={
     render:(s,opt)=>{widgets.push(opt);return 'widget-'+widgets.length},
     execute:()=>widgets.at(-1).callback('local-token'),
@@ -236,6 +237,7 @@ for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, va
   assert.equal(body.get('attachment').size,attachment.size);
   assert.ok(!form.hidden&&!$('#q-error').hidden&&!send.disabled&&receipt.hidden);
   assert.equal($('#q-error strong').textContent,JSON.parse(form.dataset.messages).delivery);
+  assert.deepEqual(receipts,[]);
   submit();await flush();
   assert.equal(calls.length,2);assert.ok(body.get('requestId'));assert.equal(calls[1].body.get('requestId'),body.get('requestId'));
   assert.ok(form.hidden&&!receipt.hidden&&!$('#q-confirmed').hidden&&$('#q-pending').hidden);
@@ -245,10 +247,11 @@ for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, va
   assert.equal(calls.length,3);assert.notEqual(calls[2].body.get('requestId'),body.get('requestId'));
   assert.ok(form.hidden&&!receipt.hidden&&$('#q-confirmed').hidden&&!$('#q-pending').hidden);
   assert.equal(calls[2].body.get('attachment'),null);
+  assert.deepEqual(receipts,[undefined,undefined]);
 });
 
 test('Footer consent controls reopen and withdraw without tracking before opt-in or moving initial focus to the footer',t=>{
-  for (const path of ['/','/hr/tools/roller-passport.html','/de/','/it/privacy-and-terms/privacy-policy.html']) {
+  for (const path of ['/','/hr/tools/roller-defects.html','/de/','/it/services/replacement-roller-from-sample.html']) {
     const {w,d,$,run}=page(t,path);
     const events=[];
     w.fetch=async url=>{ events.push(url); return {ok:true}; };
@@ -581,4 +584,84 @@ for(const [code,prefix] of Object.entries(locales))test(code+' policy separates 
   const legacy=$('h2#eyewear + p + p + ul + p');
   assert.ok(legacy.textContent.includes('30'));
   assert.equal(legacy.nextElementSibling.querySelector('a').href,'mailto:info@rollertechnic.hr');
+});
+
+test('A legacy yes needs fresh permission, a refusal is kept, public events exclude form and URL details', t=>{
+  const {w,d,$,run}=page(t,'/hr/tools/roller-specification.html',[],'?redact=a#redact');
+  const events=[];
+  w.fetch=async (_,opts)=>{
+    assert.equal(opts.credentials,'omit');
+    assert.equal(opts.referrerPolicy,'no-referrer');
+    events.push(JSON.parse(opts.body));
+  };
+  const link=(path)=>{
+    const a=d.createElement('a');
+    a.href=path;
+    a.onclick=e=>e.preventDefault();
+    d.body.append(a);
+    a.click();
+  };
+  d.cookie='rt_analytics_v1=yes; Path=/; Secure';
+  run('rt-consent');
+  assert.equal($('#rt-consent').hidden,false);
+  link('/hr/contact-and-quote.html');
+  assert.equal(events.length,0);
+  $('#rt-consent button[value=yes]').click();
+  w.dispatchEvent(new w.Event('pageshow'));
+  link('https://portal.rollertechnic.hr/');
+  link('/hr/contact-and-quote.html?type=glasses');
+  link('/hr/contact-and-quote.html#for-uvex-123');
+  link('/hr/tools/roller-passport.html');
+  link('/hr/tools/secret.html');
+  link('/hr/tools/roller-downtime.html?redact=b#redact');
+  for (let i=0;i<2;i++) $('#rs-builder input').dispatchEvent(new w.Event('change',{bubbles:true}));
+  d.dispatchEvent(new w.CustomEvent('rt:spec-attached',{detail:'redact'}));
+  link('/hr/contact-and-quote.html?redact=c#redact');
+  $('#rt-settings').click();
+  $('#rt-consent button[value=no]').click();
+  link('/hr/contact-and-quote.html');
+  d.dispatchEvent(new w.Event('rt:spec-attached'));
+  assert.deepEqual(events.map(e=>e.event),['$pageview','rt_tool_click','rt_tool_used','rt_tool_quote','rt_quote_click']);
+  assert.equal(new Set(events.map(e=>e.distinct_id)).size,events.length);
+  assert.doesNotMatch(JSON.stringify(events),/redact|secret|uvex|glasses|passport|portal\./);
+});
+
+test('Private pages and prescription forms never fire PostHog requests', t=>{
+  for(const [url,query] of [['/hr/contact-and-quote.html','?type=glasses'],['/contact-and-quote.html','#for-uvex-6109259'],
+    ['/hr/tools/roller-passport.html',''],['/it/privacy-and-terms/privacy-policy.html',''],['/de/uvex-safety-equipment/uvex.html','']]){
+    const {d,w,run}=page(t,url,[],query);
+    d.cookie='rt_analytics_v1=counts2; Path=/; Secure';
+    const events=[];
+    w.fetch=async (...args)=>events.push(args);
+    run('rt-consent');
+    d.dispatchEvent(new w.Event('rt:quote-sent'));
+    assert.deepEqual(events,[]);
+  }
+});
+
+test('A successful quote can be attributed only to a known local source after opt-in', t=>{
+  for (const [referrer,source] of [[host+'/hr/services/printing-roller-repeat-marks.html?redact=1#redact','/services/printing-roller-repeat-marks.html'],
+    [host+'/hr/uvex-safety-equipment/uvex.html'],[host+'/hr/secret'],['https://portal.rollertechnic.hr/redact'],[host+'/contact-and-quote.html?type=glasses']]) {
+    const {d,w,run}=page(t,'/hr/contact-and-quote.html',[],'#for-redact');
+    Object.defineProperty(d,'referrer',{value:referrer});
+    d.cookie='rt_analytics_v1=counts2; Path=/; Secure';
+    const events=[];
+    w.fetch=async (_,opts)=>events.push(JSON.parse(opts.body));
+    run('rt-consent');
+    d.dispatchEvent(new w.CustomEvent('rt:quote-sent',{detail:'redact'}));
+    assert.deepEqual(events.map(e=>e.event),['$pageview','rt_quote_sent']);
+    assert.equal(events[1].properties.source_page,source);
+    assert.doesNotMatch(JSON.stringify(events),/redact|secret|uvex|glasses|portal\./);
+  }
+});
+
+test('Blocked preference storage closes the prompt without enabling measurement', t=>{
+  const {w,d,$,run}=page(t,'/it/');
+  const events=[];
+  w.fetch=async (...args)=>events.push(args);
+  Object.defineProperty(d,'cookie',{get(){return ''},set(){}});
+  run('rt-consent');
+  $('#rt-consent button[value=yes]').click();
+  assert.equal($('#rt-consent').hidden,true);
+  assert.deepEqual(events,[]);
 });

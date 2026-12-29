@@ -1008,5 +1008,308 @@
       "Завршни пречник и прописана тврдоћа Shore A",
       "Називи боје, раствора за влажење и средства за прање"
     ]
+  },
+  "replacement-roller-from-sample": {
+    "en": [
+      "Replacement rollers from a worn sample",
+      "No drawing for your industrial roller? We use your sample and machine data to establish the dimensions for a replacement before we manufacture it.",
+      "What can the sample tell us?",
+      "A worn centre and two intact edges give three different diameters. Send the readings with their positions. A spare roller, machine manual or earlier inspection sheet can help us check the original profile.",
+      "Which dimensions need confirmation?",
+      "Mark the drive end on a photo and show both bearing seats, shoulders and any keyways. We agree the finished diameter, profile and tolerances with you before making the new roller.",
+      "Machine model and roller position",
+      "Face length and diameters at both ends and the centre",
+      "Photos of both journals and any part numbers"
+    ],
+    "hr": [
+      "Izrada valjka prema istrošenom uzorku",
+      "Nemate nacrt valjka? Na temelju uzorka i podataka o stroju s vama utvrđujemo mjere za izradu novog industrijskog valjka.",
+      "Što možemo saznati iz uzorka?",
+      "Ako je sredina istrošena, promjer uz rubove može biti veći. Zapišite sve tri mjere i označite gdje su očitane. Rezervni valjak, upute za stroj ili stari mjerni zapisnik mogu pomoći pri provjeri izvornog profila.",
+      "Koje mjere treba potvrditi?",
+      "Na fotografiji označite pogonsku stranu. Prikažite oba dosjeda ležaja, ramena i eventualne utore za pero. Prije izrade novog valjka s vama potvrđujemo završni promjer, profil i tolerancije.",
+      "Model stroja i položaj valjka",
+      "Radna duljina i promjeri na oba kraja i u sredini",
+      "Fotografije obaju rukavaca i oznake dijela"
+    ],
+    "it": [
+      "Rulli di ricambio da un campione usurato",
+      "Manca il disegno del rullo? Usiamo il campione e i dati della macchina per concordare le dimensioni prima di costruire il ricambio.",
+      "Cosa rivela il campione?",
+      "Se il centro è usurato e i bordi sono intatti, i diametri possono variare. Indica le tre misure e i punti di rilievo. Un rullo di scorta, il manuale o un vecchio verbale di controllo possono aiutarci a verificare il profilo originale.",
+      "Quali quote confermare?",
+      "Segna il lato comando sulla foto e mostra le due sedi dei cuscinetti, gli spallamenti e le eventuali cave per linguetta. Prima della costruzione confermiamo insieme diametro finito, profilo e tolleranze.",
+      "Modello della macchina e posizione del rullo",
+      "Lunghezza utile e diametri alle estremità e al centro",
+      "Foto dei due perni ed eventuali codici del pezzo"
+    ],
+    "de": [
+      "Ersatzwalzen nach verschlissenem Muster",
+      "Die Walzenzeichnung fehlt? Wir ermitteln mit Ihnen anhand der Musterwalze und der Maschinendaten die Maße für die Neuanfertigung.",
+      "Was verrät die Musterwalze?",
+      "Bei Verschleiß in der Mitte kann der Durchmesser an den Rändern größer sein. Geben Sie die drei Messwerte mit den jeweiligen Messstellen an. Eine Reservewalze, das Maschinenhandbuch oder ein altes Messprotokoll hilft, das ursprüngliche Profil zu prüfen.",
+      "Welche Maße sind zu bestätigen?",
+      "Kennzeichnen Sie die Antriebsseite auf einem Foto. Zeigen Sie beide Lagersitze, Absätze und vorhandene Passfedernuten. Vor der Fertigung stimmen wir Fertigdurchmesser, Profil und Toleranzen mit Ihnen ab.",
+      "Maschinentyp und Einbauposition",
+      "Ballenlänge und Durchmesser an beiden Enden und in der Mitte",
+      "Fotos beider Zapfen und vorhandene Teilenummern"
+    ],
+    "zh": [
+      "根据磨损样辊制造替换辊",
+      "没有工业辊筒图纸？我们根据旧辊样件和设备资料，与您确认新辊的加工尺寸。",
+      "旧辊能提供哪些信息？",
+      "如果辊面中部磨损而两端完好，两端直径可能偏大。请提供三处直径及测量位置。有备用辊、设备手册或以往的检验报告时，可一并用于核对原始辊形。",
+      "制造前要确认哪些尺寸？",
+      "请在照片上标明传动侧，并拍清两端轴承配合面、轴肩和键槽。制造新辊前，我们会与您确认成品直径、辊形和公差。",
+      "设备型号及辊筒安装位置",
+      "辊面长度和两端及中部直径",
+      "两端轴颈的照片和零件编号"
+    ],
+    "fr": [
+      "Rouleau de rechange d’après un modèle usé",
+      "Vous n’avez plus le plan du rouleau ? Nous définissons avec vous les cotes du rouleau neuf à partir du modèle usé et des données de la machine.",
+      "Que révèle le rouleau usé ?",
+      "Si le centre est usé et les bords intacts, les diamètres peuvent différer. Indiquez les trois mesures et leur emplacement. Un rouleau de réserve, la notice de la machine ou un ancien relevé peut aider à vérifier le profil initial.",
+      "Quelles cotes confirmer ?",
+      "Repérez le côté entraînement sur une photo. Montrez les deux portées de roulement, les épaulements et les éventuelles rainures de clavette. Avant la fabrication, nous validons avec vous le diamètre fini, le profil et les tolérances.",
+      "Modèle de machine et position du rouleau",
+      "Longueur utile et diamètres aux extrémités et au centre",
+      "Photos des deux tourillons et références de la pièce"
+    ],
+    "es": [
+      "Rodillos de repuesto a partir de una muestra usada",
+      "¿No tiene el plano del rodillo? A partir de la muestra y los datos de la máquina, acordamos las medidas antes de fabricar el repuesto.",
+      "¿Qué revela la muestra?",
+      "Si el centro está desgastado y los bordes intactos, los diámetros pueden variar. Indique las tres medidas y los puntos de medición. Un rodillo de reserva, el manual o un informe anterior pueden ayudar a comprobar el perfil original.",
+      "¿Qué medidas hay que confirmar?",
+      "Marque el lado de accionamiento en una foto y muestre ambos asientos de rodamiento, los resaltes y los chaveteros, si los hay. Antes de fabricar el rodillo acordamos el diámetro final, el perfil y las tolerancias.",
+      "Modelo de máquina y posición del rodillo",
+      "Longitud útil y diámetros en los extremos y en el centro",
+      "Fotos de ambos muñones y referencias de la pieza"
+    ],
+    "pl": [
+      "Wałki zamienne według zużytego wzoru",
+      "Brakuje rysunku wałka? Na podstawie zużytego wzoru i danych maszyny uzgadniamy wymiary przed wykonaniem nowego wałka.",
+      "Co można odczytać ze wzoru?",
+      "Jeśli środek jest zużyty, na brzegach średnica może być większa. Podaj trzy wyniki wraz z miejscami pomiaru. Wałek zapasowy, instrukcja maszyny lub wcześniejszy protokół pomiarowy pomogą zweryfikować pierwotny profil.",
+      "Które wymiary trzeba potwierdzić?",
+      "Zaznacz na zdjęciu stronę napędu. Pokaż oba osadzenia łożysk, odsadzenia i ewentualne rowki wpustowe. Przed produkcją wspólnie potwierdzamy średnicę końcową, profil i tolerancje.",
+      "Model maszyny i pozycja wałka",
+      "Długość robocza oraz średnice na obu końcach i pośrodku",
+      "Zdjęcia obu czopów i oznaczenia części"
+    ],
+    "sr": [
+      "Израда ваљка према истрошеном узорку",
+      "Немате цртеж ваљка? На основу узорка и података о машини са вама утврђујемо мере за израду новог индустријског ваљка.",
+      "Шта можемо сазнати из узорка?",
+      "Ако је средина истрошена, пречник уз ивице може бити већи. Запишите све три мере и означите места мерења. Резервни ваљак, упутство за машину или стари мерни записник могу помоћи да проверимо првобитни профил.",
+      "Које мере треба потврдити?",
+      "На фотографији означите погонску страну. Прикажите оба седишта лежаја, рамена и евентуалне жлебове за клин. Пре израде са вама потврђујемо завршни пречник, профил и толеранције.",
+      "Модел машине и положај ваљка",
+      "Радна дужина и пречници на оба краја и у средини",
+      "Фотографије оба рукавца и ознаке дела"
+    ]
+  },
+  "corrugated-board-feed-rollers": {
+    "en": [
+      "Feed rollers for corrugated board",
+      "We manufacture and re-cover feed rollers for corrugated sheets. Tell us when sheets slip, skew or pick up marks as they enter the machine.",
+      "Does the fault follow the sheet width?",
+      "If only a narrow format slips, mark the contact bands on a sketch of the roller. Compare their positions with the edges of both the narrow and wide sheets. Note which face of the board touches the roller.",
+      "A single roller or a set?",
+      "For several feed rollers on one shaft, number them from the drive end. Show the gaps and working widths so we can check the diameters and surface pattern as a set.",
+      "Flute type, board thickness and sheet widths",
+      "Roller positions, outside diameters and spacing",
+      "Photo of the contact pattern on the sheet"
+    ],
+    "hr": [
+      "Ulazni valjci za valoviti karton",
+      "Proizvodimo i obnavljamo valjke za uvlačenje araka valovitog kartona. Opišite kada arak proklizava, ulazi ukoso ili se na njemu pojavljuju tragovi.",
+      "Ovisi li problem o širini arka?",
+      "Ako proklizavaju samo uži arci, na skici valjka označite dodirne zone. Usporedite njihov položaj s rubovima užeg i šireg arka. Navedite koja strana kartona dodiruje valjak.",
+      "Jedan valjak ili komplet?",
+      "Ako je više valjaka na istoj osovini, označite ih brojevima počevši od pogonske strane. Upišite razmake i radne širine kako bismo provjerili promjere i uzorak površine cijelog kompleta.",
+      "Vrsta vala, debljina kartona i širine araka",
+      "Položaji valjaka, vanjski promjeri i razmaci",
+      "Fotografija otiska valjka na arku"
+    ],
+    "it": [
+      "Rulli di alimentazione per cartone ondulato",
+      "Produciamo e rivestiamo rulli di alimentazione per cartone ondulato. Indica quando i fogli slittano, entrano di traverso o presentano segni.",
+      "Il difetto dipende dalla larghezza del foglio?",
+      "Se slittano solo i formati stretti, segna le fasce di contatto su uno schizzo del rullo. Confrontale con i bordi dei fogli stretti e larghi. Precisa quale faccia del cartone tocca il rullo.",
+      "Un rullo o una serie?",
+      "Se più rulli sono montati sullo stesso albero, numerali dal lato comando. Indica distanze e larghezze utili per consentirci di verificare diametri e trama superficiale della serie.",
+      "Tipo di onda, spessore e larghezze dei fogli",
+      "Posizioni, diametri esterni e distanze dei rulli",
+      "Foto dell’impronta del rullo sul foglio"
+    ],
+    "de": [
+      "Einzugswalzen für Wellpappe",
+      "Wir fertigen und beziehen Einzugswalzen für Wellpappe neu. Beschreiben Sie, wann die Bogen rutschen, schräg einlaufen oder Druckstellen zeigen.",
+      "Hängt der Fehler von der Bogenbreite ab?",
+      "Rutschen nur schmale Formate, zeichnen Sie die Kontaktzonen auf einer Walzenskizze ein. Vergleichen Sie deren Lage mit den Kanten schmaler und breiter Bogen. Welche Seite der Wellpappe berührt die Walze?",
+      "Einzelwalze oder Walzensatz?",
+      "Nummerieren Sie mehrere Einzugsrollen auf einer Welle von der Antriebsseite aus. Geben Sie Abstände und Laufbreiten an, damit wir Durchmesser und Oberflächenstruktur für den gesamten Satz prüfen können.",
+      "Wellenart, Dicke der Wellpappe und Bogenbreiten",
+      "Einbaupositionen, Außendurchmesser und Abstände",
+      "Foto der Druckstellen auf dem Bogen"
+    ],
+    "zh": [
+      "瓦楞纸板送纸辊",
+      "我们制造瓦楞纸板送纸辊并提供重新包胶服务。请说明纸板何时出现打滑、进纸歪斜或压痕。",
+      "故障与纸板宽度有关吗？",
+      "如果只有窄幅纸板打滑，请在辊筒示意图上标出接触带，对比它们与宽、窄两种纸板边缘的相对位置，并说明纸板哪一面与辊筒接触。",
+      "单辊还是整组？",
+      "若同一轴上装有多个送纸轮，请从传动侧开始编号。标注轮间距和工作宽度，便于我们成组核对外径及表面纹路。",
+      "楞型、纸板厚度和各纸幅宽度",
+      "安装位置、外径和间距",
+      "纸板上的接触印痕照片"
+    ],
+    "fr": [
+      "Rouleaux d’entraînement pour carton ondulé",
+      "Nous fabriquons et regarnissons les rouleaux d’entrée pour carton ondulé. Précisez quand les feuilles glissent, se mettent en biais ou se marquent.",
+      "Le défaut dépend-il de la largeur de la feuille ?",
+      "Si seuls les formats étroits glissent, repérez les zones de contact sur un croquis du rouleau. Comparez leur position aux bords des feuilles étroites et larges. Précisez quelle face du carton touche le rouleau.",
+      "Un rouleau ou un jeu complet ?",
+      "Si plusieurs galets sont montés sur le même arbre, numérotez-les à partir du côté entraînement. Indiquez les espacements et largeurs utiles pour que nous puissions vérifier les diamètres et la texture de surface de l’ensemble.",
+      "Type de cannelure, épaisseur et largeurs des feuilles",
+      "Positions des galets, diamètres extérieurs et espacements",
+      "Photo des marques de contact sur la feuille"
+    ],
+    "es": [
+      "Rodillos de alimentación para cartón ondulado",
+      "Fabricamos y renovamos el recubrimiento de rodillos de entrada para cartón ondulado. Indique cuándo las planchas resbalan, entran torcidas o se marcan.",
+      "¿El defecto depende de la anchura de la plancha?",
+      "Si solo resbalan los formatos estrechos, marque las bandas de contacto en un croquis del rodillo. Compare su posición con los bordes de las planchas estrechas y anchas. Indique qué cara toca el rodillo.",
+      "¿Un rodillo o un juego completo?",
+      "Si hay varios rodillos en un eje, numérelos desde el lado de accionamiento. Indique las separaciones y anchuras útiles para que podamos comprobar los diámetros y la textura de todo el juego.",
+      "Tipo de onda, espesor y anchuras de las planchas",
+      "Posiciones, diámetros exteriores y separaciones",
+      "Foto de las marcas de contacto en la plancha"
+    ],
+    "pl": [
+      "Wałki podające do tektury falistej",
+      "Produkujemy i regenerujemy wałki podające arkusze tektury falistej. Opisz, kiedy arkusze ślizgają się, wchodzą krzywo lub pojawiają się na nich ślady.",
+      "Czy problem zależy od szerokości arkusza?",
+      "Jeśli ślizgają się tylko wąskie arkusze, zaznacz strefy styku na szkicu wałka. Porównaj ich położenie z krawędziami wąskich i szerokich arkuszy. Wskaż, która strona tektury styka się z wałkiem.",
+      "Jeden wałek czy cały komplet?",
+      "Jeśli na jednym wale jest kilka rolek, ponumeruj je od strony napędu. Podaj odstępy i szerokości robocze, abyśmy mogli sprawdzić średnice oraz fakturę powierzchni całego kompletu.",
+      "Rodzaj fali, grubość tektury i szerokości arkuszy",
+      "Pozycje rolek, średnice zewnętrzne i odstępy",
+      "Zdjęcie śladów kontaktu na arkuszu"
+    ],
+    "sr": [
+      "Улазни ваљци за валовити картон",
+      "Производимо и обнављамо ваљке за увлачење табака валовитог картона. Опишите када табак проклизава, улази укосо или на њему остају трагови.",
+      "Да ли проблем зависи од ширине табака?",
+      "Ако проклизавају само ужи табаци, на скици ваљка означите контактне зоне. Упоредите њихов положај са ивицама ужег и ширег табака. Наведите која страна картона додирује ваљак.",
+      "Један ваљак или комплет?",
+      "Ако на истом вратилу има више ваљака, нумеришите их почевши од погонске стране. Упишите размаке и радне ширине како бисмо проверили пречнике и шару површине целог комплета.",
+      "Врста таласа, дебљина картона и ширине табака",
+      "Положаји ваљака, спољни пречници и размаци",
+      "Фотографија отиска ваљка на табаку"
+    ]
+  },
+  "printing-roller-repeat-marks": {
+    "en": [
+      "Printing roller checks for repeating marks",
+      "A dot or streak repeats on the print. Measure its spacing on the sample to narrow down which printing roller to inspect before requesting a repair.",
+      "Measure several repeats on one print",
+      "Mark five successive dots at the same point on each defect. If the first and fifth are 1,256 mm apart, there are four intervals of 314 mm. Include a scale and mark the web direction on the photo.",
+      "Which roller matches 314 mm?",
+      "With one mark per turn and no slip, dividing 314 mm by π gives a candidate diameter of about 100 mm. Several rollers may match. Compare the mark’s distance from the edge with the wear pattern before specifying a new covering.",
+      "Sample with the full series of marks",
+      "Colour unit and distance from the web edge",
+      "Working diameters and roller positions"
+    ],
+    "hr": [
+      "Provjera tiskarskih valjaka kod ponavljanja tragova",
+      "Na otisku se ponavlja točka ili crta. Na uzorku izmjerite razmak kako biste suzili izbor valjaka za provjeru prije upita za popravak.",
+      "Izmjerite nekoliko razmaka na istom otisku",
+      "Na uzorku označite početak svakog od pet uzastopnih tragova. Između prvog i petog traga četiri su razmaka. Ako je ukupna udaljenost 1256 mm, svaki razmak iznosi 314 mm. Fotografirajte uzorak uz ravnalo i označite smjer kretanja trake.",
+      "Kojem valjku odgovara razmak od 314 mm?",
+      "Uz jedan trag po okretaju i bez proklizavanja, 314 mm podijeljeno s π upućuje na promjer oko 100 mm. Više valjaka može imati taj promjer. Prije naručivanja nove obloge usporedite udaljenost traga od ruba s položajem istrošenja.",
+      "Uzorak sa svim tragovima u nizu",
+      "Tiskovna jedinica i udaljenost traga od ruba trake",
+      "Radni promjeri i položaji valjaka"
+    ],
+    "it": [
+      "Controllo dei rulli per segni ripetuti in stampa",
+      "Un punto o una striscia si ripete sulla stampa? Misura la distanza sul campione per individuare i rulli da controllare prima di chiedere la riparazione.",
+      "Misura più intervalli sulla stessa stampa",
+      "Segna cinque difetti consecutivi prendendo lo stesso punto di riferimento su ciascuno. Se tra il primo e il quinto ci sono 1.256 mm, gli intervalli sono quattro da 314 mm. Fotografa il campione con un righello e indica il senso di marcia del nastro.",
+      "Quale rullo corrisponde a 314 mm?",
+      "Con un segno per giro e senza slittamento, dividendo 314 mm per π si ottiene un diametro indicativo di 100 mm. Più rulli possono corrispondere. Confronta la distanza dal bordo con la posizione dell’usura prima di richiedere un nuovo rivestimento.",
+      "Campione con tutti i segni in sequenza",
+      "Gruppo stampa e distanza dal bordo del nastro",
+      "Diametri di lavoro e posizioni dei rulli"
+    ],
+    "de": [
+      "Druckwalzen bei wiederkehrenden Druckfehlern prüfen",
+      "Ein Punkt oder Streifen wiederholt sich im Druckbild? Der Abstand auf dem Druckmuster hilft, die infrage kommenden Walzen vor einer Reparatur einzugrenzen.",
+      "Mehrere Abstände am selben Druckmuster messen",
+      "Markieren Sie an fünf aufeinanderfolgenden Fehlerstellen jeweils denselben Bezugspunkt. Liegen zwischen der ersten und der fünften Stelle 1.256 mm, sind das vier Abstände von je 314 mm. Fotografieren Sie einen Maßstab mit und kennzeichnen Sie die Laufrichtung.",
+      "Welche Walze passt zu 314 mm?",
+      "Bei einer Markierung pro Umdrehung und ohne Schlupf ergibt 314 mm geteilt durch π einen Durchmesser von etwa 100 mm. Mehrere Walzen können passen. Vergleichen Sie vor der Neubeschichtung den Abstand zur Bahnkante mit der Lage der Verschleißspur.",
+      "Druckmuster mit der gesamten Fehlerfolge",
+      "Druckwerk und Abstand zur Bahnkante",
+      "Arbeitsdurchmesser und Einbaupositionen"
+    ],
+    "zh": [
+      "根据周期性印痕排查印刷辊",
+      "印刷品上反复出现斑点或条纹？测量样张上的印痕间距，缩小待检查的印刷辊范围，再申请维修。",
+      "在同一张样张上测量多个间距",
+      "连续选取五个印痕，在每个印痕的相同位置做标记。如果从第一个到第五个标记相距 1256 毫米，则四个间距各为 314 毫米。拍照时请放入直尺并标明走料方向。",
+      "314 毫米的间距对应哪根辊？",
+      "假设每转产生一个印痕且没有打滑，314 毫米除以 π，估算辊径约为 100 毫米。可能有多根辊符合这一尺寸。重新包胶前，请将印痕距料带边缘的距离与辊面磨损位置进行对照。",
+      "显示整组印痕的样张",
+      "印刷机组和印痕距料带边缘的距离",
+      "各辊的工作直径和安装位置"
+    ],
+    "fr": [
+      "Contrôle des rouleaux en cas de défaut répétitif",
+      "Un point ou une strie se répète sur l’impression ? Mesurez l’intervalle sur l’échantillon pour cibler les rouleaux à vérifier avant une réparation.",
+      "Mesurer plusieurs intervalles sur la même impression",
+      "Repérez cinq défauts successifs en prenant le même point sur chacun. Si le premier et le cinquième sont espacés de 1 256 mm, on compte quatre intervalles de 314 mm. Photographiez l’échantillon avec une règle et indiquez le sens de défilement.",
+      "Quel rouleau correspond à 314 mm ?",
+      "À raison d’une marque par tour et sans glissement, 314 mm divisés par π donnent un diamètre indicatif de 100 mm. Plusieurs rouleaux peuvent convenir. Avant de refaire le garnissage, comparez la distance au bord de la bande avec la position de la zone usée.",
+      "Échantillon avec la série complète de marques",
+      "Groupe d’impression et distance au bord de la bande",
+      "Diamètres de travail et positions des rouleaux"
+    ],
+    "es": [
+      "Revisión de rodillos por marcas repetidas en impresión",
+      "¿Se repite un punto o una raya en la impresión? Mida la distancia en la muestra para acotar qué rodillos conviene revisar antes de solicitar la reparación.",
+      "Mida varios intervalos en una misma impresión",
+      "Señale cinco marcas consecutivas tomando el mismo punto en cada una. Si entre la primera y la quinta hay 1.256 mm, son cuatro intervalos de 314 mm. Fotografíe la muestra junto a una regla e indique el sentido de avance de la banda.",
+      "¿Qué rodillo corresponde a 314 mm?",
+      "Con una marca por vuelta y sin deslizamiento, dividir 314 mm entre π da un diámetro aproximado de 100 mm. Puede haber varios rodillos de ese diámetro. Antes de renovar el recubrimiento, compare la distancia al borde con la posición del desgaste.",
+      "Muestra con la serie completa de marcas",
+      "Cuerpo de impresión y distancia al borde de la banda",
+      "Diámetros de trabajo y posiciones de los rodillos"
+    ],
+    "pl": [
+      "Kontrola wałków przy powtarzalnych wadach druku",
+      "Na wydruku powtarza się punkt lub smuga? Zmierz odstępy na próbce, aby przed zleceniem naprawy ustalić, które wałki warto sprawdzić.",
+      "Zmierz kilka odstępów na tym samym wydruku",
+      "Zaznacz pięć kolejnych śladów, za każdym razem w tym samym miejscu względem wady. Jeśli od pierwszego do piątego śladu jest 1256 mm, otrzymujesz cztery odstępy po 314 mm. Zrób zdjęcie z linijką i zaznacz kierunek przesuwu wstęgi.",
+      "Który wałek odpowiada odstępowi 314 mm?",
+      "Przy jednym śladzie na obrót i bez poślizgu podzielenie 314 mm przez π daje średnicę około 100 mm. Kilka wałków może mieć taką średnicę. Przed wymianą powłoki porównaj odległość śladu od krawędzi z położeniem zużytego miejsca.",
+      "Próbka z całą serią śladów",
+      "Zespół drukujący i odległość od krawędzi wstęgi",
+      "Średnice robocze i pozycje wałków"
+    ],
+    "sr": [
+      "Провера штампарских ваљака код понављања трагова",
+      "На отиску се понавља тачка или линија. На узорку измерите размак да бисте сузили избор ваљака за проверу пре упита за поправку.",
+      "Измерите неколико размака на истом отиску",
+      "На узорку означите почетак сваког од пет узастопних трагова. Између првог и петог трага четири су размака. Ако је укупна удаљеност 1256 мм, сваки размак износи 314 мм. Фотографишите узорак уз лењир и означите смер кретања траке.",
+      "Којем ваљку одговара размак од 314 мм?",
+      "Уз један траг по обртају и без проклизавања, 314 мм подељено са π указује на пречник око 100 мм. Више ваљака може имати тај пречник. Пре наручивања нове облоге упоредите удаљеност трага од ивице са положајем хабања.",
+      "Узорак са свим траговима у низу",
+      "Штампарска јединица и удаљеност трага од ивице траке",
+      "Радни пречници и положаји ваљака"
+    ]
   }
 }
