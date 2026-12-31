@@ -69,7 +69,7 @@ body .contact11_content-right .rt-contact-body h2 {
 .rt-quote .rt-star {color:var(--q-alert);font-weight:700}
 .rt-quote .rt-fields {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:18px 16px; margin:24px 0 18px;
+  gap:16px; margin:18px 0;
 }
 .rt-quote .rt-field {min-width:0;display:grid;gap:7px;align-content:start}
 .rt-quote .rt-wide {grid-column:1/-1}
@@ -117,8 +117,14 @@ body .contact11_content-right .rt-contact-body h2 {
 .rt-files li button:hover {color:var(--q-alert)}
 .rt-file-error {color:var(--q-alert);font-size:14px;font-weight:600}
 .rt-quote :is(.rt-files,.rt-file-error,.rt-file-state):empty {display:none}
-.rt-quote .rt-notice {font-size:13px;color:var(--q-muted);margin:0 0 20px}
-.rt-quote .rt-notice a {font-weight:600;text-underline-offset:3px}
+.rt-quote .rt-submit-row {
+  display:flex;align-items:center;justify-content:space-between;gap:0 16px;
+  flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--q-edge);
+}
+.rt-quote .rt-notice a {
+  display:inline-flex;align-items:center;min-height:44px;
+  font-size:14px;font-weight:550;text-underline-offset:3px;
+}
 .rt-quote .rt-send,.rt-quote .rt-receipt a.rt-send {
   display:inline-flex;align-items:center;justify-content:center;gap:14px;
   color:#fff!important;background:var(--q-primary);border:none;border-radius:10px;
@@ -159,5 +165,43 @@ html[data-night] body .rt-quote #sent a.rt-send {color:white!important}
 }
 .rt-glasses-quote .rt-form-heading #q-title{font-size:20px;letter-spacing:-.022em;color:var(--q-text)}
 .rt-glasses-quote .rt-fields{margin-top:16px}
-body .section_contact11 .et-batch-link{flex-wrap:wrap;gap:10px}
-body .section_contact11 .et-batch-link .rr-go span{font:600 17px/1 Inter,Arial,sans-serif}
+
+/* Keep the ordinary enquiry first in the visual hierarchy. */
+body[data-rt-inner="contact-and-quote"] .site-breadcrumb.cleanup-container {margin-top:0}
+body .section_contact11 .contact11_component>.margin-bottom {margin-bottom:12px!important}
+body .section_contact11 .padding-section-large-3 {padding-top:clamp(14px,2.5vw,36px)}
+body[data-rt-inner] .contact11_component h1 {margin-bottom:14px}
+body .contact11_component .cleanup-lead {max-width:55ch;text-wrap:balance}
+body .section_contact11 .et-batch-link {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:0 clamp(6px,1.4vw,20px);margin:0 auto clamp(14px,2vw,24px);
+}
+body .section_contact11 .rt-quote .et-batch-link {margin:14px 0 0}
+body .section_contact11 .et-batch-link .rr-go {
+  min-height:44px;max-width:100%;padding:6px 8px;justify-content:center;gap:6px;
+  font:620 14px/1.35 var(--face);text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+  border:none;box-shadow:none;background:transparent;
+}
+body .section_contact11 .et-batch-link .rr-go span {font:600 16px/1 Inter,Arial,sans-serif}
+body .section_contact11 .et-batch-link .rr-go:is(:hover,:focus-visible) {background:var(--q-wash)}
+body .section_contact11 .et-batch-link .rr-go:focus-visible,
+.rt-quote .rt-notice a:focus-visible {outline:2px solid var(--q-ring);outline-offset:1px}
+@media (max-width:570px) {
+  body .section_contact11 .contact11_component>.margin-bottom {margin-bottom:6px!important}
+  body .contact11_component .cleanup-lead {font-size:15px;line-height:1.45}
+  body .section_contact11 .et-batch-link {gap:0;margin-bottom:10px}
+  body .section_contact11 .et-batch-link .rr-go {font-size:13px;padding-inline:5px;gap:4px}
+  body .section_contact11 .et-batch-link .rr-go:first-child {flex-basis:100%}
+  body .section_contact11 .et-batch-link .rr-go:not(:first-child) {max-width:50%}
+  .rt-quote .rt-submit-row {padding-top:0;row-gap:4px}
+  body .rt-quote .rt-form-heading h2:before {margin-bottom:10px}
+}
+/* Preserve the floating login and its touch target without covering form controls. */
+@media screen and (max-width:930px) {
+  body[data-rt-inner] > .rr-login-float.uui-button.is-button-large.white.reverse-colour {
+    right:calc(7px + env(safe-area-inset-right,0px));
+  }
+  body .section_contact11 .rt-quote .quote-brief {
+    padding-inline-end:max(22px, calc(54px - 4vw + env(safe-area-inset-right,0px)));
+  }
+}

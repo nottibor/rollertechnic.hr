@@ -130,9 +130,12 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   assert.equal($('.rr-footer-contact a[href^="tel:"]').href,'tel:+385993097267');
   assert.equal($('.email-button,.phone-button'),null);
   const hamburger=$('.w-nav-button');
+  const quoteButton=$('.nav-button-wrapper-4 .nav-button-group-3 a');
   toggle('(max-width: 991px)',true);
   hamburger.setAttribute('aria-controls','test-overlay');
   await flush();
+  assert.equal($('.nav-menu-list > :first-child.nav-button-group-3 a'),quoteButton);
+  assert.equal($('.nav-button-wrapper-4 .nav-button-group-3'),null);
   const mobileLogin=$('.nav-menu-list > a.rr-login');
   assert.equal(mobileLogin.href,login.href);
   assert.equal(mobileLogin.textContent.trim(),full[code]);
@@ -159,6 +162,8 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   toggle('(max-width: 991px)',false);
   assert.equal($('body > a.rr-login-float'),login);
   assert.equal(d.querySelectorAll('.nav-menu-list > a.rr-login').length,1);
+  assert.equal($('.nav-button-wrapper-4 .nav-button-group-3 a'),quoteButton);
+  assert.equal($('.nav-menu-list .nav-button-group-3'),null);
   assert.ok(!prefs.hidden&&!$('.rt-mobile-prefs'));assert.equal($('.rt-prefs .rt-language-options'),langPanel);
   auto.click();
   assert.equal(w.localStorage.getItem('rt-lang'),null);
@@ -330,6 +335,26 @@ for(const [code,prefix] of Object.entries(locales)) test(code+' keeps the knife 
     assert.equal(back.pathname,prefix+'services/industrial-knives.html');
     assert.equal(back.hash,selector.includes('sleeves')?'#cutting-sleeves':'');
     assert.ok($('#rt-files') && $('#q-message') && !$('.rt-glasses-quote'));
+  }
+});
+
+test('Collapsing the menu retains the exact product, knife or glasses quote destination',t=>{
+  for(const [path,suffix] of [
+    ['services/rubber-polyurethane-coverings.html','#for-rubber-polyurethane-coverings'],
+    ['services/industrial-knives.html','#for-industrial-knives'],
+    ['uvex-safety-equipment/uvex.html','?type=glasses']
+  ]){
+    const {$,toggle,run}=page(t,'/hr/'+path,['hr']);
+    const button=$('.nav-button-group-3 a');
+    assert.equal(button.href,host+'/hr/contact-and-quote.html'+suffix);
+    $('.w-nav-button').setAttribute('aria-controls','test-overlay');
+    run('preferences');
+    for(const collapsed of [true,false,true,false]){
+      toggle('(max-width: 991px)',collapsed);
+      const holder=collapsed?'.nav-menu-list':'.nav-button-wrapper-4';
+      assert.equal($(holder+' .nav-button-group-3 a'),button);
+      assert.equal(button.href,host+'/hr/contact-and-quote.html'+suffix);
+    }
   }
 });
 
@@ -664,4 +689,30 @@ test('Blocked preference storage closes the prompt without enabling measurement'
   $('#rt-consent button[value=yes]').click();
   assert.equal($('#rt-consent').hidden,true);
   assert.deepEqual(events,[]);
+});
+
+for (const [code,prefix] of Object.entries(locales)) test(code+' puts the brief before contact details and keeps other quote paths reachable',t=>{
+  const pathname=prefix+'contact-and-quote.html';
+  const {d,w,$,run}=page(t,pathname);
+  w.fetch=async()=>{throw Error('Unexpected network access')};
+  run('eye-form');run('quotes');
+  const form=$('#rt-enquiry');
+  const names=code===zh?['q-last','q-first']:['q-first','q-last'];
+  assert.deepEqual(Array.from(form.querySelectorAll('.rt-fields input,.rt-fields textarea'),el=>el.id),
+    ['q-product','q-message','rt-files',...names,'q-email','q-phone','q-company']);
+  assert.deepEqual(Array.from(form.querySelectorAll('[required]'),el=>el.id),['q-message',...names,'q-email']);
+  assert.equal($('.rt-notice a').pathname,prefix+'privacy-and-terms/privacy-policy.html');
+  assert.doesNotMatch($('.rt-notice').textContent,/Turnstile|Resend/);
+  const privacy=read($('.rt-notice a').pathname);
+  assert.match(privacy,/Turnstile/);
+  assert.match(privacy,/Resend/);
+  assert.deepEqual(Array.from(d.querySelectorAll('.et-batch-link a'),a=>a.pathname+a.search+a.hash),
+    [prefix+'tools/multi-roller-quote.html',pathname+'?type=knives#for-industrial-knives',pathname+'?type=glasses']);
+  assert.ok($('.et-batch-link').compareDocumentPosition(form)&w.Node.DOCUMENT_POSITION_FOLLOWING);
+  const picked=page(t,pathname,[],'#for-flexible-packaging');
+  picked.w.fetch=w.fetch;
+  picked.run('eye-form');picked.run('quotes');
+  assert.ok(picked.$('#q-product').value);
+  assert.equal(picked.d.querySelectorAll('.et-batch-link a').length,3);
+  assert.ok(picked.$('#rt-enquiry').compareDocumentPosition(picked.$('.et-batch-link'))&w.Node.DOCUMENT_POSITION_FOLLOWING);
 });

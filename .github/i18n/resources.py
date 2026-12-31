@@ -1,6 +1,7 @@
 """Shared landing pages for the engineering library, services and specification tool."""
 from html import escape as esc
 from pathlib import Path
+from copy import deepcopy
 import json
 from bs4 import BeautifulSoup
 import spec
@@ -202,9 +203,20 @@ class Resources:
         ui=self.ui
         menu=d.select_one('.products-menu-links')
         assert menu,file
-        shortcut=d.new_tag('a',href=self.url(et.HUB),attrs={'class':'nav-link-4 w-nav-link et-nav'})
-        shortcut.string=self.short
-        d.select('.nav-menu-list > a.nav-link-4')[-1].insert_before(shortcut)
+        # A second Webflow dropdown keeps both groups keyboard- and touch-accessible.
+        # Clone the toggle, leaving its unique interaction ID on Products only.
+        tools=deepcopy(menu.find_parent(class_='w-dropdown'))
+        tools.attrs.pop('data-w-id',None)
+        tools.select_one('.w-dropdown-toggle > div').string=self.short
+        choices=tools.select_one('.products-menu-links')
+        choices.clear()
+        choices['class']=['rr-tools-menu']
+        for dest in (et.HUB, TOOL, INDEX):
+            kind='et-nav products-menu-overview' if dest==et.HUB else 'rr-menu'
+            link=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link '+kind})
+            link.string=self.pages[dest][0]
+            choices.append(link)
+        d.select('.nav-menu-list > a.nav-link-4')[-1].insert_before(tools)
         # Webflow moves the mobile menu into its own overlay. Keep the floating
         # link independent so it remains available when the menu is closed.
         login_label=PORTAL_LABELS[self.lang]
@@ -222,10 +234,9 @@ class Resources:
         d.select_one('#rt-consent').insert_before(login_link(
             'uui-button is-button-large white reverse-colour w-inline-block rr-login rr-login-float'
         ))
-        for dest in [SOLUTIONS,INDEX,TOOL]:
-            a=d.new_tag('a',href=self.url(dest),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
-            a.string=self.pages[dest][0]
-            menu.append(a)
+        applications=d.new_tag('a',href=self.url(SOLUTIONS),attrs={'class':'products-menu-link w-dropdown-link rr-menu'})
+        applications.string=self.pages[SOLUTIONS][0]
+        menu.append(applications)
         d.head.append(d.new_tag('link',rel='stylesheet',href='/css/resources.css?v='+self.version('resources.css')))
         if file==SLEEVES:
             # Some legacy dual units use a conflicting conversion. Show their original

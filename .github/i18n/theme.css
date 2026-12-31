@@ -422,3 +422,45 @@ html:lang(zh) body h1 :is(.rt-mark,.rt-accent) {font-style:normal}
 html:lang(zh) body :is(h1:not(.rt-hero-headline),h2,h3) {line-height:1.32;text-wrap:balance}
 html:lang(zh) body p {line-height:1.7;line-break:strict}
 html:lang(zh) body :is(.uui-button,.rt-send,.nav-button) {padding-inline:1.2em}
+
+/* Shared controls outside the hero. Keep focus inside scrolling menus. */
+@media screen {
+  .navbar .nav-button, .rt-quote .rt-send,
+  .rt-home-content :is(.rt-directory,.nav-button,.cleanup-cta), .rt-res .rr-primary {
+    border-radius:10px;
+  }
+  .navbar :is(.products-menu-link,.nav-link-4,.nav-dropdown-toggle-5,.nav-button,.menu-button-5):focus-visible {
+    outline:2px solid currentColor;outline-offset:-3px
+  }
+  .navbar .products-menu-link {white-space:normal;line-height:1.4;hyphens:auto}
+  .navbar .rr-login svg {width:18px;height:18px}
+  .navbar .nav-dropdown-list-regular {border-radius:13px}
+  .rt-home-content :is(.content-link-card.raised,.rt-sector),.rt-res .rr-grid .rr-card,
+  .contact11_content :is(.contact11_content-right,.quote-brief) {border-radius:15px}
+  .rt-res :is(h1,h2),.rt-home-content h2 {overflow-wrap:break-word;text-wrap:balance}
+}
+@media screen and (max-width:991px) {
+  .navbar .nav-menu-list :is(.products-menu-link,.nav-link-4,.nav-dropdown-toggle-5) {
+    min-height:44px;align-content:center
+  }
+  .rt-home-content :is(.nav-button,.cleanup-cta),.rt-res .rr-primary {min-height:44px}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .navbar .nav-dropdown-list-regular.w--open,.navbar details[open] .rt-pop {
+    animation:rt-menu-enter .15s ease-out
+  }
+  @keyframes rt-menu-enter {from {opacity:.35;translate:0 -3px} to {opacity:1;translate:0 0}}
+}
+
+/* Keep the complete portal label beside the wordmark even at tablet widths. */
+@media (min-width:992px) and (max-width:1139px) {
+  :is(html:lang(es),html:lang(sr)) .navbar .nav-menu-list .rr-login {
+    max-width:9.9em;padding-block:6px;line-height:1.23;white-space:normal;text-align:left;text-wrap:balance
+  }
+  html:lang(es) .navbar .nav-menu-list a[href*="/uvex-safety-equipment/"] {
+    max-width:6em;padding-block:6px;line-height:1.23;white-space:normal;text-align:center;text-wrap:balance
+  }
+}
+@media (min-width:1240px) and (max-width:1320px) {
+  html:lang(es) .navbar .nav-menu-list :is(.nav-link-4,.nav-dropdown-toggle-5) {padding-inline:5px;font-size:14px}
+}

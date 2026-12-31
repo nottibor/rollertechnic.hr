@@ -71,6 +71,10 @@
         knives.textContent=JSON.parse(product.dataset.products)['industrial-knives'];
         knives.append(arrow.cloneNode(true));
         other.append(knives,alt);
+        // Visitors arriving from a product already chose what to enquire about.
+        if (product.value || location.hash==='#roller-spec') {
+          form.closest('.rt-quote').append(other);
+        }
       }
       if (selected) {
         const products=JSON.parse(product.dataset.products);
@@ -82,7 +86,6 @@
         product.closest('.rt-field').remove();
         form.querySelector('#q-message').closest('.rt-field').remove();
         form.querySelector('#rt-files').closest('.rt-field').remove();
-        form.querySelector('#q-company').closest('.rt-field').classList.add('rt-wide');
         form.querySelector('#q-title').textContent=t.contact;
         const mark=heading.querySelector('.rt-mark');
         const split=t.title.lastIndexOf(' ')+1;
@@ -346,7 +349,7 @@
   document.querySelector('#q-another').addEventListener('click', () => {
     receipt.hidden = true;
     form.hidden = false;
-    form.querySelector(glasses?'[data-eye=model]':'#q-first').focus();
+    form.querySelector(glasses?'[data-eye=model]':'#q-product').focus();
   });
   if(glasses)window.addEventListener('pagehide',()=>{glasses.clearWearers();previous=null;});
   document.querySelector('#q-fallback').hidden = true;

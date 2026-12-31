@@ -35,7 +35,7 @@ COPY = {
         remove="Retirer", oversize="Les fichiers dépassent 10 Mo. Retirez un fichier pour continuer.",
         too_many="Vous pouvez joindre jusqu’à 20 fichiers. Retirez un fichier pour continuer.",
         missing="Veuillez remplir ce champ.", invalid="Saisissez une adresse e-mail valide.",
-        privacy="Politique de confidentialité", via="Cloudflare Turnstile vérifie les envois indésirables. Resend transmet votre e-mail.",
+        privacy="Politique de confidentialité", intro="Précisez l’usage et la quantité. Si possible, joignez un plan ou indiquez les dimensions.",
         send="Envoyer la demande", sending="Envoi en cours…", sent="Merci pour votre demande.",
         confirmation="Nous avons reçu votre demande et vous avons envoyé une confirmation par e-mail. Nous vous répondrons après avoir étudié les détails.",
         pending="Votre demande est bien arrivée. Nous n’avons pas pu vérifier l’envoi de la confirmation. Conservez cette référence. Il est inutile de renvoyer le formulaire.",
@@ -63,7 +63,7 @@ COPY = {
         remove="Quitar", oversize="Los archivos superan los 10 MB. Quite un archivo para continuar.",
         too_many="Puede adjuntar hasta 20 archivos. Quite un archivo para continuar.",
         missing="Complete este campo.", invalid="Introduzca una dirección de correo válida.",
-        privacy="Política de privacidad", via="Cloudflare Turnstile filtra el correo no deseado. Resend envía su mensaje.",
+        privacy="Política de privacidad", intro="Indique el uso y la cantidad. Si puede, adjunte un plano o incluya las medidas.",
         send="Enviar consulta", sending="Enviando…", sent="Gracias por su consulta.",
         confirmation="Hemos recibido su solicitud y le hemos enviado un correo de confirmación. Revisaremos los datos y nos pondremos en contacto con usted.",
         pending="Hemos recibido su consulta, pero no hemos podido comprobar el envío del correo de confirmación. Guarde esta referencia. No hace falta volver a enviar el formulario.",
@@ -91,7 +91,7 @@ COPY = {
         remove="Usuń", oversize="Rozmiar plików przekracza 10 MB. Usuń plik, aby kontynuować.",
         too_many="Możesz dodać do 20 plików. Usuń plik, aby kontynuować.",
         missing="Wypełnij to pole.", invalid="Podaj prawidłowy adres e-mail.",
-        privacy="Polityka prywatności", via="Cloudflare Turnstile chroni przed spamem. Resend dostarcza wiadomość.",
+        privacy="Polityka prywatności", intro="Podaj zastosowanie i liczbę sztuk. Jeśli możesz, dołącz rysunek lub podaj wymiary.",
         send="Wyślij zapytanie", sending="Wysyłanie…", sent="Dziękujemy za zapytanie.",
         confirmation="Otrzymaliśmy zapytanie i wysłaliśmy potwierdzenie na Twój adres e-mail. Zapoznamy się ze szczegółami i odpowiemy.",
         pending="Zapytanie dotarło, ale nie udało się sprawdzić, czy wysłano potwierdzenie. Zachowaj numer zapytania. Nie wysyłaj formularza ponownie.",
@@ -119,7 +119,7 @@ COPY = {
         remove="移除", oversize="文件总大小超过 10 MB，请移除部分文件后继续。",
         too_many="最多可上传 20 个文件，请移除部分文件后继续。",
         missing="请填写此项。", invalid="请输入有效的电子邮箱地址。",
-        privacy="隐私政策", via="本表单使用 Cloudflare Turnstile 防范垃圾信息，邮件由 Resend 发送。",
+        privacy="隐私政策", intro="请说明用途和数量。如有图纸或尺寸，请一并提供。",
         send="提交询价", sending="正在提交…", sent="感谢您的询价！",
         confirmation="我们已收到您的询价，并已发送确认邮件。我们会查看您的需求并尽快回复。",
         pending="我们已收到您的询价，但无法确认邮件是否已发出。请保留询价编号，无需重复提交。",
@@ -147,7 +147,7 @@ COPY = {
         remove="Remove", oversize="Your files exceed 10 MB. Remove a file to continue.",
         too_many="You can attach up to 20 files. Remove a file to continue.",
         missing="Please complete this field.", invalid="Enter a valid email address.",
-        privacy="Privacy policy", via="Cloudflare Turnstile checks for spam. Resend delivers your email.",
+        privacy="Privacy policy", intro="Tell us the application and quantity. Include a drawing or dimensions if available.",
         send="Send enquiry", sending="Sending…", sent="Thank you for your enquiry.",
         confirmation="We’ve received your enquiry and sent you a confirmation email. Our team will review the details and get back to you.",
         pending="We’ve received your enquiry, but couldn’t confirm that your receipt was sent. Keep this reference for your records. There’s no need to send the form again.",
@@ -175,7 +175,7 @@ COPY = {
         remove="Ukloni", oversize="Ukupna veličina datoteka prelazi 10 MB. Za nastavak uklonite neku od datoteka.",
         too_many="Možete priložiti najviše 20 datoteka. Za nastavak uklonite višak datoteka.",
         missing="Ispunite ovo polje.", invalid="Unesite valjanu adresu e-pošte.",
-        privacy="Pravila privatnosti", via="Cloudflare Turnstile štiti od neželjenih poruka. Resend dostavlja e-poštu.",
+        privacy="Pravila privatnosti", intro="Navedite namjenu i količinu. Ako imate nacrt ili mjere, priložite ih uz upit.",
         send="Pošalji upit", sending="Slanje…", sent="Hvala na upitu.",
         confirmation="Zaprimili smo vaš upit i poslali vam potvrdu e-poštom. Pregledat ćemo podatke i javiti vam se.",
         pending="Zaprimili smo vaš upit. Potvrda možda neće stići e-poštom. Sačuvajte broj upita. Nema potrebe za ponovnim slanjem.",
@@ -203,7 +203,7 @@ COPY = {
         remove="Rimuovi", oversize="I file superano i 10 MB complessivi. Rimuovi un file per continuare.",
         too_many="Puoi allegare fino a 20 file. Rimuovi i file in eccesso per continuare.",
         missing="Compila questo campo.", invalid="Inserisci un indirizzo email valido.",
-        privacy="Informativa sulla privacy", via="Cloudflare Turnstile protegge dallo spam. Resend recapita le email.",
+        privacy="Informativa sulla privacy", intro="Indicate uso e quantità. Se disponibili, allegate un disegno o specificate le misure.",
         send="Invia richiesta", sending="Invio in corso…", sent="Grazie per la tua richiesta.",
         confirmation="Abbiamo ricevuto la tua richiesta e ti abbiamo inviato un’email di conferma. Esamineremo i dettagli e ti risponderemo.",
         pending="Abbiamo ricevuto la tua richiesta, ma non abbiamo potuto verificare l’invio dell’email di conferma. Conserva il numero di riferimento. Non occorre inviare di nuovo la richiesta.",
@@ -231,7 +231,7 @@ COPY = {
         remove="Entfernen", oversize="Die Dateien sind zusammen größer als 10 MB. Bitte entfernen Sie eine Datei.",
         too_many="Sie können bis zu 20 Dateien anhängen. Bitte entfernen Sie überzählige Dateien.",
         missing="Bitte füllen Sie dieses Feld aus.", invalid="Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-        privacy="Datenschutzerklärung", via="Cloudflare Turnstile schützt vor Spam. Resend übermittelt die E-Mails.",
+        privacy="Datenschutzerklärung", intro="Nennen Sie uns Einsatzbereich und Stückzahl. Ergänzen Sie nach Möglichkeit eine Zeichnung oder die Maße.",
         send="Anfrage senden", sending="Wird gesendet…", sent="Vielen Dank für Ihre Anfrage.",
         confirmation="Wir haben Ihre Anfrage erhalten und Ihnen eine Bestätigung per E-Mail geschickt. Wir prüfen Ihre Angaben und melden uns bei Ihnen.",
         pending="Ihre Anfrage ist bei uns eingegangen. Ob die Bestätigungs-E-Mail versendet wurde, konnten wir nicht feststellen. Bewahren Sie die Referenznummer auf. Sie müssen die Anfrage nicht erneut senden.",
@@ -271,7 +271,7 @@ COPY = {
         missing="Попуните ово поље.",
         invalid="Унесите исправну адресу е-поште.",
         privacy="Политика приватности",
-        via="Cloudflare Turnstile штити од нежељених порука. Resend доставља е-пошту.",
+        intro="Наведите намену и количину. Ако имате цртеж или мере, приложите их уз упит.",
         send="Пошаљи упит",
         sending="Слање…",
         sent="Хвала на упиту.",
@@ -531,7 +531,8 @@ def render(doc, lang, destination, privacy, version):
     def field(key, autocomplete, kind="text", required=False):
         label = copy[key]
         hint = f' placeholder="{copy["example"]}"' if key == "product" else ""
-        return f"""<div class="rt-field">
+        wide = ' rt-wide' if key in ('product', 'email') else ''
+        return f"""<div class="rt-field{wide}">
           <label for="q-{key}">{label}{' ' + star if required else ''}</label>
           <input type="{kind}" id="q-{key}" autocomplete="{autocomplete}"
                  maxlength="250"{hint}{' required' if required else ''}>
@@ -569,10 +570,6 @@ def render(doc, lang, destination, privacy, version):
           <span class="rt-required">{star} {copy['required']}</span>
         </div>
         <div class="rt-fields">
-          {name_fields}
-          {field('email', 'email', 'email', True)}
-          {field('phone', 'tel', 'tel')}
-          {field('company', 'organization')}
           {field('product', 'off')}
           <div class="rt-field rt-wide">
             <label for="q-message">{copy['details']} {star}</label>
@@ -592,21 +589,28 @@ def render(doc, lang, destination, privacy, version):
             <small id="q-formats" hidden>{ACCEPT.replace(".", "").replace(",", " · ").upper()}</small>
             <span class="rt-file-error" id="q-upload-error" role="alert"></span>
           </div>
+          {name_fields}
+          {field('email', 'email', 'email', True)}
+          {field('phone', 'tel', 'tel')}
+          {field('company', 'organization')}
         </div>
-        <div class="rt-notice">{copy['via']} <a href="{escape(privacy)}">{copy['privacy']}</a></div>
         <div id="q-turnstile"></div>
         <div id="q-error" role="alert" tabindex="-1" hidden>
           <strong></strong> {copy['alternative']} {mail}{stop}
         </div>
-        <button class="rt-send" type="submit" disabled><span role="status">{copy['send']}</span>
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
-        </button>
+        <div class="rt-submit-row">
+          <div class="rt-notice"><a href="{escape(privacy)}">{copy['privacy']}</a></div>
+          <button class="rt-send" type="submit" disabled><span role="status">{copy['send']}</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
       </form>
     </div>"""
     embed = doc.select_one('.contact11_content iframe[data-tally-src]')
     if not embed or not embed.parent.select_one('.quote-brief'):
         raise ValueError("Check the quote form embed before publishing")
     embed.parent.replace_with(BeautifulSoup(block, "html.parser").div)
+    doc.select_one(".section_contact11 .cleanup-lead").string = COPY[lang]["intro"]
     contact_sidebar(doc)
     doc.head.append(doc.new_tag("meta",attrs={"name":"referrer","content":"strict-origin-when-cross-origin"}))
     doc.head.append(doc.new_tag("link", rel="stylesheet", href="/css/quotes.css?v=" + version("quotes.css")))

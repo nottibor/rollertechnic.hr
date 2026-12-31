@@ -58,9 +58,22 @@ for url in urls:
         content=d.select_one('.rt-home-content')
         assert content and d.select_one('link[href^="/css/homebody.css?v="]'),url
         assert d.select_one('[data-rt-hero] .rt-hero-rollers') and d.select_one('.header-logo-grid'),url
-        sections=['.products-section-homepage','.section_gallery8','#industries','#roller-layers',
+        sections=['.products-section-homepage','#industries','#roller-layers',
                   '.rr-feature','.cleanup-uvex','.cta-section-bottom-page']
         assert content.find_all(recursive=False)==[content.select_one(k) for k in sections],url
+        assert len(content.select('#industries a.rt-sector'))==3,url
+    if key=='/services/services.html':
+        gallery=d.select_one('.products-section-main .section_gallery8')
+        assert gallery and len(json.loads(gallery.select_one('.gallery8_component')['data-labels']))==5,url
+        slides=gallery.select('a.w-lightbox')
+        assert len(slides)==4 and d.select_one('script[src^="/js/motion.js"]'),url
+        for link,kind in zip(slides,('finished','grooved','sleeves','silicone')):
+            data=json.loads(link.select_one('.w-json').string)
+            assert data['group']=='roller-examples' and data['items'][0]['caption'],url
+            assert data['items'][0]['url']==link.img['src']==f'/images/rt-{kind}.webp',url
+            assert link['aria-label'] and link.select_one('.gallery-caption').get_text(strip=True),url
+    else:
+        assert not d.select_one('.section_gallery8'),url
     assert d.select_one('link[rel=canonical]')['href']==url,url
     assert d.select_one('meta[property="og:url"]')['content']==url
     title=d.title.get_text(strip=True)
@@ -182,6 +195,19 @@ for url in urls:
     assert len(d.select('h1'))==1 and d.h1.get_text(strip=True),(url,len(d.select('h1')))
     assert len(d.select('.rr-related'))<=1,url
     assert len(d.select('.rr-menu'))==3,url
+    nav=d.select_one('.navbar')
+    products=nav.select('.products-menu-links > a')
+    assert len(products)==7 and products[-1]['href']==codes[lang]+'/services/roller-applications.html',url
+    assert [a['href'] for a in nav.select('.rr-tools-menu > a')]==[
+        codes[lang]+path for path in ('/tools/', '/tools/roller-specification.html', '/engineering/')],url
+    assert len(nav.select('.nav-button-group-3 a[href*="contact-and-quote.html"]'))==1,url
+    if key in ('/','/services/services.html'):
+        labels=[a.get_text(strip=True) for a in products[1:-1]]
+        product_cards=d.select('.rt-families .rf-card,.rt-families .rf-repair')
+        assert [a['href'] for a in product_cards]==[a['href'] for a in products[1:-1]],url
+        assert labels==[a.select_one('h2,h3,strong').get_text(strip=True).replace('\u00ad','') for a in product_cards],url
+        if lang=='hr':
+            assert labels==['Industrijski valjci','Tiskarski sleeveovi','Industrijski noževi','Industrijske brtve','Servis i obnova'],url
     portal='https://portal.rollertechnic.hr/'
     login=d.select_one('.navbar .nav-menu-list > a.rr-login')
     footer=d.select_one('.uui-footer04_link-list > a.rr-login')

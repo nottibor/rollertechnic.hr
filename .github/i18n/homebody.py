@@ -49,17 +49,17 @@ def apply(soup, lang):
     if soup.select_one('.rt-home-content'):
         return
     parts = [soup.select_one(selector) for selector in (
-        '.products-section-homepage', '.section_gallery8', '#industries',
+        '.products-section-homepage', '#industries',
         '#roller-layers', '.rr-feature', '.cleanup-uvex', '.cta-section-bottom-page',
     )]
     if not all(parts):
         raise ValueError(f'Incomplete {lang} homepage sections')
-    products, gallery, sectors, explorer, resources, eyewear, quote = parts
+    products, sectors, explorer, resources, eyewear, quote = parts
     content = soup.new_tag('div', attrs={'class': 'rt-home-content'})
     products.insert_before(content)
     for section in parts:
         content.append(section.extract())
-    for section, key in ((products, 'products'), (gallery, 'gallery'), (resources, 'resources')):
+    for section, key in ((products, 'products'), (resources, 'resources')):
         heading = section.h2
         if not heading.has_attr('id'):
             heading['id'] = f'rt-home-{key}'
@@ -70,6 +70,9 @@ def apply(soup, lang):
     # Keep the translated caption, replacing its large decorative Webflow SVG.
     products.select_one('.title-caption .icon-small').decompose()
     products.select_one('.title-caption .text-block').unwrap()
+    # Mobile cards use a smaller crop next to the industry description.
+    for photo in sectors.select('.rt-sector-photo img[sizes]'):
+        photo['sizes'] = photo['sizes'].replace('580px) 92vw', '580px) 26vw')
     if lang == 'de':
         for label in sectors.find_all(string='Lebensmittelverarbeitung'):
             label.replace_with('Lebensmittel\u00adverarbeitung')

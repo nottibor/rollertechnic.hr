@@ -22,8 +22,6 @@
  #roller-layers.rt-assembling .rt-ground{transform:scaleX(var(--shadow));transform-origin:left center}
  #roller-layers.rt-assembling .rt-diagram-label{opacity:calc(1 - var(--pieces))}
  .header-section-s .header-bloom{translate:0 var(--rt-depth,0)}
- .section_gallery8 .gallery8_lightbox-link img{scale:var(--rt-lens,1)}
- .section_gallery8 :is(.gallery8_image-wrapper,.gallery8_image-wrapper-large){overflow:hidden}
 }
 
 /* The studio render shares the page's glow and stays in normal document flow. */

@@ -15,7 +15,7 @@ body .rt-home-content>.cta-section-bottom-page {
 }
 .rt-home-content .container-x-small,.rt-home-content .fn-container {max-width:none;padding:0}
 .rt-home-content .title-center-x-large,.rt-home-content .rt-explorer-heading,
-.rt-home-content .section_gallery8 .rt-photo-intro,.rt-home-content #industries .rt-photo-intro {
+.rt-home-content #industries .rt-photo-intro {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);
   align-items:end;gap:13px 5%;margin:0 0 var(--gutter);max-width:none;text-align:left
 }
@@ -52,7 +52,7 @@ body .rt-home-content :is(.title-center-x-large,.rt-photo-intro,.rt-explorer-hea
   display:flex;width:fit-content;min-height:42px;margin:26px auto 0
 }
 
-/* Four product families together, with their gallery immediately below. */
+/* Product paths directly beneath the client strip. */
 .rt-home-content .container-x-small {
   display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:6%;
   margin:0;padding:clamp(32px,4vw,54px) 0;border-block:1px solid var(--linework)
@@ -142,7 +142,7 @@ html:lang(zh) body .rt-home-content :is(h2,.label-small) {letter-spacing:0;line-
 @media(max-width:767px){
   .rt-home-content {--heading:clamp(29px,7.7vw,36px);width:90%;margin-top:26px}
   .rt-home-content .title-center-x-large,.rt-home-content .rt-explorer-heading,
-  .rt-home-content .section_gallery8 .rt-photo-intro,.rt-home-content #industries .rt-photo-intro,
+  .rt-home-content #industries .rt-photo-intro,
   body .rt-home-content>.rr-feature,.rt-home-content .cleanup-uvex .cleanup-container,
   html body .rt-home-content .cta-section-bottom-page .fn-cta-banner {grid-template-columns:100%;gap:12px}
   html body .rt-home-content :is(.title-caption,.rt-photo-intro>span,.rt-eyebrow) {font-size:11px;gap:9px}
@@ -155,4 +155,31 @@ html:lang(zh) body .rt-home-content :is(h2,.label-small) {letter-spacing:0;line-
   .rt-home-content .fn-cta-banner-column {gap:15px}
   .rt-home-content .rt-blueprint {max-width:310px;margin:auto}
   .rt-home-content .fn-cta-banner::before {mask-image:linear-gradient(transparent 28%,black)}
+}
+
+/* Keep the real application photos and descriptions together on small screens. */
+@media(max-width:580px) {
+  .rt-home-content {--space:38px;--gutter:19px}
+  .rt-home-content #industries .rt-sectors {gap:12px}
+  .rt-home-content .rt-sector {
+    display:grid;grid-template-columns:minmax(76px,26%) minmax(0,1fr);
+    border:1px solid var(--linework);box-shadow:none;border-radius:13px
+  }
+  .rt-home-content .rt-sector-photo {position:relative;aspect-ratio:auto}
+  .rt-home-content .rt-sector-photo img {position:absolute;inset:0}
+  .rt-home-content .rt-sector-copy {padding:15px;justify-content:center}
+  .rt-home-content .rt-sector-icon,.rt-home-content .rt-sector-end i {display:none}
+  .rt-home-content .rt-sector h3 {
+    margin-bottom:7px;font-size:18px;line-height:1.2;letter-spacing:-.025em;
+    hyphens:auto;padding-right:29px
+  }
+  .rt-home-content .rt-sector p {margin:0;font-size:14px;line-height:1.45}
+  .rt-home-content .rt-sector-end {
+    position:absolute;top:13px;right:12px;padding:0;gap:0;border:0;font-size:0
+  }
+  .rt-home-content .rt-sector-end b {width:25px;height:25px;border-radius:7px}
+  .rt-home-content #industries .rt-directory {margin-top:18px;min-height:44px}
+  .rt-home-content .rt-blueprint {max-width:208px}
+  .rt-home-content .rf-head a {line-height:1.25}
+  .rt-home-content .rt-product-switch {margin-top:6px}
 }

@@ -160,3 +160,20 @@ body :is(.rf-line a,.rf-head a,.rf-about,.rf-glasses):is(:hover,:focus-visible) 
   .rt-home-content .rf-card .rf-copy {display:block;padding:12px 9px}
   .rt-home-content .rf-card .rf-arrow {display:none}
 }
+
+/* Keep the Webflow gallery together beneath the full product range. */
+body .rt-families .section_gallery8 {
+  width:min(100%,1150px);padding:clamp(26px,4vw,58px) 0 12px;
+  border-top:var(--rf-edge);margin-top:clamp(22px,3vw,38px)
+}
+body .rt-families .rt-photo-intro {text-align:left;margin:0 0 24px}
+body .rt-families .rt-photo-intro h2 {
+  font:730 clamp(27px,3.2vw,42px)/1.16 var(--rf-type);letter-spacing:-.035em;
+  margin:12px 0;color:var(--pref-ink)
+}
+body .rt-families .rt-photo-intro p {
+  margin:0;color:var(--body,#414650);font:400 16px/1.5 var(--rf-type)
+}
+@media(prefers-reduced-motion:no-preference) {
+  .section_gallery8 .gallery8_lightbox-link img {scale:var(--rt-lens,1)}
+}

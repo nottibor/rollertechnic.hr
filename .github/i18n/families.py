@@ -13,7 +13,7 @@ TEXT = {
     'roll': 'Industrial rollers|Industrijski valjci|Rulli industriali|Industriewalzen|工业辊筒|Rouleaux industriels|Rodillos industriales|Wałki przemysłowe|Индустријски ваљци',
     'print': 'Printing sleeves|Tiskarski sleeveovi|Maniche da stampa|Drucksleeves|印刷套筒|Manchons d’impression|Camisas de impresión|Tuleje drukarskie|Штампарске навлаке',
     'seal': 'Industrial seals|Industrijske brtve|Guarnizioni industriali|Industriedichtungen|工业密封件|Joints industriels|Juntas industriales|Uszczelnienia przemysłowe|Индустријске заптивке',
-    'service': 'New cores and roller service|Nove jezgre i servis valjaka|Nuove anime e manutenzione rulli|Neue Kerne und Walzenservice|新辊芯与辊筒维修|Nouveaux corps de rouleaux et entretien|Núcleos nuevos y servicio de rodillos|Nowe rdzenie i serwis wałków|Нова језгра и сервис ваљака',
+    'service': 'Service and refurbishment|Servis i obnova|Manutenzione e ricondizionamento|Service und Instandsetzung|维修与翻新|Entretien et remise en état|Mantenimiento y renovación|Serwis i regeneracja|Сервис и обнова',
     'line': 'Products for your line|Proizvodi za vašu liniju|Prodotti per la vostra linea|Produkte für Ihre Anlage|生产线配套产品|Produits pour votre ligne|Productos para su línea|Produkty do Twojej linii|Производи за вашу линију',
     'roll_info': 'We manufacture and refurbish rollers for printing, coating and conveying.|Proizvodimo i obnavljamo valjke za tisak, premazivanje i transport.|Produciamo e ricondizioniamo rulli per stampa, spalmatura e trasporto.|Wir fertigen und überholen Walzen für Druck, Beschichtung und Transport.|我们制造和翻新用于印刷、涂布和输送的辊筒。|Nous fabriquons et rénovons des rouleaux pour l’impression, l’enduction et le convoyage.|Fabricamos y reacondicionamos rodillos para impresión, recubrimiento y transporte.|Produkujemy i regenerujemy wałki do druku, powlekania i transportu.|Производимо и обнављамо ваљке за штампу, премазивање и транспорт.',
     'print_info': 'Sleeves for flexography, gravure, offset and lamination.|Sleeveovi za fleksotisak, duboki tisak, ofset i laminaciju.|Maniche per flessografia, rotocalco, stampa offset e accoppiamento.|Sleeves für Flexo-, Tief- und Offsetdruck sowie Kaschierung.|用于柔印、凹印、胶印与复合工艺的套筒。|Manchons pour la flexographie, l’héliogravure, l’offset et le contrecollage.|Camisas para flexografía, huecograbado, impresión offset y laminación.|Tuleje do fleksografii, wklęsłodruku, offsetu i laminowania.|Навлаке за флексо, дубоку и офсет штампу и каширање.',
@@ -56,6 +56,19 @@ def localized(row, lang):
     words = row.split('|')
     assert len(words) == len(LANGS) and all(words), row
     return words[LANGS.index(lang)]
+
+
+def navigation(d, lang, prefix):
+    # Use the same localized names and order as the product cards. Generated
+    # guides, tools and blade detail pages inherit this menu from the overview.
+    menu = d.select_one('.navbar .products-menu-links')
+    applications = menu.select_one('.rr-menu')
+    routes = {key: product[0] for key, product in PRODUCTS.items()}
+    routes['service'] = SERVICE
+    for key, path in routes.items():
+        link = menu.select_one(f'a[href="{prefix}{path}"]')
+        link.string = knives.DATA[lang]['title'] if key == 'knife' else localized(TEXT[key], lang)
+        applications.insert_before(link.extract())
 
 
 def cards(t, prefix, home):

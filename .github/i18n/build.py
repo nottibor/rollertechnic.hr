@@ -368,6 +368,9 @@ def build():
     editions = {lang: resources.Resources(lang, prefix, tags, version, catalogs[lang]) for lang in names}
     script_url = consent.publish(set(pages) | set(editions["en"].pages), names)
     urls = []
+    # Home is translated before the range overview. Store the finished Webflow
+    # lightbox markup with its localized captions, controls and absolute URLs.
+    galleries = {}
     for file, page in sorted(pages.items()):
         # Keep the old exports in Git. The hosting step redirects those pages.
         if file in eyewear.LEGACY:
@@ -455,6 +458,7 @@ def build():
             if page.stem == "privacy-policy":
                 enquiry.notice(d, lang)
             editions[lang].augment(d, file)
+            families.navigation(d, lang, prefix[lang]+"/")
             eyewear.navigation(d, lang, file)
             if file == eyewear.FILE:
                 eyewear.render(d, lang, editions[lang], version)
@@ -470,11 +474,20 @@ def build():
                 }))
                 d.head.append(d.new_tag("link",rel="stylesheet",href="/css/motion.css?v="+version("motion.css")))
                 d.body.append(d.new_tag("script",src="/js/motion.js?v="+version("motion.js"),attrs={"defer":"","data-cfasync":"false"}))
+                galleries[lang] = d.select_one(".section_gallery8").extract()
                 homebody.apply(d, lang)
                 d.head.append(d.new_tag("link",rel="stylesheet",href="/css/homebody.css?v="+version("homebody.css")))
             if file in ("index.html","services/services.html") or file.startswith("industries/"):
                 families.apply(d, lang, file)
                 d.head.append(d.new_tag("link",rel="stylesheet",href="/css/families.css?v="+version("families.css")))
+            if file == resources.PRODUCTS:
+                gallery = galleries.pop(lang)
+                gallery.h2["id"] = "rt-gallery-title"
+                gallery["aria-labelledby"] = gallery.h2["id"]
+                # Generated guides replace the entire range, including this script.
+                gallery.append(d.new_tag("script", src="/js/motion.js?v="+version("motion.js"),
+                                         attrs={"defer": "", "data-cfasync": "false"}))
+                d.select_one(".products-section-main .nav-footer").insert_before(gallery)
             technical.apply(d, editions[lang], file)
             # Remove the unused, hidden Webflow template logo.
             for logo in d.select('img.uui-logo_image[src="/images/untitled-ui-logo.png"]'):

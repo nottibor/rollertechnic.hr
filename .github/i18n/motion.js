@@ -2,8 +2,9 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const title = document.querySelector('.rt-hero-headline');
-  if (!title || reduced.matches || !('IntersectionObserver' in window)) return;
-  const mark = title.querySelector('.rt-accent');
+  const gallery = document.querySelector('.gallery8_component');
+  if ((!title && !gallery) || reduced.matches || !('IntersectionObserver' in window)) return;
+  const mark = title?.querySelector('.rt-accent');
   if (mark && !window.scrollY) {
     mark.style.setProperty('--ink-delay', title.dataset.headlineState === 'playing' ? '.76s' : '.15s');
     mark.classList.add('rt-printing');
@@ -24,7 +25,6 @@
   const smooth = x => x*x*(3-2*x);
   const bloom = document.querySelector('.header-section-s .header-bloom');
   const product = document.querySelector('.rt-hero-rollers');
-  const gallery = document.querySelector('.gallery8_component');
   function render() {
     const h = window.innerHeight;
     if (automatic) {

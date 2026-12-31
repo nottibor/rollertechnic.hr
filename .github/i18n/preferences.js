@@ -15,6 +15,8 @@
   const nav = prefs.closest('.w-nav');
   const list = nav.querySelector('.nav-menu-list');
   const hamburger = nav.querySelector('.w-nav-button');
+  // Keep one quote link and its product-specific destination at any width.
+  const quote = nav.querySelector('.nav-button-group-3');
   const mobile = document.createElement('div');
   mobile.className = 'rt-mobile-prefs';
   const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
@@ -70,11 +72,13 @@
     const focused = menus.find(menu => menu.contains(document.activeElement));
     close();
     if (collapsed) {
+      if (quote) list.prepend(quote);
       mobile.append(...menus);
       list.append(mobile);
       prefs.hidden = true;
       if (focused) hamburger.focus();
     } else {
+      if (quote) hamburger.before(quote);
       prefs.hidden = false;
       prefs.append(...menus);
       mobile.remove();
