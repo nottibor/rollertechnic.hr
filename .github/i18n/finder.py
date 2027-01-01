@@ -88,7 +88,7 @@ def rows(source, key, lang):
         doc = BeautifulSoup(source, 'html.parser')
         for model in doc.select('details.eye-card[id]'):
             name = model.select_one('.eye-caption strong').get_text(strip=True)
-            kind = model.select_one('.eye-caption small').get_text(strip=True)
+            kind = model.select_one('.eye-caption small').get_text(' · ', strip=True)
             for choice in model.select('.eye-choice'):
                 dest = choice.select_one('.eye-quote')['href']
                 assert dest.startswith(pre + CONTACT + '?type=glasses#for-uvex-')

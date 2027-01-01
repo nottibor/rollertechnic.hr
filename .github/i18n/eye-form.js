@@ -249,7 +249,7 @@
           add('',t.any,!initialModel);
           for (const m of [...models].sort()) add(m,m,m===initialModel);
         } else {
-          const pick=key==='prescription' && initialModel ? (initialModel.startsWith('uvex RX ')?'rx':'standard') : 'unsure';
+          const pick=key==='prescription' && initialModel ? 'rx' : 'unsure';
           keys[key].forEach((v,i)=>add(v,t.options[key][i],v===pick));
         }
       }
@@ -496,8 +496,12 @@
       fitting:field.fitting.value,
       timing:field.timing.value
     });
+    // All catalogue models have a prescription option. A deliberate choice
+    // (including an imported order) always takes precedence over the default.
+    let prescriptionChosen=false;
     const prefill=values=>{
       if(!format(values,lang,models)) return false;
+      prescriptionChosen=true;
       clearWearers();
       for (const [key,control] of Object.entries(field)) control.value=key==='lens'&&!values.lens?'unsure':values[key]??'';
       for (const option of options) option.checked=values.protection.includes(option.value);
@@ -505,18 +509,20 @@
       return true;
     };
     const changed=event=>{
+      if(event.target===prescription)prescriptionChosen=true;
+      if(event.target===model && !prescriptionChosen)prescription.value=model.value?'rx':'unsure';
       if(event.target.hasAttribute('data-wearer')){
         ++revision;
         if(event.target.dataset.wearer!=='mode')validateRows();
       }else sync();
     };
     host.addEventListener('input',changed);
-    host.addEventListener('change',event=>{
-      if(event.target===model && model.value && prescription.value!=='mix')
-        prescription.value=model.value.startsWith('uvex RX ')?'rx':'standard';
-      changed(event);
+    host.addEventListener('change',changed);
+    host.closest('form')?.addEventListener('reset',()=>{
+      prescriptionChosen=false;
+      clearWearers();
+      queueMicrotask(sync);
     });
-    host.closest('form')?.addEventListener('reset',()=>{clearWearers();queueMicrotask(sync);});
     sync();
     return {
       title:t.title, intro:t.intro, data, prefill, wearers, clearWearers, revision:()=>revision,

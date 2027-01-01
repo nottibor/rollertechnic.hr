@@ -103,7 +103,11 @@ for url in urls:
     assert len(glasses)==2 and len({a.get_text(strip=True) for a in glasses})==1 and glasses[0].get_text(strip=True)!='uvex',url
     if key.startswith('/uvex-safety-equipment/'):
         assert key=='/uvex-safety-equipment/uvex.html' and image.endswith('/safety-glasses.jpg'),url
-        assert len(d.select('.eye-card[data-group=rx]'))==28 and len(d.select('.eye-card[data-group=plain]'))==6,url
+        eye_cards=d.select('.eye-card[data-kind]')
+        assert len(eye_cards)==34 and not d.select('[data-eye-filter],.eye-card[data-group]'),url
+        rx_label=d.select_one('.eye-caption .eye-rx').get_text(strip=True)
+        assert rx_label and all(card.select_one('.eye-caption .eye-rx').get_text(strip=True)==rx_label
+                                and rx_label in card.select_one('.eye-info p').get_text() for card in eye_cards),url
         assert d.select_one('video[muted][playsinline][src="/videos/uvex-100.mp4"]'),url
         for el in d.select('.eyewear img, .eyewear video'):
             assert el['src'].startswith(('/videos/', '/images/')) and Path(el['src'][1:]).is_file(),el['src']

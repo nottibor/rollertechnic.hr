@@ -32,15 +32,13 @@ LABELS = {
     'next': 'Next model|Sljedeći model|Modello successivo|Nächstes Modell|下一款|Modèle suivant|Modelo siguiente|Następny model|Следећи модел',
     'view': 'View model|Pogledaj model|Vedi modello|Modell ansehen|查看款式|Voir le modèle|Ver modelo|Zobacz model|Погледај модел',
     'features': 'Featured models|Izdvojeni modeli|Modelli in evidenza|Ausgewählte Modelle|精选款式|Modèles à la une|Modelos destacados|Polecane modele|Издвојени модели',
-    'lead': 'With or without a prescription. Compare frames and request a quote for yourself or your whole team.|S dioptrijom ili bez nje. Usporedite okvire i zatražite ponudu za sebe ili cijeli tim.|Graduati o non graduati. Confronta le montature e chiedi un preventivo per te o per tutta la squadra.|Mit oder ohne Sehstärke. Vergleichen Sie Fassungen und fordern Sie ein Angebot für sich oder Ihr gesamtes Team an.|可选有度数或平光镜片。对比不同镜框，为您自己或整个团队询价。|Avec ou sans correction. Comparez les montures et demandez un devis pour vous ou pour toute votre équipe.|Graduadas o sin graduar. Compare las monturas y solicite un presupuesto para usted o para todo su equipo.|Z korekcją lub bez. Porównaj oprawy i poproś o ofertę dla siebie lub całego zespołu.|Са диоптријом или без ње. Упоредите оквире и затражите понуду за себе или цео тим.',
+    'lead': 'Prescription safety glasses are our speciality. Choose any model in our catalogue for yourself or your team.|Zaštitne naočale s dioptrijom naša su specijalnost. Za sebe ili svoj tim možete odabrati bilo koji model iz kataloga.|Gli occhiali protettivi graduati sono la nostra specialità. Scegli qualsiasi modello del catalogo per te o per il tuo team.|Schutzbrillen mit Sehstärke sind unsere Spezialität. Für sich oder Ihr Team können Sie aus allen Modellen im Katalog wählen.|我们专注于配度数的防护眼镜。您可以为自己或团队选择目录中的任意一款。|Les lunettes de protection à votre vue sont notre spécialité. Choisissez parmi tous nos modèles pour vous ou votre équipe.|Nuestra especialidad son las gafas de seguridad graduadas. Elija cualquier modelo del catálogo para usted o su equipo.|Specjalizujemy się w okularach ochronnych z korekcją wzroku. Wybierz dowolny model z katalogu dla siebie lub swojego zespołu.|Заштитне наочаре са диоптријом су наша специјалност. За себе или свој тим можете изабрати било који модел из каталога.',
     'nav': 'Safety glasses|Zaštitne naočale|Occhiali protettivi|Schutzbrillen|防护眼镜|Lunettes de protection|Gafas de seguridad|Okulary ochronne|Заштитне наочаре',
     'title': 'uvex safety glasses|Zaštitne naočale uvex|Occhiali protettivi uvex|uvex Schutzbrillen|uvex 防护眼镜|Lunettes de protection uvex|Gafas de seguridad uvex|Okulary ochronne uvex|Заштитне наочаре uvex',
-    'seo': 'Prescription safety glasses and goggles|Zaštitne naočale s dioptrijom i bez nje|Occhiali protettivi graduati e non graduati|Schutzbrillen mit und ohne Sehstärke|有度数和平光防护眼镜|Lunettes de protection avec ou sans correction|Gafas de seguridad graduadas y sin graduar|Okulary ochronne z korekcją i bez korekcji|Заштитне наочаре са диоптријом и без ње',
+    'seo': 'Prescription safety glasses|Zaštitne naočale s dioptrijom|Occhiali protettivi graduati|Schutzbrillen mit Sehstärke|带度数的防护眼镜|Lunettes de protection à votre vue|Gafas de seguridad graduadas|Okulary ochronne z korekcją wzroku|Заштитне наочаре са диоптријом',
     'browse': 'Browse models|Pregledajte modele|Scopri i modelli|Modelle ansehen|浏览款式|Voir les modèles|Ver modelos|Zobacz modele|Погледајте моделе',
     'catalogue': 'Find a frame|Odaberite okvir|Scegli la montatura|Fassung finden|选择镜框|Choisir une monture|Elija una montura|Wybierz oprawę|Изаберите оквир',
-    'all': 'All|Svi|Tutti|Alle|全部|Tous|Todas|Wszystkie|Сви',
-    'rx': 'Prescription|S dioptrijom|Graduati|Mit Sehstärke|有度数|Avec correction|Graduadas|Korekcyjne|Са диоптријом',
-    'plain': 'Non-prescription|Bez dioptrije|Non graduati|Ohne Sehstärke|平光|Sans correction|Sin graduar|Bez korekcji|Без диоптрије',
+    'rx': 'Prescription available|Dostupno s dioptrijom|Disponibili con gradazione|Mit Sehstärke erhältlich|可配度数|Disponibles à votre vue|Disponibles con graduación|Dostępne z korekcją|Доступно са диоптријом',
     'search': 'Model or article number|Model ili šifra artikla|Modello o codice articolo|Modell oder Artikelnummer|型号或货号|Modèle ou référence|Modelo o referencia|Model lub numer artykułu|Модел или шифра артикла',
     'empty': 'No matching models.|Nijedan model ne odgovara pretrazi.|Nessun modello trovato.|Keine passenden Modelle.|未找到匹配的款式。|Aucun modèle trouvé.|No se encontraron modelos.|Brak pasujących modeli.|Ниједан модел не одговара претрази.',
     'reset': 'Clear filters|Poništite filtre|Azzera filtri|Filter zurücksetzen|清除筛选条件|Effacer les filtres|Borrar filtros|Wyczyść filtry|Поништите филтере',
@@ -58,15 +56,15 @@ LABELS = {
     'close': 'Close|Zatvori|Chiudi|Schließen|关闭|Fermer|Cerrar|Zamknij|Затвори',
 }
 INTRO = {
-    'en': 'Explore uvex frames for prescription lenses, standard safety glasses and goggles for your workplace. Select a model to include it in your quote request.',
-    'hr': 'Pogledajte uvex okvire za dioptrijske leće, zaštitne naočale bez dioptrije i zatvorene zaštitne naočale. Odabrani model možete odmah dodati u upit.',
-    'de': 'Entdecken Sie uvex Korrektionsschutzbrillen, Schutzbrillen ohne Sehstärke und Vollsichtbrillen. Wählen Sie ein Modell für Ihre Anfrage.',
-    'it': 'Scopri le montature uvex per lenti graduate, gli occhiali protettivi non graduati e i modelli a mascherina. Seleziona un modello per richiedere un preventivo.',
-    'fr': 'Découvrez les montures uvex pour verres correcteurs, les lunettes de protection sans correction et les lunettes-masques. Sélectionnez un modèle pour votre demande de devis.',
-    'es': 'Descubra las monturas uvex para lentes graduadas, las gafas de seguridad sin graduar y las gafas panorámicas. Elija un modelo para solicitar un presupuesto.',
-    'pl': 'Poznaj oprawy uvex do soczewek korekcyjnych, okulary ochronne bez korekcji i gogle do pracy. Wybierz model, aby dodać go do zapytania ofertowego.',
-    'zh': '浏览 uvex 可配矫正镜片的镜框、平光防护眼镜和护目镜。选中款式即可将型号添加至询价单。',
-    'sr': 'Погледајте uvex оквире за диоптријска сочива, заштитне наочаре без диоптрије и затворене заштитне наочаре. Изабрани модел можете одмах додати у упит.',
+    'en': 'We specialise in prescription safety glasses. Every uvex model in our catalogue has a prescription option. Compare frames and request a quote for your team.',
+    'hr': 'Specijalizirani smo za zaštitne naočale s dioptrijom. Sve uvex modele iz naše ponude možete naručiti s dioptrijom. Usporedite okvire i zatražite ponudu.',
+    'it': 'Siamo specializzati in occhiali protettivi graduati. Puoi ordinare tutti i modelli uvex del catalogo con la tua gradazione. Confronta le montature e chiedi un preventivo.',
+    'de': 'Wir sind auf Schutzbrillen mit Sehstärke spezialisiert. Alle uvex Modelle in unserem Sortiment sind mit Sehstärke erhältlich. Vergleichen Sie die Fassungen.',
+    'zh': '我们专注于配度数的防护眼镜。目录中的所有 uvex 款式均可提供视力矫正方案。对比镜框，为您或您的团队询价。',
+    'fr': 'Les lunettes de protection à votre vue sont notre spécialité. Tous nos modèles uvex sont disponibles avec correction. Comparez les montures et demandez un devis.',
+    'es': 'Nos especializamos en gafas de seguridad graduadas. Todos nuestros modelos uvex están disponibles con graduación. Compare monturas y solicite un presupuesto.',
+    'pl': 'Specjalizujemy się w okularach ochronnych z korekcją wzroku. Każdy model uvex z naszej oferty można zamówić z korekcją. Porównaj oprawy i poproś o ofertę.',
+    'sr': 'Специјализовани смо за заштитне наочаре са диоптријом. Све моделе uvex из наше понуде можете наручити са диоптријом. Упоредите оквире и затражите понуду.',
 }
 NOTE = {
     'en': 'For a group estimate, tell us how many pairs you need and what work they’re for. If you choose to share wearer details or prescriptions, use only the safety glasses form. Do not send these details by email.',
@@ -110,12 +108,12 @@ def render(d, lang, edition, version):
     for row in MODELS:
         name = 'uvex ' + row['model']
         kind = row['kind']
-        group = 'rx' if row['model'].startswith('RX ') else 'plain'
         variants = row['variants']
         first = variants[0]
         slug = first.get('code') or re.sub('[^a-z0-9]+', '-', row['model'].lower())
         photo = '/images/' + first['image']
-        title = t[group] + ' · ' + t[kind]
+        # Prescription availability is a Roller Technic service, independent of the model name.
+        title = t[kind] + ' · ' + t['rx']
         items.append({'@type': 'ListItem', 'position': len(items)+1, 'name': name,
                       'url': canonical+'#eye-'+slug, 'image': 'https://rollertechnic.hr'+photo})
         choices = []
@@ -139,10 +137,10 @@ def render(d, lang, edition, version):
         badge = f'<span class="eye-count" title="{t["variant"]}">× {len(choices)}</span>' if len(choices)>1 else ''
         category = 'goggles' if kind=='standard_goggles' else kind
         cards.append(f'''<div class="eye-item">
-          <details class="eye-card" data-kind="{category}" data-group="{group}" data-articles="{codes}" id="eye-{slug}">
+          <details class="eye-card" data-kind="{category}" data-articles="{codes}" id="eye-{slug}">
             <summary>
               <span class="eye-photo">{badge}<img src="{photo}" alt="" width="800" height="370" decoding="async" loading="lazy"></span>
-              <span class="eye-caption"><span><strong>{name}</strong><small>{title}</small></span>
+              <span class="eye-caption"><span><strong>{name}</strong><small>{t[kind]}<span class="eye-rx">{t['rx']}</span></small></span>
                 <span aria-hidden="true" class="eye-plus">+</span></span>
             </summary>
             <section class="eye-detail">
@@ -159,7 +157,6 @@ def render(d, lang, edition, version):
             <span aria-hidden="true"></span>{t['compare']}
           </button>
         </div>''')
-    tabs = ''.join(f'<button type="button" data-eye-filter="{k}" aria-pressed="{str(k=="all").lower()}">{t[k]}</button>' for k in ('all','rx','plain'))
     options = ''.join(f'<option value="{k}">{t["regular" if k=="standard" else k]}</option>' for k in
                       ('plastic','metal','bio','titanium','goggles','otg','standard'))
     featured = [next(r for r in MODELS if r['model'] == key)
@@ -194,7 +191,6 @@ def render(d, lang, edition, version):
       <section id="frames" aria-labelledby="eye-heading">
         <h2 id="eye-heading">{t['catalogue']} <span aria-live="polite" aria-atomic="true">{len(cards)}</span></h2>
         <div class="eye-tools" hidden>
-          <div class="eye-filters">{tabs}</div>
           <label class="eye-kind"><select class="eye-type" aria-label="{t['material']}"><option value="">{t['kinds']}</option>{options}</select>
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
           </label>

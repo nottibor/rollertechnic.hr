@@ -34,10 +34,8 @@
   const kind = page.querySelector('.eye-type');
   const empty = page.querySelector('.eye-empty');
   const more = page.querySelector('.eye-more');
-  const tabs = [...page.querySelectorAll('[data-eye-filter]')];
   const normalise = value => value.toLowerCase().replace(/[\s./+_-]/g,'');
   const limit = 12;
-  let filter = 'all';
   const catalogue = cards.map(card=>({
     card, name:normalise(card.querySelector('.eye-caption').textContent),
     codes:card.dataset.articles.split(' ').map(normalise)
@@ -46,8 +44,7 @@
     const query = normalise(search.value);
     let shown = 0;
     for (const {card,name,codes} of catalogue) {
-      const matches = (filter==='all'||filter===card.dataset.group) &&
-        (!kind.value||kind.value===card.dataset.kind) &&
+      const matches = (!kind.value||kind.value===card.dataset.kind) &&
         (name.includes(query)||codes.some(code=>code.includes(query)));
       if(matches) shown++;
       card.hidden = !matches || (!expanded && shown>limit);
@@ -57,13 +54,10 @@
     empty.hidden=shown!==0;
     more.hidden=expanded||shown<=limit;
     more.querySelector('span').textContent='(+'+(shown-limit)+')';
-    for (const tab of tabs) tab.setAttribute('aria-pressed',String(filter===tab.dataset.eyeFilter));
   }
   function reset() {
     kind.value=search.value='';
-    filter='all';
   }
-  tabs.forEach(tab=>tab.addEventListener('click',()=>{filter=tab.dataset.eyeFilter;apply();}));
   search.addEventListener('input',()=>apply());
   kind.addEventListener('change',()=>apply());
   empty.querySelector('button').addEventListener('click',()=>{reset();apply();search.focus();});

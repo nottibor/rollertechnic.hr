@@ -390,6 +390,35 @@ test('Collapsing the menu retains the exact product, knife or glasses quote dest
   }
 });
 
+test('Prescription availability is independent of uvex naming and respects the buyer’s selection',t=>{
+  const {w,$,run}=page(t,'/hr/contact-and-quote.html',[],'?type=glasses#for-uvex-sportstyle');
+  w.fetch=async()=>{throw Error('Unexpected network access')};
+  run('eye-form');run('quotes');
+  const model=$('[data-eye=model]');
+  const mode=$('[data-eye=prescription]');
+  const set=(el,value)=>{
+    el.value=value;
+    assert.equal(el.value,value);
+    el.dispatchEvent(new w.Event('change',{bubbles:true}));
+  };
+  assert.equal(model.value,'uvex sportstyle');
+  assert.equal(mode.value,'rx');
+  for(const name of ['pheos cx2','megasonic','suXXeed','ultrasonic planet','super OTG planet']){
+    set(model,'uvex '+name);
+    assert.equal(mode.value,'rx');
+    assert.ok(!$('[data-eye=lens]').parentNode.hidden);
+  }
+  for(const choice of ['standard','mix','unsure','rx']){
+    set(mode,choice);
+    for(const name of ['uvex RX cd 5525 · 6109.259','uvex sportstyle']){
+      set(model,name);
+      assert.equal(mode.value,choice);
+      assert.equal($('[data-eye=lens]').parentNode.hidden,choice==='standard');
+      assert.equal($('[data-eye=rxCount]').parentNode.hidden,choice!=='mix');
+    }
+  }
+});
+
 test('Eyewear comparison retains separate articles, sizes and quote links across filtered searches',t=>{
   const {w,d,$,run}=page(t,'/hr/uvex-safety-equipment/uvex.html');
   for(const dialog of d.querySelectorAll('.eyewear dialog')){
