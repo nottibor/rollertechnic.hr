@@ -44,7 +44,7 @@ msgid "Request a Quote"
 msgstr "Demander un devis"
 
 msgid "We manufacture and refurbish rollers with rubber or polyurethane coverings. We also supply printing sleeves and custom components."
-msgstr "Nous fabriquons et rénovons des rouleaux revêtus de caoutchouc ou de polyuréthane. Nous proposons aussi des manchons d’impression et des pièces sur mesure."
+msgstr "Nous fabriquons et rénovons des rouleaux garnis de caoutchouc ou de polyuréthane. Nous proposons aussi des manchons d’impression et des pièces sur mesure."
 
 msgid "Supporting European industry since 2006"
 msgstr "Au service de l’industrie européenne depuis 2006"
@@ -68,7 +68,7 @@ msgid "New cores & roller service"
 msgstr "Noyaux neufs et entretien des rouleaux"
 
 msgid "A CLOSER LOOK"
-msgstr "VUE EN COUPE"
+msgstr "EN DÉTAIL"
 
 msgid "Precision,"
 msgstr "La précision,"
@@ -77,7 +77,7 @@ msgid "layer by layer."
 msgstr "couche après couche."
 
 msgid "Choose a roller or sleeve, then select a layer to explore its construction."
-msgstr "Choisissez un rouleau ou un manchon, puis sélectionnez une couche pour découvrir sa fonction."
+msgstr "Choisissez un rouleau ou un manchon, puis sélectionnez une couche pour en découvrir la structure."
 
 msgid "Covered roller"
 msgstr "Rouleau garni"
@@ -104,7 +104,7 @@ msgid "Illustrative steel core, bonding layer and outer covering. Use the number
 msgstr "Schéma du noyau en acier, de la couche d’adhésion et du garnissage. Utilisez les boutons numérotés ci-dessous ou sélectionnez une couche sur le dessin."
 
 msgid "Illustrative construction, not to scale. Bonding is shown thicker for clarity; materials and dimensions depend on the application."
-msgstr "Schéma hors échelle. La couche d’adhésion est agrandie pour faciliter la lecture. Les matériaux et dimensions dépendent de l’application."
+msgstr "Schéma hors échelle. L’épaisseur de la couche d’adhésion est exagérée pour faciliter la lecture. Les matériaux et les dimensions dépendent de l’application."
 
 msgid "Outer covering"
 msgstr "Garnissage extérieur"
@@ -152,7 +152,7 @@ msgid "Industries we cover"
 msgstr "Nos secteurs d’activité"
 
 msgid "See how rollers handle everything from thin packaging film to coated metal sheets and fresh produce."
-msgstr "Découvrez le rôle des rouleaux dans la transformation des films fins d’emballage, des tôles revêtues et des produits frais."
+msgstr "Découvrez comment les rouleaux assurent le transport de matériaux et de produits aussi divers que les films d’emballage fins, les tôles revêtues et les fruits et légumes frais."
 
 msgid "Flexible packaging"
 msgstr "Emballages souples"
@@ -167,7 +167,7 @@ msgid "Metal packaging"
 msgstr "Emballages métalliques"
 
 msgid "Rubber and polyurethane coverings apply ink, varnish and coatings to metal sheets."
-msgstr "Les garnissages en caoutchouc et en polyuréthane déposent encres, vernis et revêtements sur la tôle."
+msgstr "Les rouleaux garnis de caoutchouc ou de polyuréthane appliquent les encres, les vernis et les revêtements sur la tôle."
 
 msgid "Food processing"
 msgstr "Agroalimentaire"
@@ -188,7 +188,7 @@ msgid "Explore uvex eyewear"
 msgstr "Découvrir les lunettes uvex"
 
 msgid "Discuss your next roller requirement"
-msgstr "Parlons de vos besoins en rouleaux"
+msgstr "Parlons de votre prochain rouleau"
 
 msgid "Send dimensions, a drawing or details of the application. We will review your enquiry and discuss the available options."
 msgstr "Envoyez-nous les dimensions, un plan ou une description de votre application. Nous étudierons votre demande et vous présenterons les solutions possibles."
@@ -206,7 +206,7 @@ msgid "Help us improve this website"
 msgstr "Aidez-nous à améliorer ce site"
 
 msgid "May we count the pages you visit with PostHog? You can change your choice anytime."
-msgstr "Pouvons-nous utiliser PostHog pour compter les pages que vous consultez ? Vous pouvez modifier votre choix à tout moment."
+msgstr "Pouvons-nous utiliser PostHog pour mesurer la fréquentation des pages de ce site ? Vous pouvez modifier votre choix à tout moment."
 
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
@@ -218,7 +218,7 @@ msgid "Accept analytics"
 msgstr "Accepter les statistiques"
 
 msgid "Roller Technic manufactures and refurbishes industrial rollers with rubber or polyurethane coverings. We also supply printing sleeves and industrial seals."
-msgstr "Roller Technic fabrique et rénove des rouleaux industriels revêtus de caoutchouc ou de polyuréthane. Nous proposons aussi des manchons d’impression et des joints."
+msgstr "Roller Technic fabrique et rénove des rouleaux industriels garnis de caoutchouc ou de polyuréthane. Nous proposons aussi des manchons d’impression et des joints industriels."
 
 msgid "Contact Roller Technic"
 msgstr "Contacter Roller Technic"
@@ -320,13 +320,13 @@ msgid "Home"
 msgstr "Accueil"
 
 msgid "For a new roller or a refurbishment, send a drawing or the main dimensions. For sleeves, knives or seals, tell us the application, material and quantity."
-msgstr "Pour la fabrication ou la rénovation d’un rouleau, envoyez un plan ou les dimensions principales. Pour les manchons, lames ou joints, précisez l’usage, la matière et la quantité."
+msgstr "Pour un rouleau neuf ou à rénover, envoyez-nous un plan ou les dimensions principales. Pour les manchons, les lames ou les joints, précisez l’usage, le matériau et la quantité."
 
 msgid "Help us prepare your quote"
 msgstr "Aidez-nous à préparer votre devis"
 
 msgid "Include your company, product or roller application, dimensions and quantity in the message. Add the machine model, operating conditions and requested delivery date if known."
-msgstr "Précisez votre entreprise, le produit ou l’usage du rouleau, ses dimensions et la quantité. Si possible, ajoutez le modèle de la machine, les conditions de service et la date de livraison souhaitée."
+msgstr "Indiquez le nom de votre entreprise, le produit ou l’usage du rouleau, les dimensions et la quantité. Si possible, précisez le modèle de la machine, les conditions de service et la date de livraison souhaitée."
 
 msgid "Have a drawing or photos?"
 msgstr "Vous avez un plan ou des photos ?"
@@ -359,10 +359,10 @@ msgid "Headquarters:"
 msgstr "Siège social –"
 
 msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
-msgstr "Motovunska 9a, Poreč, Istrie, 52440 Croatie"
+msgstr "Motovunska 9a, 52440 Poreč, Istrie, Croatie"
 
 msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
-msgstr "Demandez un devis pour la fabrication ou la rénovation de rouleaux industriels, les manchons d’impression, les lames ou les joints. Joignez un plan ou les dimensions."
+msgstr "Demandez un devis pour des rouleaux industriels neufs ou rénovés, des manchons d’impression, des lames ou des joints. Joignez un plan ou indiquez les dimensions."
 
 msgid "Breadcrumb"
 msgstr "Fil d’Ariane"
@@ -386,7 +386,7 @@ msgid "Cardboard and corrugated packaging lines use rollers for feeding, forming
 msgstr "Les lignes d’emballages en carton plat et ondulé utilisent des rouleaux pour l’alimentation, le formage, le collage, le paraffinage et l’impression. Le garnissage doit convenir au matériau en contact et à l’étape de fabrication."
 
 msgid "Discuss your feeder, gluing or flexo inking roller, or a no-crush wheel requirement. Include dimensions, adhesive or coating details and the required hardness."
-msgstr "Précisez vos besoins en rouleaux d’alimentation, de collage ou d’encrage flexo, ou en roues anti-écrasement. Indiquez les dimensions, le type de colle ou de revêtement ainsi que la dureté souhaitée."
+msgstr "Indiquez les rouleaux dont vous avez besoin pour l’alimentation, l’encollage ou l’encrage flexographique, ou les roues anti-écrasement souhaitées. Précisez les dimensions, le type de colle ou de revêtement et la dureté requise."
 
 msgid "Cardboard"
 msgstr "Carton"
@@ -395,7 +395,7 @@ msgid "Rollers we manufacture"
 msgstr "Rouleaux que nous fabriquons"
 
 msgid "1. SAK S30 - 90 SHA:"
-msgstr "1. SAK S30 - 90 SHA:"
+msgstr "1. SAK S30–90 Shore A"
 
 msgid "FEEDER – CORRUGATED FORMATION – GLUING – WAXING/PARAFFIN COATING"
 msgstr "ALIMENTATION – FORMATION DES CANNELURES – COLLAGE – CIRAGE ET PARAFFINAGE"
@@ -428,7 +428,7 @@ msgid "- Low friction"
 msgstr "- Faible coefficient de frottement"
 
 msgid "3. TECNOFLEX L40 - 60 SHA:"
-msgstr "3. TECNOFLEX L40 - 60 SHA:"
+msgstr "3. TECNOFLEX L40–60 Shore A"
 
 msgid "NO CRUSH WHEELS"
 msgstr "ROUES ANTI-ÉCRASEMENT"
@@ -446,10 +446,10 @@ msgid "- Working temperature up to 80 °C"
 msgstr "- Température de service jusqu’à 80 °C"
 
 msgid "4. SAK S60 - 80 SHA:"
-msgstr "4. SAK S60 - 80 SHA:"
+msgstr "4. SAK S60–80 Shore A"
 
 msgid "FLEXO INKING"
-msgstr "ENCRAGE FLEXO"
+msgstr "ENCRAGE FLEXOGRAPHIQUE"
 
 msgid "Excellent chemical resistance to flexo water based ink and varnish"
 msgstr "Excellente résistance chimique aux encres et vernis flexographiques à l’eau"
@@ -464,7 +464,7 @@ msgid "Use the information below to help us assess your application and prepare 
 msgstr "Les informations ci-dessous nous aideront à étudier votre application et à établir un devis adapté."
 
 msgid "Information for a roller, sleeve or seal quotation"
-msgstr "Informations pour un devis de rouleau, de manchon ou de joint"
+msgstr "Informations à fournir pour un devis de rouleau, de manchon ou de joint"
 
 msgid "Specification"
 msgstr "Caractéristique"
@@ -476,13 +476,13 @@ msgid "Dimensions"
 msgstr "Dimensions"
 
 msgid "Overall length, face length, core and finished diameters, with a drawing if available."
-msgstr "Longueurs totale et utile, diamètre du noyau et diamètre fini, avec un plan si possible."
+msgstr "Longueur totale, longueur utile, diamètre du noyau et diamètre fini du rouleau. Joignez un plan si possible."
 
 msgid "Application"
 msgstr "Application"
 
 msgid "Machine model, roller position and the material, ink, adhesive or process medium in contact."
-msgstr "Modèle de machine, position du rouleau et matériau, encre, colle ou fluide en contact."
+msgstr "Modèle de la machine, position du rouleau et nature du matériau, de l’encre, de la colle ou du fluide en contact avec le rouleau."
 
 msgid "Operating conditions"
 msgstr "Conditions de service"
@@ -497,13 +497,13 @@ msgid "Required hardness, surface finish, tolerances, quantity and requested del
 msgstr "Dureté, état de surface, tolérances, quantité et date de livraison souhaitée."
 
 msgid "Published compound and sleeve data are reference information. Confirm the final specification, compatibility and any required compliance documentation for your application before ordering."
-msgstr "Les données publiées sur les mélanges et manchons sont indicatives. Avant toute commande, confirmez les spécifications définitives, la compatibilité et les documents de conformité requis pour votre application."
+msgstr "Les données publiées sur les mélanges et les manchons sont indicatives. Avant toute commande, confirmez les spécifications définitives, la compatibilité et les documents de conformité requis pour votre application."
 
 msgid "Request a technical quote"
 msgstr "Demander un devis technique"
 
 msgid "Roller coverings for cardboard and corrugated packaging: feeding, gluing, waxing, flexo inking and no-crush wheels. Discuss your application."
-msgstr "Garnissages pour carton plat et ondulé. Alimentation, collage, paraffinage, encrage flexo et roues anti-écrasement. Parlons de votre application."
+msgstr "Garnissages de rouleaux pour le carton plat et ondulé. Alimentation, collage, paraffinage, encrage flexographique et roues anti-écrasement."
 
 msgid "Rollers for flexible packaging"
 msgstr "Rouleaux pour emballages souples"
@@ -533,7 +533,7 @@ msgid "Coatings"
 msgstr "Revêtements"
 
 msgid "1. SAK S60 – 90 Shore A:"
-msgstr "1. SAK S60 – 90 Shore A:"
+msgstr "1. SAK S60–90 Shore A"
 
 msgid "SPREADERS – CONVEYORS – SEPARATORS – WINDINGS"
 msgstr "ÉLARGISSEMENT – TRANSPORT – SÉPARATION – ENROULEMENT"
@@ -545,7 +545,7 @@ msgid "- Antistatic compounds"
 msgstr "- Mélanges antistatiques"
 
 msgid "2. SNE C60 – 90 Shore A:"
-msgstr "2. SNE C60 – 90 Shore A:"
+msgstr "2. SNE C60–90 Shore A"
 
 msgid "TOWER NIP – DEFLECTORS – STRETCHING"
 msgstr "PINÇAGE EN TOUR – RENVOI – ÉTIRAGE"
@@ -563,7 +563,7 @@ msgid "- Working temperature up to 120 °C"
 msgstr "- Température de service jusqu’à 120 °C"
 
 msgid "3. ELASTEC N60 – 70 Shore A:"
-msgstr "3. ELASTEC N60 – 70 Shore A:"
+msgstr "3. ELASTEC N60–70 Shore A"
 
 msgid "SEPARATORS – WINDINGS – SPREADERS"
 msgstr "SÉPARATION – ENROULEMENT – ÉLARGISSEMENT"
@@ -587,7 +587,7 @@ msgid "Covering tube made in fluoro polymer"
 msgstr "Gaine de revêtement en fluoropolymère"
 
 msgid "- Very high non-sticking properties"
-msgstr "- Très fortes propriétés antiadhérentes"
+msgstr "- Excellentes propriétés antiadhérentes"
 
 msgid "- Working temperature up to 240 °C"
 msgstr "- Température de service jusqu’à 240 °C"
@@ -596,16 +596,16 @@ msgid "- Very high chemical resistance even against acids vapour (pvc extrusion)
 msgstr "- Excellente résistance chimique, même aux vapeurs acides de l’extrusion du PVC"
 
 msgid "1. TPM T45 – 90 Shore A:"
-msgstr "1. TPM T45 – 90 Shore A:"
+msgstr "1. TPM T45–90 Shore A"
 
 msgid "FLEXO INKING – ROTOGRAVURE INCKING – ROTOGRAVURE PRESS – COATING – VARNICHING"
-msgstr "ENCRAGE FLEXO – ENCRAGE ET PRESSION EN HÉLIOGRAVURE – ENDUCTION – VERNISSAGE"
+msgstr "ENCRAGE FLEXOGRAPHIQUE – ENCRAGE ET PRESSION EN HÉLIOGRAVURE – ENDUCTION – VERNISSAGE"
 
 msgid "Excellent chemical resistance to ink and varnish (uv and solvent)"
 msgstr "Excellente résistance chimique aux encres et vernis UV et à base de solvants"
 
 msgid "- Excellent chemical resistance to flexo water based ink and varnish"
-msgstr "- Excellente résistance chimique aux encres et vernis flexo à l’eau"
+msgstr "- Excellente résistance chimique aux encres et vernis flexographiques à l’eau"
 
 msgid "- Excellent chemical resistance to both solventless and solvent based glue"
 msgstr "- Excellente résistance chimique aux colles avec ou sans solvant"
@@ -617,7 +617,7 @@ msgid "- Antistatic version available"
 msgstr "- Version antistatique disponible"
 
 msgid "2. SNE CX65 – 90 Shore A:"
-msgstr "2. SNE CX65 – 90 Shore A:"
+msgstr "2. SNE CX65–90 Shore A"
 
 msgid "ROTOGRAVURE ESA PRESSURE ROLLERS"
 msgstr "ROULEAUX PRESSEURS POUR HÉLIOGRAVURE AVEC ASSISTANCE ÉLECTROSTATIQUE (ESA)"
@@ -650,7 +650,7 @@ msgid "- Working temperature up to 140 °C"
 msgstr "- Température de service jusqu’à 140 °C"
 
 msgid "4. SINTEC Z60 – 90 Shore A:"
-msgstr "4. SINTEC Z60 – 90 Shore A:"
+msgstr "4. SINTEC Z60–90 Shore A"
 
 msgid "WINDING – PERFORATION – CUTTING – SEPARATION – COLD EMBOSSING"
 msgstr "ENROULEMENT – PERFORATION – DÉCOUPE – SÉPARATION – GAUFRAGE À FROID"
@@ -668,7 +668,7 @@ msgid "PAST ROLLERS – WINDING"
 msgstr "ROULEAUX DE COLLAGE – ENROULEMENT"
 
 msgid "Sponge covering"
-msgstr "Garnissage en caoutchouc mousse"
+msgstr "Garnissage en caoutchouc cellulaire"
 
 msgid "- High elasticity"
 msgstr "- Grande élasticité"
@@ -680,7 +680,7 @@ msgid "- High cut resistance"
 msgstr "- Grande résistance à la coupure"
 
 msgid "6. SILICONE60 – 90 Shore A:"
-msgstr "6. SILICONE 60 – 90 Shore A"
+msgstr "6. SILICONE 60–90 Shore A"
 
 msgid "CORONA TREATMENT – WELDING – HOT EMBOSSING"
 msgstr "TRAITEMENT CORONA – SOUDAGE – GAUFRAGE À CHAUD"
@@ -707,7 +707,7 @@ msgid "Roller coverings for food processing and agricultural applications, with 
 msgstr "Garnissages de rouleaux pour l’agroalimentaire et l’agriculture. Le matériau est choisi en fonction des conditions de service et des justificatifs requis."
 
 msgid "Material selection for food-processing rollers"
-msgstr "Choisir le matériau des rouleaux agroalimentaires"
+msgstr "Choix des matériaux pour les rouleaux de l’industrie agroalimentaire"
 
 msgid "Applications include fruit handling, bakery, confectionery and meat processing. The covering must be selected for the food or process medium, cleaning chemicals and temperature."
 msgstr "Les applications comprennent la manutention des fruits, la boulangerie, la confiserie et la transformation des viandes. Le choix du garnissage dépend des aliments ou fluides en contact, des produits de nettoyage et de la température."
@@ -722,7 +722,7 @@ msgid "Rollers Available and Suitable for the Food industry"
 msgstr "Rouleaux proposés pour les applications agroalimentaires"
 
 msgid "SAK S40 – 90 Shore A"
-msgstr "SAK S40 – 90 Shore A"
+msgstr "SAK S40–90 Shore A"
 
 msgid "- Excellent"
 msgstr "- Excellente"
@@ -740,13 +740,13 @@ msgid "abrasion resistance"
 msgstr "résistance à l’abrasion"
 
 msgid "- Resistan"
-msgstr "- Tenue"
+msgstr "- Tenue en température"
 
 msgid "t up to 95 °C"
 msgstr " jusqu’à 95 °C"
 
 msgid "PARATEC P30 – 70 Shore A"
-msgstr "PARATEC P30 – 70 Shore A"
+msgstr "PARATEC P30–70 Shore A"
 
 msgid "chemical resistance to aqueous foods and vegetable oils"
 msgstr "résistance chimique aux aliments aqueux et aux huiles végétales"
@@ -761,16 +761,16 @@ msgid "elasticity"
 msgstr "élasticité"
 
 msgid "- Resistant"
-msgstr "- Résistance"
+msgstr "- Tenue en température"
 
 msgid "up to 75 °C"
 msgstr "jusqu’à 75 °C"
 
 msgid "ELASTEC N60 – 70 Shore A"
-msgstr "ELASTEC N60 – 70 Shore A"
+msgstr "ELASTEC N60–70 Shore A"
 
 msgid "chemical resistance to aqueous food and vegetable oils"
-msgstr "résistance chimique aux denrées aqueuses et aux huiles végétales"
+msgstr "résistance chimique aux aliments aqueux et aux huiles végétales"
 
 msgid "mechanical characteristics"
 msgstr "résistance mécanique"
@@ -782,7 +782,7 @@ msgid "up to 70 °C"
 msgstr "jusqu’à 70 °C"
 
 msgid "TECNOSINT H60 – 90 Shore A"
-msgstr "TECNOSINT H60 – 90 Shore A"
+msgstr "TECNOSINT H60–90 Shore A"
 
 msgid "wear resistance"
 msgstr "résistance à l’usure"
@@ -794,7 +794,7 @@ msgid "up to 80 °C"
 msgstr "jusqu’à 80 °C"
 
 msgid "SILICONE O40 – 90 Shore A"
-msgstr "SILICONE O40 – 90 Shore A"
+msgstr "SILICONE O40–90 Shore A"
 
 msgid "chemical resistance to aqueous food"
 msgstr "résistance chimique aux aliments aqueux"
@@ -809,10 +809,10 @@ msgid "heat resistance up to 230 °C"
 msgstr "résistance thermique jusqu’à 230 °C"
 
 msgid "non-stick properties"
-msgstr "capacité antiadhérente"
+msgstr "antiadhérence"
 
 msgid "Roller coverings for food processing, bakery and agricultural applications. Discuss the operating medium and required food-contact documentation."
-msgstr "Garnissages de rouleaux pour l’agroalimentaire, la boulangerie et l’agriculture. Précisez le milieu et les documents de conformité au contact alimentaire requis."
+msgstr "Garnissages de rouleaux pour l’agroalimentaire, la boulangerie et l’agriculture. Précisez les conditions d’utilisation et les justificatifs de conformité au contact alimentaire requis."
 
 msgid "Industries we support"
 msgstr "Nos secteurs d’activité"
@@ -881,7 +881,7 @@ msgid "Rollers for label printing"
 msgstr "Rouleaux pour l’impression d’étiquettes"
 
 msgid "Label Printing Rollers & Coverings | Roller Technic"
-msgstr "Rouleaux pour l’impression d’étiquettes | Roller Technic"
+msgstr "Rouleaux et garnissages pour l’impression d’étiquettes | Roller Technic"
 
 msgid "Roller coverings for label printing on flexographic, letterpress and offset presses."
 msgstr "Garnissages pour l’impression d’étiquettes sur presses flexographiques, typographiques et offset."
@@ -890,19 +890,19 @@ msgid "Coverings for label presses"
 msgstr "Garnissages pour presses à étiquettes"
 
 msgid "Label printing uses a range of roller applications across flexographic, letterpress and offset machines. Ink transfer, dimensional stability and compatibility with cleaning products all matter."
-msgstr "L’impression d’étiquettes sur presses flexographiques, typographiques et offset mobilise différents rouleaux. Le transfert de l’encre, la stabilité dimensionnelle et la compatibilité avec les produits de nettoyage sont essentiels."
+msgstr "Les presses flexographiques, typographiques et offset utilisent différents rouleaux pour imprimer les étiquettes. La qualité du transfert de l’encre, la stabilité dimensionnelle et la compatibilité avec les produits de nettoyage sont essentielles."
 
 msgid "Share your press model, roller function, ink system and surface-finish requirements. These details help narrow the covering and hardness options."
 msgstr "Indiquez le modèle de la presse, la fonction du rouleau, le système d’encrage et l’état de surface souhaité. Ces précisions orientent le choix du garnissage et de sa dureté."
 
 msgid "1. TPM T50 – 70 ShA:"
-msgstr "1. TPM T50 – 70 ShA:"
+msgstr "1. TPM T50–70 Shore A"
 
 msgid "COATING ROLLERS"
 msgstr "ROULEAUX D’ENDUCTION"
 
 msgid "FLEXO INKING ROLLERS"
-msgstr "ROULEAUX ENCREURS FLEXO"
+msgstr "ROULEAUX ENCREURS FLEXOGRAPHIQUES"
 
 msgid "LETTERPRESS INKING ROLLERS"
 msgstr "ROULEAUX ENCREURS TYPOGRAPHIQUES"
@@ -929,7 +929,7 @@ msgid "finishing surface for perfect coating"
 msgstr "qualité de surface pour une enduction uniforme"
 
 msgid "2. TECNOLAST V30 – 45 ShA:"
-msgstr "2. TECNOLAST V30 – 45 ShA:"
+msgstr "2. TECNOLAST V30–45 Shore A"
 
 msgid "OFFSET INKING AND DAMPENING ROLLERS"
 msgstr "ROULEAUX ENCREURS ET MOUILLEURS OFFSET"
@@ -956,7 +956,7 @@ msgid "transfer of the dampening solution"
 msgstr "qualité du transfert de la solution de mouillage"
 
 msgid "4. TECNOSINT H95 ShA:"
-msgstr "4. TECNOSINT H95 ShA:"
+msgstr "4. TECNOSINT H95 Shore A"
 
 msgid "PRINTING PRESSURE ROLLERS"
 msgstr "ROULEAUX PRESSEURS D’IMPRESSION"
@@ -980,7 +980,7 @@ msgid "Rollers for metal packaging"
 msgstr "Rouleaux pour emballages métalliques"
 
 msgid "Metal Packaging & Varnishing Rollers | Roller Technic"
-msgstr "Rouleaux de vernissage pour emballage métallique | Roller Technic"
+msgstr "Rouleaux de vernissage pour emballages métalliques | Roller Technic"
 
 msgid "Rubber and polyurethane coverings for metal printing, varnishing and coating applications."
 msgstr "Garnissages en caoutchouc et en polyuréthane pour l’impression, le vernissage et l’enduction sur métal."
@@ -989,7 +989,7 @@ msgid "Coverings for printing, varnishing & coating"
 msgstr "Garnissages pour l’impression, le vernissage et l’enduction"
 
 msgid "Metal packaging applications require a covering selected for the ink, varnish, cleaning solvents and required finish. Rubber and polyurethane options are available for different process requirements."
-msgstr "Pour l’emballage métallique, le garnissage dépend de l’encre, du vernis, des solvants de nettoyage et de la finition souhaitée. Différents caoutchoucs et polyuréthanes conviennent aux procédés concernés."
+msgstr "Pour les emballages métalliques, le choix du garnissage dépend de l’encre, du vernis, des solvants de nettoyage et de la finition souhaitée. Plusieurs types de caoutchouc et de polyuréthane conviennent à ces procédés."
 
 msgid "Tell us whether the application uses conventional, UV or LED-UV products, and provide the roller dimensions and operating conditions. Final compound selection requires compatibility checks."
 msgstr "Précisez si les produits utilisés sont conventionnels, UV ou LED UV. Indiquez les dimensions du rouleau et les conditions de fonctionnement. Le choix définitif du mélange nécessite une vérification de compatibilité."
@@ -1013,7 +1013,7 @@ msgid "Rubber compound selection for varnishing and coating depends on the ink, 
 msgstr "Le choix du caoutchouc pour le vernissage et l’enduction dépend des encres, des vernis et du système de nettoyage. Nous pouvons étudier les options TPM T, B et SAK S selon vos conditions de service. La compatibilité doit être vérifiée avant toute sélection."
 
 msgid "Roller coverings for metal packaging, varnishing and coating. Discuss polyurethane and rubber compounds for your inks, solvents and production process."
-msgstr "Garnissages pour emballage métallique, vernissage et enduction. Étudions les mélanges de polyuréthane et de caoutchouc adaptés à vos encres, solvants et procédés."
+msgstr "Garnissages de rouleaux pour le vernissage et l’enduction des emballages métalliques. Étudions les mélanges de polyuréthane et de caoutchouc adaptés à votre procédé."
 
 msgid "Rollers for offset printing"
 msgstr "Rouleaux pour l’impression offset"
@@ -1034,7 +1034,7 @@ msgid "Conventional, UV and mixed printing applications need different compatibi
 msgstr "Les procédés conventionnels, UV et mixtes exigent des vérifications de compatibilité distinctes. Pour votre devis, indiquez le modèle de presse, la position du rouleau et ses dimensions."
 
 msgid "Sheetfed"
-msgstr "Offset feuille"
+msgstr "Offset à feuilles"
 
 msgid "Coldset"
 msgstr "Coldset"
@@ -1064,10 +1064,10 @@ msgid "build-up;"
 msgstr "échauffement"
 
 msgid "- Long time"
-msgstr "- Maintien durable"
+msgstr "- Stabilité"
 
 msgid "dimensional stability;"
-msgstr "de la stabilité dimensionnelle"
+msgstr "dimensionnelle durable"
 
 msgid "- Easy"
 msgstr "- Facilité"
@@ -1085,7 +1085,7 @@ msgid "in the distribution of the ink"
 msgstr "dans la répartition de l’encre"
 
 msgid "compounds can be used with HYBRID inks, after technical verification by the laboratory."
-msgstr "est compatible avec les encres HYBRIDES après vérification technique en laboratoire."
+msgstr "convient aux encres hybrides après vérification technique en laboratoire."
 
 msgid "- SAK S2525ShA:"
 msgstr "- SAK S2525ShA:"
@@ -1124,7 +1124,7 @@ msgid "range of compounds. Before coating a roller, we check the chosen grade ag
 msgstr "pour garnir les rouleaux. Avant le garnissage, nous vérifions la compatibilité du mélange avec les encres UV et les solvants de lavage utilisés sur votre presse."
 
 msgid "compounds main features:"
-msgstr "offre les propriétés suivantes."
+msgstr "présente les propriétés suivantes."
 
 msgid "- High dynamic"
 msgstr "- Très bonnes"
@@ -1154,7 +1154,7 @@ msgid "mechanical and aging resistance."
 msgstr "résistance mécanique et au vieillissement."
 
 msgid "All the compounds of the TECNOLAST V series are very sensitive to conventional inks and fatty solvents so much that they cannot be used with them even for very short periods"
-msgstr "Tous les mélanges TECNOLAST V sont très sensibles aux encres conventionnelles et aux solvants gras. Ils ne peuvent y être exposés, même brièvement"
+msgstr "Tous les mélanges de la gamme TECNOLAST V sont très sensibles aux encres conventionnelles et aux solvants gras. Évitez tout contact avec ces produits, même bref"
 
 msgid "- TECNOLAST V1130ShA:"
 msgstr "- TECNOLAST V1130ShA:"
@@ -1193,7 +1193,7 @@ msgid "The new"
 msgstr "La nouvelle gamme"
 
 msgid "series guarantees:"
-msgstr "offre les caractéristiques suivantes."
+msgstr "offre les performances suivantes."
 
 msgid "- High chemical"
 msgstr "- Grande"
@@ -1241,7 +1241,7 @@ msgid "For LED UV printing, we select the roller covering to suit the ink and th
 msgstr "Pour l’impression LED UV, nous choisissons le garnissage du rouleau en fonction de l’encre et des produits de lavage utilisés sur votre presse."
 
 msgid "Send us the ink and wash product names and the roller position. If you switch between LED UV and conventional inks, list both ink systems so we can check compatibility for mixed use."
-msgstr "Indiquez la position du rouleau et les références des encres et des produits de lavage. Si vous alternez entre encres LED UV et encres conventionnelles, précisez les deux gammes pour que nous puissions vérifier la compatibilité du garnissage en usage mixte."
+msgstr "Indiquez la position du rouleau et les références des encres et des produits de lavage. Si vous alternez les encres LED UV et les encres conventionnelles, précisez les deux gammes pour que nous puissions vérifier la compatibilité du garnissage en usage mixte."
 
 msgid "- TECNOLAST VL335ShA:"
 msgstr "- TECNOLAST VL335ShA:"
@@ -1289,19 +1289,19 @@ msgid ", successfully tested by prestigious printers, transport the dampening so
 msgstr ", testés avec succès par des imprimeurs de référence, assurent un transport régulier de la solution de mouillage et forment un film homogène à faible teneur en IPA ou sans IPA."
 
 msgid "The latest addition to the series deserves special mention: the"
-msgstr "La dernière nouveauté de cette gamme, le garnissage"
+msgstr "Dernier ajout à la gamme, le garnissage"
 
 msgid "IPARTEC"
 msgstr "IPARTEC"
 
 msgid "coating."
-msgstr ", mérite une attention particulière."
+msgstr "mérite une attention particulière."
 
 msgid "Born from a study on composite materials, the"
 msgstr "Issu d’une étude sur les matériaux composites, le rouleau"
 
 msgid "roller is used as metering and guarantees an excellent water flow rate combined with an exceptional chemical inertia, a remarkable ease of cleaning and a stability and durability higher than the average of the other rollers."
-msgstr "sert au dosage et assure un excellent débit d’eau. Il se distingue par son inertie chimique, sa facilité de nettoyage, sa stabilité et sa durée de vie supérieure à la moyenne."
+msgstr "assure le dosage de la solution de mouillage et un excellent débit d’eau. Il se distingue par son inertie chimique, sa facilité de nettoyage, sa stabilité et sa durée de vie supérieure à la moyenne."
 
 msgid "- IPARI1028ShA:"
 msgstr "- IPARI1028ShA:"
@@ -1310,25 +1310,25 @@ msgid "Dark blue"
 msgstr "Bleu foncé"
 
 msgid "– Metering rollers for conventional inks with low Alcohol – IPA 5 to 8%"
-msgstr "– rouleaux doseurs pour encres conventionnelles à faible teneur en alcool, de 5 à 8 % d’IPA"
+msgstr "– rouleaux doseurs pour encres conventionnelles et mouillage à faible teneur en alcool (5 à 8 % d’IPA)"
 
 msgid "- IPAR I1128ShA:"
 msgstr "- IPAR I1128ShA:"
 
 msgid "Metering rollers for conventional inks with low or ZERO Alcohol – IPA <5%"
-msgstr "Rouleaux doseurs pour encres conventionnelles, à faible teneur en alcool ou sans alcool – IPA <5 %"
+msgstr "– rouleaux doseurs pour encres conventionnelles et mouillage à faible teneur en alcool ou sans alcool (IPA < 5 %)"
 
 msgid "- IPAR I3030ShA:"
 msgstr "- IPAR I3030ShA:"
 
 msgid "Dampening rollers for conventional inks. Metering rollers for conventional and UV."
-msgstr "Rouleaux mouilleurs pour encres conventionnelles. Rouleaux doseurs pour encres conventionnelles et UV."
+msgstr "– rouleaux mouilleurs pour encres conventionnelles et rouleaux doseurs pour encres conventionnelles et UV"
 
 msgid "- IPAR I4040ShA:"
 msgstr "- IPAR I4040ShA:"
 
 msgid "High mechanical properties – Metering rollers for conventional and UV inks."
-msgstr "Haute résistance mécanique – rouleaux doseurs pour encres conventionnelles et UV."
+msgstr "– rouleaux doseurs à haute résistance mécanique pour encres conventionnelles et UV"
 
 msgid "- IPAR IV3030ShA:"
 msgstr "- IPAR IV3030ShA:"
@@ -1337,7 +1337,7 @@ msgid "Pink"
 msgstr "Rose"
 
 msgid "Special metering rollers specific for UV inks."
-msgstr "Rouleaux doseurs spécialement conçus pour les encres UV."
+msgstr "– rouleaux doseurs spécialement conçus pour les encres UV"
 
 msgid "- IPARTEC:"
 msgstr "- IPARTEC:"
@@ -1346,22 +1346,22 @@ msgid "Black"
 msgstr "Noir"
 
 msgid "Metering rollers for conventional and UV inks. Ideal for mixed use. Specific for ZERO alcohol – IPA < 3%."
-msgstr "Rouleaux doseurs pour encres conventionnelles et UV. Idéals pour un usage mixte. Conçus pour le mouillage sans alcool – IPA < 3 %."
+msgstr "– rouleaux doseurs pour encres conventionnelles et UV, adaptés à un usage mixte et au mouillage sans alcool (IPA < 3 %)"
 
 msgid "Newspaper web printing"
 msgstr "Impression de journaux sur rotative"
 
 msgid "Roller Technic has always been present in the newspaper printing sector with the"
-msgstr "Roller Technic accompagne depuis toujours les imprimeurs de journaux grâce à sa gamme"
+msgstr "Roller Technic accompagne les imprimeurs de journaux avec sa gamme"
 
 msgid "SAK W"
 msgstr "SAK W"
 
 msgid "coatings series."
-msgstr "de garnissages."
+msgstr "de garnissages pour rotatives."
 
 msgid "This series was made to:"
-msgstr "Cette gamme vise à"
+msgstr "Cette gamme répond à plusieurs objectifs."
 
 msgid "- Minimize"
 msgstr "- Limiter"
@@ -1427,7 +1427,7 @@ msgid "mechanical features;"
 msgstr "tenue mécanique"
 
 msgid "dynamic properties"
-msgstr "réponse dynamique"
+msgstr "stabilité dynamique"
 
 msgid "heat build-up"
 msgstr "échauffement"
@@ -1463,7 +1463,7 @@ msgid "Roller Coverings for Industrial Applications | Roller Technic"
 msgstr "Garnissages de rouleaux industriels | Roller Technic"
 
 msgid "Roller and sleeve coverings for wood, paper, tissue, textiles, glass and other manufacturing processes."
-msgstr "Garnissage de rouleaux et de manchons pour le bois, le papier, l’ouate de cellulose, le textile, le verre et d’autres procédés industriels."
+msgstr "Garnissages de rouleaux et de manchons pour les industries du bois, du papier, de l’ouate de cellulose, du textile et du verre, entre autres."
 
 msgid "Discuss your industrial roller application"
 msgstr "Parlons de l’usage de vos rouleaux industriels"
@@ -1475,7 +1475,7 @@ msgid "Send the roller dimensions, machine function, contact material and operat
 msgstr "Précisez les dimensions du rouleau, sa fonction dans la machine, le matériau en contact et les conditions de service. Nous étudierons votre application et confirmerons les possibilités de garnissage et d’entretien."
 
 msgid "Roller and sleeve coverings for wood, paper, tissue, textile, glass and other industrial applications. Discuss your machinery and operating conditions."
-msgstr "Garnissages de rouleaux et de manchons pour le bois, le papier, l’ouate, le textile, le verre et d’autres secteurs. Décrivez vos machines et conditions de service."
+msgstr "Garnissages de rouleaux et de manchons pour le bois, le papier, l’ouate de cellulose, le textile et le verre. Décrivez vos machines et vos conditions de service."
 
 msgid "Rollers for steel processing"
 msgstr "Rouleaux pour la transformation de l’acier"
@@ -1484,7 +1484,7 @@ msgid "Steel Processing Roller Coverings | Roller Technic"
 msgstr "Garnissages de rouleaux pour la sidérurgie | Roller Technic"
 
 msgid "Rubber and polyurethane coverings for pickling, passivation, chemical coating and colour coating lines."
-msgstr "Garnissages en caoutchouc et en polyuréthane pour les lignes de décapage, de passivation, de traitement chimique et de prélaquage."
+msgstr "Garnissages en caoutchouc et en polyuréthane pour les lignes de décapage, de passivation, de revêtement chimique et de prélaquage."
 
 msgid "Coverings for steel production lines"
 msgstr "Garnissages pour les lignes de production d’acier"
@@ -1502,13 +1502,13 @@ msgid "Passivation"
 msgstr "Passivation"
 
 msgid "Chemocoating"
-msgstr "Traitement chimique"
+msgstr "Revêtement chimique"
 
 msgid "Color Coating"
 msgstr "Prélaquage"
 
 msgid "SAK S60 – 90 ShA:"
-msgstr "SAK S60 – 90 ShA:"
+msgstr "SAK S60–90 Shore A"
 
 msgid "resistance to oils and greas"
 msgstr "résistance aux huiles et aux graisses"
@@ -1523,7 +1523,7 @@ msgid "till 100 °C"
 msgstr "jusqu’à 100 °C"
 
 msgid "SNE C65 – 90 ShA:"
-msgstr "SNE C65 – 90 ShA:"
+msgstr "SNE C65–90 Shore A"
 
 msgid "resistance to diluted acid even oxidants and alkaline solutions"
 msgstr "résistance aux acides dilués, même oxydants, et aux solutions alcalines"
@@ -1538,7 +1538,7 @@ msgid "temperature till 120 °C"
 msgstr "de service jusqu’à 120 °C"
 
 msgid "HYPATEC Y70 – 90 ShA:"
-msgstr "HYPATEC Y70 – 90 ShA:"
+msgstr "HYPATEC Y70–90 Shore A"
 
 msgid "resistance to oil and grease"
 msgstr "résistance à l’huile et à la graisse"
@@ -1553,13 +1553,13 @@ msgid "temperature till 140 °C"
 msgstr "de service jusqu’à 140 °C"
 
 msgid "SNE C65 – 90 ShA"
-msgstr "SNE C65 – 90 ShA"
+msgstr "SNE C65–90 Shore A"
 
 msgid "resistance to oils and grease"
 msgstr "résistance aux huiles et aux graisses"
 
 msgid "SINTEC Z60 – 90 ShA"
-msgstr "SINTEC Z60 – 90 ShA"
+msgstr "SINTEC Z60–90 Shore A"
 
 msgid "abrasion and cutting resistance"
 msgstr "résistance à l’abrasion et à la coupure"
@@ -1577,13 +1577,13 @@ msgid "for oil and grease"
 msgstr "avec les huiles et les graisses"
 
 msgid "TPM T60 – 90 ShA"
-msgstr "TPM T60 – 90 ShA"
+msgstr "TPM T60–90 Shore A"
 
 msgid "resistance to acid and alkaline solutions"
 msgstr "résistance aux acides et aux solutions alcalines"
 
 msgid "HYPATEC Y70 – 90 ShA"
-msgstr "HYPATEC Y70 – 90 ShA"
+msgstr "HYPATEC Y70–90 Shore A"
 
 msgid "resistance to acids even oxidants"
 msgstr "résistance aux acides, même oxydants"
@@ -1595,7 +1595,7 @@ msgid "good weather resistance"
 msgstr "bonne tenue aux intempéries"
 
 msgid "TPM T45 – 80 ShA"
-msgstr "TPM T45 – 80 ShA"
+msgstr "TPM T45–80 Shore A"
 
 msgid "resistance to polar solvents"
 msgstr "résistance aux solvants polaires"
@@ -1610,7 +1610,7 @@ msgid "suitable for contact oils and greases"
 msgstr "avec les huiles et les graisses"
 
 msgid "TECNOFLEX L40 – 60 ShA"
-msgstr "TECNOFLEX L40 – 60 ShA"
+msgstr "TECNOFLEX L40–60 Shore A"
 
 msgid "resistance to mineral oil (not aromatics)"
 msgstr "résistance aux huiles minérales non aromatiques"
@@ -1619,13 +1619,13 @@ msgid "temperature till 80 °C"
 msgstr "de service jusqu’à 80 °C"
 
 msgid "TECNOFLEX LX40 – 60 ShA"
-msgstr "TECNOFLEX LX40 – 60 ShA"
+msgstr "TECNOFLEX LX40–60 Shore A"
 
 msgid "resistance to mineral oil even aromatics"
 msgstr "résistance aux huiles minérales, même aromatiques"
 
 msgid "Rubber and polyurethane coverings for steel processing, including pickling, passivation, chemical coating and colour coating applications."
-msgstr "Garnissages en caoutchouc et en polyuréthane pour la transformation de l’acier, le décapage, la passivation, le traitement chimique et le prélaquage."
+msgstr "Garnissages en caoutchouc et en polyuréthane pour la transformation de l’acier, le décapage, la passivation, le revêtement chimique et le prélaquage."
 
 msgid "Privacy Policy & Website Terms | Roller Technic"
 msgstr "Confidentialité et conditions d’utilisation | Roller Technic"
@@ -1685,7 +1685,7 @@ msgid "Product descriptions are general information. The specifications and term
 msgstr "Les descriptions de produits sont fournies à titre indicatif. Pour chaque prestation, les spécifications et les conditions sont celles convenues dans notre devis et notre confirmation de commande."
 
 msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
-msgstr "Consultez les règles de confidentialité et conditions d’utilisation de Roller Technic pour en savoir plus sur les demandes, les données personnelles, les cookies et les moyens de nous joindre."
+msgstr "Consultez la politique de confidentialité et les conditions d’utilisation de Roller Technic pour en savoir plus sur les demandes de devis, les données personnelles, les cookies et les moyens de nous joindre."
 
 msgid "New roller cores & roller servicing"
 msgstr "Noyaux neufs et entretien des rouleaux"
@@ -1697,16 +1697,16 @@ msgid "Products & services"
 msgstr "Produits et services"
 
 msgid "New cores, core repairs, balancing, grooving and regrinding for industrial rollers. Share your drawing and required finish to discuss a suitable service."
-msgstr "Noyaux neufs, réparation, équilibrage, rainurage et rectification de rouleaux industriels. Transmettez-nous votre plan et la finition souhaitée pour définir la prestation adaptée."
+msgstr "Noyaux neufs, réparation, équilibrage, rainurage et rectification de rouleaux industriels. Envoyez-nous votre plan et précisez la finition souhaitée pour que nous puissions définir l’intervention adaptée."
 
 msgid "Services"
 msgstr "Services"
 
 msgid "New roller cores"
-msgstr "Noyaux de rouleaux neufs"
+msgstr "Noyaux neufs pour rouleaux"
 
 msgid "New cores for industrial rollers, including heating and cooling rollers, mandrels and composite designs. Send the drawing, dimensions and required construction for review."
-msgstr "Noyaux neufs pour rouleaux industriels, y compris rouleaux chauffants ou refroidis, mandrins et structures composites. Envoyez le plan, les dimensions et la conception souhaitée pour étude."
+msgstr "Nous proposons des noyaux neufs pour rouleaux industriels, notamment des rouleaux chauffants ou refroidis, des mandrins et des structures composites. Envoyez-nous le plan, les dimensions et les caractéristiques de construction souhaitées."
 
 msgid "Roller balancing"
 msgstr "Équilibrage des rouleaux"
@@ -1733,16 +1733,16 @@ msgid "Regrinding to restore a roller covering surface where its condition and r
 msgstr "La rectification restaure la surface du garnissage lorsque son état et son épaisseur résiduelle le permettent. Précisez le diamètre fini, le diamètre minimal admis, l’état de surface et les tolérances."
 
 msgid "New roller cores, core repairs, balancing, grooving and regrinding. Discuss dimensions, surface finish and maintenance requirements with Roller Technic."
-msgstr "Noyaux neufs, réparation, équilibrage, rainurage et rectification. Précisez vos dimensions, votre état de surface et vos besoins d’entretien à Roller Technic."
+msgstr "Noyaux neufs, réparation, équilibrage, rainurage et rectification. Indiquez à Roller Technic les dimensions, l’état de surface souhaité et vos besoins en matière d’entretien."
 
 msgid "Rubber & polyurethane roller coverings"
-msgstr "Garnissage de rouleaux en caoutchouc et polyuréthane"
+msgstr "Garnissages en caoutchouc et en polyuréthane pour rouleaux"
 
 msgid "Rubber & Polyurethane Roller Coverings | Roller Technic"
-msgstr "Garnissage de rouleaux en caoutchouc et polyuréthane | Roller Technic"
+msgstr "Garnissages en caoutchouc et en polyuréthane pour rouleaux | Roller Technic"
 
 msgid "We manufacture new rollers and re-cover worn ones. We select the compound, hardness and surface finish to suit your machine and the material it handles."
-msgstr "Nous fabriquons des rouleaux neufs et remplaçons les revêtements usés. Nous choisissons le mélange, la dureté et la finition en fonction de la machine et du matériau traité."
+msgstr "Nous fabriquons des rouleaux neufs et remplaçons les garnissages usés. Nous choisissons le mélange, la dureté et la finition en fonction de votre machine et du matériau traité."
 
 msgid "Covering selection at a glance"
 msgstr "Guide de choix des garnissages"
@@ -1754,7 +1754,7 @@ msgid "Compound family"
 msgstr "Famille de mélanges"
 
 msgid "Published range & application guide"
-msgstr "Plage publiée et principaux usages"
+msgstr "Plage de dureté publiée et principaux usages"
 
 msgid "TECNOSINT H"
 msgstr "TECNOSINT H"
@@ -1796,13 +1796,13 @@ msgid "20–90 Shore A; non-stick and elevated-temperature applications."
 msgstr "20–90 Shore A pour les usages antiadhérents et à température élevée."
 
 msgid "TECNOSINT H60 - 95 SHA"
-msgstr "TECNOSINT H60 - 95 SHA"
+msgstr "TECNOSINT H60–95 Shore A"
 
 msgid "Superior mechanical characteristics. High resistance to abrasion, tearing and high loads. Good elasticity. Oil resistant. Thermal resistance up to 85 °C."
-msgstr "Propriétés mécaniques supérieures. Grande résistance à l’abrasion, à la déchirure et aux fortes charges. Bonne élasticité. Résiste aux huiles et à la chaleur jusqu’à 85 °C."
+msgstr "Propriétés mécaniques supérieures. Grande résistance à l’abrasion, à la déchirure et aux fortes charges. Bonne élasticité et bonne tenue aux huiles. Résistance thermique jusqu’à 85 °C."
 
 msgid "TECNOFLEX L- LX35 -. 60 SHA"
-msgstr "TECNOFLEX L–LX 35–60 SHA"
+msgstr "TECNOFLEX L / LX 35–60 Shore A"
 
 msgid "The only material with medium and low hardness to offer great mechanical resistance to solvents, paints, enamels and oils. Great elasticity and great cut resistance. Ideal coatings for tin painting"
 msgstr "À dureté moyenne ou faible, ce matériau offre une résistance mécanique élevée en présence de solvants, de peintures, d’émaux et d’huiles. Sa grande élasticité et sa résistance à la coupure en font un garnissage adapté au laquage du fer-blanc."
@@ -1823,13 +1823,13 @@ msgid ": K17, L28, L35, L45, L50, L55, LX 3/4/5/6, LXR"
 msgstr ": K17, L28, L35, L45, L50, L55, LX 3/4/5/6, LXR"
 
 msgid "Available also in antistatic version"
-msgstr "Également disponible en version antistatique"
+msgstr "Également disponibles en version antistatique"
 
 msgid "SERIES TECNOSINT H"
 msgstr "SÉRIE TECNOSINT H"
 
 msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
-msgstr "Les mélanges de polyuréthane Tecnosint H sont conçus pour le garnissage de rouleaux et cylindres soumis à de fortes contraintes mécaniques. Leur dureté s’étend de 60 ° ShA à 95 ° ShA."
+msgstr "Les mélanges de polyuréthane Tecnosint H sont conçus pour le garnissage de rouleaux et de cylindres soumis à de fortes contraintes mécaniques. Leur dureté varie de 60 à 95 Shore A."
 
 msgid "We select the covering hardness to suit the load, operating temperature and materials in contact with the roller."
 msgstr "Nous choisissons la dureté du garnissage en fonction de la charge, de la température de service et des matériaux en contact avec le rouleau."
@@ -1868,16 +1868,16 @@ msgid "Havana color, hardnesses 50, 55 and 60 Shore A. A series of very high-qua
 msgstr "Teinte havane, duretés de 50, 55 et 60 Shore A. Garnissages de qualité supérieure pour l’application de peinture. Leurs propriétés mécaniques, leur grande élasticité et leur facilité de rectification permettent de réaliser des finitions soignées."
 
 msgid "Good solvent resistance allows the use of MONKAL coatings on painters with reserves."
-msgstr "Grâce à leur bonne tenue aux solvants, les garnissages MONKAL conviennent aux machines de peinture avec réserves."
+msgstr "Grâce à leur bonne résistance aux solvants, les garnissages MONKAL conviennent aux machines de vernissage avec réserves."
 
 msgid "Excellent paint application and surface wettability characteristics also make it possible to apply thick and uniform coatings with complex paints or enamels."
-msgstr "La qualité d’application et la mouillabilité de la surface permettent également de déposer des couches épaisses et régulières, même avec des peintures ou des émaux complexes."
+msgstr "La qualité de l’application et la mouillabilité de la surface permettent de déposer des couches épaisses et régulières, même avec des peintures ou des émaux complexes."
 
 msgid "RILSAN R75 SHD"
-msgstr "RILSAN R75 SHD"
+msgstr "RILSAN R75 Shore D"
 
 msgid "Rigid plastic coating with very high chemical resistance. Good affinity towards oily and UV inks and paints. Low coating thickness"
-msgstr "Revêtement plastique rigide à très haute résistance chimique. Bonne affinité avec les encres et peintures grasses ou UV. Faible épaisseur."
+msgstr "Revêtement plastique rigide de faible épaisseur, à très haute résistance chimique. Bonne affinité avec les encres et les peintures à base d’huile ou à séchage UV."
 
 msgid "SNE C SERIES"
 msgstr "SÉRIE SNE C"
@@ -2021,7 +2021,7 @@ msgid "steel industry."
 msgstr "sidérurgie."
 
 msgid "We manufacture new rollers and replace worn rubber and polyurethane coverings for printing, packaging and industrial machinery. Compare compounds and hardness."
-msgstr "Nous fabriquons des rouleaux et remplaçons les revêtements en caoutchouc et polyuréthane pour les machines d’impression et d’emballage. Comparez les duretés."
+msgstr "Nous fabriquons et regarnissons des rouleaux en caoutchouc et en polyuréthane pour l’impression, l’emballage et l’industrie. Comparez les mélanges et leurs duretés."
 
 msgid "Industrial seals & technical rubber products"
 msgstr "Joints industriels et pièces techniques en caoutchouc"
@@ -2030,10 +2030,10 @@ msgid "Custom Rubber, PTFE & PU Seals | Roller Technic"
 msgstr "Joints sur mesure en caoutchouc, PTFE et PU | Roller Technic"
 
 msgid "Rubber, PTFE, polyurethane and sheet gaskets for industrial applications. Send a drawing or sample dimensions so we can discuss material selection and production."
-msgstr "Joints en caoutchouc, en PTFE, en polyuréthane ou découpés dans des plaques. Envoyez un plan ou les cotes d’un échantillon pour étudier le matériau et la fabrication."
+msgstr "Joints industriels en caoutchouc, en PTFE ou en polyuréthane et joints découpés sur plaque. Envoyez un plan ou les cotes d’un échantillon pour étudier le choix du matériau et le mode de fabrication."
 
 msgid "Rubber seals & gaskets"
-msgstr "Joints et joints plats en caoutchouc"
+msgstr "Joints d’étanchéité et joints plats en caoutchouc"
 
 msgid "Custom rubber seals and gaskets made to your drawing or sample dimensions. Specify the operating medium, temperature, pressure and quantity so the material can be assessed."
 msgstr "Joints en caoutchouc sur mesure d’après votre plan ou les dimensions de votre échantillon. Indiquez le fluide, la température, la pression et la quantité pour que nous évaluions le matériau."
@@ -2048,7 +2048,7 @@ msgid "Klingerit & Tesnit sheet gaskets"
 msgstr "Joints plats Klingerit et Tesnit"
 
 msgid "Sheet gaskets in Klingerit or Tesnit materials, cut to the required profile. Include the flange dimensions, medium, pressure and temperature; the grade must be confirmed for the application."
-msgstr "Joints en plaques Klingerit ou Tesnit découpés au profil souhaité. Indiquez les dimensions de la bride, le fluide, la pression et la température. La qualité doit être confirmée pour l’usage prévu."
+msgstr "Joints plats découpés dans des plaques de Klingerit ou de Tesnit selon le profil souhaité. Précisez les dimensions de la bride, le fluide, la pression et la température. La qualité du matériau doit être confirmée pour l’usage prévu."
 
 msgid "Polyurethane seals"
 msgstr "Joints en polyuréthane"
@@ -2063,7 +2063,7 @@ msgid "Custom rubber and polyurethane parts, including O-rings, shock absorbers,
 msgstr "Pièces sur mesure en caoutchouc et en polyuréthane, notamment joints toriques, amortisseurs, soufflets, ventouses et roues anti-écrasement. Les duretés possibles dépendent du matériau retenu. Transmettez un plan et vos conditions de service pour étude."
 
 msgid "Custom rubber, PTFE, polyurethane and sheet gaskets for industrial applications. Send your drawing, dimensions, operating medium and quantity for a quote."
-msgstr "Joints industriels sur mesure en caoutchouc, PTFE, polyuréthane ou plaque. Pour un devis, envoyez le plan, les dimensions, le fluide et la quantité."
+msgstr "Joints industriels sur mesure en caoutchouc, en PTFE ou en polyuréthane et joints découpés sur plaque. Pour un devis, joignez un plan et précisez les dimensions, le fluide et la quantité."
 
 msgid "Industrial roller products & services"
 msgstr "Produits et services pour rouleaux industriels"
@@ -2072,10 +2072,10 @@ msgid "Roller Coverings, Sleeves & Seals | Roller Technic"
 msgstr "Garnissages de rouleaux, manchons et joints | Roller Technic"
 
 msgid "New roller cores, core repairs, balancing, grooving and regrinding. Discuss your drawing, tolerances and required surface finish."
-msgstr "Noyaux de rouleaux neufs, réparations, équilibrage, rainurage et rectification. Indiquez vos plans, vos tolérances et l’état de surface souhaité."
+msgstr "Noyaux neufs, réparation de noyaux, équilibrage, rainurage et rectification. Transmettez votre plan et précisez les tolérances et l’état de surface souhaités."
 
 msgid "We offer fiberglass and carbon tapered sleeves with specific coatings for rotogravure printing, coating, and laminating flexible materials and adhesive products."
-msgstr "Nous proposons des manchons coniques en fibre de verre et en carbone avec des revêtements adaptés à l’héliogravure, à l’enduction et au complexage de matériaux souples et de produits adhésifs."
+msgstr "Nous proposons des manchons coniques en fibre de verre et de carbone dont les garnissages conviennent à l’héliogravure, à l’enduction et au complexage de matériaux souples et de produits adhésifs."
 
 msgid "We manufacture various rubber products, including O-rings, shock absorbers, bellows, and suction cups. Roller Technic specializes in seals, molds, and final products."
 msgstr "Nous fabriquons divers produits en caoutchouc, notamment des joints toriques, des amortisseurs, des soufflets et des ventouses. Roller Technic est spécialisée dans les joints, les moules et les produits finis."
@@ -2087,7 +2087,7 @@ msgid "Explore rubber and polyurethane roller coverings, printing sleeves, indus
 msgstr "Découvrez les garnissages en caoutchouc et polyuréthane, les manchons d’impression, les joints industriels, les noyaux neufs, l’équilibrage et la rectification chez Roller Technic."
 
 msgid "View Rubber & polyurethane"
-msgstr "Voir les garnissages en caoutchouc et polyuréthane"
+msgstr "Voir les garnissages en caoutchouc et en polyuréthane"
 
 msgid "View Sleeve coverings"
 msgstr "Voir les garnissages de manchons"
@@ -2096,7 +2096,7 @@ msgid "View Rubber seals"
 msgstr "Voir les joints en caoutchouc"
 
 msgid "View New cores & roller service"
-msgstr "Voir les noyaux neufs et l’entretien de rouleaux"
+msgstr "Découvrir les noyaux neufs et l’entretien des rouleaux"
 
 msgid "Printing sleeves & sleeve coverings"
 msgstr "Manchons d’impression et garnissages"
@@ -2156,16 +2156,16 @@ msgid "Lamination"
 msgstr "Complexage"
 
 msgid "Conductive plate sleeve (< 1 MOhm) with high stability in printing and reduced weight, thanks to the low-density PU foam used as filling material."
-msgstr "Manchon porte-cliché conducteur (< 1 MOhm) très stable à l’impression, allégé par un remplissage en mousse de polyuréthane de faible densité."
+msgstr "Manchon porte-cliché conducteur (< 1 MΩ) offrant une grande stabilité à l’impression. Le remplissage en mousse de polyuréthane de faible densité réduit son poids."
 
 msgid "The hydrophobic PU foam also prevents the sleeves from absorbing humidity on the sides and assures precise diameter tolerances.The top layer of hard polyurethane provides very good characteristics in combination with cushion-back tapes."
 msgstr "La mousse de PU hydrophobe empêche aussi l’absorption d’humidité par les flancs du manchon et permet de respecter des tolérances précises sur le diamètre. La couche supérieure en polyuréthane dur se combine très bien avec les adhésifs amortissants."
 
 msgid "Note: Premium choice of our OEM customers for plate sleeves!"
-msgstr "Un manchon porte-cliché privilégié par nos clients constructeurs de machines (OEM)."
+msgstr "Ce manchon porte-cliché figure parmi les modèles privilégiés par nos clients constructeurs de machines (OEM)."
 
 msgid "Available with PU slots or with optional PU ring"
-msgstr "Disponible avec encoches en PU ou bague en PU en option"
+msgstr "Disponible avec des encoches en PU ou, en option, une bague en PU"
 
 msgid "Colour:"
 msgstr "Couleur –"
@@ -2174,22 +2174,22 @@ msgid "Max Diameter:"
 msgstr "Diamètre maximal –"
 
 msgid "700 [mm] // 27.559\""
-msgstr "700 [mm] // 27.559\""
+msgstr "700 mm"
 
 msgid "Min/Max Length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Longueur min./max. – Tolérance UNI:ISO 2768T1m –"
 
 msgid "350 - 2.850 [mm] // 13.78\" - 112.205\""
-msgstr "350 - 2.850 [mm] // 13.78\" - 112.205\""
+msgstr "350–2 850 mm"
 
 msgid "Thickness:"
 msgstr "Épaisseur –"
 
 msgid "1,9 - 70 [mm] // 0.075\" - 2.756\""
-msgstr "1,9 - 70 [mm] // 0.075\" - 2.756\""
+msgstr "1,9–70 mm"
 
 msgid "Surface hardness - Tolerance +/- 5 Shore D:"
-msgstr "Dureté de surface – Tolérance +/- 5 Shore D –"
+msgstr "Dureté de surface – tolérance ± 5 Shore D –"
 
 msgid "75 Shore D"
 msgstr "75 Shore D"
@@ -2198,37 +2198,37 @@ msgid "Electrical resistance:"
 msgstr "Résistance électrique –"
 
 msgid "<1 MOhm"
-msgstr "<1 MOhm"
+msgstr "< 1 MΩ"
 
 msgid "Compressed air for sleeve assembly:"
 msgstr "Air comprimé pour le montage du manchon –"
 
 msgid "6 - 10 [bar] // 87 - 145 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
-msgstr "6 - 10 [bar] // 87 - 145 PSI. Débit minimal de 700 [l//min] pour un passage libre d’admission d’air de diamètre D ≥ 8 [mm]"
+msgstr "6–10 bar (87–145 psi). Débit minimal de 700 l/min pour un diamètre de passage libre D ≥ 8 mm à l’entrée d’air"
 
 msgid "Operating temperature:"
 msgstr "Température de service –"
 
 msgid "18° - 40 °C // 64,4 - 104 °F"
-msgstr "18° - 40 °C // 64,4 - 104 °F"
+msgstr "18–40 °C (64,4–104 °F)"
 
 msgid "Register notch:"
 msgstr "Encoche de repérage –"
 
 msgid "PU-Lochzunge für Wandstärke ab 7,5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
-msgstr "Languette perforée en PU à partir d’une épaisseur de paroi de 7,5 [mm]. En option, bague de protection en polyuréthane avec encoche intégrée"
+msgstr "Languette perforée en PU à partir d’une épaisseur de paroi de 7,5 mm. En option, bague de protection en polyuréthane avec encoche intégrée"
 
 msgid "Standard reference guidelines:"
 msgstr "Repères standard –"
 
 msgid "1 longitudinal corresponding to the register notch – 1 circumferential in centre"
-msgstr "1 trait longitudinal aligné sur l’encoche de repérage et 1 trait circulaire au centre"
+msgstr "1 trait longitudinal aligné sur l’encoche de repérage et 1 trait circonférentiel au centre"
 
 msgid "Working tolerance:"
 msgstr "Tolérance d’usinage –"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Rectification extérieure de précision (Ra=0.8) avec T.I.R. < 0.02 [mm] sur un mandrin dont le T.I.R. est ≤ 0.005 [mm]"
+msgstr "Rectification de précision de la surface extérieure (Ra = 0,8). Faux-rond total (TIR) < 0,02 mm sur un mandrin dont le TIR est ≤ 0,005 mm"
 
 msgid "Cleaning and Storage:"
 msgstr "Nettoyage et stockage –"
@@ -2252,7 +2252,7 @@ msgid "Min / Max Length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Longueur min./max. – Tolérance UNI:ISO 2768T1m –"
 
 msgid "PU Slot for wall thickness over 7.5 [mm]"
-msgstr "Encoche en PU pour une épaisseur de paroi supérieure à 7.5 [mm]"
+msgstr "Encoche en PU pour une épaisseur de paroi supérieure à 7,5 mm"
 
 msgid "Plate holder sleeve for use with double-sided adhesive cushion tapes. The fibreglass on the outer side surface guarantees good mechanical strength, complete resistance against all solvents and dimensional stability. Especially designed for “Label” and “Narrow Web” printing field."
 msgstr "Manchon porte-cliché pour adhésifs amortissants double face. La surface extérieure en fibre de verre assure une bonne résistance mécanique, une résistance totale aux solvants et une grande stabilité dimensionnelle. Conçu pour l’impression d’étiquettes et les laizes étroites."
@@ -2261,22 +2261,22 @@ msgid "Yellow"
 msgstr "Jaune"
 
 msgid "1,9 - 70 [mm] // 0.075\"- 2.756\""
-msgstr "1,9 - 70 [mm] // 0.075\"- 2.756\""
+msgstr "1,9–70 mm"
 
 msgid "Surface hardness - Tolerance +/-5 Shore D:"
-msgstr "Dureté de surface – Tolérance +/-5 Shore D –"
+msgstr "Dureté de surface – tolérance ± 5 Shore D –"
 
 msgid "80 Shore D"
 msgstr "80 Shore D"
 
 msgid "18 - 40 °C // 64,4 - 104 °F"
-msgstr "18 - 40 °C // 64,4 - 104 °F"
+msgstr "18–40 °C (64,4–104 °F)"
 
 msgid "PU Slot for wall thickness over 7.5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
-msgstr "Encoche en PU pour une épaisseur de paroi supérieure à 7.5 [mm]. Bague de protection en polyuréthane avec encoche intégrée en option"
+msgstr "Encoche en PU pour une épaisseur de paroi supérieure à 7,5 mm. Bague de protection en polyuréthane avec encoche intégrée en option"
 
 msgid "Plate mounting sleeve for use with double-sided adhesive. Lumina has a conductive outer surface with a special fibreglass and carbon fibres mix. It disperses the static charge through the use of carbon fibres and not through a conductive surface paint. Lumina has a guaranteed resistance value less than 1 [MOhm]."
-msgstr "Manchon porte-cliché pour adhésif double face. La surface conductrice du Lumina associe fibres de verre et de carbone. Les fibres de carbone dissipent l’électricité statique sans peinture conductrice. La résistance garantie du Lumina est inférieure à 1 [MOhm]."
+msgstr "Manchon porte-cliché pour adhésif double face. La surface conductrice du Lumina associe fibres de verre et de carbone. Les fibres de carbone dissipent l’électricité statique sans peinture conductrice. La résistance garantie du Lumina est inférieure à 1 MΩ."
 
 msgid "This plate mounting sleeve has numerous advantages:"
 msgstr "Ce manchon porte-cliché offre plusieurs avantages."
@@ -2300,19 +2300,19 @@ msgid "Dark Grey"
 msgstr "Gris foncé"
 
 msgid "Protection ring in polyurethane with integrated notch. Milled notch up to a thickness of 7 [mm]"
-msgstr "Bague de protection en polyuréthane avec encoche intégrée. Encoche fraisée jusqu’à 7 [mm] d’épaisseur"
+msgstr "Bague de protection en polyuréthane avec encoche intégrée. Encoche fraisée jusqu’à 7 mm d’épaisseur"
 
 msgid "Standard reference scribelines:"
-msgstr "Traits de repérage standard –"
+msgstr "Repères standard –"
 
 msgid "1 horizontal scribeline in line with the notch and 1 circumferential line"
-msgstr "1 trait horizontal aligné sur l’encoche et 1 trait circulaire"
+msgstr "1 trait horizontal aligné sur l’encoche et 1 trait circonférentiel"
 
 msgid "Radiance"
 msgstr "Radiance"
 
 msgid "Antistatic plate sleeve for use with cushioning double-sided adhesive tapes. The outer surface of this sleeve is coated in a special antistatic polyurethane with dissipation of the static charge obtained through the use of carbon fibre, and not by surface painting, ensuring resistivity values below 1 [M]."
-msgstr "Manchon porte-cliché antistatique pour adhésifs amortissants double face. La couche extérieure en polyuréthane antistatique spécial dissipe les charges grâce aux fibres de carbone, sans peinture de surface. La résistivité indiquée est inférieure à 1 [M]."
+msgstr "Manchon porte-cliché antistatique pour rubans adhésifs double face compressibles. Les fibres de carbone de la couche extérieure en polyuréthane dissipent les charges électrostatiques sans revêtement conducteur supplémentaire. Avant de commander, vérifiez avec nous les caractéristiques électriques du manchon choisi."
 
 msgid "Two unique sleeves offering many advantages:"
 msgstr "Deux manchons aux nombreux atouts"
@@ -2336,7 +2336,7 @@ msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. M
 msgstr "Manchon porte-cliché pour adhésifs amortissants double face. Sa structure en fibre de verre est conçue pour le premier développement d’impression sur mandrin de presse ou sur manchon porteur. Ce manchon permet aussi de conserver les montages destinés aux retirages."
 
 msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
-msgstr "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
+msgstr "0,7–1,9 mm"
 
 msgid "90 Shore D"
 msgstr "90 Shore D"
@@ -2351,7 +2351,7 @@ msgid "The first and unique polyurethane gapless sleeve designed for roto-offset
 msgstr "Manchon sans raccord en polyuréthane conçu pour les rotatives offset à manchons. Il allie qualité d’impression, longévité et fiabilité."
 
 msgid "New materials have been selected to compete to the highest levels of quality with final printed images in high definition thanks to a perfect dot gain and to achieve the best production efficiency."
-msgstr "Les matériaux ont été sélectionnés pour obtenir des images haute définition grâce à la maîtrise de l’engraissement du point et optimiser le rendement de production."
+msgstr "Les matériaux ont été choisis pour obtenir des images haute définition grâce à la maîtrise de l’engraissement du point et pour améliorer le rendement de production."
 
 msgid "- Dot gain according OEM’s specs (no need of new and specific calibration of the machine)"
 msgstr "- Engraissement du point conforme aux spécifications du constructeur, sans nouvel étalonnage particulier de la presse"
@@ -2375,40 +2375,40 @@ msgid "Max Printing:"
 msgstr "Développement d’impression maximal –"
 
 msgid "1240 [mm] - 48.8\""
-msgstr "1240 [mm] - 48.8\""
+msgstr "1 240 mm"
 
 msgid "Max paper width:"
 msgstr "Laize de papier maximale –"
 
 msgid "2860 [mm] - 112.6\""
-msgstr "2860 [mm] - 112.6\""
+msgstr "2 860 mm"
 
 msgid "Thickness OEM specifications:"
 msgstr "Épaisseur selon les spécifications du constructeur –"
 
 msgid "2 - 2,34 - 2,46 - 2,67 [mm] - 0.078\" - 0.092\" - 0.097\" - 0.105\""
-msgstr "2 - 2,34 - 2,46 - 2,67 [mm] - 0.078\" - 0.092\" - 0.097\" - 0.105\""
+msgstr "2, 2,34, 2,46 ou 2,67 mm"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.025 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Rectification extérieure de précision (Ra=0.8) avec T.I.R. < 0.025 [mm] sur un mandrin dont le T.I.R. est ≤ 0.005 [mm]"
+msgstr "Rectification de précision de la surface extérieure (Ra = 0,8). Faux-rond total (TIR) < 0,025 mm sur un mandrin dont le TIR est ≤ 0,005 mm"
 
 msgid "Tested for use of heatset solvents, Fogra approved – store original packaging or vertical position"
 msgstr "Testé avec les solvants heatset, homologué Fogra. Conserver dans l’emballage d’origine ou à la verticale."
 
 msgid "Compressed air for sleeve assembly"
-msgstr "Air comprimé pour le montage du manchon"
+msgstr "Air comprimé pour le montage du manchon –"
 
 msgid "Max 6 [bar] - 87 PSI"
-msgstr "Maximum 6 [bar] - 87 PSI"
+msgstr "6 bar (87 psi) maximum"
 
 msgid "Black sleeve"
 msgstr "Manchon noir"
 
 msgid "Plate mounting sleeve for use on roto-offset presses with variable format in the printing range 14” – 32” especially designed for label and narrow web printing."
-msgstr "Manchon porte-plaque destiné aux rotatives offset à format variable, pour un développement d’impression de 14” à 32”. Conçu notamment pour les étiquettes et les laizes étroites."
+msgstr "Manchon porte-plaque pour rotatives offset à format variable, conçu pour l’impression d’étiquettes et l’impression en laize étroite. Avant de commander, confirmez avec nous le développement d’impression requis pour votre presse."
 
 msgid "The sleeves are totally encapsulated in fibreglass with an external layer of special polyurethane PU Everstat. The high thickness PU layer of the Lito Black Plate Sleeve has the special offset plate holding configuration to allow the installation of the aluminum offset plate."
-msgstr "Les manchons sont entièrement enveloppés de fibre de verre avec une couche extérieure en polyuréthane spécial PU Everstat. L’épaisse couche de PU du Lito Black Plate Sleeve comporte un dispositif de fixation adapté à la plaque offset en aluminium."
+msgstr "Les manchons sont entièrement enveloppés de fibre de verre et revêtus d’une couche extérieure en polyuréthane spécial PU Everstat. L’épaisse couche de PU du Lito Black Plate Sleeve comporte un dispositif de fixation adapté à la plaque offset en aluminium."
 
 msgid "The protection steel ring integrates the register notch."
 msgstr "La bague de protection en acier intègre l’encoche de repérage."
@@ -2417,7 +2417,7 @@ msgid "Min/Max Printing repeat:"
 msgstr "Développement d’impression min./max. –"
 
 msgid "400 - 1000 [mm] // 15.748\" - 39.37\""
-msgstr "400 - 1000 [mm] // 15.748\" - 39.37\""
+msgstr "400–1 000 mm"
 
 msgid "Protection steel ring with integrated register notch"
 msgstr "Bague de protection en acier avec encoche de repérage intégrée"
@@ -2426,13 +2426,13 @@ msgid "75 Shore D PU Everstat"
 msgstr "75 Shore D PU Everstat"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Rectification extérieure de précision (Ra=0.8) avec T.I.R. < 0.02 [mm] sur un mandrin dont le T.I.R. est ≤ 0.005 [mm]"
+msgstr "Rectification de précision de la surface extérieure (Ra = 0,8). Faux-rond total (TIR) < 0,02 mm sur un mandrin dont le TIR est ≤ 0,005 mm"
 
 msgid "Glass Blanket"
 msgstr "Glass Blanket"
 
 msgid "Blanket mounting sleeve for use on roto-offset presses with variable printing (range 14\"- 32\"). The sleeve is totally encapsulated in fiberglass with an external layer of epoxy resin guaranteeing a perfect dimensional stability over time and excellent chemical resistance against solvents and humidity."
-msgstr "Manchon porte-blanchet pour rotatives offset à développement variable (14\" à 32\"). Entièrement enveloppé de fibre de verre, il possède une couche extérieure en résine époxy qui garantit une stabilité dimensionnelle durable et une excellente résistance chimique aux solvants et à l’humidité."
+msgstr "Manchon porte-blanchet pour rotatives offset à développement variable (14″ à 32″). Entièrement enveloppé de fibre de verre, il possède une couche extérieure en résine époxy qui garantit une stabilité dimensionnelle durable et une excellente résistance chimique aux solvants et à l’humidité."
 
 msgid "Over the external surface is made an horizontal line as a reference for blanket mounting. The protection steel ring integrates the register notch."
 msgstr "Une ligne horizontale sur la surface extérieure guide le montage du blanchet. La bague de protection en acier intègre l’encoche de repérage."
@@ -2447,7 +2447,7 @@ msgid "OE23 SERIES"
 msgstr "SÉRIE OE23"
 
 msgid "Special elastomer for coating rubber impression rollers in rotogravure printing in presence of inks with acetate solvents base, alcool, MEK and max 20% toluene."
-msgstr "Élastomère spécial pour le garnissage de rouleaux presseurs en héliogravure avec des encres à base d’acétates, d’alcool, de MEK et de 20 % de toluène au maximum."
+msgstr "Élastomère spécial pour le garnissage des rouleaux presseurs en héliogravure. Convient aux encres à base de solvants tels que les acétates, l’alcool et la MEK, avec une teneur en toluène limitée à 20 %."
 
 msgid "The fiber glass conductive sleeve and the special compound make the product antistatic. Cleaning with 100% Ethyl Acetate."
 msgstr "Le manchon conducteur en fibre de verre et le mélange spécial confèrent au produit ses propriétés antistatiques. Nettoyage à l’acétate d’éthyle à 100 %."
@@ -2456,64 +2456,64 @@ msgid "Rubber-coated roller - Min/Max diameter:"
 msgstr "Rouleau caoutchouté – Diamètre min./max. –"
 
 msgid "35 - 550 [mm] // 1.373\" - 21.569\""
-msgstr "35 - 550 [mm] // 1.373\" - 21.569\""
+msgstr "35–550 mm"
 
 msgid "Rubber-coated roller - Min / Max length including pins:"
 msgstr "Rouleau caoutchouté – Longueur min./max. avec tourillons –"
 
 msgid "150 - 5.000 [mm] // 5.882\" - 196.078\""
-msgstr "150 - 5.000 [mm] // 5.882\" - 196.078\""
+msgstr "150–5 000 mm"
 
 msgid "Sleeve - Min/Max diameter:"
 msgstr "Manchon – Diamètre min./max. –"
 
 msgid "80 - 450 [mm] // 3.137 - 17.647\""
-msgstr "80 - 450 [mm] // 3.137 - 17.647\""
+msgstr "80–450 mm"
 
 msgid "Sleeve - Min/Max length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Manchon – Longueur min./max. – Tolérance UNI:ISO 2768T1m –"
 
 msgid "350 - 3500 [mm] // 13.725\" - 137.255\""
-msgstr "350 - 3500 [mm] // 13.725\" - 137.255\""
+msgstr "350–3 500 mm"
 
 msgid "Coating thickness:"
 msgstr "Épaisseur du garnissage –"
 
 msgid "5 - 35 [mm] // 0.197\" - 1.373\""
-msgstr "5 - 35 [mm] // 0.197\" - 1.373\""
+msgstr "5–35 mm"
 
 msgid "Min coating thickness to guarantee after grinding:"
 msgstr "Épaisseur minimale de garnissage à conserver après rectification –"
 
 msgid "5 [mm] // 0.197\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
-msgstr "5 [mm] // 0.197\" – Le client doit préciser la cote minimale de rectification selon les possibilités de réglage de la presse."
+msgstr "5 mm – Le client doit préciser la cote minimale de rectification selon les possibilités de réglage de la presse."
 
 msgid "Surface hardness - Tolerance +/-3 Shore A:"
-msgstr "Dureté de surface – Tolérance +/-3 Shore A –"
+msgstr "Dureté de surface – tolérance ± 3 Shore A –"
 
 msgid "50 - 90 Shore A"
-msgstr "50 - 90 Shore A"
+msgstr "50–90 Shore A"
 
 msgid "Maximum resistance to pressure:"
 msgstr "Résistance maximale à la pression –"
 
 msgid "25 [Kg/cm]"
-msgstr "25 [Kg/cm]"
+msgstr "25 kg/cm"
 
 msgid "< 1 MOhm"
-msgstr "< 1 MOhm"
+msgstr "< 1 MΩ"
 
 msgid "12 - 20 [bar] // 174 - 290 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
-msgstr "12 - 20 [bar] // 174 - 290 PSI. Débit minimal de 700 [l//min] pour un passage libre d’admission d’air de diamètre D ≥ 8 [mm]"
+msgstr "12–20 bar (174–290 psi). Débit minimal de 700 l/min pour un diamètre de passage libre D ≥ 8 mm à l’entrée d’air"
 
 msgid "Maximum temperature resistance:"
 msgstr "Température maximale admissible –"
 
 msgid "140 °C - 284 °F"
-msgstr "140 °C - 284 °F"
+msgstr "140 °C (284 °F)"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.03 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Rectification extérieure de précision (Ra=0.8) avec T.I.R. < 0.03 [mm] sur un mandrin dont le T.I.R. est ≤ 0.005 [mm]"
+msgstr "Rectification de précision de la surface extérieure (Ra = 0,8). Faux-rond total (TIR) < 0,03 mm sur un mandrin dont le TIR est ≤ 0,005 mm"
 
 msgid "Resistance to chemicals:"
 msgstr "Résistance chimique –"
@@ -2525,7 +2525,7 @@ msgid "A-EU RED"
 msgstr "A-EU RED"
 
 msgid "Special elastomer for coating rubber impression rollers with aliphatic solvents based inks and high printing pressure (up to 50 [Kg/cm]) on paper, cardboard, laminated substrates and aluminum; highly resistant to the edge cuts."
-msgstr "Élastomère spécial pour le garnissage de rouleaux presseurs utilisant des encres à solvants aliphatiques sous forte pression (jusqu’à 50 [Kg/cm]) sur papier, carton, supports stratifiés et aluminium. Très résistant aux coupures sur les bords."
+msgstr "Élastomère spécial pour le garnissage des rouleaux presseurs en caoutchouc. Il convient à l’impression sous forte pression (jusqu’à 50 kg/cm) avec des encres à base de solvants aliphatiques sur papier, carton, supports complexés et aluminium. Excellente résistance aux coupures sur les bords."
 
 msgid "Cleaning with gasoline or with a blend of 100% Ethyl alcool."
 msgstr "Nettoyage à l’essence ou avec un mélange d’alcool éthylique à 100 %."
@@ -2537,22 +2537,22 @@ msgid "Sleeve - Min / Max diameter:"
 msgstr "Manchon – Diamètre min./max. –"
 
 msgid "80 - 450 [mm] // 3.137\" - 17.647\""
-msgstr "80 - 450 [mm] // 3.137\" - 17.647\""
+msgstr "80–450 mm"
 
 msgid "Sleeve - Min / Max length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Manchon – Longueur min./max. – Tolérance UNI:ISO 2768T1m –"
 
 msgid "Surface hardness - Tolerance +-3 Shore A:"
-msgstr "Dureté de surface – Tolérance +/-3 Shore A –"
+msgstr "Dureté de surface – tolérance ± 3 Shore A –"
 
 msgid "60 - 90 Shore A"
-msgstr "60 - 90 Shore A"
+msgstr "60–90 Shore A"
 
 msgid "50 [Kg/cm]"
-msgstr "50 [Kg/cm]"
+msgstr "50 kg/cm"
 
 msgid "120 °C - 248 °F"
-msgstr "120 °C - 248 °F"
+msgstr "120 °C (248 °F)"
 
 msgid "Gasolines - Alcohol - Oil"
 msgstr "Essences – Alcool – Huile"
@@ -2570,19 +2570,19 @@ msgid "Rubber-coated roller - Min/Max length including pins:"
 msgstr "Rouleau caoutchouté – Longueur min./max. avec tourillons –"
 
 msgid "12 [mm] // 4.72\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
-msgstr "12 [mm] // 4.72\" – Le client doit préciser la cote minimale de rectification selon les possibilités de réglage de la presse."
+msgstr "12 mm – Le client doit préciser la cote minimale de rectification selon les possibilités de réglage de la presse."
 
 msgid "Surface hardness - Tolerance +/-5 Shore A:"
-msgstr "Dureté de surface – Tolérance +/-5 Shore A –"
+msgstr "Dureté de surface – tolérance ± 5 Shore A –"
 
 msgid "40 - 90 Shore A"
-msgstr "40 - 90 Shore A"
+msgstr "40–90 Shore A"
 
 msgid "10 [Kg/cm]"
-msgstr "10 [Kg/cm]"
+msgstr "10 kg/cm"
 
 msgid "200 °C - 392 °F"
-msgstr "200 °C - 392 °F"
+msgstr "200 °C (392 °F)"
 
 msgid "Alcohol - Ethyl acetate - Water - Ozone"
 msgstr "Alcool – Acétate d’éthyle – Eau – Ozone"
@@ -2591,19 +2591,19 @@ msgid "PU"
 msgstr "PU"
 
 msgid "Technopolymer designed to spread solventless glue and silicon (hardness 65 ShA) and available also in anti-static construction.Cleaning with gasoline or with a blend of 80% Ethyl alcool and 20% ethyl Acetate."
-msgstr "Technopolymère conçu pour l’application de colle sans solvant et de silicone (dureté 65 ShA). Disponible en version antistatique. Nettoyage à l’essence ou avec un mélange de 80 % d’alcool éthylique et de 20 % d’acétate d’éthyle."
+msgstr "Technopolymère conçu pour l’application de colle sans solvant et de silicone (dureté 65 Shore A). Disponible en version antistatique. Nettoyage à l’essence ou avec un mélange de 80 % d’alcool éthylique et de 20 % d’acétate d’éthyle."
 
 msgid "Colour"
-msgstr "Couleur"
+msgstr "Couleur –"
 
 msgid "Surface hardness - Tolerance +/-3:"
-msgstr "Dureté de surface – Tolérance +/-3 –"
+msgstr "Dureté de surface – tolérance ± 3 –"
 
 msgid "50 - 95 Shore A"
-msgstr "50 - 95 Shore A"
+msgstr "50–95 Shore A"
 
 msgid "90 °C - 194 °F"
-msgstr "90 °C - 194 °F"
+msgstr "90 °C (194 °F)"
 
 msgid "Gasolines - Oils - Water - Isocyanate - Ozone"
 msgstr "Essences – Huiles – Eau – Isocyanate – Ozone"
@@ -2630,7 +2630,7 @@ msgid "uvex LGL 45"
 msgstr "uvex LGL 45"
 
 msgid "uvex LGL 39. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Contactez-nous pour confirmer la version disponible, l’ajustement de la monture, les options de verres ou de tailles et la disponibilité actuelle."
+msgstr "Contactez-nous pour vérifier la disponibilité du modèle, l’ajustement de la monture, les tailles et les types de verres proposés."
 
 msgid "Ask about availability"
 msgstr "Vérifier la disponibilité"
@@ -2639,7 +2639,7 @@ msgid "uvex LGL 49 P"
 msgstr "uvex LGL 49 P"
 
 msgid "The uvex lgl 49 P has the classic silhouette so typical of sunglasses and a narrow, elegant fit. The uvex polavision® lenses absorb diffuse light."
-msgstr "Avec leur silhouette classique, les uvex lgl 49 P offrent une ligne fine et élégante. Leurs verres uvex polavision® absorbent la lumière diffuse."
+msgstr "Avec leur silhouette classique, les uvex LGL 49 P offrent une ligne fine et élégante. Leurs verres uvex polavision® absorbent la lumière diffuse."
 
 msgid "uvex esntl urban"
 msgstr "uvex esntl urban"
@@ -2651,7 +2651,7 @@ msgid "uvex LGL 43"
 msgstr "uvex LGL 43"
 
 msgid "Out and about around town, outside cafés, barbecues with friends. Our uvex lgl 43 is the perfect summer accessory."
-msgstr "Balades en ville, terrasses ou barbecues entre amis, les uvex lgl 43 vous accompagnent tout l’été."
+msgstr "Balades en ville, terrasses ou barbecues entre amis, les uvex LGL 43 vous accompagnent tout l’été."
 
 msgid "uvex LGL 51"
 msgstr "uvex LGL 51"
@@ -2663,7 +2663,7 @@ msgid "uvex LGL 39"
 msgstr "uvex LGL 39"
 
 msgid "When your sunglasses need to make you look cool in the city, at the beach or hiking in the mountains, choose uvex lgl 39."
-msgstr "En ville, à la plage ou en randonnée, les uvex lgl 39 ajoutent du style à vos sorties."
+msgstr "En ville, à la plage ou en randonnée, les uvex LGL 39 ajoutent du style à vos sorties."
 
 msgid "Download the catalogue"
 msgstr "Télécharger le catalogue"
@@ -2678,13 +2678,13 @@ msgid "uvex Safety Glasses & Goggles | Roller Technic"
 msgstr "Lunettes et masques de protection uvex | Roller Technic"
 
 msgid "With a choice of thousands of different use cases, styles and colors, as well as other customizations such as prescriptions, we truly offer an endless catalogue of safety eyewear."
-msgstr "Des milliers de combinaisons d’usages, de styles et de couleurs et des options de personnalisation, dont des verres correcteurs, composent notre gamme de lunettes de sécurité."
+msgstr "Notre gamme de lunettes de protection offre des milliers de combinaisons selon l’usage, le style et les couleurs. Des options de personnalisation sont disponibles, notamment des verres correcteurs."
 
 msgid "uvex sportstyle spectacles"
 msgstr "Lunettes uvex sportstyle"
 
 msgid "uvex megasonic goggles. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Contactez-nous pour confirmer la version disponible, l’ajustement de la monture, les options de verres ou de tailles et la disponibilité actuelle."
+msgstr "Contactez-nous pour vérifier la disponibilité du modèle, l’ajustement de la monture, les tailles et les types de verres proposés."
 
 msgid "uvex pheos cx2 glasses"
 msgstr "Lunettes uvex pheos cx2"
@@ -2732,7 +2732,7 @@ msgid "uvex Jakk+ IAS"
 msgstr "uvex Jakk+ IAS"
 
 msgid "uvex downhill 2000 S CV. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Contactez-nous pour confirmer la version disponible, l’ajustement, les écrans ou tailles possibles et la disponibilité actuelle."
+msgstr "Contactez-nous pour vérifier la disponibilité du modèle, l’ajustement, les écrans et les tailles proposés."
 
 msgid "uvex downhill 2100 CV"
 msgstr "uvex downhill 2100 CV"
@@ -2780,7 +2780,7 @@ msgid "uvex sportstyle 237"
 msgstr "uvex sportstyle 237"
 
 msgid "uvex mtn perform s. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Contactez-nous pour confirmer la version disponible, l’ajustement de la monture, les options de verres ou de tailles et la disponibilité actuelle."
+msgstr "Contactez-nous pour vérifier la disponibilité du modèle, l’ajustement de la monture, les tailles et les types de verres proposés."
 
 msgid "uvex athletic CV bike"
 msgstr "uvex athletic CV bike"
@@ -2867,7 +2867,7 @@ msgid "THE CONNECTION"
 msgstr "LA LIAISON"
 
 msgid "The connection between the prepared core and its covering. The bonding system is chosen to suit the core, covering material and manufacturing process."
-msgstr "Cette couche lie le noyau préparé à son garnissage. Le système d’adhésion dépend du noyau, du matériau de garnissage et du procédé de fabrication."
+msgstr "Cette couche relie le noyau préparé au garnissage. Nous choisissons le système d’adhésion en fonction du noyau, du matériau de garnissage et du procédé de fabrication."
 
 msgid "LAYER 02"
 msgstr "COUCHE 02"
@@ -2876,7 +2876,7 @@ msgid "THE FOUNDATION"
 msgstr "LA STRUCTURE PORTEUSE"
 
 msgid "The structural foundation of the roller. Its dimensions, journals and condition are part of the specification for a new covering or refurbishment."
-msgstr "Le noyau constitue la base mécanique du rouleau. Ses dimensions, ses tourillons et son état font partie des données nécessaires à un nouveau garnissage ou à une rénovation."
+msgstr "Le noyau constitue la base mécanique du rouleau. Pour remplacer le garnissage ou rénover le rouleau, nous tenons compte des dimensions du noyau, de ses tourillons et de son état."
 
 msgid "LAYER 01"
 msgstr "COUCHE 01"
@@ -2885,7 +2885,7 @@ msgid "Sleeve covering"
 msgstr "Garnissage du manchon"
 
 msgid "The outer working surface of a covered sleeve. The covering material, finished diameter and surface finish are specified for the printing or coating application."
-msgstr "La surface de travail extérieure du manchon garni. Le matériau, le diamètre fini et l’état de surface dépendent de l’application d’impression ou d’enduction."
+msgstr "Le garnissage forme la surface de travail du manchon. Le choix du matériau, du diamètre fini et de l’état de surface dépend du procédé d’impression ou d’enduction."
 
 msgid "The interface between the sleeve body and its covering. The bonding system must suit the sleeve construction and the covering process; the illustrated arrangement is an example."
 msgstr "Cette couche relie le corps du manchon au garnissage. Le système d’adhésion doit convenir à la structure du manchon et au procédé de garnissage. Le schéma en montre un exemple."
@@ -2897,7 +2897,7 @@ msgid "Sleeve body"
 msgstr "Corps du manchon"
 
 msgid "A hollow carrier that fits a compatible mandrel. Its bore, construction and dimensions must match the machine and application. Unlike the illustrated roller, the sleeve has no integral journals."
-msgstr "Ce support creux se monte sur un mandrin compatible. Son alésage, sa construction et ses dimensions doivent convenir à la machine et à l’usage prévu. Contrairement au rouleau illustré, il ne possède pas de tourillons intégrés."
+msgstr "Ce support creux se monte sur un mandrin compatible. Son alésage, sa structure et ses dimensions doivent convenir à la machine et à l’usage prévu. Le manchon est dépourvu de tourillons intégrés."
 
 msgid "Select"
 msgstr "Sélectionner"
@@ -2973,3 +2973,6 @@ msgstr "Envoyer un e-mail"
 
 msgid "We manufacture and refurbish industrial rollers."
 msgstr "Nous fabriquons et rénovons des rouleaux industriels."
+
+msgid "14\" - 30\""
+msgstr "À confirmer selon votre presse"

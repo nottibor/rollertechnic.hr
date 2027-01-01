@@ -56,7 +56,7 @@ msgid "Our Products"
 msgstr "Наши производи"
 
 msgid "Explore roller coverings, printing sleeves, industrial seals and core servicing. Each enquiry starts with your machinery, application and required specification."
-msgstr "Истражите облоге ваљака, штампарске навлаке, индустријске заптивке и услуге сервиса језгара. За сваки упит разматрамо тип машине, намену и тражене спецификације."
+msgstr "Нудимо облоге ваљака, штампарске навлаке, индустријске заптивке и сервис језгара. При обради упита узимамо у обзир тип машине, намену и тражене спецификације."
 
 msgid "Sleeve Coverings"
 msgstr "Облоге навлака"
@@ -77,7 +77,7 @@ msgid "layer by layer."
 msgstr "слој по слој."
 
 msgid "Choose a roller or sleeve, then select a layer to explore its construction."
-msgstr "Изаберите ваљак или навлаку, а затим слој да бисте видели како је израђен и чему служи."
+msgstr "Изаберите ваљак или навлаку, а затим слој који вас занима да бисте видели чему служи."
 
 msgid "Covered roller"
 msgstr "Обложени ваљак"
@@ -92,7 +92,7 @@ msgid "LAYER 03"
 msgstr "СЛОЈ 03"
 
 msgid "Explore the construction"
-msgstr "Истражите конструкцију"
+msgstr "Погледајте конструкцију"
 
 msgid "Separate layers"
 msgstr "Раздвојите слојеве"
@@ -104,7 +104,7 @@ msgid "Illustrative steel core, bonding layer and outer covering. Use the number
 msgstr "Шематски приказ челичног језгра, везног слоја и спољашње облоге. Изаберите слој на цртежу или притисните одговарајуће нумерисано дугме испод цртежа."
 
 msgid "Illustrative construction, not to scale. Bonding is shown thicker for clarity; materials and dimensions depend on the application."
-msgstr "Приказ није у размери. Ради прегледности, везни слој је приказан дебљи него што јесте. Материјали и димензије зависе од примене."
+msgstr "Приказ није у размери. Ради прегледности, везни слој је приказан са увећаном дебљином. Материјали и димензије зависе од примене."
 
 msgid "Outer covering"
 msgstr "Спољашња облога"
@@ -137,7 +137,7 @@ msgid "Finished rollers"
 msgstr "Готови ваљци"
 
 msgid "Grooved rollers"
-msgstr "Ожлебљени ваљци"
+msgstr "Ваљци са жлебовима"
 
 msgid "Sleeves"
 msgstr "Навлаке"
@@ -152,7 +152,7 @@ msgid "Industries we cover"
 msgstr "Индустрије за које радимо"
 
 msgid "See how rollers handle everything from thin packaging film to coated metal sheets and fresh produce."
-msgstr "Погледајте како се ваљци користе у раду са танким амбалажним фолијама, премазаним лимовима и свежим воћем и поврћем."
+msgstr "Погледајте како се ваљци користе у обради танких амбалажних фолија и премазаних лимова, као и у преради свежег воћа и поврћа."
 
 msgid "Flexible packaging"
 msgstr "Флексибилна амбалажа"
@@ -173,7 +173,7 @@ msgid "Food processing"
 msgstr "Прерада хране"
 
 msgid "From fruit handling to bakery lines, coverings are selected for the food and cleaning process."
-msgstr "Од транспорта воћа до пекарских линија, облоге бирамо према врсти хране и поступку чишћења."
+msgstr "За транспорт воћа и рад на пекарским линијама облоге бирамо према врсти намирнице и поступку чишћења."
 
 msgid "Browse all industries"
 msgstr "Све индустрије"
@@ -188,7 +188,7 @@ msgid "Explore uvex eyewear"
 msgstr "Истражите наочаре uvex"
 
 msgid "Discuss your next roller requirement"
-msgstr "Треба вам нови ваљак или желите да обновите постојећи?"
+msgstr "Треба вам нови ваљак или обнова постојећег?"
 
 msgid "Send dimensions, a drawing or details of the application. We will review your enquiry and discuss the available options."
 msgstr "Пошаљите нам димензије, технички цртеж или опис примене. Прегледаћемо упит и заједно са вама размотрити могућа решења."
@@ -206,7 +206,7 @@ msgid "Help us improve this website"
 msgstr "Помозите нам да побољшамо сајт"
 
 msgid "May we count the pages you visit with PostHog? You can change your choice anytime."
-msgstr "Да ли можемо да користимо алат PostHog за бројање посета страницама? Избор можете променити у било ком тренутку."
+msgstr "Да ли можемо да користимо алат PostHog за бројање прегледа страница? Избор можете променити у било ком тренутку."
 
 msgid "Privacy policy"
 msgstr "Политика приватности"
@@ -218,7 +218,7 @@ msgid "Accept analytics"
 msgstr "Прихвати аналитику"
 
 msgid "Roller Technic manufactures and refurbishes industrial rollers with rubber or polyurethane coverings. We also supply printing sleeves and industrial seals."
-msgstr "Roller Technic производи и обнавља индустријске ваљке са гуменим или полиуретанским облогама. У понуди су и штампарске навлаке и заптивке."
+msgstr "Roller Technic из Пореча производи и обнавља индустријске ваљке са гуменим или полиуретанским облогама. У понуди су и штампарске навлаке и заптивке."
 
 msgid "Contact Roller Technic"
 msgstr "Контактирајте Roller Technic"
@@ -320,13 +320,13 @@ msgid "Home"
 msgstr "Почетна"
 
 msgid "For a new roller or a refurbishment, send a drawing or the main dimensions. For sleeves, knives or seals, tell us the application, material and quantity."
-msgstr "За израду или обнову ваљка пошаљите цртеж или основне мере. За навлаке, ножеве или заптивке наведите намену, материјал и количину."
+msgstr "За израду или обнову ваљка приложите технички цртеж или наведите основне димензије. За навлаке, ножеве или заптивке наведите намену, материјал и количину."
 
 msgid "Help us prepare your quote"
 msgstr "Подаци за израду понуде"
 
 msgid "Include your company, product or roller application, dimensions and quantity in the message. Add the machine model, operating conditions and requested delivery date if known."
-msgstr "У поруци наведите назив компаније, производ или намену ваљка, димензије и количину. Ако су вам познати, додајте модел машине, радне услове и жељени рок испоруке."
+msgstr "У поруци наведите назив компаније, тражени производ или намену ваљка, димензије и количину. Ако су вам познати, додајте модел машине, радне услове и жељени рок испоруке."
 
 msgid "Have a drawing or photos?"
 msgstr "Имате технички цртеж или фотографије?"
@@ -362,31 +362,31 @@ msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
 msgstr "Мотовунска 9а, 52440 Пореч, Истра, Хрватска"
 
 msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
-msgstr "Затражите понуду за израду или обнову индустријских ваљака, штампарске навлаке, ножеве или заптивке. Приложите цртеж или мере."
+msgstr "Затражите понуду за израду или обнову индустријских ваљака, као и за штампарске навлаке, ножеве или заптивке. Приложите цртеж или наведите димензије."
 
 msgid "Breadcrumb"
 msgstr "Путања навигације"
 
 msgid "Roller Technic enquiry form"
-msgstr "Образац за упит компанији Roller Technic"
+msgstr "Образац за слање упита компанији Roller Technic"
 
 msgid "Rollers for cardboard & corrugated packaging"
-msgstr "Ваљци за амбалажу од пуног и валовитог картона"
+msgstr "Ваљци за амбалажу од пуног и таласастог картона"
 
 msgid "Cardboard & Corrugated Packaging Rollers | Roller Technic"
-msgstr "Ваљци за амбалажу од пуног и валовитог картона | Roller Technic"
+msgstr "Ваљци за амбалажу од пуног и таласастог картона | Roller Technic"
 
 msgid "Rollers and coverings for cardboard feeding, gluing, coating and printing."
-msgstr "Ваљци и облоге за улагање, лепљење, премазивање и штампу на картону."
+msgstr "Ваљци и облоге за улагање картона, лепљење, премазивање и штампу."
 
 msgid "Rollers for board handling & printing"
 msgstr "Ваљци за транспорт картона и штампу"
 
 msgid "Cardboard and corrugated packaging lines use rollers for feeding, forming, gluing, waxing and printing. The covering needs to suit the contact material and the production stage."
-msgstr "У производњи амбалаже од пуног и валовитог картона ваљци служе за улагање, обликовање, лепљење, воштање и штампу. Облога мора одговарати материјалу с којим долази у додир и фази производње."
+msgstr "У производњи амбалаже од пуног и таласастог картона ваљци служе за улагање, обликовање, лепљење, воштање и штампу. Облога мора одговарати материјалу с којим долази у додир и фази производње."
 
 msgid "Discuss your feeder, gluing or flexo inking roller, or a no-crush wheel requirement. Include dimensions, adhesive or coating details and the required hardness."
-msgstr "Јавите нам да ли вам је потребан ваљак за улагање, лепљење или наношење боје у флексо штампи или точак који спречава гњечење картона. Наведите димензије, врсту лепка или премаза и тражену тврдоћу."
+msgstr "Наведите да ли вам је потребан ваљак за улагање картона, лепљење или нанос боје у флексо штампи или точак за спречавање гњечења картона. Додајте димензије, врсту лепка или премаза и тражену тврдоћу."
 
 msgid "Cardboard"
 msgstr "Картон"
@@ -395,10 +395,10 @@ msgid "Rollers we manufacture"
 msgstr "Ваљци које производимо"
 
 msgid "1. SAK S30 - 90 SHA:"
-msgstr "1. SAK S30 - 90 SHA:"
+msgstr "1. SAK S · 30–90 Shore A:"
 
 msgid "FEEDER – CORRUGATED FORMATION – GLUING – WAXING/PARAFFIN COATING"
-msgstr "УЛАГАЊЕ – ОБЛИКОВАЊЕ ВАЛОВИТОГ КАРТОНА – ЛЕПЉЕЊЕ – ВОШТАЊЕ И ПАРАФИНИРАЊЕ"
+msgstr "УЛАГАЊЕ – ОБЛИКОВАЊЕ ТАЛАСАСТОГ КАРТОНА – ЛЕПЉЕЊЕ – ВОШТАЊЕ И ПАРАФИНИРАЊЕ"
 
 msgid "High mechanical resistance"
 msgstr "Висока механичка отпорност"
@@ -413,7 +413,7 @@ msgid "- Working temperature up to 100 °C"
 msgstr "- Радна температура до 100 °C"
 
 msgid "- Double layer available"
-msgstr "- Доступна двослојна изведба"
+msgstr "- Доступна је и двослојна варијанта"
 
 msgid "2. HYPATEC Y:"
 msgstr "2. HYPATEC Y:"
@@ -428,7 +428,7 @@ msgid "- Low friction"
 msgstr "- Ниско трење"
 
 msgid "3. TECNOFLEX L40 - 60 SHA:"
-msgstr "3. TECNOFLEX L40 - 60 SHA:"
+msgstr "3. TECNOFLEX L · 40–60 Shore A:"
 
 msgid "NO CRUSH WHEELS"
 msgstr "ТОЧКОВИ ПРОТИВ ГЊЕЧЕЊА КАРТОНА"
@@ -446,13 +446,13 @@ msgid "- Working temperature up to 80 °C"
 msgstr "- Радна температура до 80 °C"
 
 msgid "4. SAK S60 - 80 SHA:"
-msgstr "4. SAK S60 - 80 SHA:"
+msgstr "4. SAK S · 60–80 Shore A:"
 
 msgid "FLEXO INKING"
 msgstr "НАНОС БОЈЕ У ФЛЕКСО ШТАМПИ"
 
 msgid "Excellent chemical resistance to flexo water based ink and varnish"
-msgstr "Одлична хемијска отпорност на флексо боје и лакове на бази воде"
+msgstr "Одлична хемијска отпорност на боје и лакове на бази воде за флексо штампу"
 
 msgid "- High dimensional stability"
 msgstr "- Висока димензијска стабилност"
@@ -464,7 +464,7 @@ msgid "Use the information below to help us assess your application and prepare 
 msgstr "На основу ових података проценићемо захтеве за вашу примену и припремити одговарајућу понуду."
 
 msgid "Information for a roller, sleeve or seal quotation"
-msgstr "Подаци за припрему понуде за ваљак, навлаку или заптивку"
+msgstr "Потребни подаци за ваљак, навлаку или заптивку"
 
 msgid "Specification"
 msgstr "Спецификација"
@@ -476,7 +476,7 @@ msgid "Dimensions"
 msgstr "Димензије"
 
 msgid "Overall length, face length, core and finished diameters, with a drawing if available."
-msgstr "Укупна и радна дужина, пречник језгра и завршни пречник. Приложите технички цртеж ако га имате."
+msgstr "Укупна и радна дужина, пречник језгра и завршни пречник ваљка. Приложите технички цртеж ако га имате."
 
 msgid "Application"
 msgstr "Примена"
@@ -497,13 +497,13 @@ msgid "Required hardness, surface finish, tolerances, quantity and requested del
 msgstr "Тражена тврдоћа, завршна обрада површине, толеранције, количина и жељени рок испоруке."
 
 msgid "Published compound and sleeve data are reference information. Confirm the final specification, compatibility and any required compliance documentation for your application before ordering."
-msgstr "Објављени подаци о смешама и навлакама информативног су карактера. Пре поруџбине потврдите коначне спецификације, компатибилност и потребну документацију о усаглашености за своју примену."
+msgstr "Подаци о смешама и навлакама служе за оријентацију. Пре поруџбине потврдите коначне спецификације, компатибилност и документацију о усаглашености потребну за вашу примену."
 
 msgid "Request a technical quote"
 msgstr "Затражите техничку понуду"
 
 msgid "Roller coverings for cardboard and corrugated packaging: feeding, gluing, waxing, flexo inking and no-crush wheels. Discuss your application."
-msgstr "Облоге ваљака за амбалажу од пуног и валовитог картона. Улагање, лепљење, воштање, нанос боје у флексо штампи и точкови против гњечења. Јавите нам шта вам је потребно."
+msgstr "Облоге ваљака за улагање, лепљење, воштење и флексо штампу на пуном и таласастом картону, као и точкови за спречавање гњечења картона."
 
 msgid "Rollers for flexible packaging"
 msgstr "Ваљци за флексибилну амбалажу"
@@ -515,13 +515,13 @@ msgid "Roller coverings and sleeves for film handling, printing, coating and lam
 msgstr "Облоге ваљака и навлаке за вођење фолије, штампу, премазивање и каширање."
 
 msgid "Rollers through the converting process"
-msgstr "Ваљци у фазама прераде"
+msgstr "Ваљци у различитим фазама прераде"
 
 msgid "Flexible packaging production brings together film handling, printing, coating, lamination and converting. The covering must suit the materials and operating conditions at each stage."
 msgstr "Производња флексибилне амбалаже обухвата вођење фолије, штампу, премазивање, каширање и завршну прераду. Облога мора одговарати материјалима и радним условима у свакој фази."
 
 msgid "Share the web material, ink or adhesive system, line speed and temperature. We can then discuss the covering, hardness and finish for the roller or sleeve."
-msgstr "Наведите врсту материјала у траци, систем боја или лепка, брзину линије и температуру. Тако можемо размотрити одговарајућу облогу, тврдоћу и завршну обраду ваљка или навлаке."
+msgstr "Наведите врсту материјала у траци, систем боја или лепка, брзину линије и радну температуру. На основу тих података можемо да проценимо која облога, тврдоћа и завршна обрада одговарају вашем ваљку или навлаци."
 
 msgid "Plastic & Film"
 msgstr "Пластика и фолије"
@@ -533,7 +533,7 @@ msgid "Coatings"
 msgstr "Премази"
 
 msgid "1. SAK S60 – 90 Shore A:"
-msgstr "1. SAK S60 – 90 Shore A:"
+msgstr "1. SAK S · 60–90 Shore A:"
 
 msgid "SPREADERS – CONVEYORS – SEPARATORS – WINDINGS"
 msgstr "ШИРЕЊЕ – ТРАНСПОРТ – ОДВАЈАЊЕ – НАМАТАЊЕ"
@@ -545,7 +545,7 @@ msgid "- Antistatic compounds"
 msgstr "- Антистатичке смеше"
 
 msgid "2. SNE C60 – 90 Shore A:"
-msgstr "2. SNE C60 – 90 Shore A:"
+msgstr "2. SNE C · 60–90 Shore A:"
 
 msgid "TOWER NIP – DEFLECTORS – STRETCHING"
 msgstr "ПРИТИСНИ ВАЉЦИ НА ТОРЊУ – СКРЕТАЊЕ – ИСТЕЗАЊЕ"
@@ -563,7 +563,7 @@ msgid "- Working temperature up to 120 °C"
 msgstr "- Радна температура до 120 °C"
 
 msgid "3. ELASTEC N60 – 70 Shore A:"
-msgstr "3. ELASTEC N60 – 70 Shore A:"
+msgstr "3. ELASTEC N · 60–70 Shore A:"
 
 msgid "SEPARATORS – WINDINGS – SPREADERS"
 msgstr "ОДВАЈАЊЕ – НАМАТАЊЕ – ШИРЕЊЕ"
@@ -575,7 +575,7 @@ msgid "- Veri good cutting resistance"
 msgstr "- Врло добра отпорност на резање"
 
 msgid "- Conductiv compound"
-msgstr "- Електрички проводна смеша"
+msgstr "- Електропроводна смеша"
 
 msgid "4. FEP -"
 msgstr "4. FEP -"
@@ -596,7 +596,7 @@ msgid "- Very high chemical resistance even against acids vapour (pvc extrusion)
 msgstr "- Врло висока хемијска отпорност чак и на киселе паре при екструзији PVC-а"
 
 msgid "1. TPM T45 – 90 Shore A:"
-msgstr "1. TPM T45 – 90 Shore A:"
+msgstr "1. TPM T · 45–90 Shore A:"
 
 msgid "FLEXO INKING – ROTOGRAVURE INCKING – ROTOGRAVURE PRESS – COATING – VARNICHING"
 msgstr "НАНОС БОЈЕ У ФЛЕКСО ШТАМПИ И ДУБОКОЈ ШТАМПИ – ПРИТИСАК У ДУБОКОЈ ШТАМПИ – ПРЕМАЗИВАЊЕ – ЛАКИРАЊЕ"
@@ -605,19 +605,19 @@ msgid "Excellent chemical resistance to ink and varnish (uv and solvent)"
 msgstr "Одлична хемијска отпорност на UV боје и лакове, као и на боје и лакове на бази растварача"
 
 msgid "- Excellent chemical resistance to flexo water based ink and varnish"
-msgstr "- Одлична хемијска отпорност на флексо боје и лакове на бази воде"
+msgstr "- Одлична хемијска отпорност на боје и лакове на бази воде за флексо штампу"
 
 msgid "- Excellent chemical resistance to both solventless and solvent based glue"
-msgstr "- Одлична хемијска отпорност на лепкове са растварачима и без њих"
+msgstr "- Одлична хемијска отпорност на лепкове на бази растварача и лепкове без растварача"
 
 msgid "- High dimensional stabilityWorking temperature up to 120 °C"
 msgstr "- Висока димензијска стабилност при радним температурама до 120 °C"
 
 msgid "- Antistatic version available"
-msgstr "- Доступна антистатичка изведба"
+msgstr "- Доступна антистатичка варијанта"
 
 msgid "2. SNE CX65 – 90 Shore A:"
-msgstr "2. SNE CX65 – 90 Shore A:"
+msgstr "2. SNE CX · 65–90 Shore A:"
 
 msgid "ROTOGRAVURE ESA PRESSURE ROLLERS"
 msgstr "ПРИТИСНИ ВАЉЦИ ЗА ДУБОКУ ШТАМПУ СА СИСТЕМОМ ESA"
@@ -650,7 +650,7 @@ msgid "- Working temperature up to 140 °C"
 msgstr "- Радна температура до 140 °C"
 
 msgid "4. SINTEC Z60 – 90 Shore A:"
-msgstr "4. SINTEC Z60 – 90 Shore A:"
+msgstr "4. SINTEC Z · 60–90 Shore A:"
 
 msgid "WINDING – PERFORATION – CUTTING – SEPARATION – COLD EMBOSSING"
 msgstr "НАМАТАЊЕ – ПЕРФОРИРАЊЕ – РЕЗАЊЕ – ОДВАЈАЊЕ – ХЛАДНО УТИСКИВАЊЕ"
@@ -668,7 +668,7 @@ msgid "PAST ROLLERS – WINDING"
 msgstr "ВАЉЦИ ЗА СПАЈАЊЕ ТРАКЕ – НАМАТАЊЕ"
 
 msgid "Sponge covering"
-msgstr "Спужваста облога"
+msgstr "Сунђераста облога"
 
 msgid "- High elasticity"
 msgstr "- Висока еластичност"
@@ -680,13 +680,13 @@ msgid "- High cut resistance"
 msgstr "- Висока отпорност на резање"
 
 msgid "6. SILICONE60 – 90 Shore A:"
-msgstr "6. SILICONE60 – 90 Shore A:"
+msgstr "6. SILICONE · 60–90 Shore A:"
 
 msgid "CORONA TREATMENT – WELDING – HOT EMBOSSING"
 msgstr "КОРОНСКА ОБРАДА – ЗАВАРИВАЊЕ – ВРУЋЕ УТИСКИВАЊЕ"
 
 msgid "High insulation"
-msgstr "Висока изолацијска својства"
+msgstr "Врло добра изолациона својства"
 
 msgid "- High non-sticking properties"
 msgstr "- Слабо приањање материјала"
@@ -713,16 +713,16 @@ msgid "Applications include fruit handling, bakery, confectionery and meat proce
 msgstr "Ваљци се користе у транспорту воћа, пекарству, производњи слаткиша и преради меса. При избору облоге треба узети у обзир врсту хране или радног медијума, средства за чишћење и температуру."
 
 msgid "Food-contact suitability and documentation must be confirmed for the specific compound and intended use. Include the applicable documentation requirements with your enquiry; approval is not assumed for every covering."
-msgstr "Погодност за додир с храном и потребну документацију ваља потврдити за конкретну смешу и намену. У упиту наведите која вам је документација потребна јер нису све облоге одобрене за додир с храном."
+msgstr "За сваку смешу и намену потребно је потврдити погодност за контакт са храном и проверити потребну документацију. Нису све облоге одобрене за контакт са храном. У упиту наведите која вам је документација потребна."
 
 msgid "Rollers Available"
 msgstr "Доступни ваљци"
 
 msgid "Rollers Available and Suitable for the Food industry"
-msgstr "Доступни ваљци погодни за прехрамбену индустрију"
+msgstr "Ваљци за прехрамбену индустрију"
 
 msgid "SAK S40 – 90 Shore A"
-msgstr "SAK S40 – 90 Shore A"
+msgstr "SAK S · 40–90 Shore A"
 
 msgid "- Excellent"
 msgstr "- Одлична"
@@ -740,16 +740,16 @@ msgid "abrasion resistance"
 msgstr "отпорност на абразију"
 
 msgid "- Resistan"
-msgstr "- Отпорно"
+msgstr "- Отпорност на топлоту"
 
 msgid "t up to 95 °C"
-msgstr "ст до 95 °C"
+msgstr "до 95 °C"
 
 msgid "PARATEC P30 – 70 Shore A"
-msgstr "PARATEC P30 – 70 Shore A"
+msgstr "PARATEC P · 30–70 Shore A"
 
 msgid "chemical resistance to aqueous foods and vegetable oils"
-msgstr "хемијска отпорност на храну на бази воде и биљна уља"
+msgstr "хемијска отпорност на намирнице са високим садржајем воде и на биљна уља"
 
 msgid "mechanical properties"
 msgstr "механичка отпорност"
@@ -767,10 +767,10 @@ msgid "up to 75 °C"
 msgstr "до 75 °C"
 
 msgid "ELASTEC N60 – 70 Shore A"
-msgstr "ELASTEC N60 – 70 Shore A"
+msgstr "ELASTEC N · 60–70 Shore A"
 
 msgid "chemical resistance to aqueous food and vegetable oils"
-msgstr "хемијска отпорност на храну на бази воде и биљна уља"
+msgstr "хемијска отпорност на намирнице са високим садржајем воде и на биљна уља"
 
 msgid "mechanical characteristics"
 msgstr "механичка отпорност"
@@ -782,7 +782,7 @@ msgid "up to 70 °C"
 msgstr "до 70 °C"
 
 msgid "TECNOSINT H60 – 90 Shore A"
-msgstr "TECNOSINT H60 – 90 Shore A"
+msgstr "TECNOSINT H · 60–90 Shore A"
 
 msgid "wear resistance"
 msgstr "отпорност на хабање"
@@ -794,10 +794,10 @@ msgid "up to 80 °C"
 msgstr "до 80 °C"
 
 msgid "SILICONE O40 – 90 Shore A"
-msgstr "SILICONE O40 – 90 Shore A"
+msgstr "SILICONE O · 40–90 Shore A"
 
 msgid "chemical resistance to aqueous food"
-msgstr "хемијска отпорност на храну на бази воде"
+msgstr "хемијска отпорност на намирнице са високим садржајем воде"
 
 msgid "chemical resistance to vegetable oils and animal fats"
 msgstr "хемијска отпорност на биљна уља и животињске масти"
@@ -809,13 +809,13 @@ msgid "heat resistance up to 230 °C"
 msgstr "отпорност на топлоту до 230 °C"
 
 msgid "non-stick properties"
-msgstr "способност спречавања лепљења"
+msgstr "отпорност на лепљење"
 
 msgid "Roller coverings for food processing, bakery and agricultural applications. Discuss the operating medium and required food-contact documentation."
-msgstr "Облоге ваљака за прераду хране, пекарство и пољопривреду. Јавите нам са којим медијумом ваљак долази у додир и која вам је документација за додир с храном потребна."
+msgstr "Облоге ваљака за прераду хране, пекарство и пољопривреду. Наведите са којим медијумом ваљак долази у додир и која вам је документација потребна за контакт са храном."
 
 msgid "Industries we support"
-msgstr "Индустрије које подржавамо"
+msgstr "Индустрије за које радимо"
 
 msgid "Industrial Roller Applications | Roller Technic"
 msgstr "Примене индустријских ваљака | Roller Technic"
@@ -824,7 +824,7 @@ msgid "Offset Industry"
 msgstr "Офсет штампа"
 
 msgid "We manufacture and refurbish inking, distributing and dampening rollers for sheetfed and web offset presses."
-msgstr "За офсет штампу из табака и ролне производимо и обнављамо ваљке за наношење и разрибавање боје и за влажење."
+msgstr "За офсет штампу из табака и из ролне производимо и обнављамо ваљке за нанос и разрибавање боје и ваљке за влажење."
 
 msgid "View products"
 msgstr "Погледајте производе"
@@ -845,7 +845,7 @@ msgid "Metal Packaging"
 msgstr "Метална амбалажа"
 
 msgid "We make and refurbish rollers for printing and varnishing metal. We select rubber or polyurethane to suit the ink or varnish."
-msgstr "За штампу и лакирање метала производимо и обнављамо ваљке. Гумену или полиуретанску облогу бирамо према боји или лаку."
+msgstr "Производимо и обнављамо ваљке за штампу на металу и лакирање метала. Гумену или полиуретанску облогу бирамо према врсти боје или лака."
 
 msgid "Food Industry"
 msgstr "Прехрамбена индустрија"
@@ -857,7 +857,7 @@ msgid "Label Printing"
 msgstr "Штампа етикета"
 
 msgid "For flexo, letterpress and offset label presses, we make new rollers and re-cover existing ones to suit your ink system."
-msgstr "За флексо, високу и офсет штампу етикета израђујемо нове ваљке и обнављамо облоге постојећих према врсти боје."
+msgstr "Израђујемо и обнављамо ваљке за флексо, високу и офсет штампу етикета. Облогу бирамо према врсти боје."
 
 msgid "Steel Industry"
 msgstr "Индустрија челика"
@@ -884,19 +884,19 @@ msgid "Label Printing Rollers & Coverings | Roller Technic"
 msgstr "Ваљци и облоге за штампу етикета | Roller Technic"
 
 msgid "Roller coverings for label printing on flexographic, letterpress and offset presses."
-msgstr "Облоге ваљака за штампу етикета у флексо штампи, високој и офсет штампи."
+msgstr "Облоге ваљака за флексо, високу и офсет штампу етикета."
 
 msgid "Coverings for label presses"
 msgstr "Облоге за машине за штампу етикета"
 
 msgid "Label printing uses a range of roller applications across flexographic, letterpress and offset machines. Ink transfer, dimensional stability and compatibility with cleaning products all matter."
-msgstr "У флексо штампи, високој и офсет штампи етикета ваљци имају различите улоге. Важни су пренос боје, димензијска стабилност и компатибилност са средствима за чишћење."
+msgstr "У производњи етикета ваљци имају различите улоге у зависности од тога да ли је реч о флексо, високој или офсет штампи. Важни су пренос боје, димензијска стабилност и компатибилност са средствима за чишћење."
 
 msgid "Share your press model, roller function, ink system and surface-finish requirements. These details help narrow the covering and hardness options."
 msgstr "Наведите модел штампарске машине, функцију ваљка, систем боја и захтеве за завршну обраду површине. Ти ће нам подаци помоћи при избору облоге и тврдоће."
 
 msgid "1. TPM T50 – 70 ShA:"
-msgstr "1. TPM T50 – 70 ShA:"
+msgstr "1. TPM T · 50–70 Shore A:"
 
 msgid "COATING ROLLERS"
 msgstr "ВАЉЦИ ЗА ПРЕМАЗИВАЊЕ"
@@ -929,7 +929,7 @@ msgid "finishing surface for perfect coating"
 msgstr "завршна обрада површине за беспрекоран нанос премаза"
 
 msgid "2. TECNOLAST V30 – 45 ShA:"
-msgstr "2. TECNOLAST V30 – 45 ShA:"
+msgstr "2. TECNOLAST V · 30–45 Shore A:"
 
 msgid "OFFSET INKING AND DAMPENING ROLLERS"
 msgstr "ВАЉЦИ ЗА БОЈУ И ВЛАЖЕЊЕ У ОФСЕТ ШТАМПИ"
@@ -956,7 +956,7 @@ msgid "transfer of the dampening solution"
 msgstr "ефикасност преноса раствора за влажење"
 
 msgid "4. TECNOSINT H95 ShA:"
-msgstr "4. TECNOSINT H95 ShA:"
+msgstr "4. TECNOSINT H95 Shore A:"
 
 msgid "PRINTING PRESSURE ROLLERS"
 msgstr "ПРИТИСНИ ВАЉЦИ ЗА ШТАМПУ"
@@ -974,7 +974,7 @@ msgid "permanent set"
 msgstr "трајна деформација"
 
 msgid "Roller coverings for label printing: flexographic, letterpress and offset applications. Discuss ink compatibility, hardness and surface finish."
-msgstr "Облоге ваљака за штампу етикета у флексо штампи, високој и офсет штампи. Проверите компатибилност с бојама, тврдоћу и завршну обраду."
+msgstr "Облоге ваљака за флексо, високу и офсет штампу етикета. Проверите компатибилност са бојама, тврдоћу и завршну обраду."
 
 msgid "Rollers for metal packaging"
 msgstr "Ваљци за металну амбалажу"
@@ -989,10 +989,10 @@ msgid "Coverings for printing, varnishing & coating"
 msgstr "Облоге за штампу, лакирање и премазивање"
 
 msgid "Metal packaging applications require a covering selected for the ink, varnish, cleaning solvents and required finish. Rubber and polyurethane options are available for different process requirements."
-msgstr "У производњи металне амбалаже облогу треба изабрати према боји, лаку, растварачима за чишћење и жељеној завршној обради. Доступне су гумене и полиуретанске изведбе за различите захтеве процеса."
+msgstr "У производњи металне амбалаже облогу треба изабрати према боји, лаку, растварачима за чишћење и жељеној завршној обради. Доступне су гумене и полиуретанске варијанте за различите захтеве процеса."
 
 msgid "Tell us whether the application uses conventional, UV or LED-UV products, and provide the roller dimensions and operating conditions. Final compound selection requires compatibility checks."
-msgstr "Наведите да ли користите конвенционалне, UV или LED-UV производе. Додајте димензије ваљка и радне услове. Пре коначног избора смеше потребно је проверити компатибилност."
+msgstr "Наведите да ли користите конвенционалне, UV или LED UV производе. Додајте димензије ваљка и радне услове. Пре коначног избора смеше потребно је проверити компатибилност."
 
 msgid "Polyurethane"
 msgstr "Полиуретан"
@@ -1004,13 +1004,13 @@ msgid "Polyurethane rollers we manufacture"
 msgstr "Полиуретански ваљци које производимо"
 
 msgid "Tecnoflex L and LX polyurethane compound options are used in metal varnishing and coating applications. Share the solvent system, covering dimensions and required hardness so the appropriate option can be reviewed."
-msgstr "За лакирање и премазивање метала користе се полиуретанске смеше Tecnoflex L и LX. Пошаљите нам податке о растварачима, димензијама облоге и траженој тврдоћи како бисмо размотрили одговарајућу изведбу."
+msgstr "За лакирање и премазивање метала користе се полиуретанске смеше Tecnoflex L и LX. Да бисмо предложили одговарајуће решење, пошаљите нам податке о растварачима, димензијама облоге и траженој тврдоћи."
 
 msgid "Rubber rollers we manufacture"
 msgstr "Гумени ваљци које производимо"
 
 msgid "Rubber compound selection for varnishing and coating depends on the ink, varnish and cleaning system. Discuss TPM T, B and SAK S options against the required operating conditions; compatibility must be checked before selection."
-msgstr "Избор гумене смеше за лакирање и премазивање зависи од боје, лака и система за чишћење. Размотрите с нама смеше TPM T, B и SAK S у складу с радним условима. Пре избора треба проверити компатибилност."
+msgstr "Избор гумене смеше за лакирање и премазивање зависи од боје, лака и система за чишћење. Заједно са вама проверићемо да ли смеше TPM T, B и SAK S одговарају вашим радним условима. Пре избора треба потврдити компатибилност."
 
 msgid "Roller coverings for metal packaging, varnishing and coating. Discuss polyurethane and rubber compounds for your inks, solvents and production process."
 msgstr "Облоге ваљака за металну амбалажу, лакирање и премазивање. Разговарајмо о полиуретанским и гуменим смешама за ваше боје, раствараче и производни процес."
@@ -1022,16 +1022,16 @@ msgid "Offset Printing Roller Coverings | Roller Technic"
 msgstr "Облоге ваљака за офсет штампу | Roller Technic"
 
 msgid "Roller coverings for inking, distributing and dampening in conventional and UV printing processes."
-msgstr "Облоге ваљака за нанос и разрибавање боје те влажење у конвенционалној и UV штампи."
+msgstr "Облоге ваљака за нанос и разрибавање боје и за влажење у конвенционалној и UV офсет штампи."
 
 msgid "Inking, distributing & dampening rollers"
 msgstr "Ваљци за нанос боје, разрибавање и влажење"
 
 msgid "Offset presses place different demands on inking, distributing and dampening rollers. Compound selection depends on the ink system, wash chemicals, temperature and press settings."
-msgstr "У офсет штампи ваљци за нанос и разрибавање боје те влажење морају задовољити различите захтеве. Смеша се бира према систему боја, средствима за прање, температури и подешавањима машине."
+msgstr "У офсет штампи ваљци за нанос и разрибавање боје и ваљци за влажење морају задовољити различите захтеве. Смешу бирамо према систему боја, средствима за прање, температури и подешавањима машине."
 
 msgid "Conventional, UV and mixed printing applications need different compatibility checks. Send the press model, roller position and required dimensions when requesting a quote."
-msgstr "Конвенционална, UV и комбинована штампа захтевају различите провере компатибилности. Уз упит за понуду пошаљите модел машине, положај ваљка и тражене димензије."
+msgstr "Компатибилност облоге проверава се у зависности од тога да ли користите конвенционалну, UV или комбиновану штампу. У упиту наведите модел машине, положај ваљка и тражене димензије."
 
 msgid "Sheetfed"
 msgstr "Штампа из табака"
@@ -1085,7 +1085,7 @@ msgid "in the distribution of the ink"
 msgstr "расподела боје"
 
 msgid "compounds can be used with HYBRID inks, after technical verification by the laboratory."
-msgstr "смеше могу се користити с ХИБРИДНИМ бојама након техничке провере у лабораторију."
+msgstr "смеше могу се користити са хибридним бојама након техничке провере у лабораторији."
 
 msgid "- SAK S2525ShA:"
 msgstr "- SAK S2525ShA:"
@@ -1106,7 +1106,7 @@ msgid "- SAK S3535ShA:"
 msgstr "- SAK S3535ShA:"
 
 msgid "– high performance ink and distributor rollers"
-msgstr "– високоучинковити ваљци за нанос и разрибавање боје"
+msgstr "– високоефикасни ваљци за нанос и разрибавање боје"
 
 msgid "- SAK S4040ShA:"
 msgstr "- SAK S4040ShA:"
@@ -1145,7 +1145,7 @@ msgid "stability during the time,"
 msgstr "стабилност током времена"
 
 msgid "heat build-up,"
-msgstr "ниво загревања"
+msgstr "количина ослобођене топлоте"
 
 msgid "- Great"
 msgstr "- Одлична"
@@ -1154,7 +1154,7 @@ msgid "mechanical and aging resistance."
 msgstr "механичка отпорност и отпорност на старење."
 
 msgid "All the compounds of the TECNOLAST V series are very sensitive to conventional inks and fatty solvents so much that they cannot be used with them even for very short periods"
-msgstr "Све смеше серије TECNOLAST V врло су осетљиве на конвенционалне боје и масне раствараче па с њима не смеју доћи у додир ни накратко"
+msgstr "Смеше из серије TECNOLAST V веома су осетљиве на конвенционалне боје и масне раствараче. Не смеју доћи у додир са њима ни накратко"
 
 msgid "- TECNOLAST V1130ShA:"
 msgstr "- TECNOLAST V1130ShA:"
@@ -1208,7 +1208,7 @@ msgid "resistance to UV inks for plastic (recommended use 35%)"
 msgstr "отпорност на UV боје за пластику (препоручени удео употребе 35 %)"
 
 msgid "- Low"
-msgstr "- Ниска"
+msgstr "- Низак"
 
 msgid "oxidation"
 msgstr "ниво оксидације"
@@ -1241,7 +1241,7 @@ msgid "For LED UV printing, we select the roller covering to suit the ink and th
 msgstr "За LED UV штампу облогу ваљка бирамо према врсти боје и средствима за прање која користите на машини."
 
 msgid "Send us the ink and wash product names and the roller position. If you switch between LED UV and conventional inks, list both ink systems so we can check compatibility for mixed use."
-msgstr "Пошаљите нам називе боја и средстава за прање, као и положај ваљка у машини. Ако наизменично користите LED UV и конвенционалне боје, наведите обе врсте како бисмо проверили да ли је облога погодна за комбиновану штампу."
+msgstr "Наведите положај ваљка у машини и називе боја и средстава за прање. Ако наизменично користите LED UV и конвенционалне боје, наведите обе врсте да бисмо проверили да ли је облога погодна за комбиновану штампу."
 
 msgid "- TECNOLAST VL335ShA:"
 msgstr "- TECNOLAST VL335ShA:"
@@ -1274,10 +1274,10 @@ msgid "– Inking and distributor rollers for mixed use"
 msgstr "– ваљци за нанос и разрибавање боје у комбинованој штампи"
 
 msgid "Coverings for dampening rollers"
-msgstr "Облоге за ваљке за влажење"
+msgstr "Облоге ваљака за влажење"
 
 msgid "The most recent Offset machines are equipped with dampening systems that require the use of low or zero IPA; rubber rollers, metering or transfer, are therefore even more fundamental, they have evolved to guarantee the necessary water flow and the best spreading of the dampening solution."
-msgstr "Савремене офсетне машине имају системе за влажење с малим уделом изопропилног алкохола (IPA) или без њега. Зато су гумени дозирни и преносни ваљци још важнији. Њиховим развојем осигурани су потребан проток воде и равномерна расподела раствора за влажење."
+msgstr "Савремене офсет машине раде са растворима за влажење који садрже мало изопропил алкохола (IPA) или га уопште не садрже. У тим условима посебно су важни гумени дозирни и преносни ваљци који обезбеђују потребан проток воде и равномерну расподелу раствора за влажење."
 
 msgid "The new coverings of series"
 msgstr "Нове облоге серије"
@@ -1286,7 +1286,7 @@ msgid "IPAR HYDROFILM"
 msgstr "IPAR HYDROFILM"
 
 msgid ", successfully tested by prestigious printers, transport the dampening solution with great regularity and constancy, creating a uniform film both in the presence of low IPA and with ZERO IPA."
-msgstr ", које су успешно испитале угледне штампарије, равномерно и постојано преносе раствор за влажење. Притом стварају уједначен филм при малом уделу IPA-е и без ње."
+msgstr ", које су успешно испитале угледне штампарије, равномерно и постојано преносе раствор за влажење. Стварају уједначен филм и при малом уделу изопропил алкохола и без њега."
 
 msgid "The latest addition to the series deserves special mention: the"
 msgstr "Посебно се истиче најновија облога серије"
@@ -1310,25 +1310,25 @@ msgid "Dark blue"
 msgstr "Тамноплава"
 
 msgid "– Metering rollers for conventional inks with low Alcohol – IPA 5 to 8%"
-msgstr "– дозирни ваљци за конвенционалне боје уз смањени удео алкохола (5 до 8 % IPA-е)"
+msgstr "– дозирни ваљци за конвенционалне боје уз смањен удео изопропил алкохола (5 до 8 % IPA)"
 
 msgid "- IPAR I1128ShA:"
 msgstr "- IPAR I1128ShA:"
 
 msgid "Metering rollers for conventional inks with low or ZERO Alcohol – IPA <5%"
-msgstr "Дозирни ваљци за конвенционалне боје с мало алкохола или без њега (IPA < 5 %)"
+msgstr "– дозирни ваљци за конвенционалне боје са малим уделом алкохола или без њега (IPA < 5 %)"
 
 msgid "- IPAR I3030ShA:"
 msgstr "- IPAR I3030ShA:"
 
 msgid "Dampening rollers for conventional inks. Metering rollers for conventional and UV."
-msgstr "Ваљци за влажење за конвенционалне боје. Дозирни ваљци за конвенционалне и UV боје."
+msgstr "– ваљци за влажење при штампи конвенционалним бојама и дозирни ваљци за конвенционалне и UV боје"
 
 msgid "- IPAR I4040ShA:"
 msgstr "- IPAR I4040ShA:"
 
 msgid "High mechanical properties – Metering rollers for conventional and UV inks."
-msgstr "Висока механичка отпорност – дозирни ваљци за конвенционалне и UV боје."
+msgstr "– дозирни ваљци високе механичке отпорности за конвенционалне и UV боје"
 
 msgid "- IPAR IV3030ShA:"
 msgstr "- IPAR IV3030ShA:"
@@ -1337,7 +1337,7 @@ msgid "Pink"
 msgstr "Ружичаста"
 
 msgid "Special metering rollers specific for UV inks."
-msgstr "Посебни дозирни ваљци за UV боје."
+msgstr "– посебни дозирни ваљци за UV боје"
 
 msgid "- IPARTEC:"
 msgstr "- IPARTEC:"
@@ -1346,7 +1346,7 @@ msgid "Black"
 msgstr "Црна"
 
 msgid "Metering rollers for conventional and UV inks. Ideal for mixed use. Specific for ZERO alcohol – IPA < 3%."
-msgstr "Дозирни ваљци за конвенционалне и UV боје. Идеални за комбиновану примену. Посебно развијени за рад без алкохола (IPA < 3 %)."
+msgstr "– дозирни ваљци за конвенционалне и UV боје. Идеални су за комбиновану штампу. Посебно су развијени за рад без алкохола (IPA < 3 %)."
 
 msgid "Newspaper web printing"
 msgstr "Новинска штампа из ролне"
@@ -1364,10 +1364,10 @@ msgid "This series was made to:"
 msgstr "Циљеви развоја ове серије"
 
 msgid "- Minimize"
-msgstr "- Смањити"
+msgstr "- Смањено"
 
 msgid "the heat build-up at high rotation speedsIncrease mechanical resistance"
-msgstr "загревање при великим брзинама обртања и повећати механичку отпорност"
+msgstr "загревање при великим брзинама обртања и већа механичка отпорност"
 
 msgid "- Maximize"
 msgstr "- Максимална"
@@ -1382,7 +1382,7 @@ msgid "- Ensure high"
 msgstr "- Гарантована висока"
 
 msgid "Available as:"
-msgstr "Доступне изведбе"
+msgstr "Доступне варијанте"
 
 msgid "- SAK W3336 ShA:"
 msgstr "- SAK W3336 ShA:"
@@ -1406,7 +1406,7 @@ msgid "Commercial web printing"
 msgstr "Комерцијална штампа из ролне"
 
 msgid "After a long experience in web offset printing, Roller Technic R&D has developed the new"
-msgstr "Након дугогодишњег искуства у офсет штампи из ролне одељење истраживања и развоја компаније Roller Technic развио је нову серију"
+msgstr "На основу дугогодишњег искуства у офсет штампи из ролне, одељење за истраживање и развој компаније Roller Technic развило је нову серију"
 
 msgid "Series, designed especially for the extreme demands of heatset web presses."
 msgstr "за изузетно захтевне услове рада на машинама за heatset штампу из ролне."
@@ -1415,10 +1415,10 @@ msgid "Roller Technic technicians have focused their attention on improving"
 msgstr "Стручњаци компаније Roller Technic усавршили су смеше"
 
 msgid "compounds so as to produce millions of copies and reduce the roller’s maintenance."
-msgstr "како би омогућили штампу милионских наклада уз мање одржавања ваљака."
+msgstr "како би омогућили штампање милионских тиража уз мање одржавања ваљака."
 
 msgid "The new SAK W coverings, offer excellent performance in machines working at very high speeds. The printers that use Roller Technic rollers have improved the quality of their printing and have minimized rollers replacement."
-msgstr "Нове облоге SAK W одлично се понашају на машинама које раде врло великим брзинама. Штампарије које користе ваљке Roller Technic побољшале су квалитет отиска и смањиле учесталост замене ваљака."
+msgstr "Нове облоге SAK W одлично се понашају при веома великим брзинама штампе. Штампарије које користе ваљке Roller Technic побољшале су квалитет отиска и сада ређе мењају ваљке."
 
 msgid "The key point of SAK W compounds and printing rollers are:"
 msgstr "Главна својства смеша и штампарских ваљака SAK W"
@@ -1454,7 +1454,7 @@ msgid "– low hardness metering rollers."
 msgstr "– дозирни ваљци мале тврдоће."
 
 msgid "Rubber roller coverings for offset printing, including inking and dampening applications. Discuss conventional, UV and LED-UV process requirements."
-msgstr "Гумене облоге ваљака за офсет штампу, укључујући нанос боје и влажење. Проверите захтеве за конвенционалну, UV и LED-UV штампу."
+msgstr "Гумене облоге ваљака за офсет штампу, укључујући ваљке за нанос боје и влажење. Проверите захтеве за конвенционалну, UV и LED UV штампу."
 
 msgid "Rollers for other industrial applications"
 msgstr "Ваљци за остале индустријске примене"
@@ -1463,16 +1463,16 @@ msgid "Roller Coverings for Industrial Applications | Roller Technic"
 msgstr "Облоге ваљака за индустријске примене | Roller Technic"
 
 msgid "Roller and sleeve coverings for wood, paper, tissue, textiles, glass and other manufacturing processes."
-msgstr "Облоге ваљака и навлака за дрвну, папирну, текстилну, стакларску и друге индустрије те производњу хигијенског папира."
+msgstr "Облоге ваљака и навлака за обраду дрвета, производњу папира и хигијенског папира, текстилну и стакларску индустрију и друге примене."
 
 msgid "Discuss your industrial roller application"
 msgstr "Ваљци за ваш производни процес"
 
 msgid "Roller and sleeve coverings are used across wood processing, paper, tissue, textiles, glass and automotive production. Each application places different demands on grip, wear and chemical resistance."
-msgstr "Облоге ваљака и навлака користе се у преради дрвета, производњи папира и хигијенског папира, текстила, стакла и аутомобила. Свака примена има различите захтеве за приањање и отпорност на хабање и хемикалије."
+msgstr "Облоге ваљака и навлака користе се у преради дрвета и производњи папира, хигијенског папира, текстила, стакла и аутомобила. Захтеви за приањање и отпорност на хабање и хемикалије разликују се у зависности од примене."
 
 msgid "Send the roller dimensions, machine function, contact material and operating conditions. We will review the application and confirm the available covering and servicing options."
-msgstr "Пошаљите димензије ваљка, функцију машине, материјал с којим ваљак долази у додир и радне услове. Размотрићемо примену и потврдити доступне изведбе облоге и могућности сервиса."
+msgstr "Наведите димензије ваљка, намену машине, материјал са којим ваљак долази у додир и радне услове. Проверићемо које су врсте облога и услуге сервиса доступне за вашу примену."
 
 msgid "Roller and sleeve coverings for wood, paper, tissue, textile, glass and other industrial applications. Discuss your machinery and operating conditions."
 msgstr "Облоге ваљака и навлака за дрво, папир, хигијенски папир, текстил, стакло и остале индустријске примене. Јавите нам на којим машинама и у којим условима радите."
@@ -1487,7 +1487,7 @@ msgid "Rubber and polyurethane coverings for pickling, passivation, chemical coa
 msgstr "Гумене и полиуретанске облоге за линије за декапирање, пасивацију, хемијско премазивање и наношење боје."
 
 msgid "Coverings for steel production lines"
-msgstr "Облоге за линије за производњу челика"
+msgstr "Облоге ваљака за производне линије у индустрији челика"
 
 msgid "Pickling, passivation and coating lines expose rollers to different chemicals, mechanical loads and temperatures. Coverings should be selected for the conditions at the roller position."
 msgstr "На линијама за декапирање, пасивацију и премазивање ваљци су изложени различитим хемикалијама, механичким оптерећењима и температурама. Облоге треба изабрати према условима на месту уградње ваљка."
@@ -1508,7 +1508,7 @@ msgid "Color Coating"
 msgstr "Наношење боје"
 
 msgid "SAK S60 – 90 ShA:"
-msgstr "SAK S60 – 90 ShA:"
+msgstr "SAK S · 60–90 Shore A:"
 
 msgid "resistance to oils and greas"
 msgstr "отпорност на уља и масти"
@@ -1523,7 +1523,7 @@ msgid "till 100 °C"
 msgstr "до 100 °C"
 
 msgid "SNE C65 – 90 ShA:"
-msgstr "SNE C65 – 90 ShA:"
+msgstr "SNE C · 65–90 Shore A:"
 
 msgid "resistance to diluted acid even oxidants and alkaline solutions"
 msgstr "отпорност на разблажене киселине, укључујући оксидујуће, и растворе база"
@@ -1538,7 +1538,7 @@ msgid "temperature till 120 °C"
 msgstr "температура до 120 °C"
 
 msgid "HYPATEC Y70 – 90 ShA:"
-msgstr "HYPATEC Y70 – 90 ShA:"
+msgstr "HYPATEC Y · 70–90 Shore A:"
 
 msgid "resistance to oil and grease"
 msgstr "отпорност на уља и масти"
@@ -1553,13 +1553,13 @@ msgid "temperature till 140 °C"
 msgstr "температура до 140 °C"
 
 msgid "SNE C65 – 90 ShA"
-msgstr "SNE C65 – 90 ShA"
+msgstr "SNE C · 65–90 Shore A"
 
 msgid "resistance to oils and grease"
 msgstr "отпорност на уља и масти"
 
 msgid "SINTEC Z60 – 90 ShA"
-msgstr "SINTEC Z60 – 90 ShA"
+msgstr "SINTEC Z · 60–90 Shore A"
 
 msgid "abrasion and cutting resistance"
 msgstr "отпорност на абразију и резање"
@@ -1577,13 +1577,13 @@ msgid "for oil and grease"
 msgstr "за уља и масти"
 
 msgid "TPM T60 – 90 ShA"
-msgstr "TPM T60 – 90 ShA"
+msgstr "TPM T · 60–90 Shore A"
 
 msgid "resistance to acid and alkaline solutions"
 msgstr "отпорност на растворе киселина и база"
 
 msgid "HYPATEC Y70 – 90 ShA"
-msgstr "HYPATEC Y70 – 90 ShA"
+msgstr "HYPATEC Y · 70–90 Shore A"
 
 msgid "resistance to acids even oxidants"
 msgstr "отпорност на киселине, укључујући оксидујуће"
@@ -1595,7 +1595,7 @@ msgid "good weather resistance"
 msgstr "добра отпорност на временске утицаје"
 
 msgid "TPM T45 – 80 ShA"
-msgstr "TPM T45 – 80 ShA"
+msgstr "TPM T · 45–80 Shore A"
 
 msgid "resistance to polar solvents"
 msgstr "отпорност на поларне раствараче"
@@ -1610,7 +1610,7 @@ msgid "suitable for contact oils and greases"
 msgstr "погодно за додир с уљима и мастима"
 
 msgid "TECNOFLEX L40 – 60 ShA"
-msgstr "TECNOFLEX L40 – 60 ShA"
+msgstr "TECNOFLEX L · 40–60 Shore A"
 
 msgid "resistance to mineral oil (not aromatics)"
 msgstr "отпорност на минерална уља (осим ароматских)"
@@ -1619,7 +1619,7 @@ msgid "temperature till 80 °C"
 msgstr "температура до 80 °C"
 
 msgid "TECNOFLEX LX40 – 60 ShA"
-msgstr "TECNOFLEX LX40 – 60 ShA"
+msgstr "TECNOFLEX LX · 40–60 Shore A"
 
 msgid "resistance to mineral oil even aromatics"
 msgstr "отпорност на минерална уља, укључујући ароматска"
@@ -1640,7 +1640,7 @@ msgid "Who handles your information"
 msgstr "Ко обрађује ваше податке"
 
 msgid "Roller Technic d.o.o., Croatia, operates rollertechnic.hr and is the controller for information collected through this website. Email"
-msgstr "Roller Technic d.o.o. из Хрватске управља веб-страницом rollertechnic.hr и руковалац је подацима прикупљених путем ове странице. Пишите нам на"
+msgstr "Компанија Roller Technic d.o.o. из Хрватске управља веб-сајтом rollertechnic.hr и руковалац је подацима прикупљеним путем овог сајта. Пишите нам на"
 
 msgid "with questions or privacy requests."
 msgstr "ако имате питања или захтеве у вези с приватношћу."
@@ -1652,16 +1652,16 @@ msgid "We use the contact details, company information, technical specifications
 msgstr "Податке за контакт, податке о компанији, техничке спецификације и кореспонденцију које нам доставите користимо за одговарање на упите и израду понуда. Образац за понуду пружа Tally. Можете нам се јавити и директно е-поштом. Упите обрађујемо ради предузимања радњи на ваш захтев пре склапања уговора или, за пословне контакте, на основу нашег легитимног интереса за одговарање на упите и одржавање пословног односа. Кореспонденцију чувамо колико је потребно ради обраде упита, поруџбине или повезаних потраживања. Рачуноводствену документацију чувамо у законски прописаним роковима."
 
 msgid "Website delivery"
-msgstr "Рад мрежне странице"
+msgstr "Рад веб-сајта"
 
 msgid "Cloudflare hosts, delivers and protects this website. It receives technical information such as IP addresses and request details to serve pages and help prevent abuse. Our pages also request fonts and script libraries from external providers. We rely on our legitimate interest in operating a reliable, secure website."
-msgstr "Cloudflare пружа услугу хостинга, испоруке и заштите ове странице. Прима техничке податке попут IP адресе и појединости захтева ради приказа страница и спречавања злоупотребе. Наше странице учитавају и фонтове те библиотеке скрипти спољашњих пружалаца услуга. Правна основа је наш легитимни интерес за поуздан и сигуран рад странице."
+msgstr "Cloudflare пружа услуге хостинга, испоруке садржаја и заштите овог сајта. Ради приказа страница и спречавања злоупотребе прима техничке податке попут IP адресе и детаља о захтеву. Наше странице учитавају и фонтове и библиотеке скрипти спољних пружалаца услуга. Правни основ је наш легитимни интерес за поуздан и безбедан рад сајта."
 
 msgid "Optional page analytics"
 msgstr "Необавезна аналитика посета"
 
 msgid "If you choose Accept analytics, we send the page address (excluding its query string and fragment) and a fresh random event identifier to PostHog’s EU service. This helps us see which product pages people use. PostHog receives your IP address when your browser connects. We disable location enrichment. This integration uses no persistent analytics identifier, session recording, form capture or visitor profile."
-msgstr "Ако изаберете „Прихвати аналитику”, сервису PostHog у ЕУ шаљемо адресу странице без параметара упита и фрагмента и нови насумични идентификатор догађаја. То нам помаже да разумемо које странице производа посетиоци користе. При повезивању вашег прегледача PostHog прима вашу IP адресу. Искључили смо додавање података о локацији. Ова интеграција не користи трајни аналитички идентификатор, не снима сесије ни податке из образаца и не израђује профиле посетилаца."
+msgstr "Ако изаберете „Прихвати аналитику”, сервису PostHog у ЕУ шаљемо адресу странице без параметара упита и фрагмента, као и нови насумични идентификатор догађаја. То нам помаже да разумемо које странице производа посетиоци прегледају. При повезивању са вашим прегледачем PostHog прима вашу IP адресу. Искључили смо додавање података о локацији. Ова интеграција не користи трајни аналитички идентификатор, не снима сесије ни податке из образаца и не прави профиле посетилаца."
 
 msgid "We use a first-party preference cookie, rt_analytics_v1, for up to 180 days to remember either choice. Select Cookie settings on any page to withdraw consent. Declining stops future PostHog page views. Withdrawing consent does not affect processing that took place before withdrawal."
 msgstr "Ваш избор, било да прихватите или одбијете аналитику, памтимо до 180 дана путем сопственог колачића rt_analytics_v1. Сагласност можете повући избором опције „Подешавања колачића” на било којој страници. Одбијањем аналитике заустављате будуће бележење прегледа страница у сервису PostHog. Повлачење сагласности не утиче на обраду спроведену пре повлачења."
@@ -1679,10 +1679,10 @@ msgid "or your local supervisory authority."
 msgstr "или надлежном телу у својој земљи."
 
 msgid "Website terms"
-msgstr "Услови коришћења странице"
+msgstr "Услови коришћења сајта"
 
 msgid "Product descriptions are general information. The specifications and terms for a particular job are those agreed in our quotation and order confirmation."
-msgstr "Описи производа дају опште информације. За поједини посао важе спецификације и услови договорени у нашој понуди и потврди поруџбине."
+msgstr "Описи производа пружају опште информације. За сваку поруџбину важе спецификације и услови договорени у понуди и потврди поруџбине."
 
 msgid "Read the privacy policy and website terms for Roller Technic, including information about enquiries, personal data, cookies and contact details."
 msgstr "Прочитајте политику приватности и услове коришћења странице Roller Technic, укључујући информације о упитима, подацима о личности, колачићима и контактима."
@@ -1697,7 +1697,7 @@ msgid "Products & services"
 msgstr "Производи и услуге"
 
 msgid "New cores, core repairs, balancing, grooving and regrinding for industrial rollers. Share your drawing and required finish to discuss a suitable service."
-msgstr "Нова језгра, поправке језгара, балансирање, израда жлебова и поновно брушење индустријских ваљака. Пошаљите нацрт и захтеве за завршну обраду како бисмо предложили одговарајућу услугу."
+msgstr "Израђујемо нова језгра, поправљамо постојећа и нудимо балансирање, израду жлебова и поновно брушење индустријских ваљака. Пошаљите цртеж и захтеве за завршну обраду да бисмо предложили одговарајућу услугу."
 
 msgid "Services"
 msgstr "Услуге"
@@ -1706,25 +1706,25 @@ msgid "New roller cores"
 msgstr "Нова језгра ваљака"
 
 msgid "New cores for industrial rollers, including heating and cooling rollers, mandrels and composite designs. Send the drawing, dimensions and required construction for review."
-msgstr "Нова језгра за индустријске ваљке, укључујући ваљке за грејање и хлађење, трнове и композитне изведбе. Пошаљите нам нацрт, димензије и тражену изведбу на проверу."
+msgstr "Израђујемо језгра за индустријске ваљке, укључујући ваљке за грејање и хлађење, као и трнове и композитне варијанте. Пошаљите нам цртеж, димензије и опис жељене варијанте на проверу."
 
 msgid "Roller balancing"
 msgstr "Балансирање ваљака"
 
 msgid "Roller balancing to address imbalance and support the required running conditions. Share the operating speed, roller dimensions and balancing specification; ask about the inspection record required."
-msgstr "Балансирањем уклањамо неуравнотеженост ваљка како би радио у предвиђеним условима. Наведите радну брзину обртања, димензије ваљка и спецификацију балансирања и проверите који вам је записник о контроли потребан."
+msgstr "Балансирањем отклањамо неуравнотеженост ваљка како би радио у предвиђеним условима. Наведите радну брзину обртања, димензије ваљка, захтеве за балансирање и врсту записника о контроли која вам је потребна."
 
 msgid "Core inspection & repair"
 msgstr "Преглед и поправка језгара"
 
 msgid "Inspection and repair of existing cores, shafts and bearing locations. We agree on the scope of repairs after checking the condition and required dimensions."
-msgstr "Преглед и поправка постојећих језгара, осовина и налегања лежајева. Обим поправке договарамо након провере стања и тражених димензија."
+msgstr "Прегледамо и поправљамо постојећа језгра, осовине и места налегања лежајева. Обим поправке договарамо након провере стања и тражених димензија."
 
 msgid "Covering grooves & profiles"
-msgstr "Жлебљење и профилирање облога"
+msgstr "Израда жлебова и профилисање облога"
 
 msgid "Grooving and profiling of roller coverings to the required pattern. Specify groove shape, depth, width and pitch, together with the covering material and finished diameter."
-msgstr "Израда жлебова и профила на облогама ваљака према траженом узорку. Наведите облик, дубину, ширину и корак жлебова, као и материјал облоге и завршни пречник."
+msgstr "На облогама ваљака израђујемо жлебове и профиле према траженом узорку. Наведите облик, дубину, ширину и корак жлебова, као и материјал облоге и завршни пречник."
 
 msgid "Roller & covering regrinding"
 msgstr "Поновно брушење ваљака и облога"
@@ -1733,7 +1733,7 @@ msgid "Regrinding to restore a roller covering surface where its condition and r
 msgstr "Брушењем обнављамо површину облоге ваљка ако то дозвољавају њено стање и преостала дебљина. Наведите завршни и најмањи дозвољени пречник, тражену обраду површине и толеранције."
 
 msgid "New roller cores, core repairs, balancing, grooving and regrinding. Discuss dimensions, surface finish and maintenance requirements with Roller Technic."
-msgstr "Нова језгра ваљака, поправка језгара, балансирање, жлебљење и поновно брушење. Јавите се компанији Roller Technic с димензијама и захтевима за обраду површине и одржавање."
+msgstr "Израда и поправка језгара ваљака, балансирање, израда жлебова и поновно брушење. Пошаљите нам димензије и захтеве за обраду површине и одржавање."
 
 msgid "Rubber & polyurethane roller coverings"
 msgstr "Гумене и полиуретанске облоге ваљака"
@@ -1748,13 +1748,13 @@ msgid "Covering selection at a glance"
 msgstr "Преглед облога"
 
 msgid "Selected covering families — application suitability requires confirmation"
-msgstr "Изабране групе облога – погодност за примену потребно је потврдити"
+msgstr "Изабране групе облога – потребно је потврдити погодност за конкретну примену"
 
 msgid "Compound family"
 msgstr "Група смеша"
 
 msgid "Published range & application guide"
-msgstr "Наведени распони и смернице за примену"
+msgstr "Распон тврдоће и смернице за примену"
 
 msgid "TECNOSINT H"
 msgstr "TECNOSINT H"
@@ -1778,7 +1778,7 @@ msgid "TPM T"
 msgstr "TPM T"
 
 msgid "20–90 Shore A; polar-solvent applications; not oil resistant."
-msgstr "20–90 Shore A за рад с поларним растварачима. Није отпорно на уља."
+msgstr "20–90 Shore A за рад с поларним растварачима. Облога није отпорна на уља."
 
 msgid "20–95 Shore A; mineral oils, greases and non-polar solvents."
 msgstr "20–95 Shore A за минерална уља, масти и неполарне раствараче."
@@ -1796,13 +1796,13 @@ msgid "20–90 Shore A; non-stick and elevated-temperature applications."
 msgstr "20–90 Shore A за спречавање лепљења и рад на повишеним температурама."
 
 msgid "TECNOSINT H60 - 95 SHA"
-msgstr "TECNOSINT H60 - 95 SHA"
+msgstr "TECNOSINT H · 60–95 Shore A"
 
 msgid "Superior mechanical characteristics. High resistance to abrasion, tearing and high loads. Good elasticity. Oil resistant. Thermal resistance up to 85 °C."
 msgstr "Врхунска механичка својства. Висока отпорност на абразију, тргање и велика оптерећења. Добра еластичност и отпорност на уља. Топлотна отпорност до 85 °C."
 
 msgid "TECNOFLEX L- LX35 -. 60 SHA"
-msgstr "TECNOFLEX L- LX35 - 60 SHA"
+msgstr "TECNOFLEX L / LX · 35–60 Shore A"
 
 msgid "The only material with medium and low hardness to offer great mechanical resistance to solvents, paints, enamels and oils. Great elasticity and great cut resistance. Ideal coatings for tin painting"
 msgstr "Једини материјал средње и мале тврдоће с високом механичком отпорношћу у додиру с растварачима, бојама, емајлима и уљима. Изразита еластичност и отпорност на резање. Идеалан за лакирање белог лима."
@@ -1823,7 +1823,7 @@ msgid ": K17, L28, L35, L45, L50, L55, LX 3/4/5/6, LXR"
 msgstr ": K17, L28, L35, L45, L50, L55, LX 3/4/5/6, LXR"
 
 msgid "Available also in antistatic version"
-msgstr "Доступна и антистатичка изведба"
+msgstr "Доступна је и антистатичка варијанта"
 
 msgid "SERIES TECNOSINT H"
 msgstr "СЕРИЈА TECNOSINT H"
@@ -1835,13 +1835,13 @@ msgid "We select the covering hardness to suit the load, operating temperature a
 msgstr "Тврдоћу облоге бирамо према оптерећењу, радној температури и материјалима с којима ваљак долази у додир."
 
 msgid "Tecnosint H adds to excellent mechanical characteristics (very high tensile strength, very high resistance to abrasion and tearing) and excellent resistance to mineral oils, also good elasticity both at medium temperature (80/85 °C) and at low temperature (-30 °C)."
-msgstr "Уз одлична механичка својства, врло високу влачну чврстоћу те отпорност на абразију, тргање и минерална уља, Тецносинт H одликује се добром еластичношћу и на средњим (80/85 °C) и на ниским температурама (−30 °C)."
+msgstr "Tecnosint H одликује се одличним механичким својствима, веома високом затезном чврстоћом и отпорношћу на абразију, кидање и минерална уља. Задржава добру еластичност и на средњим (80/85 °C) и на ниским температурама (−30 °C)."
 
 msgid "Standard colours"
 msgstr "Стандардне боје"
 
 msgid ": orange, blue and black antistatic"
-msgstr ": наранџаста, плава и црна у антистатичкој изведби"
+msgstr ": наранџаста, плава и црна у антистатичкој варијанти"
 
 msgid "Optional colours"
 msgstr "Додатне боје"
@@ -1859,22 +1859,22 @@ msgid "Monkal 5 series JL"
 msgstr "Monkal 5, серија JL"
 
 msgid "Transparent, neutral colour, available in 50, 55 and 60 Shore A. Monkal JL coverings resist cuts and apply coatings evenly. Their mechanical strength exceeds that of rubber coverings and remains stable in contact with common paints, allowing long production runs."
-msgstr "Прозирна, неутралне боје, тврдоће 50, 55 и 60 Shore A. Облоге серије Monkal JL одликују се одличним механичким својствима, високом отпорношћу на резање и равномерним наносом. Механичка отпорност знатно је већа него код облога на бази гуме и остаје готово непромењена у додиру с уобичајеним бојама, што омогућава дуге производне циклусе."
+msgstr "Провидне облоге неутралне боје доступне су у тврдоћама од 50, 55 и 60 Shore A. Облоге серије Monkal JL одликују се одличним механичким својствима и високом отпорношћу на резање и обезбеђују равномеран нанос. Механичка отпорност је знатно већа него код гумених облога и остаје готово непромењена у додиру са уобичајеним бојама, што омогућава дуге производне циклусе."
 
 msgid "Monkal 4 series JLX"
 msgstr "Monkal 4, серија JLX"
 
 msgid "Havana color, hardnesses 50, 55 and 60 Shore A. A series of very high-quality coatings for painting. Excellent mechanical characteristics, high elasticity and excellent grinding ability allow it to be used in high-quality paint."
-msgstr "Боја хаване, тврдоће 50, 55 и 60 Shore A. Серија висококвалитетних облога за лакирање. Одлична механичка својства, висока еластичност и одлична обрадивост брушењем омогућавају постизање високе квалитета наноса."
+msgstr "Облоге боје хаване доступне су у тврдоћама од 50, 55 и 60 Shore A. Ова серија је намењена лакирању. Одлична механичка својства, висока еластичност и одлична обрадивост брушењем омогућавају висококвалитетан нанос лака."
 
 msgid "Good solvent resistance allows the use of MONKAL coatings on painters with reserves."
 msgstr "Добра отпорност на раствараче омогућава примену облога MONKAL на машинама за парцијално лакирање уз одређена ограничења."
 
 msgid "Excellent paint application and surface wettability characteristics also make it possible to apply thick and uniform coatings with complex paints or enamels."
-msgstr "Одлично наношење боје и квашење површине омогућавају дебеле и равномерне наносе чак и код сложених боја или емајла."
+msgstr "Захваљујући одличном преносу боје и квашењу површине могуће је постићи дебеле и равномерне наносе чак и са сложеним бојама или емајлима."
 
 msgid "RILSAN R75 SHD"
-msgstr "RILSAN R75 SHD"
+msgstr "RILSAN R · 75 Shore D"
 
 msgid "Rigid plastic coating with very high chemical resistance. Good affinity towards oily and UV inks and paints. Low coating thickness"
 msgstr "Крута пластична облога мале дебљине и врло високе хемијске отпорности. Добро прихвата штампарске боје и лакове на бази уља те UV боје и лакове."
@@ -1886,7 +1886,7 @@ msgid "(Hardness °Shore A 35–90)"
 msgstr "(тврдоћа 35–90 Shore A)"
 
 msgid "Good mechanical and elastic properties, fair resistance to oils and good resistance to aging. Heat resistance up to 115 °C. Antistatic versions available."
-msgstr "Добра механичка својства и еластичност, умерена отпорност на уља и добра отпорност на старење. Топлотна отпорност до 115 °C. Доступне антистатичке изведбе."
+msgstr "Добра механичка својства и еластичност, умерена отпорност на уља и добра отпорност на старење. Топлотна отпорност до 115 °C. Доступне антистатичке варијанте."
 
 msgid "Main sectors"
 msgstr "Главне примене"
@@ -1925,7 +1925,7 @@ msgid "(Hardness °Shore A 20–90)"
 msgstr "(тврдоћа 20–90 Shore A)"
 
 msgid "Coatings with high chemical stability: ozone, atmospheric agents, even strong acids and bases, polar solvents. Thermal resistance up to 130 °C. Not oil resistant. Antistatic versions available"
-msgstr "Хемијски стабилне облоге отпорне на озон, временске утицаје, јаке киселине и базе те поларне раствараче. Топлотна отпорност до 130 °C. Нису отпорне на уља. Доступне антистатичке изведбе."
+msgstr "Хемијски стабилне облоге отпорне на озон, временске утицаје, јаке киселине и базе те поларне раствараче. Топлотна отпорност до 130 °C. Нису отпорне на уља. Доступне антистатичке варијанте."
 
 msgid "printing, paper converting, packaging, textile, wood, steel industry"
 msgstr "штампарство, прерада папира, амбалажа, текстилна и дрвна индустрија те индустрија челика."
@@ -1937,7 +1937,7 @@ msgid "(Hardness °Shore A 20–95)"
 msgstr "(тврдоћа 20–95 Shore A)"
 
 msgid "Excellent resistance to mineral oils, greases and non-polar based solvents. Good general mechanical properties. Versions with excellent elasticity. Also available food grade compounds."
-msgstr "Одлична отпорност на минерална уља, масти и неполарне раствараче. Добра општа механичка својства. Доступне изведбе одличне еластичности и смеше за прехрамбену индустрију."
+msgstr "Одлична отпорност на минерална уља, масти и неполарне раствараче. Добра општа механичка својства. Доступне варијанте одличне еластичности и смеше за прехрамбену индустрију."
 
 msgid "printing, paper converting, packaging, tanning, wood, textile, food, steel industry."
 msgstr "штампарство, прерада папира, амбалажа, штављење коже, дрвна, текстилна и прехрамбена индустрија те индустрија челика."
@@ -1949,7 +1949,7 @@ msgid "(Hardness °Shore A 30–70)"
 msgstr "(тврдоћа 30–70 Shore A)"
 
 msgid "Excellent mechanical strength, good tear strength, high fatigue strength up to 80 °C. Excellent resistance to permanent deformation. Not resistant to oils. Versions for non-oil food applications."
-msgstr "Одлична механичка чврстоћа, добра отпорност на тргање и висока отпорност на замор до 80 °C. Одлична отпорност на трајну деформацију. Није отпорно на уља. Доступне изведбе за прехрамбену индустрију без додира с уљима."
+msgstr "Одлична механичка чврстоћа, добра отпорност на кидање и висока отпорност на замор до 80 °C. Одлична отпорност на трајну деформацију. Облога није отпорна на уља. Доступне варијанте за прехрамбену индустрију без додира с уљима."
 
 msgid "food, textile, paper converting, packaging, tanning, wood industry."
 msgstr "прехрамбена и текстилна индустрија, прерада папира, амбалажа, штављење коже и дрвна индустрија."
@@ -1961,7 +1961,7 @@ msgid "(Hardness °Shore A 40–85)"
 msgstr "(тврдоћа 40–85 Shore A)"
 
 msgid "Excellent mechanical resistance to abrasion, fatigue even with high operating pressures. Antistatic versions and food grades available. Not oil resistant."
-msgstr "Одлична механичка отпорност на абразију и замор чак и при високим радним притисцима. Доступне антистатичке изведбе и смеше за прехрамбену индустрију. Није отпорно на уља."
+msgstr "Одлична механичка отпорност на абразију и замор чак и при високим радним притисцима. Доступне антистатичке варијанте и смеше за прехрамбену индустрију. Облога није отпорна на уља."
 
 msgid "food, tanning, paper converting, packaging, steel industry."
 msgstr "прехрамбена индустрија, штављење коже, прерада папира, амбалажа и индустрија челика."
@@ -1982,7 +1982,7 @@ msgid "(Hardness °Shore A 40–90)"
 msgstr "(тврдоћа 40–90 Shore A)"
 
 msgid "Excellent mechanical resistance to abrasion and fatigue. Good elasticity. Not oil resistant."
-msgstr "Одлична механичка отпорност на абразију и замор. Добра еластичност. Није отпорно на уља."
+msgstr "Одлична механичка отпорност на абразију и замор. Добра еластичност. Облога није отпорна на уља."
 
 msgid "Tanning, textile, paper converting, packaging, wood, steel industry."
 msgstr "штављење коже, текстилна индустрија, прерада папира, амбалажа, дрвна индустрија и индустрија челика."
@@ -2006,7 +2006,7 @@ msgid "(Hardness °Shore A 60–90)"
 msgstr "(тврдоћа 60–90 Shore A)"
 
 msgid "Excellent resistance to mineral oils, greases and non-polar solvents. Excellent abrasion resistance and good mechanical properties. Excellent wear resistance and operating temperature up to 120 °C"
-msgstr "Одлична отпорност на минерална уља, масти, неполарне раствараче и абразију те добра механичка својства. Одлична отпорност на хабање и радна температура до 120 °C."
+msgstr "Одлична отпорност на минерална уља, масти, неполарне раствараче, абразију и хабање. Добра механичка својства. Радна температура до 120 °C."
 
 msgid "wood, textile, steel industry."
 msgstr "дрвна и текстилна индустрија те индустрија челика."
@@ -2030,40 +2030,40 @@ msgid "Custom Rubber, PTFE & PU Seals | Roller Technic"
 msgstr "Гумене, PTFE и PU заптивке по мери | Roller Technic"
 
 msgid "Rubber, PTFE, polyurethane and sheet gaskets for industrial applications. Send a drawing or sample dimensions so we can discuss material selection and production."
-msgstr "Гумене, PTFE, полиуретанске и плошне заптивке за индустријске примене. Пошаљите нацрт или димензије узорка како бисмо размотрили избор материјала и израду."
+msgstr "Гумене, полиуретанске и равне заптивке, као и заптивке од PTFE-а за индустријске примене. Пошаљите цртеж или димензије узорка да бисмо проверили могућности избора материјала и израде."
 
 msgid "Rubber seals & gaskets"
-msgstr "Гумене и плошне заптивке"
+msgstr "Гумене и равне заптивке"
 
 msgid "Custom rubber seals and gaskets made to your drawing or sample dimensions. Specify the operating medium, temperature, pressure and quantity so the material can be assessed."
-msgstr "Гумене и плошне заптивке по мери израђене према вашем нацрту или димензијама узорка. За избор материјала наведите радни медиј, температуру, притисак и количину."
+msgstr "Гумене и равне заптивке израђујемо по мери према цртежу или димензијама узорка. За избор материјала наведите радни медијум, температуру, притисак и количину."
 
 msgid "PTFE seals"
-msgstr "PTFE заптивке"
+msgstr "Заптивке од PTFE-а"
 
 msgid "PTFE seals for applications that require this material. Send the seal profile, dimensions and service conditions so we can review the required grade and construction."
-msgstr "Заптивке за примене које захтевају PTFE. Пошаљите профил заптивке, димензије и радне услове како бисмо проверили потребан тип материјала и изведбу."
+msgstr "За примене које захтевају заптивке од PTFE-а пошаљите профил заптивке, димензије и радне услове. На основу тих података проверићемо потребну врсту материјала и начин израде."
 
 msgid "Klingerit & Tesnit sheet gaskets"
-msgstr "Плошне заптивке од материјала Klingerit и Tesnit"
+msgstr "Равне заптивке од материјала Klingerit и Tesnit"
 
 msgid "Sheet gaskets in Klingerit or Tesnit materials, cut to the required profile. Include the flange dimensions, medium, pressure and temperature; the grade must be confirmed for the application."
-msgstr "Плошне заптивке од материјала Klingerit или Tesnit изрезане према траженом профилу. Наведите димензије прирубнице, медиј, притисак и температуру. За сваку примену потребно је потврдити тип материјала."
+msgstr "Равне заптивке од материјала Klingerit или Tesnit изрезујемо према траженом профилу. Наведите димензије прирубнице, медијум, притисак и температуру. За сваку примену потребно је потврдити врсту материјала."
 
 msgid "Polyurethane seals"
 msgstr "Полиуретанске заптивке"
 
 msgid "Polyurethane seals made to the required profile and dimensions. Discuss the movement, load, operating medium and temperature before selecting the material."
-msgstr "Полиуретанске заптивке према траженом профилу и димензијама. Пре избора материјала наведите врсту кретања, оптерећење, радни медиј и температуру."
+msgstr "Полиуретанске заптивке према траженом профилу и димензијама. Пре избора материјала наведите врсту кретања, оптерећење, радни медијум и температуру."
 
 msgid "Technical rubber & polyurethane parts"
 msgstr "Технички делови од гуме и полиуретана"
 
 msgid "Custom rubber and polyurethane parts, including O-rings, shock absorbers, bellows, suction cups and no-crush wheels. Hardness options depend on the selected material; send a drawing and operating requirements for review."
-msgstr "Гумени и полиуретански делови по мери, укључујући О-прстене, одбојнике, мехове, вакуумске хватаљке и точкове против гњечења. Доступне тврдоће зависе од изабраног материјала. Пошаљите нам нацрт и радне захтеве на проверу."
+msgstr "Гумени и полиуретански делови по мери, укључујући О-прстене, одбојнике, мехове, вакуумске хватаљке и точкове против гњечења. Доступне тврдоће зависе од изабраног материјала. Пошаљите нам цртеж и радне захтеве на проверу."
 
 msgid "Custom rubber, PTFE, polyurethane and sheet gaskets for industrial applications. Send your drawing, dimensions, operating medium and quantity for a quote."
-msgstr "Гумене, PTFE, полиуретанске и плошне заптивке по мери за индустријске примене. За понуду пошаљите нацрт, димензије, радни медиј и количину."
+msgstr "Гумене, полиуретанске и равне заптивке, као и заптивке од PTFE-а по мери за индустријске примене. За понуду пошаљите цртеж, димензије, радни медијум и количину."
 
 msgid "Industrial roller products & services"
 msgstr "Производи и услуге за индустријске ваљке"
@@ -2072,7 +2072,7 @@ msgid "Roller Coverings, Sleeves & Seals | Roller Technic"
 msgstr "Облоге ваљака, навлаке и заптивке | Roller Technic"
 
 msgid "New roller cores, core repairs, balancing, grooving and regrinding. Discuss your drawing, tolerances and required surface finish."
-msgstr "Нова језгра, поправке језгара, балансирање, жлебљење и поновно брушење. Јавите нам се с нацртом, толеранцијама и захтевима за обраду површине."
+msgstr "Израђујемо нова језгра, поправљамо постојећа и нудимо балансирање, израду жлебова и поновно брушење. Пошаљите цртеж, толеранције и захтеве за обраду површине."
 
 msgid "We offer fiberglass and carbon tapered sleeves with specific coatings for rotogravure printing, coating, and laminating flexible materials and adhesive products."
 msgstr "Нудимо конусне навлаке од стаклених и угљеничних влакана с посебним облогама за дубоку штампу, премазивање и каширање флексибилних материјала и лепљивих производа."
@@ -2081,7 +2081,7 @@ msgid "We manufacture various rubber products, including O-rings, shock absorber
 msgstr "Израђујемо разне гумене производе, укључујући О-прстене, одбојнике, мехове и вакуумске хватаљке. Roller Technic специјализован је за заптивке, калупе и готове производе."
 
 msgid "We offer new cores, including heating/cooling rollers, special designs, fiber conical sleeves, support mandrels, and composite rollers."
-msgstr "Нудимо нова језгра за ваљке за грејање и хлађење, посебне изведбе, конусне навлаке од влакана, носиве трнове и композитне ваљке."
+msgstr "Нудимо нова језгра за ваљке за грејање и хлађење, посебне варијанте, конусне навлаке од влакана, носиве трнове и композитне ваљке."
 
 msgid "Explore rubber and polyurethane roller coverings, printing sleeves, industrial seals, new cores, balancing and regrinding services from Roller Technic."
 msgstr "Истражите гумене и полиуретанске облоге ваљака, штампарске навлаке, индустријске заптивке, нова језгра и услуге балансирања и поновног брушења компаније Roller Technic."
@@ -2102,16 +2102,16 @@ msgid "Printing sleeves & sleeve coverings"
 msgstr "Штампарске навлаке и њихове облоге"
 
 msgid "Printing Sleeves & Sleeve Coverings | Roller Technic"
-msgstr "Штампарске навлаке и облоге навлака | Roller Technic"
+msgstr "Штампарске навлаке и њихове облоге | Roller Technic"
 
 msgid "Sleeves and coverings for flexography, offset printing, rotogravure and lamination. We help match the sleeve construction and covering to your press and process."
-msgstr "Навлаке и облоге за флексо штампу, офсет штампу, дубоку штампу и каширање. Помажемо при избору конструкције и облоге навлаке према вашој машини и процесу."
+msgstr "Навлаке и облоге за флексо, офсет и дубоку штампу и каширање. Помажемо вам да изаберете конструкцију и облогу навлаке према машини и производном поступку."
 
 msgid "Sleeve selection at a glance"
 msgstr "Преглед навлака"
 
 msgid "Selected sleeve constructions — confirm the final drawing and specification"
-msgstr "Изабране изведбе навлака – потврдите коначни нацрт и спецификације"
+msgstr "Изабране варијанте навлака – потврдите коначни цртеж и спецификације"
 
 msgid "Sleeve"
 msgstr "Навлака"
@@ -2129,7 +2129,7 @@ msgid "Shine"
 msgstr "Shine"
 
 msgid "Non-conductive polyurethane outer layer; published surface hardness 75 Shore D."
-msgstr "Неводљиви спољашњи слој од полиуретана. Наведена површинска тврдоћа износи 75 Shore D."
+msgstr "Непроводни спољашњи слој од полиуретана. Наведена површинска тврдоћа износи 75 Shore D."
 
 msgid "Bright"
 msgstr "Bright"
@@ -2156,16 +2156,16 @@ msgid "Lamination"
 msgstr "Каширање"
 
 msgid "Conductive plate sleeve (< 1 MOhm) with high stability in printing and reduced weight, thanks to the low-density PU foam used as filling material."
-msgstr "Проводна навлака за монтажу клишеа (< 1 MOhm) осигурава високу стабилност у штампи. Испуна од PU пене мале густине смањује њену масу."
+msgstr "Проводна навлака за монтажу клишеа (< 1 MΩ) обезбеђује високу стабилност у штампи. Испуна од полиуретанске пене мале густине смањује масу навлаке."
 
 msgid "The hydrophobic PU foam also prevents the sleeves from absorbing humidity on the sides and assures precise diameter tolerances.The top layer of hard polyurethane provides very good characteristics in combination with cushion-back tapes."
-msgstr "Хидрофобна PU пена спречава и упијање влаге с бочних страна навлаке те осигурава прецизне толеранције пречника. Површински слој од тврдог полиуретана врло добро функционише у комбинацији с амортизационим лепљивим тракама."
+msgstr "Хидрофобна полиуретанска пена спречава упијање влаге кроз бочне стране навлаке и омогућава одржавање уских толеранција пречника. Површински слој тврдог полиуретана добро се комбинује са амортизационим лепљивим тракама."
 
 msgid "Note: Premium choice of our OEM customers for plate sleeves!"
-msgstr "Ова навлака за монтажу клишеа међу првим је изборима наших купаца који производе оригиналну опрему (OEM)."
+msgstr "Произвођачи оригиналне опреме (OEM) међу нашим купцима често бирају ову навлаку за монтажу клишеа."
 
 msgid "Available with PU slots or with optional PU ring"
-msgstr "Доступна са PU жлебовима или са додатним PU прстеном"
+msgstr "Доступна је са полиуретанским жлебовима или са додатним полиуретанским прстеном."
 
 msgid "Colour:"
 msgstr "Боја:"
@@ -2174,22 +2174,22 @@ msgid "Max Diameter:"
 msgstr "Највећи пречник:"
 
 msgid "700 [mm] // 27.559\""
-msgstr "700 [mm] // 27.559\""
+msgstr "700 mm (27,559″)"
 
 msgid "Min/Max Length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Мин./макс. дужина – толеранција UNI:ISO 2768T1m:"
 
 msgid "350 - 2.850 [mm] // 13.78\" - 112.205\""
-msgstr "350 - 2.850 [mm] // 13.78\" - 112.205\""
+msgstr "350–2850 mm (13,78″–112,205″)"
 
 msgid "Thickness:"
 msgstr "Дебљина:"
 
 msgid "1,9 - 70 [mm] // 0.075\" - 2.756\""
-msgstr "1,9 - 70 [mm] // 0.075\" - 2.756\""
+msgstr "1,9–70 mm (0,075″–2,756″)"
 
 msgid "Surface hardness - Tolerance +/- 5 Shore D:"
-msgstr "Површинска тврдоћа – толеранција ±5 Shore D:"
+msgstr "Површинска тврдоћа – толеранција ± 5 Shore D:"
 
 msgid "75 Shore D"
 msgstr "75 Shore D"
@@ -2198,25 +2198,25 @@ msgid "Electrical resistance:"
 msgstr "Електрични отпор:"
 
 msgid "<1 MOhm"
-msgstr "<1 MOhm"
+msgstr "< 1 MΩ"
 
 msgid "Compressed air for sleeve assembly:"
 msgstr "Компримовани ваздух за монтажу навлаке:"
 
 msgid "6 - 10 [bar] // 87 - 145 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
-msgstr "6 - 10 [bar] // 87 - 145 PSI. Најмањи проток 700 [l/min] уз слободни пречник довода ваздуха D ≥ 8 [mm]"
+msgstr "6–10 bar (87–145 psi). Најмањи проток 700 l/min уз слободни пречник довода ваздуха D ≥ 8 mm"
 
 msgid "Operating temperature:"
 msgstr "Радна температура:"
 
 msgid "18° - 40 °C // 64,4 - 104 °F"
-msgstr "18° - 40 °C // 64,4 - 104 °F"
+msgstr "18–40 °C (64,4–104 °F)"
 
 msgid "Register notch:"
 msgstr "Жлеб за регистар:"
 
 msgid "PU-Lochzunge für Wandstärke ab 7,5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
-msgstr "PU језичак с отвором за дебљину зида од 7,5 [mm]. Опцијски полиуретански заштитни прстен с уграђеним жлебом"
+msgstr "PU језичак с отвором за дебљину зида од 7,5 mm. Опцијски полиуретански заштитни прстен с уграђеним жлебом"
 
 msgid "Standard reference guidelines:"
 msgstr "Стандардне референтне линије:"
@@ -2228,7 +2228,7 @@ msgid "Working tolerance:"
 msgstr "Радна толеранција:"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Прецизно брушена спољашња површина (Ra=0,8) с укупним радијалним бацањем T.I.R. < 0,02 [mm] при мерењу на трну с T.I.R. ≤ 0,005 [mm]"
+msgstr "Прецизно брушена спољашња површина (Ra = 0,8) с укупним радијалним бацањем T.I.R. < 0,02 mm при мерењу на трну с T.I.R. ≤ 0,005 mm"
 
 msgid "Cleaning and Storage:"
 msgstr "Чишћење и складиштење:"
@@ -2237,13 +2237,13 @@ msgid "Use ethanol with an additional max 20% of ethyl acetate; store vertically
 msgstr "За чишћење користите етанол уз додатак највише 20 % етил-ацетата. Чувајте усправно."
 
 msgid "Plate holder sleeve for use with double-sided adhesive cushion tapes. The special formulation in PU of the outer layer makes it ideal for flexographic printing applications with water based and solvent based inks."
-msgstr "Навлака за монтажу клишеа помоћу обострано лепљивих амортизационих трака. Посебна формулација спољашњег слоја од PU-а чини је идеалном за флексо штампу бојама на бази воде и растварача."
+msgstr "Навлака за монтажу клишеа обострано лепљивим амортизационим тракама. Захваљујући посебном саставу спољашњег полиуретанског слоја идеална је за флексо штампу бојама на бази воде или растварача."
 
 msgid "Structure:"
 msgstr "Конструкција:"
 
 msgid "Fibreglass base sleeve covered with layers of ultralight hydrophobic polyurethane. The layer thickness varies according to the final sleeve diameter; external coating in non-conductive green PU."
-msgstr "Основна навлака од стаклених влакана прекривена слојевима ултралаганог хидрофобног полиуретана. Дебљина слојева зависи од коначног пречника навлаке. Спољашња облога израђена је од непроводног зеленог PU-а."
+msgstr "На основну навлаку од стаклених влакана наносе се слојеви ултралаког хидрофобног полиуретана. Дебљина слојева зависи од коначног пречника навлаке. Спољашња облога израђена је од зеленог непроводног полиуретана."
 
 msgid "Green"
 msgstr "Зелена"
@@ -2252,7 +2252,7 @@ msgid "Min / Max Length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Мин./макс. дужина – толеранција UNI:ISO 2768T1m:"
 
 msgid "PU Slot for wall thickness over 7.5 [mm]"
-msgstr "PU жлеб за дебљине зида веће од 7,5 [mm]"
+msgstr "PU жлеб за дебљине зида веће од 7,5 mm"
 
 msgid "Plate holder sleeve for use with double-sided adhesive cushion tapes. The fibreglass on the outer side surface guarantees good mechanical strength, complete resistance against all solvents and dimensional stability. Especially designed for “Label” and “Narrow Web” printing field."
 msgstr "Навлака за монтажу клишеа помоћу обострано лепљивих амортизационих трака. Стаклена влакна на спољашњој површини осигуравају добру механичку чврстоћу, потпуну отпорност на све раствараче и димензијску стабилност. Посебно је развијена за штампу етикета и штампу на уској траци."
@@ -2261,22 +2261,22 @@ msgid "Yellow"
 msgstr "Жута"
 
 msgid "1,9 - 70 [mm] // 0.075\"- 2.756\""
-msgstr "1,9 - 70 [mm] // 0.075\"- 2.756\""
+msgstr "1,9–70 mm (0,075″–2,756″)"
 
 msgid "Surface hardness - Tolerance +/-5 Shore D:"
-msgstr "Површинска тврдоћа – толеранција ±5 Shore D:"
+msgstr "Површинска тврдоћа – толеранција ± 5 Shore D:"
 
 msgid "80 Shore D"
 msgstr "80 Shore D"
 
 msgid "18 - 40 °C // 64,4 - 104 °F"
-msgstr "18 - 40 °C // 64,4 - 104 °F"
+msgstr "18–40 °C (64,4–104 °F)"
 
 msgid "PU Slot for wall thickness over 7.5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
-msgstr "PU жлеб за дебљине зида веће од 7,5 [mm]. Опцијски полиуретански заштитни прстен с уграђеним жлебом"
+msgstr "PU жлеб за дебљине зида веће од 7,5 mm. Опцијски полиуретански заштитни прстен с уграђеним жлебом"
 
 msgid "Plate mounting sleeve for use with double-sided adhesive. Lumina has a conductive outer surface with a special fibreglass and carbon fibres mix. It disperses the static charge through the use of carbon fibres and not through a conductive surface paint. Lumina has a guaranteed resistance value less than 1 [MOhm]."
-msgstr "Навлака за монтажу клишеа помоћу обострано лепљиве траке. Lumina има проводну спољашњу површину од посебне комбинације стаклених и угљеничних влакана. Статички набој одводе угљенична влакна без проводног површинског премаза. Гарантовани отпор навлаке Lumina мањи је од 1 [MOhm]."
+msgstr "Навлака за монтажу клишеа помоћу обострано лепљиве траке. Lumina има проводну спољашњу површину од посебне комбинације стаклених и угљеничних влакана. Статички набој одводе угљенична влакна без проводног површинског премаза. Гарантовани отпор навлаке Lumina мањи је од 1 MΩ."
 
 msgid "This plate mounting sleeve has numerous advantages:"
 msgstr "Предности ове навлаке за монтажу клишеа"
@@ -2291,7 +2291,7 @@ msgid "- Total dimensional stability and very high mechanical resistance"
 msgstr "- Потпуна димензијска стабилност и врло висока механичка отпорност"
 
 msgid "- Specification for High Definition and multiple image printing"
-msgstr "- Изведба за штампу високе резолуције и више мотива"
+msgstr "- Варијанта за штампу више мотива у високој резолуцији"
 
 msgid "Available with Notch or protection ring."
 msgstr "Доступна са жлебом или заштитним прстеном."
@@ -2300,7 +2300,7 @@ msgid "Dark Grey"
 msgstr "Тамносива"
 
 msgid "Protection ring in polyurethane with integrated notch. Milled notch up to a thickness of 7 [mm]"
-msgstr "Полиуретански заштитни прстен с уграђеним жлебом. Глодани жлеб до дебљине од 7 [mm]"
+msgstr "Полиуретански заштитни прстен с уграђеним жлебом. Глодани жлеб до дебљине од 7 mm"
 
 msgid "Standard reference scribelines:"
 msgstr "Стандардне референтне ознаке:"
@@ -2312,7 +2312,7 @@ msgid "Radiance"
 msgstr "Radiance"
 
 msgid "Antistatic plate sleeve for use with cushioning double-sided adhesive tapes. The outer surface of this sleeve is coated in a special antistatic polyurethane with dissipation of the static charge obtained through the use of carbon fibre, and not by surface painting, ensuring resistivity values below 1 [M]."
-msgstr "Антистатичка навлака за монтажу клишеа обострано лепљивим амортизационим тракама. Спољашња површина обложена је посебним антистатичким полиуретаном. Угљенична влакна одводе статички набој без додатног премаза и осигуравају вредности отпорности испод 1 [M]."
+msgstr "Антистатичка навлака за монтажу клишеа помоћу обострано лепљивих амортизационих трака. Угљенична влакна у спољашњем полиуретанском слоју одводе статички набој без додатног проводног премаза. Пре наручивања проверите са нама електрична својства изабране навлаке."
 
 msgid "Two unique sleeves offering many advantages:"
 msgstr "Две посебне навлаке с низом предности"
@@ -2321,7 +2321,7 @@ msgid "High structural rigidity and long life thanks to its special construction
 msgstr "Висока крутост и дуг век трајања захваљујући посебној конструкцији"
 
 msgid "- Created specifically for high definition and multiple image printing"
-msgstr "- Развијене посебно за штампу високе резолуције и више мотива"
+msgstr "- Посебно развијене за штампу више мотива у високој резолуцији"
 
 msgid "- Excellent resistance to moisture and solvents"
 msgstr "- Одлична отпорност на влагу и раствараче"
@@ -2336,7 +2336,7 @@ msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. M
 msgstr "Навлака за монтажу клишеа обострано лепљивим амортизационим тракама. Израђена је од стаклених влакана за најмањи рапорт штампе на трну машине или носачу. Погодна је и за чување клишеа за поновљену штампу."
 
 msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
-msgstr "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
+msgstr "0,7–1,9 mm (0,028″–0,075″)"
 
 msgid "90 Shore D"
 msgstr "90 Shore D"
@@ -2348,10 +2348,10 @@ msgid "AMS 87 PSI"
 msgstr "AMS 87 PSI"
 
 msgid "The first and unique polyurethane gapless sleeve designed for roto-offset printing presses with sleeves configuration with superior print quality, longevity and product’s reliability."
-msgstr "Прва и јединствена бешавна полиуретанска навлака за ротационе офсетне машине са навлакама пружа одличан квалитет отиска, дуг век трајања и поузданост."
+msgstr "Прва и јединствена бешавна полиуретанска навлака за ротационе офсет машине које користе навлаке. Одликује се одличним квалитетом отиска, дугим веком трајања и поузданошћу."
 
 msgid "New materials have been selected to compete to the highest levels of quality with final printed images in high definition thanks to a perfect dot gain and to achieve the best production efficiency."
-msgstr "Нови материјали изабрани су за врхунски квалитет отиска високе резолуције уз оптималан прираст растерске тачке и највећу могућу ефикасност производње."
+msgstr "Изабрани материјали омогућавају отисак високе резолуције уз оптималан прираст растерске тачке и највећу могућу ефикасност производње."
 
 msgid "- Dot gain according OEM’s specs (no need of new and specific calibration of the machine)"
 msgstr "- Прираст растерске тачке према спецификацијама произвођача машине (OEM), без потребе за додатном калибрацијом"
@@ -2375,22 +2375,22 @@ msgid "Max Printing:"
 msgstr "Највећи рапорт штампе:"
 
 msgid "1240 [mm] - 48.8\""
-msgstr "1240 [mm] - 48.8\""
+msgstr "1240 mm (48.8″)"
 
 msgid "Max paper width:"
 msgstr "Највећа ширина папира:"
 
 msgid "2860 [mm] - 112.6\""
-msgstr "2860 [mm] - 112.6\""
+msgstr "2860 mm (112.6″)"
 
 msgid "Thickness OEM specifications:"
 msgstr "Дебљина према спецификацијама произвођача машине:"
 
 msgid "2 - 2,34 - 2,46 - 2,67 [mm] - 0.078\" - 0.092\" - 0.097\" - 0.105\""
-msgstr "2 - 2,34 - 2,46 - 2,67 [mm] - 0.078\" - 0.092\" - 0.097\" - 0.105\""
+msgstr "2 / 2,34 / 2,46 / 2,67 mm (0,078″ / 0,092″ / 0,097″ / 0,105″)"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.025 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Прецизно брушена спољашња површина (Ra=0,8) с укупним радијалним бацањем T.I.R. < 0,025 [mm] при мерењу на трну с T.I.R. ≤ 0,005 [mm]"
+msgstr "Прецизно брушена спољашња површина (Ra = 0,8) с укупним радијалним бацањем T.I.R. < 0,025 mm при мерењу на трну с T.I.R. ≤ 0,005 mm"
 
 msgid "Tested for use of heatset solvents, Fogra approved – store original packaging or vertical position"
 msgstr "Испитано за употребу с растварачима за heatset штампу, уз одобрење института Fogra. Чувајте у оригиналној амбалажи или у усправном положају."
@@ -2399,13 +2399,13 @@ msgid "Compressed air for sleeve assembly"
 msgstr "Компримовани ваздух за монтажу навлаке"
 
 msgid "Max 6 [bar] - 87 PSI"
-msgstr "Највише 6 [bar] - 87 PSI"
+msgstr "Највише 6 bar (87 psi)"
 
 msgid "Black sleeve"
 msgstr "Black sleeve"
 
 msgid "Plate mounting sleeve for use on roto-offset presses with variable format in the printing range 14” – 32” especially designed for label and narrow web printing."
-msgstr "Навлака за монтажу штампарске плоче на ротационим офсетним машинама променљивог формата у распону од 14” до 32”, посебно развијена за штампу етикета и штампу на уској траци."
+msgstr "Навлака за монтажу штампарске плоче на ротационим офсет машинама променљивог формата за штампу етикета и штампу на уској траци. Пре наручивања проверите са нама потребан рапорт штампе за вашу машину."
 
 msgid "The sleeves are totally encapsulated in fibreglass with an external layer of special polyurethane PU Everstat. The high thickness PU layer of the Lito Black Plate Sleeve has the special offset plate holding configuration to allow the installation of the aluminum offset plate."
 msgstr "Навлаке су у целости обавијене стакленим влакнима са спољашњим слојем посебног полиуретана PU Everstat. Дебели слој PU-а на моделу Lito Black Plate Sleeve има посебан систем прихвата за монтажу алуминијумске офсетне плоче."
@@ -2417,7 +2417,7 @@ msgid "Min/Max Printing repeat:"
 msgstr "Мин./макс. рапорт штампе:"
 
 msgid "400 - 1000 [mm] // 15.748\" - 39.37\""
-msgstr "400 - 1000 [mm] // 15.748\" - 39.37\""
+msgstr "400–1000 mm (15,748″–39,37″)"
 
 msgid "Protection steel ring with integrated register notch"
 msgstr "Челични заштитни прстен с уграђеним жлебом за регистар"
@@ -2426,16 +2426,16 @@ msgid "75 Shore D PU Everstat"
 msgstr "75 Shore D PU Everstat"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Прецизно брушена спољашња површина (Ra=0,8) с укупним радијалним бацањем T.I.R. < 0,02 [mm] при мерењу на трну с T.I.R. ≤ 0,005 [mm]"
+msgstr "Прецизно брушена спољашња површина (Ra = 0,8) с укупним радијалним бацањем T.I.R. < 0,02 mm при мерењу на трну с T.I.R. ≤ 0,005 mm"
 
 msgid "Glass Blanket"
 msgstr "Glass Blanket"
 
 msgid "Blanket mounting sleeve for use on roto-offset presses with variable printing (range 14\"- 32\"). The sleeve is totally encapsulated in fiberglass with an external layer of epoxy resin guaranteeing a perfect dimensional stability over time and excellent chemical resistance against solvents and humidity."
-msgstr "Навлака за монтажу офсетне гуме на ротационим офсетним машинама променљивог формата (14\" – 32\"). У целости је обавијена стакленим влакнима са спољашњим слојем епоксидне смоле који осигурава дуготрајну димензијску стабилност те одличну хемијску отпорност на раствараче и влагу."
+msgstr "Навлака за монтажу офсетне гуме на ротационим офсетним машинама променљивог формата (14″–32″). У целости је обавијена стакленим влакнима са спољашњим слојем епоксидне смоле који осигурава дуготрајну димензијску стабилност те одличну хемијску отпорност на раствараче и влагу."
 
 msgid "Over the external surface is made an horizontal line as a reference for blanket mounting. The protection steel ring integrates the register notch."
-msgstr "На спољашњој је површини водоравна референтна линија за монтажу офсетне гуме. У челични заштитни прстен уграђен је жлеб за регистар."
+msgstr "На спољашњој је површини хоризонтална референтна линија за монтажу офсетне гуме. У челични заштитни прстен уграђен је жлеб за регистар."
 
 msgid "Yellow (Fibreglass)"
 msgstr "Жута (стаклена влакна)"
@@ -2456,64 +2456,64 @@ msgid "Rubber-coated roller - Min/Max diameter:"
 msgstr "Гумирани ваљак – мин./макс. пречник:"
 
 msgid "35 - 550 [mm] // 1.373\" - 21.569\""
-msgstr "35 - 550 [mm] // 1.373\" - 21.569\""
+msgstr "35–550 mm"
 
 msgid "Rubber-coated roller - Min / Max length including pins:"
 msgstr "Гумирани ваљак – мин./макс. дужина с рукавцима:"
 
 msgid "150 - 5.000 [mm] // 5.882\" - 196.078\""
-msgstr "150 - 5.000 [mm] // 5.882\" - 196.078\""
+msgstr "150–5000 mm"
 
 msgid "Sleeve - Min/Max diameter:"
 msgstr "Навлака – мин./макс. пречник:"
 
 msgid "80 - 450 [mm] // 3.137 - 17.647\""
-msgstr "80 - 450 [mm] // 3.137 - 17.647\""
+msgstr "80–450 mm"
 
 msgid "Sleeve - Min/Max length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Навлака – мин./макс. дужина уз толеранцију UNI:ISO 2768T1m:"
 
 msgid "350 - 3500 [mm] // 13.725\" - 137.255\""
-msgstr "350 - 3500 [mm] // 13.725\" - 137.255\""
+msgstr "350–3500 mm"
 
 msgid "Coating thickness:"
 msgstr "Дебљина облоге:"
 
 msgid "5 - 35 [mm] // 0.197\" - 1.373\""
-msgstr "5 - 35 [mm] // 0.197\" - 1.373\""
+msgstr "5–35 mm"
 
 msgid "Min coating thickness to guarantee after grinding:"
 msgstr "Најмања гарантована дебљина облоге након брушења:"
 
 msgid "5 [mm] // 0.197\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
-msgstr "5 [mm] // 0.197\" – купац треба да наведе најмању меру након брушења према могућностима подешавања штампарске машине"
+msgstr "5 mm – купац треба да наведе најмању меру након брушења према могућностима подешавања штампарске машине"
 
 msgid "Surface hardness - Tolerance +/-3 Shore A:"
-msgstr "Површинска тврдоћа – толеранција ±3 Shore A:"
+msgstr "Површинска тврдоћа – толеранција ± 3 Shore A:"
 
 msgid "50 - 90 Shore A"
-msgstr "50 - 90 Shore A"
+msgstr "50–90 Shore A"
 
 msgid "Maximum resistance to pressure:"
 msgstr "Највеће дозвољено притисно оптерећење:"
 
 msgid "25 [Kg/cm]"
-msgstr "25 [Kg/cm]"
+msgstr "25 kg/cm"
 
 msgid "< 1 MOhm"
-msgstr "< 1 MOhm"
+msgstr "< 1 MΩ"
 
 msgid "12 - 20 [bar] // 174 - 290 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
-msgstr "12 - 20 [bar] // 174 - 290 PSI. Најмањи проток 700 [l/min] уз слободни пречник довода ваздуха D ≥ 8 [mm]"
+msgstr "12–20 bar (174–290 psi). Најмањи проток 700 l/min уз слободни пречник довода ваздуха D ≥ 8 mm"
 
 msgid "Maximum temperature resistance:"
 msgstr "Највећа дозвољена температура:"
 
 msgid "140 °C - 284 °F"
-msgstr "140 °C - 284 °F"
+msgstr "140 °C (284 °F)"
 
 msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.03 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
-msgstr "Прецизно брушена спољашња површина (Ra=0,8) с укупним радијалним бацањем T.I.R. < 0,03 [mm] при мерењу на трну с T.I.R. ≤ 0,005 [mm]"
+msgstr "Прецизно брушена спољашња површина (Ra = 0,8) с укупним радијалним бацањем T.I.R. < 0,03 mm при мерењу на трну с T.I.R. ≤ 0,005 mm"
 
 msgid "Resistance to chemicals:"
 msgstr "Хемијска отпорност:"
@@ -2525,7 +2525,7 @@ msgid "A-EU RED"
 msgstr "A-EU RED"
 
 msgid "Special elastomer for coating rubber impression rollers with aliphatic solvents based inks and high printing pressure (up to 50 [Kg/cm]) on paper, cardboard, laminated substrates and aluminum; highly resistant to the edge cuts."
-msgstr "Посебан еластомер за гумирање притисних ваљака за рад с бојама на бази алифатских растварача и високим притиском у штампи (до 50 [Kg/cm]) на папиру, картону, вишеслојним подлогама и алуминијуму. Изузетно отпоран на зарезивање ивицама материјала."
+msgstr "Посебан еластомер за гумирање притисних ваљака за штампу бојама на бази алифатских растварача при високом притиску (до 50 kg/cm). Користи се за штампу на папиру, картону, вишеслојним подлогама и алуминијуму. Изузетно је отпоран на зарезивање ивицама материјала."
 
 msgid "Cleaning with gasoline or with a blend of 100% Ethyl alcool."
 msgstr "Чишћење бензином или 100-процентним етанолом."
@@ -2537,22 +2537,22 @@ msgid "Sleeve - Min / Max diameter:"
 msgstr "Навлака – мин./макс. пречник:"
 
 msgid "80 - 450 [mm] // 3.137\" - 17.647\""
-msgstr "80 - 450 [mm] // 3.137\" - 17.647\""
+msgstr "80–450 mm"
 
 msgid "Sleeve - Min / Max length - Tolerance UNI:ISO 2768T1m:"
 msgstr "Навлака – мин./макс. дужина уз толеранцију UNI:ISO 2768T1m:"
 
 msgid "Surface hardness - Tolerance +-3 Shore A:"
-msgstr "Површинска тврдоћа – толеранција ±3 Shore A:"
+msgstr "Површинска тврдоћа – толеранција ± 3 Shore A:"
 
 msgid "60 - 90 Shore A"
-msgstr "60 - 90 Shore A"
+msgstr "60–90 Shore A"
 
 msgid "50 [Kg/cm]"
-msgstr "50 [Kg/cm]"
+msgstr "50 kg/cm"
 
 msgid "120 °C - 248 °F"
-msgstr "120 °C - 248 °F"
+msgstr "120 °C (248 °F)"
 
 msgid "Gasolines - Alcohol - Oil"
 msgstr "Бензини – алкохол – уље"
@@ -2561,7 +2561,7 @@ msgid "Silicone"
 msgstr "Силикон"
 
 msgid "Silicone elastomer particularly indicated where non-stick properties are required. Suitable for extrusion coating, hot melt, cold seal and wax coating. It can work up to 200 °C temperature. Cleaning with 100% Ethyl alcool."
-msgstr "Силиконски еластомер посебно погодан за примене у којима треба спречити лепљење. Погодан за екструзијско премазивање, наношење топлотопивих лепкова, лепкова за хладно заптивање и воска. Радна температура до 200 °C. Чишћење 100-процентним етанолом."
+msgstr "Силиконски еластомер за примене у којима је важно спречити лепљење. Погодан је за екструзионо премазивање и наношење топлотопивих лепкова, лепкова за хладно заптивање и воска. Радна температура до 200 °C. Чишћење 100-процентним етанолом."
 
 msgid "White - Red"
 msgstr "Бела – црвена"
@@ -2570,19 +2570,19 @@ msgid "Rubber-coated roller - Min/Max length including pins:"
 msgstr "Гумирани ваљак – мин./макс. дужина с рукавцима:"
 
 msgid "12 [mm] // 4.72\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
-msgstr "12 [mm] // 4.72\" – купац треба да наведе најмању меру након брушења према могућностима подешавања штампарске машине"
+msgstr "12 mm – купац треба да наведе најмању меру након брушења према могућностима подешавања штампарске машине"
 
 msgid "Surface hardness - Tolerance +/-5 Shore A:"
-msgstr "Површинска тврдоћа – толеранција ±5 Shore A:"
+msgstr "Површинска тврдоћа – толеранција ± 5 Shore A:"
 
 msgid "40 - 90 Shore A"
-msgstr "40 - 90 Shore A"
+msgstr "40–90 Shore A"
 
 msgid "10 [Kg/cm]"
-msgstr "10 [Kg/cm]"
+msgstr "10 kg/cm"
 
 msgid "200 °C - 392 °F"
-msgstr "200 °C - 392 °F"
+msgstr "200 °C (392 °F)"
 
 msgid "Alcohol - Ethyl acetate - Water - Ozone"
 msgstr "Алкохол – етил-ацетат – вода – озон"
@@ -2591,25 +2591,25 @@ msgid "PU"
 msgstr "PU"
 
 msgid "Technopolymer designed to spread solventless glue and silicon (hardness 65 ShA) and available also in anti-static construction.Cleaning with gasoline or with a blend of 80% Ethyl alcool and 20% ethyl Acetate."
-msgstr "Технички полимер за наношење лепка без растварача и силикона (тврдоћа 65 ShA), доступан и у антистатичкој изведби. Чишћење бензином или мешавином 80 % етанола и 20 % етил-ацетата."
+msgstr "Технички полимер за наношење силикона и лепка без растварача (тврдоћа 65 Shore A), доступан и у антистатичкој варијанти. Чишћење бензином или мешавином 80 % етанола и 20 % етил-ацетата."
 
 msgid "Colour"
 msgstr "Боја"
 
 msgid "Surface hardness - Tolerance +/-3:"
-msgstr "Површинска тврдоћа – толеранција ±3:"
+msgstr "Површинска тврдоћа – толеранција ± 3:"
 
 msgid "50 - 95 Shore A"
-msgstr "50 - 95 Shore A"
+msgstr "50–95 Shore A"
 
 msgid "90 °C - 194 °F"
-msgstr "90 °C - 194 °F"
+msgstr "90 °C (194 °F)"
 
 msgid "Gasolines - Oils - Water - Isocyanate - Ozone"
 msgstr "Бензини – уља – вода – изоцијанат – озон"
 
 msgid "Printing sleeves and sleeve coverings for flexography, offset, rotogravure and lamination. Explore designs, dimensions and application requirements."
-msgstr "Штампарске навлаке и облоге за флексо штампу, офсет штампу, дубоку штампу и каширање. Истражите изведбе, димензије и захтеве примене."
+msgstr "Штампарске навлаке и облоге за флексо, офсет и дубоку штампу и каширање. Погледајте варијанте, димензије и услове примене."
 
 msgid "uvex lifestyle sunglasses"
 msgstr "Сунчане наочаре uvex за сваки дан"
@@ -2630,7 +2630,7 @@ msgid "uvex LGL 45"
 msgstr "uvex LGL 45"
 
 msgid "uvex LGL 39. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Јавите нам се како бисмо проверили које су изведбе, сочива и величине тренутно доступне те како вам оквир пристаје."
+msgstr "Јавите нам се како бисмо проверили које су варијанте, сочива и величине тренутно доступне те како вам оквир пристаје."
 
 msgid "Ask about availability"
 msgstr "Проверите доступност"
@@ -2639,19 +2639,19 @@ msgid "uvex LGL 49 P"
 msgstr "uvex LGL 49 P"
 
 msgid "The uvex lgl 49 P has the classic silhouette so typical of sunglasses and a narrow, elegant fit. The uvex polavision® lenses absorb diffuse light."
-msgstr "Модел uvex lgl 49 P спаја класичне линије сунчаних наочара с уским, елегантним оквиром. Сочива uvex polavision® упијају распршену светлост."
+msgstr "Модел uvex LGL 49 P спаја класичне линије сунчаних наочара с уским, елегантним оквиром. Сочива uvex polavision® упијају распршену светлост."
 
 msgid "uvex esntl urban"
 msgstr "uvex esntl urban"
 
 msgid "The answer is the uvex esntl urban model. We’ve integrated ocean waste material into the frame. It’s developed with the future in mind while ideal for stylish protection."
-msgstr "У оквир модела uvex esntl urban уграђен је материјал добијен од отпада из оцеана. Ове наочаре пружају заштиту са стилом, уз мисао на будућност."
+msgstr "У оквир модела uvex esntl urban уграђен је материјал добијен од отпада из океана. Ове наочаре пружају заштиту са стилом, уз мисао на будућност."
 
 msgid "uvex LGL 43"
 msgstr "uvex LGL 43"
 
 msgid "Out and about around town, outside cafés, barbecues with friends. Our uvex lgl 43 is the perfect summer accessory."
-msgstr "За шетњу градом, кафу на тераси или роштиљ с пријатељима, uvex lgl 43 савршен је летњи додатак."
+msgstr "За шетњу градом, кафу на тераси или роштиљ с пријатељима, uvex LGL 43 савршен је летњи додатак."
 
 msgid "uvex LGL 51"
 msgstr "uvex LGL 51"
@@ -2663,7 +2663,7 @@ msgid "uvex LGL 39"
 msgstr "uvex LGL 39"
 
 msgid "When your sunglasses need to make you look cool in the city, at the beach or hiking in the mountains, choose uvex lgl 39."
-msgstr "За препознатљив стил у граду, на плажи или планинарењу изаберите сунчане наочаре uvex lgl 39."
+msgstr "За препознатљив стил у граду, на плажи или планинарењу изаберите сунчане наочаре uvex LGL 39."
 
 msgid "Download the catalogue"
 msgstr "Преузмите каталог"
@@ -2684,7 +2684,7 @@ msgid "uvex sportstyle spectacles"
 msgstr "Заштитне наочаре uvex sportstyle"
 
 msgid "uvex megasonic goggles. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Јавите нам се како бисмо проверили које су изведбе, сочива и величине тренутно доступне те како вам оквир пристаје."
+msgstr "Јавите нам се како бисмо проверили које су варијанте, сочива и величине тренутно доступне те како вам оквир пристаје."
 
 msgid "uvex pheos cx2 glasses"
 msgstr "Наочаре uvex pheos cx2"
@@ -2696,7 +2696,7 @@ msgid "uvex suXXeed spectacles"
 msgstr "Заштитне наочаре uvex suXXeed"
 
 msgid "uvex suXXeed offers all-day protection at work and in a wide range of other situations. The dynamic look, perfect-fit frame geometry and comfortable side arms leave nothing to be desired. Comfort and protection guaranteed."
-msgstr "Модел uvex suXXeed пружа целодневну заштиту на раду и у бројним другим ситуацијама. Динамичан дизајн, облик оквира који одлично пристаје и удобне ручкице осигуравају удобност и заштиту."
+msgstr "Модел uvex suXXeed пружа целодневну заштиту на раду и у бројним другим ситуацијама. Ергономски обликован оквир и ручкице обезбеђују удобно пристајање."
 
 msgid "uvex ultrasonic planet goggles"
 msgstr "Затворене наочаре uvex ultrasonic planet"
@@ -2732,7 +2732,7 @@ msgid "uvex Jakk+ IAS"
 msgstr "uvex Jakk+ IAS"
 
 msgid "uvex downhill 2000 S CV. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Јавите нам се како бисмо проверили које су изведбе, сочива и величине тренутно доступне те како вам оквир пристаје."
+msgstr "Јавите нам се како бисмо проверили које су варијанте, сочива и величине тренутно доступне те како вам оквир пристаје."
 
 msgid "uvex downhill 2100 CV"
 msgstr "uvex downhill 2100 CV"
@@ -2744,7 +2744,7 @@ msgid "uvex epic ATTRACT"
 msgstr "uvex epic ATTRACT"
 
 msgid "If you’re looking for the ultimate in high-end ski goggles with fascinating functions and a super-cool look, you just found them. That’s because the uvex epic ATTRACT outperform anything that was technically or functionally feasible up to now."
-msgstr "Тражите врхунске скијашке наочаре с напредним карактеристикама и упечатљивим дизајном? Модел uvex epic ATTRACT помиче границе досадашњих техничких и функционалних могућности."
+msgstr "Тражите врхунске скијашке наочаре с напредним карактеристикама и упечатљивим дизајном? Модел uvex epic ATTRACT помера границе досадашњих техничких и функционалних могућности."
 
 msgid "uvex xcitd CV"
 msgstr "uvex xcitd CV"
@@ -2780,7 +2780,7 @@ msgid "uvex sportstyle 237"
 msgstr "uvex sportstyle 237"
 
 msgid "uvex mtn perform s. Contact us to confirm the available version, frame fit, lens or size options, and current availability."
-msgstr "Јавите нам се како бисмо проверили које су изведбе, сочива и величине тренутно доступне те како вам оквир пристаје."
+msgstr "Јавите нам се како бисмо проверили које су варијанте, сочива и величине тренутно доступне те како вам оквир пристаје."
 
 msgid "uvex athletic CV bike"
 msgstr "uvex athletic CV bike"
@@ -2810,7 +2810,7 @@ msgid "uvex mtn perform s"
 msgstr "uvex mtn perform s"
 
 msgid "Our XXL shield even works for narrower faces. That’s because we’ve produced our large outdoor glasses in a narrower model. The result: our uvex mtn perform small gives you all the advantages of large outdoor glasses but in a smaller form factor. They offer excellent protection against UV rays, fit well and ensure perfect vision."
-msgstr "И на ужем лицу можете уживати у предностима панорамског сочива XXL. Модел uvex mtn perform small ужа је изведба наших великих наочара за активности на отвореном. Одлично штити од UV зрака, добро пристаје и пружа јасан поглед."
+msgstr "И на ужем лицу можете уживати у предностима панорамског сочива XXL. Модел uvex mtn perform small ужа је варијанта наших великих наочара за активности на отвореном. Одлично штити од UV зрака, добро пристаје и пружа јасан поглед."
 
 msgid "Explore uvex sports eyewear for cycling, running and outdoor activities. Ask about lens options, fit and current model availability."
 msgstr "Истражите спортске наочаре uvex за бициклизам, трчање и активности на отвореном. Проверите могућности избора сочива, пристајање и доступност модела."
@@ -2867,7 +2867,7 @@ msgid "THE CONNECTION"
 msgstr "СПОЈ"
 
 msgid "The connection between the prepared core and its covering. The bonding system is chosen to suit the core, covering material and manufacturing process."
-msgstr "Спој између припремљеног језгра и облоге. Систем везивања се бира према језгру, материјалу облоге и поступку производње."
+msgstr "Везни слој повезује припремљено језгро и облогу. Систем везивања бирамо према врсти језгра, материјалу облоге и поступку производње."
 
 msgid "LAYER 02"
 msgstr "СЛОЈ 02"
@@ -2876,7 +2876,7 @@ msgid "THE FOUNDATION"
 msgstr "НОСЕЋА КОНСТРУКЦИЈА"
 
 msgid "The structural foundation of the roller. Its dimensions, journals and condition are part of the specification for a new covering or refurbishment."
-msgstr "Челично језгро је носећи део ваљка. При изради нове облоге или обнови ваљка у спецификацију се уносе димензије и стање језгра и рукаваца."
+msgstr "Челично језгро је носећи део ваљка. При изради нове облоге или обнови ваљка у спецификацији наводимо димензије језгра и стање језгра и рукаваца."
 
 msgid "LAYER 01"
 msgstr "СЛОЈ 01"
@@ -2885,10 +2885,10 @@ msgid "Sleeve covering"
 msgstr "Облога навлаке"
 
 msgid "The outer working surface of a covered sleeve. The covering material, finished diameter and surface finish are specified for the printing or coating application."
-msgstr "Спољашња радна површина обложене навлаке. Материјал облоге, завршни пречник и обрада површине одређују се према захтевима штампе или премазивања."
+msgstr "Облога чини спољашњу радну површину навлаке. Материјал облоге, завршни пречник и обраду површине одређујемо према захтевима штампе или премазивања."
 
 msgid "The interface between the sleeve body and its covering. The bonding system must suit the sleeve construction and the covering process; the illustrated arrangement is an example."
-msgstr "Спој између тела навлаке и облоге. Систем везивања мора одговарати конструкцији навлаке и поступку облагања. Приказана изведба служи као пример."
+msgstr "Везни слој повезује тело навлаке и облогу. Систем везивања мора одговарати конструкцији навлаке и поступку облагања. Приказана варијанта служи као пример."
 
 msgid "THE HOLLOW CARRIER"
 msgstr "ШУПЉИ НОСАЧ"
@@ -2903,10 +2903,10 @@ msgid "Select"
 msgstr "Изаберите"
 
 msgid "Explore a covered sleeve: a hollow body, bonding interface and working surface."
-msgstr "Истражите обложену навлаку, њено шупље тело, везни слој и радну површину."
+msgstr "Погледајте како је израђена обложена навлака. Истражите шупље тело, везни слој и радну површину."
 
 msgid "Explore a covered roller: a steel core, bonding layer and working surface."
-msgstr "Истражите обложени ваљак, његово челично језгро, везни слој и радну површину."
+msgstr "Погледајте како је израђен обложени ваљак. Истражите челично језгро, везни слој и радну површину."
 
 msgid "SLEEVE CROSS-SECTION"
 msgstr "ПРЕСЕК НАВЛАКЕ"
@@ -2969,7 +2969,10 @@ msgid "Enquiry form in English"
 msgstr "Образац за упит на енглеском језику"
 
 msgid "Send an email"
-msgstr "Пошаљите имејл"
+msgstr "Пошаљите е-поруку"
 
 msgid "We manufacture and refurbish industrial rollers."
 msgstr "Производимо и обнављамо индустријске ваљке."
+
+msgid "14\" - 30\""
+msgstr "Потребна је потврда за вашу машину"

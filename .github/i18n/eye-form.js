@@ -11,16 +11,16 @@
   };
   const translations = {
     en: {
-      title:'Safety glasses', intro:'For one pair or a whole team, tell us about the job and the fit you need.',
-      order:'Glasses and quantity', job:'At work', delivery:'Fitting and delivery', contact:'Contact details', regular:'Other products',
-      model:'Preferred model', any:'Help me choose', quantity:'Pairs', rxCount:'Prescription pairs', optional:'If known',
-      prescription:'Glasses', lens:'Prescription lens type', use:'Work environment', protection:'Hazards and features', fitting:'Preferred fitting', timing:'Requested timing',
-      multi:'Select all that apply.', minimum:'A mixed order needs at least two pairs.', range:'Enter fewer prescription pairs than the total.',
+      title:'Safety glasses', intro:'Tell us about the work and how the glasses should fit, whether you need one pair or enough for a whole team.',
+      order:'Glasses and quantities', job:'Working conditions', delivery:'Fitting and delivery', contact:'Contact details', regular:'Other products',
+      model:'Preferred model', any:'Help me choose', quantity:'Number of pairs', rxCount:'Pairs with prescription lenses', optional:'If known',
+      prescription:'Type of glasses', lens:'Prescription lens type', use:'Work environment', protection:'Hazards and features', fitting:'Preferred fitting option', timing:'When do you need the glasses?',
+      multi:'Select all that apply.', minimum:'For a mixed order, enter at least two pairs.', range:'The number of prescription pairs must be less than the total number of pairs.',
       options:{
         prescription:['Prescription','Non-prescription','Both','Not sure yet'],
-        lens:['Single vision','Progressive','Bifocal','Office / intermediate','Multiple lens types','Please advise'],
+        lens:['Single vision','Progressive','Bifocal','Office or intermediate distance','Multiple lens types','Please advise'],
         use:['Production','Maintenance','Laboratory','Construction','Warehouse','Outdoor work','Other','To be confirmed'],
-        protection:['Flying particles','Dust','Splashes','Sun / UV','Anti-fog','Scratch resistance','Fit with other PPE'],
+        protection:['Flying particles','Dust','Splashes','Sun / UV','Anti-fog','Scratch resistance','Compatibility with other PPE'],
         fitting:['On-site team fitting','At an optician','Try sample frames','Repeat order','Please advise'],
         timing:['As soon as possible','Within a month','Within three months','Annual supply','Planning only','Flexible']
       }
@@ -28,7 +28,7 @@
     hr: {
       title:'Zaštitne naočale', intro:'Trebate jedan par ili naočale za cijeli tim? Odaberite uvjete rada i kako želite isprobati okvire.',
       order:'Naočale i količina', job:'Uvjeti rada', delivery:'Isprobavanje i isporuka', contact:'Kontaktni podaci', regular:'Ostali proizvodi',
-      model:'Željeni model', any:'Trebam preporuku', quantity:'Broj pari', rxCount:'Broj pari s dioptrijom', optional:'Ako je poznato',
+      model:'Željeni model', any:'Trebam preporuku', quantity:'Broj pari', rxCount:'Od toga s dioptrijom', optional:'Ako je poznato',
       prescription:'Vrsta naočala', lens:'Vrsta dioptrijskih leća', use:'Radno okruženje', protection:'Rizici i svojstva', fitting:'Način isprobavanja', timing:'Željeni rok',
       multi:'Možete odabrati više opcija.', minimum:'Za obje vrste trebaju barem dva para.', range:'Broj pari s dioptrijom mora biti manji od ukupnog broja pari.',
       options:{
@@ -44,7 +44,7 @@
       title:'Occhiali protettivi', intro:'Per un paio o per tutta la squadra, indicaci le condizioni di lavoro e come preferisci provare le montature.',
       order:'Occhiali e quantità', job:'Condizioni di lavoro', delivery:'Prova e consegna', contact:'Recapiti', regular:'Altri prodotti',
       model:'Modello preferito', any:'Vorrei un consiglio', quantity:'Numero di paia', rxCount:'Paia con lenti graduate', optional:'Se noto',
-      prescription:'Occhiali', lens:'Tipo di lenti graduate', use:'Ambiente di lavoro', protection:'Rischi e caratteristiche', fitting:'Modalità di prova', timing:'Periodo richiesto',
+      prescription:'Tipo di occhiali', lens:'Tipo di lenti graduate', use:'Ambiente di lavoro', protection:'Rischi e caratteristiche', fitting:'Modalità di prova', timing:'Periodo richiesto',
       multi:'Puoi selezionare più opzioni.', minimum:'Per entrambi i tipi servono almeno due paia.', range:'Il numero di paia con lenti graduate deve essere inferiore al totale.',
       options:{
         prescription:['Graduati','Non graduati','Entrambi','Da definire'],
@@ -73,11 +73,11 @@
     zh: {
       title:'防护眼镜', intro:'无论是个人还是整个团队采购，请选择工作环境和试戴方式。',
       order:'眼镜和数量', job:'工作条件', delivery:'试戴和交付', contact:'联系方式', regular:'其他产品',
-      model:'首选型号', any:'请帮我选择', quantity:'眼镜数量（副）', rxCount:'其中有度数的数量（副）', optional:'如已知',
+      model:'首选型号', any:'请帮我选择', quantity:'眼镜数量（副）', rxCount:'其中配有度数的眼镜（副）', optional:'如已知',
       prescription:'眼镜类型', lens:'矫正镜片类型', use:'工作环境', protection:'风险和功能', fitting:'试戴方式', timing:'需求时间',
       multi:'可多选。', minimum:'选择两种类型时至少需要两副眼镜。', range:'有度数的眼镜数量必须少于总数。',
       options:{
-        prescription:['有度数','平光','两种都要','待定'],
+        prescription:['有度数的防护眼镜','平光防护眼镜','两种都要','待定'],
         lens:['单光','渐进多焦点','双光','办公 / 中距离','多种镜片','请提供建议'],
         use:['生产','维修','实验室','施工现场','仓库','户外作业','其他','待定'],
         protection:['飞溅颗粒','粉尘','液体飞溅','阳光 / 紫外线','防雾','耐刮擦','兼容其他防护装备'],
@@ -88,8 +88,8 @@
     fr: {
       title:'Lunettes de protection', intro:'Pour une paire ou toute une équipe, précisez vos conditions de travail et vos préférences d’essayage.',
       order:'Lunettes et quantité', job:'Conditions de travail', delivery:'Essayage et livraison', contact:'Coordonnées', regular:'Autres produits',
-      model:'Modèle souhaité', any:'Aidez-moi à choisir', quantity:'Nombre de paires', rxCount:'Dont paires avec correction', optional:'Si connu',
-      prescription:'Lunettes', lens:'Type de verres correcteurs', use:'Environnement de travail', protection:'Risques et caractéristiques', fitting:'Mode d’essayage', timing:'Délai souhaité',
+      model:'Modèle souhaité', any:'Aidez-moi à choisir', quantity:'Nombre de paires', rxCount:'Dont paires de lunettes correctrices', optional:'Si connu',
+      prescription:'Type de lunettes', lens:'Type de verres correcteurs', use:'Environnement de travail', protection:'Risques et caractéristiques', fitting:'Mode d’essayage', timing:'Délai souhaité',
       multi:'Plusieurs choix possibles.', minimum:'Prévoyez au moins deux paires pour les deux types.', range:'Le nombre de paires avec correction doit être inférieur au total.',
       options:{
         prescription:['Avec correction','Sans correction','Les deux','À définir'],
@@ -101,11 +101,11 @@
       }
     },
     es: {
-      title:'Gafas de seguridad', intro:'Para un par o para todo el equipo, indícanos las condiciones de trabajo y cómo prefieres probarte las monturas.',
+      title:'Gafas de seguridad', intro:'Tanto si necesita un par como si equipa a todo el personal, indique las condiciones de trabajo y cómo prefiere realizar la prueba de monturas.',
       order:'Gafas y cantidad', job:'Condiciones de trabajo', delivery:'Prueba y entrega', contact:'Datos de contacto', regular:'Otros productos',
-      model:'Modelo preferido', any:'Ayúdame a elegir', quantity:'Número de pares', rxCount:'Pares graduados', optional:'Si se conoce',
-      prescription:'Gafas', lens:'Tipo de lentes graduadas', use:'Entorno de trabajo', protection:'Riesgos y características', fitting:'Modalidad de prueba', timing:'Plazo deseado',
-      multi:'Puedes elegir varias opciones.', minimum:'Se necesitan al menos dos pares para ambos tipos.', range:'Los pares graduados deben ser menos que el total.',
+      model:'Modelo preferido', any:'Necesito ayuda para elegir', quantity:'Número de pares', rxCount:'Pares graduados', optional:'Si se conoce',
+      prescription:'Tipo de gafas', lens:'Tipo de lentes graduadas', use:'Entorno de trabajo', protection:'Riesgos y características', fitting:'Modalidad de prueba', timing:'Plazo deseado',
+      multi:'Puede elegir varias opciones.', minimum:'Se necesitan al menos dos pares para ambos tipos.', range:'Los pares graduados deben ser menos que el total.',
       options:{
         prescription:['Graduadas','Sin graduar','Ambos tipos','Por definir'],
         lens:['Monofocales','Progresivas','Bifocales','Oficina / distancia media','Varios tipos de lentes','Necesito asesoramiento'],
@@ -150,27 +150,27 @@
   const languages=['en','hr','it','de','zh','fr','es','pl','sr'];
   const wearerCopy={
     wear:'Wearer details (optional)|Podaci o korisnicima (neobavezno)|Dati di chi indossa gli occhiali (facoltativi)|Trägerdaten (optional)|佩戴者资料（选填）|Données des porteurs (facultatif)|Datos de los usuarios (opcional)|Dane użytkowników (opcjonalnie)|Подаци о корисницима (необавезно)',
-    skip:'Skip this section for a team estimate. You can send individual details later.|Za okvirnu ponudu za tim preskočite ovaj dio. Podatke za pojedine osobe možete poslati naknadno.|Per un preventivo di gruppo salta questa sezione. Puoi inviare i dati individuali in seguito.|Für ein Gruppenangebot können Sie diesen Abschnitt überspringen und die Daten später übermitteln.|团体估价可跳过此部分，个人资料可稍后提供。|Pour un devis de groupe, passez cette section. Les données individuelles peuvent être transmises plus tard.|Para un presupuesto de grupo, omite esta sección. Puedes facilitar los datos individuales más adelante.|Do wyceny grupowej pomiń tę sekcję. Dane poszczególnych osób możesz przesłać później.|За оквирну понуду за тим прескочите овај део. Податке за поједине особе можете послати накнадно.',
-    wearer:'Wearer|Korisnik|Persona|Person|佩戴者|Porteur|Usuario|Użytkownik|Корисник',
+    skip:'Skip this section for a team estimate. You can send individual details later.|Za okvirnu ponudu za tim preskočite ovaj dio. Podatke za pojedine osobe možete poslati naknadno.|Per un preventivo di gruppo salta questa sezione. Puoi inviare i dati individuali in seguito.|Für ein Gruppenangebot können Sie diesen Abschnitt überspringen und die Daten später übermitteln.|团体估价可跳过此部分，个人资料可稍后提供。|Pour un devis de groupe, passez cette section. Les données individuelles peuvent être transmises plus tard.|Para un presupuesto de grupo, omita esta sección. Puede facilitar los datos individuales más adelante.|Do wyceny grupowej pomiń tę sekcję. Dane poszczególnych osób możesz przesłać później.|За оквирну понуду за тим прескочите овај део. Податке за поједине особе можете послати накнадно.',
+    wearer:'Wearer|Korisnik|Persona|Brillenträger|佩戴者|Porteur|Usuario|Użytkownik|Корисник',
     add:'Add wearer|Dodajte korisnika|Aggiungi persona|Person hinzufügen|添加佩戴者|Ajouter un porteur|Añadir usuario|Dodaj osobę|Додајте корисника',
     remove:'Remove|Uklonite|Rimuovi|Entfernen|移除|Retirer|Quitar|Usuń|Уклоните',
     name:'Full name|Ime i prezime|Nome e cognome|Vor- und Nachname|姓名|Nom et prénom|Nombre y apellidos|Imię i nazwisko|Име и презиме',
     mode:'Prescription|Dioptrija|Prescrizione|Korrektionswerte|配镜处方|Ordonnance|Graduación|Recepta|Диоптрија',
-    later:'Name only / provide later|Samo ime / dioptrija naknadno|Solo nome / prescrizione più tardi|Nur Name / später einreichen|仅姓名，处方稍后提供|Nom seul / fournir plus tard|Solo nombre / enviar después|Tylko nazwisko i imię / później|Само име / диоптрија накнадно',
+    later:'Name only, prescription to follow|Samo ime i prezime, nalaz naknadno|Solo nome e cognome, prescrizione in seguito|Nur Name, Verordnung folgt|仅填写姓名，稍后提供处方|Nom et prénom, ordonnance à fournir plus tard|Solo nombre y apellidos, graduación más adelante|Tylko imię i nazwisko, recepta później|Само име и презиме, налаз накнадно',
     manual:'Enter values|Unesite vrijednosti|Inserisci i valori|Werte eingeben|手动输入|Saisir les valeurs|Introducir valores|Wpisz wartości|Унесите вредности',
     pdf:'Upload PDF|Priložite PDF|Allega PDF|PDF hochladen|上传 PDF|Joindre un PDF|Adjuntar PDF|Dodaj PDF|Приложите PDF',
     file:'Prescription PDF|Nalaz u PDF-u|Prescrizione in PDF|Verordnung als PDF|处方 PDF|Ordonnance en PDF|Receta en PDF|Recepta w PDF|Налаз у PDF-у',
-    limits:'Prescription only. One PDF per person, up to 15 PDFs and 10 MB combined.|Samo nalaz za naočale. Jedan PDF po osobi, najviše 15 PDF-ova i ukupno 10 MB.|Solo prescrizione per occhiali. Un PDF per persona, massimo 15 PDF e 10 MB complessivi.|Nur Brillenverordnung. Eine PDF pro Person, bis zu 15 PDFs und insgesamt 10 MB.|仅上传眼镜处方。每人一份，最多 15 份 PDF，合计不超过 10 MB。|Ordonnance de lunettes uniquement. Un PDF par personne, 15 PDF et 10 Mo en tout au maximum.|Solo receta de gafas. Un PDF por persona, máximo 15 PDF y 10 MB en total.|Tylko recepta na okulary. Jeden PDF na osobę, maks. 15 plików i łącznie 10 MB.|Само налаз за наочаре. Један PDF по особи, највише 15 PDF докумената и укупно 10 MB.',
+    limits:'Upload one prescription PDF per person. You can attach up to 15 PDFs with a combined size of 10 MB.|Samo nalaz za naočale. Jedan PDF po osobi, najviše 15 PDF-ova i ukupno 10 MB.|Solo prescrizione per occhiali. Un PDF per persona, massimo 15 PDF e 10 MB complessivi.|Nur Brillenverordnung. Eine PDF pro Person, bis zu 15 PDFs und insgesamt 10 MB.|仅上传眼镜处方。每人一份，最多 15 份 PDF，合计不超过 10 MB。|Ordonnance de lunettes uniquement. Un PDF par personne, 15 PDF et 10 Mo en tout au maximum.|Solo receta de gafas. Un PDF por persona, máximo 15 PDF y 10 MB en total.|Tylko recepta na okulary. Jeden PDF na osobę, maks. 15 plików i łącznie 10 MB.|Само налаз за наочаре. Један PDF по особи, највише 15 PDF докумената и укупно 10 MB.',
     right:'Right eye (OD)|Desno oko (OD)|Occhio destro (OD)|Rechtes Auge (OD)|右眼 (OD)|Œil droit (OD)|Ojo derecho (OD)|Prawe oko (OD)|Десно око (OD)',
     left:'Left eye (OS)|Lijevo oko (OS)|Occhio sinistro (OS)|Linkes Auge (OS)|左眼 (OS)|Œil gauche (OS)|Ojo izquierdo (OS)|Lewe oko (OS)|Лево око (OS)',
-    axis:'Axis °|Os °|Asse °|Achse °|轴位 °|Axe °|Eje °|Oś °|Оса °',
+    axis:'Axis (°)|Os (°)|Asse (°)|Achse (°)|轴位（°）|Axe (°)|Eje (°)|Oś (°)|Оса (°)',
     pd:'Total PD (mm)|Ukupni PD (mm)|DP totale (mm)|Gesamt-PD (mm)|总瞳距 (mm)|Écart pupillaire total (mm)|DP total (mm)|Łączne PD (mm)|Укупни PD (mm)',
     notes:'Prism, base or prescription notes|Prizma, baza ili napomena o dioptriji|Prisma, base o note sulla prescrizione|Prisma, Basis oder Hinweise zur Verordnung|棱镜、基底方向或处方说明|Prisme, base ou précisions sur l’ordonnance|Prisma, base o notas de la receta|Pryzmat, baza lub uwagi do recepty|Призма, база или напомена о диоптрији',
-    hint:'Copy the signs and values from your prescription. Enter pupil distance (PD) per eye or as a total if provided.|Prepišite predznake i vrijednosti s nalaza. Ako je naveden razmak zjenica (PD), unesite ga po oku ili ukupno.|Copia segni e valori dalla prescrizione. Se indicata, inserisci la distanza pupillare per occhio o totale.|Vorzeichen und Werte aus der Verordnung übernehmen. Falls angegeben, Pupillendistanz (PD) je Auge oder insgesamt eintragen.|请按处方填写正负号和数值。如有瞳距 (PD)，请填写单眼或总瞳距。|Recopiez les signes et valeurs de l’ordonnance. Si l’écart pupillaire est indiqué, renseignez-le par œil ou au total.|Copia los signos y valores de la receta. Si consta la distancia pupilar, indícala por ojo o como total.|Przepisz znaki i wartości z recepty. Rozstaw źrenic (PD) podaj dla każdego oka lub łącznie, jeśli go znasz.|Препишите предзнаке и вредности са налаза. Ако је наведен размак зеница (PD), унесите га по оку или укупно.',
+    hint:'Copy the values and their plus or minus signs exactly as shown on the prescription. If a pupillary distance (PD) is listed, enter either the value for each eye or the combined value.|Prepišite vrijednosti i predznake s nalaza. Ako je naveden razmak zjenica (PD), unesite ga za svako oko zasebno ili kao ukupnu vrijednost.|Copia i valori e i segni esattamente come indicati nella prescrizione. Se è riportata la distanza interpupillare (PD), inseriscila per ciascun occhio oppure come valore totale.|Übernehmen Sie die Werte und Vorzeichen genau aus der Verordnung. Falls die Pupillendistanz (PD) angegeben ist, tragen Sie diese je Auge oder als Gesamtwert ein.|请按照处方原样填写数值和正负号。如处方注明瞳距（PD），请填写双眼总瞳距或分别填写左右眼的瞳距。|Recopiez les valeurs et les signes de l’ordonnance. Si la distance pupillaire (PD) est indiquée, saisissez la valeur pour chaque œil ou la valeur totale.|Copie los valores y los signos de la receta. Si se indica la distancia pupilar (DP), introduzca el valor de cada ojo o la distancia total.|Przepisz z recepty wartości wraz ze znakami. Jeśli podano rozstaw źrenic (PD), wpisz go oddzielnie dla każdego oka lub łącznie.|Препишите вредности и предзнаке са налаза. Ако је наведен размак зеница (PD), унесите га за свако око посебно или као укупну вредност.',
     invalid:'Check this value. Use up to two decimal places.|Provjerite vrijednost. Unesite do dvije decimale.|Controlla il valore. Usa fino a due decimali.|Wert prüfen. Bis zu zwei Nachkommastellen sind möglich.|请检查数值，最多两位小数。|Vérifiez la valeur. Deux décimales maximum.|Revisa el valor. Usa hasta dos decimales.|Sprawdź wartość. Wpisz maksymalnie dwie cyfry po przecinku.|Проверите вредност. Унесите до две децимале.',
     axisError:'Enter a whole number from 0 to 180.|Unesite cijeli broj od 0 do 180.|Inserisci un intero da 0 a 180.|Ganze Zahl von 0 bis 180 eingeben.|请输入 0 到 180 的整数。|Saisissez un entier de 0 à 180.|Introduce un número entero de 0 a 180.|Podaj liczbę całkowitą od 0 do 180.|Унесите цео број од 0 до 180.',
-    tooMany:'Check the total pairs and prescription pairs for these wearers.|Provjerite ukupan broj pari i broj pari s dioptrijom za ove korisnike.|Verifica il numero totale di paia e quelle graduate per queste persone.|Bitte Gesamtzahl der Brillen und Anzahl mit Sehstärke prüfen.|请检查眼镜总数和有度数的眼镜数量。|Vérifiez le nombre total de paires et le nombre de paires avec correction.|Revisa el total de pares y el número de pares graduados.|Sprawdź łączną liczbę par i liczbę par z korekcją.|Проверите укупан број пари и број пари са диоптријом за ове кориснике.',
-    required:'Complete this field.|Ispunite ovo polje.|Compila questo campo.|Dieses Feld ausfüllen.|请填写此项。|Remplissez ce champ.|Rellena este campo.|Wypełnij to pole.|Попуните ово поље.',
+    tooMany:'Check the total number of pairs and the number of prescription pairs for these wearers.|Provjerite ukupan broj pari i broj pari s dioptrijom za ove korisnike.|Verifica il numero totale di paia e quelle graduate per queste persone.|Bitte Gesamtzahl der Brillen und Anzahl mit Sehstärke prüfen.|请检查眼镜总数和有度数的眼镜数量。|Vérifiez le nombre total de paires et le nombre de paires avec correction.|Revisa el total de pares y el número de pares graduados.|Sprawdź łączną liczbę par i liczbę par z korekcją.|Проверите укупан број пари и број пари са диоптријом за ове кориснике.',
+    required:'Complete this field.|Ispunite ovo polje.|Compila questo campo.|Dieses Feld ausfüllen.|请填写此项。|Remplissez ce champ.|Complete este campo.|Wypełnij to pole.|Попуните ово поље.',
     consent:'I explicitly consent to Roller Technic using my name and any prescription for this quote and to fulfil the order if accepted. If submitting for someone else, I confirm they authorised me and explicitly consented to each use I select.|Izričito pristajem da Roller Technic koristi moje ime i podatke o dioptriji za ponudu i izvršenje narudžbe ako prihvatim ponudu. Ako šaljem tuđe podatke, potvrđujem da me ta osoba ovlastila i dala izričitu privolu za svaku odabranu svrhu.|Acconsento esplicitamente all’uso del mio nome e dei dati della prescrizione da parte di Roller Technic per il preventivo e, se accettato, per eseguire l’ordine. Se invio i dati per conto di altri, confermo di avere l’autorizzazione e il consenso esplicito della persona per ogni uso selezionato.|Ich willige ausdrücklich ein, dass Roller Technic meinen Namen und gegebenenfalls meine Sehstärken für das Angebot und bei Annahme für die Ausführung der Bestellung nutzt. Handle ich für eine andere Person, bestätige ich ihre Vollmacht und ihre ausdrückliche Einwilligung für jeden gewählten Zweck.|我明确同意 Roller Technic 使用我的姓名及所提供的处方数据来报价，并在报价获接受后履行订单。如代他人提交，我确认已获得佩戴者的授权及其对每项所选用途的明确同意。|Je consens expressément à ce que Roller Technic utilise mon nom et les données de mon ordonnance pour établir le devis et, en cas d’acceptation, exécuter la commande. Si j’agis pour un tiers, je confirme avoir son autorisation et son consentement explicite pour chaque usage choisi.|Consiento expresamente que Roller Technic use mi nombre y los datos de mi receta para el presupuesto y, si se acepta, para tramitar el pedido. Si actúo en nombre de otra persona, confirmo que me ha autorizado y ha dado su consentimiento explícito para cada uso seleccionado.|Wyraźnie zgadzam się, aby Roller Technic wykorzystywał moje imię, nazwisko i dane z recepty do wyceny, a po jej przyjęciu do realizacji zamówienia. Jeśli działam w imieniu innej osoby, potwierdzam, że mam jej upoważnienie oraz wyraźną zgodę na każdy wybrany cel.|Изричито пристајем да Roller Technic користи моје име и податке о диоптрији за понуду и извршење наруџбине ако се понуда прихвати. Ако шаљем туђе податке, потврђујем да ме је та особа овластила и дала изричит пристанак за сваку изабрану сврху.',
     after:'After delivery (optional)|Nakon isporuke (neobavezno)|Dopo la consegna (facoltativo)|Nach der Lieferung (optional)|交付后（可选）|Après la livraison (facultatif)|Tras la entrega (opcional)|Po dostawie (opcjonalnie)|После испоруке (необавезно)',
     support:'I agree to keep these details if needed for adjustments or complaints for up to 12 months after delivery.|Pristajem na čuvanje ovih podataka prema potrebi za prilagodbe ili reklamacije do 12 mjeseci od isporuke.|Acconsento a conservare questi dati se necessari per regolazioni o reclami fino a 12 mesi dalla consegna.|Ich willige in die Speicherung dieser Daten für nötige Anpassungen oder Reklamationen für bis zu 12 Monate ab Lieferung ein.|我同意在需要时保留这些资料，以便调整眼镜或处理投诉，交付后最长保留 12 个月。|J’accepte la conservation de ces données si nécessaire pour les ajustements ou réclamations jusqu’à 12 mois après la livraison.|Acepto que se guarden estos datos si son necesarios para ajustes o reclamaciones hasta 12 meses después de la entrega.|Zgadzam się na przechowywanie tych danych w razie potrzeby do dopasowania okularów lub obsługi reklamacji do 12 miesięcy od dostawy.|Пристајем на чување ових података ако су потребни за подешавања или рекламације до 12 месеци од испоруке.',

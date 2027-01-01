@@ -93,15 +93,14 @@ def local(lang, file, url):
 
 
 def catalog(lang):
-    if lang == "en":
-        return lambda s: s
+    # en.po is a partial editorial catalogue. Unchanged Webflow keys fall back to the source.
     po = polib.pofile(str(base / (lang + ".po")), check_for_duplicates=True)
     if po.untranslated_entries() or po.fuzzy_entries():
         raise ValueError("Incomplete catalog " + lang)
     return gettext.GNUTranslations(io.BytesIO(po.to_binary())).gettext
 
 
-def translate(d, T):
+def translate(d, T, *, rebuild_headings=True):
     for e, attr, s in list(texts(d)):
         key = norm(s)
         if not key or T(key) == key:
@@ -111,6 +110,8 @@ def translate(d, T):
             e[attr] = value
         else:
             e.replace_with(value)
+    if not rebuild_headings:
+        return
     # Rebuild the words and underline after translation, allowing different word counts.
     for h in d.select("h1:not(.rt-hero-headline),.rt-headline-line"):
         title = T(norm(h.get_text()))
@@ -390,13 +391,17 @@ def build():
             # The shared footer now carries the contact details.
             for legacy in d.select("body > .sticky-button.email-button, body > .sticky-button.phone-button"):
                 legacy.decompose()
-            if lang != "en":
-                translate(d, T)
+            translate(d, T, rebuild_headings=lang != "en")
             footer_settings(d, script_url)
             consent.label(d, lang, page.stem == "privacy-policy")
-            if lang in ("de", "it") and page.stem == "food-industry":
+            if page.stem == "food-industry":
+                # The export split "Resistant" between a bold and a plain text node.
                 for tag in d.find_all(string=T("- Resistan")):
-                    tag.replace_with(str(tag) + " ")
+                    if tag.next_sibling is None and tag.parent.name == "strong":
+                        tail = tag.parent.next_sibling
+                        if isinstance(tail, str) and tail.strip() == T("t up to 95 °C").strip():
+                            tag.replace_with(str(tag).rstrip())
+                            tail.replace_with(" " + tail.lstrip())
             if page.stem == "privacy-policy":
                 note = d.new_tag("p")
                 note.string = {

@@ -19,15 +19,15 @@ SLEEVES=[
 PLASTIC={'en':'Plastic','hr':'Plastika','de':'Kunststoff','it':'Plastica','zh':'塑料',
          'fr':'Plastique','es':'Plástico','pl':'Tworzywo sztuczne','sr':'Пластика'}
 COPY={
-'en':'Product|Process / family|Hardness|Confirm|Filter by name or grade|All|Compare selected|Reset|Select for comparison|Confirm hardness for the exact compound before ordering. Shore A and Shore D are different scales.|Details',
-'hr':'Proizvod|Postupak / skupina|Tvrdoća|Po potvrdi|Filtrirajte prema nazivu ili oznaci|Sve|Usporedi odabrane|Poništi|Odaberi za usporedbu|Prije narudžbe potvrdite tvrdoću za točnu smjesu. Shore A i Shore D različite su ljestvice.|Pojedinosti',
+'en':'Product|Process / family|Hardness|To be confirmed|Filter by name or grade|All|Compare selected|Reset|Select for comparison|Confirm hardness for the exact compound before ordering. Shore A and Shore D are different scales.|Details',
+'hr':'Proizvod|Postupak / skupina|Tvrdoća|Potrebna potvrda|Filtrirajte prema nazivu ili oznaci|Sve|Usporedi odabrane|Poništi|Odaberi za usporedbu|Prije narudžbe potvrdite tvrdoću za točnu smjesu. Shore A i Shore D različite su ljestvice.|Pojedinosti',
 'it':'Prodotto|Processo / famiglia|Durezza|Da confermare|Filtra per nome o sigla|Tutti|Confronta selezionati|Azzera|Seleziona per il confronto|Prima di ordinare, confermare la durezza della mescola specifica. Shore A e Shore D sono scale diverse.|Dettagli',
-'de':'Produkt|Verfahren / Gruppe|Härte|Auf Anfrage|Nach Name oder Kürzel filtern|Alle|Auswahl vergleichen|Zurücksetzen|Zum Vergleich auswählen|Bitte die Härte der konkreten Mischung vor der Bestellung bestätigen lassen. Shore A und Shore D sind unterschiedliche Skalen.|Details',
+'de':'Produkt|Verfahren / Gruppe|Härte|Zu bestätigen|Nach Name oder Kürzel filtern|Alle|Auswahl vergleichen|Zurücksetzen|Zum Vergleich auswählen|Bitte die Härte der konkreten Mischung vor der Bestellung bestätigen lassen. Shore A und Shore D sind unterschiedliche Skalen.|Details',
 'zh':'产品|工艺或类别|硬度|待确认|按名称或牌号筛选|全部|对比所选项|重置|选择对比项|订购前请确认具体胶料的硬度。邵氏 A 和邵氏 D 是两种不同的硬度标尺。|详情',
 'fr':'Produit|Procédé / famille|Dureté|À confirmer|Filtrer par nom ou référence|Tous|Comparer la sélection|Réinitialiser|Sélectionner pour comparer|Avant la commande, faites confirmer la dureté du mélange retenu. Shore A et Shore D sont deux échelles différentes.|Détails',
 'es':'Producto|Proceso / familia|Dureza|Por confirmar|Filtrar por nombre o código|Todos|Comparar selección|Restablecer|Seleccionar para comparar|Confirme la dureza del compuesto exacto antes de hacer el pedido. Shore A y Shore D son escalas diferentes.|Detalles',
 'pl':'Produkt|Proces / grupa|Twardość|Do potwierdzenia|Filtruj według nazwy lub oznaczenia|Wszystkie|Porównaj wybrane|Wyczyść|Wybierz do porównania|Przed zamówieniem potwierdź twardość konkretnej mieszanki. Shore A i Shore D to różne skale.|Szczegóły',
-'sr':'Производ|Поступак / група|Тврдоћа|На упит|Филтрирајте по називу или ознаци|Све|Упореди изабрано|Поништи|Изабери за поређење|Пре поруџбине потврдите тврдоћу тачне смеше. Shore A и Shore D су различите скале.|Детаљи'
+'sr':'Производ|Поступак / група|Тврдоћа|Потребна потврда|Филтрирајте по називу или ознаци|Све|Упореди изабрано|Поништи|Изабери за поређење|Пре поруџбине потврдите тврдоћу тачне смеше. Shore A и Shore D су различите скале.|Детаљи'
 }
 def dom(html):
     return BeautifulSoup(html,'html.parser')

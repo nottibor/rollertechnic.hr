@@ -14,10 +14,10 @@
     "hr": [
       "Kako izmjeriti gumeni valjak",
       "Za nacrt valjka potrebne su četiri osnovne mjere. Odvojeno upišite promjer istrošenog valjka i traženi promjer nakon obrade.",
-      "Razlikujte dvije duljine",
-      "Poslužite se nacrtom stroja ili zapisnikom o mjerenju koje je obavila stručna osoba. Radna duljina obuhvaća radnu površinu valjka. Ukupna duljina mjeri se od jednog do drugog kraja osovine i uključuje oba rukavca. Ako obloga završava prije ramena, na nacrtu označite taj razmak.",
+      "Razlikujte radnu i ukupnu duljinu",
+      "Poslužite se nacrtom stroja ili zapisnikom o mjerenju koje je obavila stručna osoba. Radna je duljina udaljenost između krajeva radne površine valjka. Ukupna duljina mjeri se od jednog do drugog kraja osovine i uključuje oba rukavca. Ako obloga završava prije ramena, na nacrtu označite taj razmak.",
       "Izračunajte radijalnu debljinu obloge",
-      "Kod cilindričnog valjka s koncentričnom jezgrom od konačnog vanjskog promjera oduzmite promjer gole jezgre i razliku podijelite s dva. Za konačni promjer od 120 mm i jezgru promjera 100 mm debljina obloge iznosi 10 mm po strani. Kod bombiranih valjaka označite na kojem mjestu vrijedi svaki promjer.",
+      "Kod cilindričnog valjka s koncentričnom jezgrom od konačnog vanjskog promjera oduzmite promjer jezgre bez obloge i razliku podijelite s dva. Za konačni promjer od 120 mm i jezgru promjera 100 mm debljina obloge iznosi 10 mm po strani. Kod bombiranih valjaka označite na kojem mjestu vrijedi svaki promjer.",
       "Sve mjere navedite u istoj jedinici i dodajte oznaku revizije nacrta.",
       "Upišite trenutačni i traženi promjer te dopušteno odstupanje.",
       "Označite pogonsku stranu, žljebove i neobložena ramena."
@@ -35,14 +35,14 @@
     ],
     "it": [
       "Come misurare un rullo gommato",
-      "Il disegno di un rullo richiede quattro misure di base. Indicate separatamente il diametro del rullo usurato e il diametro finale richiesto.",
+      "Il disegno di un rullo richiede quattro misure di base. Indica separatamente il diametro del rullo usurato e il diametro finale richiesto.",
       "Distinguere le due lunghezze",
-      "Consultate il disegno della macchina o il rapporto di misura di un tecnico qualificato. La lunghezza utile corrisponde alla superficie di lavoro. La lunghezza totale va da un’estremità all’altra dell’albero e comprende entrambi i perni. Se il rivestimento termina prima di uno spallamento, quotate la distanza sul disegno.",
+      "Consulta il disegno della macchina o il rapporto di misura di un tecnico qualificato. La lunghezza utile corrisponde alla superficie di lavoro. La lunghezza totale va da un’estremità all’altra dell’albero e comprende entrambi i perni. Se il rivestimento termina prima di uno spallamento, quota la distanza sul disegno.",
       "Calcolare lo spessore radiale del rivestimento",
-      "Per un rullo cilindrico con anima concentrica, sottraete il diametro dell’anima nuda dal diametro esterno finito e dividete per due. Con un diametro finito di 120 mm e un’anima da 100 mm, lo spessore è di 10 mm per lato. Sui rulli bombati, indicate a quale sezione si riferisce ogni diametro.",
-      "Usate un’unica unità di misura e riportate la revisione del disegno.",
-      "Specificate il diametro attuale, quello richiesto e la tolleranza.",
-      "Contrassegnate lato comando, scanalature ed eventuali spallamenti scoperti."
+      "Per un rullo cilindrico con anima concentrica, sottrai il diametro dell’anima nuda dal diametro esterno finito e dividi per due. Con un diametro finito di 120 mm e un’anima da 100 mm, lo spessore è di 10 mm per lato. Sui rulli bombati, indica a quale sezione si riferisce ogni diametro.",
+      "Usa un’unica unità di misura e riporta la revisione del disegno.",
+      "Specifica il diametro attuale, quello richiesto e la tolleranza.",
+      "Contrassegna il lato comando, le scanalature e gli eventuali spallamenti non rivestiti."
     ],
     "zh": [
       "如何测量胶辊尺寸",
@@ -51,7 +51,7 @@
       "请查阅设备图纸或专业技术人员出具的测量记录。辊面长度指工作面的轴向长度。总长从一侧轴端量至另一侧轴端，包含两端轴颈。若包胶未延伸至轴肩，请在图中标注两者之间的距离。",
       "计算单边包胶厚度",
       "对于辊芯与外圆同心的圆柱形胶辊，用成品外径减去未包胶的辊芯直径，再将差值除以二。例如，成品外径为 120 mm、辊芯直径为 100 mm 时，单边包胶厚度为 10 mm。对于带中高的胶辊，请注明各直径对应的轴向测量位置。",
-      "统一使用同一计量单位并注明图纸版本。",
+      "所有尺寸请使用同一计量单位，并注明图纸版本。",
       "分别填写当前外径、目标外径和公差。",
       "标出传动端、沟槽和未包胶的轴肩。"
     ],
@@ -59,11 +59,11 @@
       "Comment mesurer un rouleau caoutchouté",
       "Le plan d’un rouleau repose sur quatre cotes de base. Distinguez le diamètre mesuré après usure du diamètre fini demandé à l’atelier.",
       "Distinguer les deux longueurs",
-      "Consultez le plan de la machine ou le relevé de contrôle d’un technicien qualifié. La longueur de table correspond à la surface de travail. La longueur hors tout va d’une extrémité de l’arbre à l’autre, les deux tourillons compris. Si le garnissage s’arrête avant un épaulement, cotez cet écart sur le plan.",
+      "Consultez le plan de la machine ou le relevé de contrôle d’un technicien qualifié. La longueur utile correspond à la longueur de la surface de travail. La longueur hors tout va d’une extrémité de l’arbre à l’autre, les deux tourillons compris. Si le garnissage s’arrête avant un épaulement, cotez cet écart sur le plan.",
       "Calculer l’épaisseur radiale du garnissage",
       "Pour un rouleau cylindrique à noyau concentrique, soustrayez le diamètre du noyau nu du diamètre extérieur fini et divisez par deux. Un diamètre fini de 120 mm sur un noyau de 100 mm donne 10 mm de garnissage par côté. Sur un rouleau bombé, indiquez la section correspondant à chaque diamètre.",
       "Utilisez une seule unité de mesure et précisez l’indice du plan.",
-      "Indiquez le diamètre actuel, la cible et la tolérance.",
+      "Indiquez le diamètre actuel, le diamètre souhaité et la tolérance.",
       "Repérez le côté entraînement, les rainures et les épaulements non revêtus."
     ],
     "es": [
@@ -74,28 +74,28 @@
       "Calcular el espesor radial del recubrimiento",
       "Para un rodillo cilíndrico con núcleo concéntrico, reste el diámetro del núcleo desnudo al diámetro exterior final y divida entre dos. Con un diámetro final de 120 mm y un núcleo de 100 mm, el espesor es de 10 mm por lado. En rodillos abombados, indique la sección correspondiente a cada diámetro.",
       "Utilice una sola unidad de medida e indique la revisión del plano.",
-      "Especifique el diámetro actual, el objetivo y la tolerancia.",
+      "Especifique el diámetro actual, el diámetro deseado y la tolerancia.",
       "Marque el lado de accionamiento, las ranuras y los resaltes sin recubrir."
     ],
     "pl": [
       "Jak zmierzyć wałek gumowany",
       "Rysunek wałka powinien zawierać cztery podstawowe wymiary. W osobnych polach wpisz zmierzoną średnicę zużytego wałka i wymaganą średnicę po obróbce.",
-      "Rozróżnij dwie długości",
+      "Rozróżnij długość roboczą i całkowitą",
       "Skorzystaj z rysunku maszyny lub protokołu pomiarowego sporządzonego przez wykwalifikowanego technika. Długość robocza obejmuje powierzchnię roboczą wałka. Długość całkowita to odległość między końcami wału, łącznie z obydwoma czopami. Jeżeli okładzina kończy się przed odsadzeniem, zaznacz ten odstęp na rysunku.",
       "Oblicz grubość promieniową okładziny",
       "Dla wałka walcowego o współosiowym rdzeniu odejmij średnicę niepokrytego rdzenia od docelowej średnicy zewnętrznej i podziel różnicę przez dwa. Przy średnicy końcowej 120 mm i rdzeniu 100 mm grubość okładziny wynosi 10 mm na stronę. Dla wałka baryłkowego zaznacz miejsce pomiaru każdej średnicy.",
-      "Podaj wymiary w jednej jednostce i oznaczenie rewizji rysunku.",
-      "Podaj średnicę obecną, docelową oraz tolerancję.",
+      "Podaj wszystkie wymiary w tej samej jednostce i wskaż wersję rysunku.",
+      "Podaj aktualną i docelową średnicę oraz tolerancję.",
       "Zaznacz stronę napędową, rowki i niepokryte odsadzenia."
     ],
     "sr": [
       "Како измерити гумени ваљак",
-      "За нацрт ваљка потребне су четири основне мере. Одвојено упишите пречник истрошеног ваљка и тражени пречник након обраде.",
-      "Разликујте две дужине",
-      "Послужите се нацртом машине или записником о мерењу које је обавила стручна особа. Радна дужина обухвата радну површину ваљка. Укупна дужина мери се од једног до другог краја осовине и укључује оба рукавца. Ако облога завршава пре рамена, на нацрту означите тај размак.",
+      "За цртеж ваљка потребне су четири основне мере. Одвојено упишите пречник истрошеног ваљка и тражени пречник након обраде.",
+      "Разликујте радну и укупну дужину",
+      "Послужите се цртежом машине или записником о мерењу које је обавила стручна особа. Радна дужина је растојање између крајева радне површине ваљка. Укупна дужина мери се од једног до другог краја осовине и укључује оба рукавца. Ако облога завршава пре рамена, на цртежу означите тај размак.",
       "Израчунајте радијалну дебљину облоге",
-      "Код цилиндричног ваљка с концентричним језгром од коначног спољашњег пречника одузмите пречник голог језгра и разлику поделите са два. За коначни пречник од 120 mm и језгро пречника 100 mm дебљина облоге износи 10 mm по страни. Код бомбираних ваљака означите на којем месту важи сваки пречник.",
-      "Све мере наведите у истој јединици и додајте ознаку ревизије нацрта.",
+      "Код цилиндричног ваљка с концентричним језгром од коначног спољашњег пречника одузмите пречник језгра без облоге и разлику поделите са два. За коначни пречник од 120 mm и језгро пречника 100 mm дебљина облоге износи 10 mm по страни. Код бомбираних ваљака означите на којем месту важи сваки пречник.",
+      "Све мере наведите у истој јединици и додајте ознаку ревизије цртежа.",
       "Упишите тренутни и тражени пречник и дозвољено одступање.",
       "Означите погонску страну, жлебове и необложена рамена."
     ]
@@ -114,20 +114,20 @@
     ],
     "hr": [
       "Tvrdoća industrijskih valjaka po Shoreu",
-      "Oznaka „70 Shore” na nacrtu nije potpuna. Pri usporedbi postojećeg i zamjenskog valjka važni su ljestvica, ispitna površina i uvjeti mjerenja.",
+      "Oznaka „70 Shore” na nacrtu nije potpuna. Pri usporedbi postojećeg i zamjenskog valjka važni su mjerna ljestvica, ispitna površina i uvjeti mjerenja.",
       "Uvijek navedite ljestvicu",
-      "Durometar mjeri koliko duboko utiskivač prodire u materijal u zadanim uvjetima. Na istoj ljestvici veći broj znači veći otpor utiskivanju. Ljestvice Shore A i Shore D razlikuju se po obliku utiskivača i primijenjenoj sili. Za pouzdanu pretvorbu ne postoji jedinstveni faktor.",
+      "Durometar mjeri koliko duboko utiskivač prodire u materijal u zadanim uvjetima. Na istoj ljestvici veći broj znači veći otpor utiskivanju. Ljestvice Shore A i Shore D razlikuju se po obliku utiskivača i primijenjenoj sili. Ne postoji jedinstveni faktor za pouzdanu pretvorbu između tih dviju ljestvica.",
       "Usporedite mjerenja provedena na isti način",
       "Norma ISO 48-7 opisuje metodu mjerenja prividne tvrdoće na zakrivljenoj površini gumenog valjka. Dobavljač može navesti i rezultat mjerenja na ravnom uzorku. Ako se vrijednosti razlikuju, prije odbijanja obloge provjerite kako je svaka od njih izmjerena.",
       "Prepišite cijelu oznaku tvrdoće i toleranciju s nacrta.",
       "Navedite ispitnu površinu, temperaturu i vrijeme do očitanja.",
-      "Razlikujte izvornu specifikaciju od današnjeg očitanja na istrošenom valjku."
+      "Razlikujte izvornu specifikaciju od trenutačnog očitanja na istrošenom valjku."
     ],
     "de": [
       "Shore-Härte bei Industriewalzen verstehen",
       "Die Angabe „70 Shore“ auf der Zeichnung lässt Fragen offen. Für den Vergleich mit einer Ersatzwalze zählen Härteskala, Prüffläche und Messbedingungen.",
       "Die Skala gehört zum Messwert",
-      "Ein Durometer erfasst, wie tief ein Prüfkörper unter festgelegten Bedingungen in den Werkstoff eindringt. Innerhalb derselben Skala bedeutet ein höherer Wert mehr Widerstand gegen das Eindringen. Shore A und Shore D verwenden unterschiedliche Eindringkörper und Prüfkräfte. Einen verlässlichen allgemeinen Umrechnungsfaktor gibt es daher nicht.",
+      "Ein Durometer misst, wie tief ein Eindringkörper unter festgelegten Bedingungen in den Werkstoff eindringt. Innerhalb derselben Skala bedeutet ein höherer Wert mehr Widerstand gegen das Eindringen. Bei Shore A und Shore D unterscheiden sich Eindringkörper und Prüfkräfte. Einen verlässlichen allgemeinen Umrechnungsfaktor gibt es daher nicht.",
       "Vergleichbare Messwerte heranziehen",
       "Die ISO 48-7 beschreibt ein Verfahren zur Bestimmung der scheinbaren Härte an der gekrümmten Oberfläche einer gummierten Walze. Der Lieferant kann auch Messwerte einer ebenen Probe angeben. Klären Sie bei Abweichungen zuerst die Prüfverfahren, bevor Sie einen Bezug beanstanden.",
       "Übernehmen Sie die vollständige Härteangabe und Toleranz aus der Zeichnung.",
@@ -136,14 +136,14 @@
     ],
     "it": [
       "La durezza Shore dei rulli industriali",
-      "La dicitura «70 Shore» sul disegno lascia un dubbio. Per confrontare un rullo con il suo ricambio occorrono scala, superficie di prova e condizioni di misura.",
+      "La dicitura «70 Shore» sul disegno è incompleta. Per confrontare un rullo con il suo ricambio occorrono scala, superficie di prova e condizioni di misura.",
       "Indicare sempre la scala",
       "Un durometro misura quanto penetra una punta nel materiale in condizioni definite. Sulla stessa scala, un valore maggiore indica una maggiore resistenza alla penetrazione. Le scale Shore A e Shore D utilizzano penetratori e forze differenti. Non esiste un fattore di conversione universale affidabile.",
       "Confrontare misure omogenee",
-      "La norma ISO 48-7 descrive un metodo per misurare la durezza apparente sulla superficie curva di un rullo gommato. Il fornitore può riportare anche una misura ottenuta su un provino piano. In caso di discrepanze, verificate i metodi di prova prima di contestare il rivestimento.",
-      "Riportate per esteso la durezza e la tolleranza indicate sul disegno.",
-      "Precisate superficie di prova, temperatura e tempo di lettura.",
-      "Distinguete la specifica originale dal valore rilevato sul rullo usurato."
+      "La norma ISO 48-7 descrive un metodo per misurare la durezza apparente sulla superficie curva di un rullo gommato. Il fornitore può riportare anche una misura ottenuta su un provino piano. In caso di discrepanze, verifica i metodi di prova prima di contestare il rivestimento.",
+      "Riporta per esteso la durezza e la tolleranza indicate sul disegno.",
+      "Specifica la superficie di prova, la temperatura e il tempo di lettura.",
+      "Distingui la specifica originale dal valore rilevato sul rullo usurato."
     ],
     "zh": [
       "如何读懂工业辊筒的邵氏硬度",
@@ -175,7 +175,7 @@
       "Comparar mediciones equivalentes",
       "La norma ISO 48-7 describe un método para medir la dureza aparente en la superficie curva de un rodillo de caucho. El proveedor también puede facilitar un resultado obtenido en una probeta plana. Si difieren los valores, compruebe los métodos antes de rechazar el recubrimiento.",
       "Copie del plano la designación completa de la dureza y su tolerancia.",
-      "Indique superficie de ensayo, temperatura y tiempo hasta la lectura.",
+      "Indique la superficie de ensayo, la temperatura y el tiempo transcurrido hasta la lectura.",
       "Distinga entre la especificación original y la lectura actual del rodillo desgastado."
     ],
     "pl": [
@@ -183,22 +183,22 @@
       "Zapis „70 Shore” na rysunku jest niepełny. Przy porównywaniu wałka z zamiennikiem liczą się skala, badana powierzchnia i warunki odczytu.",
       "Zawsze podawaj skalę",
       "Twardościomierz mierzy głębokość wnikania wgłębnika w materiał w określonych warunkach. W obrębie tej samej skali wyższa wartość oznacza większy opór przy wciskaniu. Skale Shore A i Shore D różnią się kształtem wgłębnika i siłą nacisku. Nie ma jednego wiarygodnego przelicznika między nimi.",
-      "Porównuj wyniki z odpowiednich prób",
+      "Porównuj pomiary wykonane w podobnych warunkach",
       "Norma ISO 48-7 opisuje metodę pomiaru twardości pozornej na zakrzywionej powierzchni wałka gumowanego. Dostawca może również przedstawić wynik uzyskany na płaskiej próbce. W razie rozbieżności sprawdź metody pomiaru przed odrzuceniem okładziny.",
       "Przepisz z rysunku pełne oznaczenie twardości i tolerancję.",
       "Podaj badaną powierzchnię, temperaturę i czas do odczytu.",
-      "Rozróżnij pierwotne wymagania i obecny wynik pomiaru na zużytym wałku."
+      "Zapisz osobno pierwotne wymagania i aktualny wynik pomiaru na zużytym wałku."
     ],
     "sr": [
       "Тврдоћа индустријских ваљака по Шору",
-      "Ознака „70 Shore” на нацрту није потпуна. При поређењу постојећег и заменског ваљка важни су скала, испитна површина и услови мерења.",
+      "Ознака „70 Shore” на цртежу није потпуна. При поређењу постојећег и заменског ваљка важни су скала, испитна површина и услови мерења.",
       "Увек наведите скалу",
       "Дурометар мери колико дубоко утискивач продире у материјал под задатим условима. На истој скали већи број значи већи отпор утискивању. Скале Shore A и Shore D разликују се по облику утискивача и примењеној сили. Не постоји јединствен фактор за поуздано прерачунавање између ове две скале.",
       "Упоредите мерења обављена на исти начин",
       "Стандард ISO 48-7 описује методу мерења привидне тврдоће на закривљеној површини гуменог ваљка. Добављач може навести и резултат мерења на равном узорку. Ако се вредности разликују, пре одбијања облоге проверите како је свака од њих измерена.",
-      "Препишите целу ознаку тврдоће и толеранцију с нацрта.",
+      "Препишите целу ознаку тврдоће и толеранцију са цртежа.",
       "Наведите испитну површину, температуру и време до очитања.",
-      "Разликујте оригиналну спецификацију од данашњег очитања на истрошеном ваљку."
+      "Разликујте оригиналну спецификацију од тренутног очитавања на истрошеном ваљку."
     ]
   },
   "regrind-or-recover": {
@@ -217,7 +217,7 @@
       "Brusiti valjak ili zamijeniti gumenu oblogu?",
       "Za početnu procjenu mogućnosti brušenja usporedite trenutačni vanjski promjer valjka s najmanjim promjerom koji stroj dopušta nakon obrade.",
       "Izračunajte rezervu za brušenje",
-      "Ako je promjer cilindričnog valjka 148 mm, a najmanji dopušteni promjer 146 mm, na promjeru preostaju 2 mm. Pri ravnomjernom brušenju moguće je skinuti najviše 1 mm po strani. Duboki zarez, neravnomjerno trošenje ili tražena bombiranost mogu iscrpiti tu rezervu prije obnove površine.",
+      "Ako je promjer cilindričnog valjka 148 mm, a najmanji dopušteni promjer 146 mm, dopušteno smanjenje promjera iznosi 2 mm. Pri ravnomjernom brušenju moguće je skinuti najviše 1 mm po strani. Duboki zarez, neravnomjerno trošenje ili tražena bombiranost mogu iscrpiti tu rezervu prije obnove površine.",
       "Provjerite stanje ispod površine",
       "Brušenjem se skida materijal. Njime se ne može obnoviti oštećeni spoj ni nadoknaditi izgubljeni promjer. Ako se obloga odvaja ili je oštećenje preduboko, zatražite procjenu za novu oblogu. Stanje jezgre i rukavaca može utjecati na opseg popravka.",
       "Navedite najmanji izmjereni promjer i mjesto mjerenja.",
@@ -230,25 +230,25 @@
       "Schleifreserve berechnen",
       "Eine zylindrische Walze misst 148 mm, der Mindestdurchmesser beträgt 146 mm. Die Differenz von 2 mm im Durchmesser erlaubt bei gleichmäßigem Schliff höchstens 1 mm Abtrag je Seite. Eine tiefe Riefe, ungleichmäßiger Verschleiß oder eine geforderte Balligkeit können diese Reserve aufbrauchen, bevor die Oberfläche wieder einwandfrei ist.",
       "Zustand unter der Oberfläche prüfen lassen",
-      "Schleifen trägt Material ab. Eine gelöste Haftverbindung oder ein verlorener Durchmesser lassen sich damit nicht wiederherstellen. Bei Ablösungen oder tiefen Schäden sollten Sie einen Neubezug prüfen lassen. Der Zustand von Kern und Zapfen kann den Reparaturumfang beeinflussen.",
+      "Beim Schleifen wird Material abgetragen. Eine gelöste Haftverbindung lässt sich dadurch ebenso wenig wiederherstellen wie der ursprüngliche Durchmesser. Bei Ablösungen oder tiefen Schäden sollten Sie prüfen lassen, ob ein Neubezug infrage kommt. Der Zustand von Kern und Zapfen kann den Reparaturumfang beeinflussen.",
       "Nennen Sie den kleinsten gemessenen Durchmesser und die Messstelle.",
       "Bestätigen Sie Maschinengrenze, Sollprofil und Toleranz.",
       "Wenn beides möglich ist, vergleichen Sie den Fertigdurchmesser und die erwartete Standzeit."
     ],
     "it": [
       "Rettificare il rullo o rifare la gommatura?",
-      "Per valutare la possibilità di rettifica confrontate il diametro esterno attuale del rullo con il diametro finito minimo consentito dalla macchina.",
+      "Per valutare la possibilità di rettifica, confronta il diametro esterno attuale del rullo con il diametro finito minimo consentito dalla macchina.",
       "Calcolare il margine di rettifica",
       "Prendiamo un rullo cilindrico da 148 mm con diametro minimo ammesso di 146 mm. La differenza di 2 mm sul diametro consente di asportare al massimo 1 mm per lato con rettifica uniforme. Un solco profondo, un’usura irregolare o la bombatura richiesta possono esaurire questo margine prima di ripristinare la superficie.",
       "Valutare le condizioni sotto la superficie",
-      "La rettifica asporta materiale. Non può ripristinare l’adesione compromessa o recuperare il diametro perso. Se la gomma si stacca o il danno è troppo profondo, chiedete una valutazione per un nuovo rivestimento. Lo stato dell’anima e dei perni può incidere sull’entità della riparazione.",
-      "Indicate il diametro minimo rilevato e la posizione della misura.",
-      "Confermate il limite della macchina, il profilo richiesto e la tolleranza.",
-      "Se entrambe le opzioni sono praticabili, confrontate il diametro finale e la durata prevista."
+      "La rettifica asporta materiale. Non può ripristinare l’adesione compromessa o recuperare il diametro perso. Se la gomma si stacca o il danno è troppo profondo, chiedi una valutazione per un nuovo rivestimento. Lo stato dell’anima e dei perni può incidere sull’entità della riparazione.",
+      "Indica il diametro minimo rilevato e la posizione della misura.",
+      "Conferma il limite della macchina, il profilo richiesto e la tolleranza.",
+      "Se entrambe le opzioni sono praticabili, confronta il diametro finale e la durata prevista."
     ],
     "zh": [
       "胶辊该重磨还是重新包胶？",
-      "初步判断旧胶辊能否重磨，先比较两个数据，即当前外径和设备允许的最小成品外径。",
+      "初步判断旧胶辊能否重磨时，请将当前外径与设备允许的最小成品外径进行比较。",
       "计算可用磨削余量",
       "以一根外径为 148 mm 的圆柱形胶辊为例，若允许的最小外径为 146 mm，则直径余量为 2 mm。均匀磨削时，单边最多可去除 1 mm。深划痕、磨损不均或中高要求都可能使这部分余量不足以修复整个辊面。",
       "评估表层以下的状况",
@@ -265,7 +265,7 @@
       "Examiner l’état sous la surface",
       "La rectification enlève de la matière. Elle ne peut rétablir une liaison défaillante ni restituer le diamètre perdu. Si le garnissage se décolle ou si le dommage est trop profond, demandez une évaluation pour un regarnissage. L’état du noyau et des tourillons peut influer sur l’étendue des réparations.",
       "Indiquez le plus petit diamètre mesuré et sa position.",
-      "Confirmez la limite machine, le profil visé et la tolérance.",
+      "Confirmez le diamètre limite de la machine, le profil visé et la tolérance.",
       "Si les deux options sont possibles, comparez le diamètre final et la durée de vie prévue."
     ],
     "es": [
@@ -282,7 +282,7 @@
     "pl": [
       "Szlifować wałek czy wymienić gumową okładzinę?",
       "Aby ocenić możliwość przeszlifowania zużytego wałka, porównaj jego obecną średnicę zewnętrzną z minimalną średnicą po obróbce dopuszczalną dla maszyny.",
-      "Oblicz zapas na szlifowanie",
+      "Oblicz dostępny naddatek na szlifowanie",
       "Przykładowy wałek walcowy ma średnicę 148 mm, a dopuszczalne minimum wynosi 146 mm. Różnica 2 mm na średnicy pozwala przy równomiernym szlifowaniu usunąć maksymalnie 1 mm na stronę. Głęboka rysa, nierównomierne zużycie lub wymagany profil baryłkowy mogą wyczerpać ten zapas przed odtworzeniem całej powierzchni.",
       "Sprawdź stan pod powierzchnią",
       "Szlifowanie usuwa materiał. Nie odbuduje uszkodzonego połączenia ani utraconej średnicy. Gdy okładzina się odspaja lub uszkodzenie jest zbyt głębokie, poproś o ocenę możliwości wymiany okładziny. Stan rdzenia i czopów może również wpływać na zakres naprawy.",
@@ -294,9 +294,9 @@
       "Брусити ваљак или заменити гумену облогу?",
       "За почетну процену могућности брушења упоредите тренутни спољашњи пречник ваљка с најмањим пречником који машина дозвољава након обраде.",
       "Израчунајте резерву за брушење",
-      "Ако је пречник цилиндричног ваљка 148 mm, а најмањи дозвољени пречник 146 mm, на пречнику преостају 2 mm. При равномерном брушењу могуће је скинути највише 1 mm по страни. Дубоки зарез, неравномерно трошење или тражена бомбираност могу исцрпити ту резерву пре обнове површине.",
+      "Ако је пречник цилиндричног ваљка 148 mm, а најмањи дозвољени пречник 146 mm, дозвољено смањење пречника износи 2 mm. При равномерном брушењу могуће је скинути највише 1 mm по страни. Дубоки зарез, неравномерно трошење или тражена бомбираност могу исцрпити ту резерву пре обнове површине.",
       "Проверите стање испод површине",
-      "Брушењем се скида материјал. Њиме се не може обновити оштећени спој ни надокнадити изгубљени пречник. Ако се облога одваја или је оштећење предубоко, затражите процену за нову облогу. Стање језгра и рукаваца може утицати на опсег поправке.",
+      "Брушењем се скида материјал. Њиме се не може обновити оштећени спој ни надокнадити изгубљени пречник. Ако се облога одваја или је оштећење предубоко, затражите процену за нову облогу. Стање језгра и рукаваца може утицати на обим поправке.",
       "Наведите најмањи измерени пречник и место мерења.",
       "Потврдите ограничење машине, тражени профил и толеранцију.",
       "Ако су оба захвата могућа, упоредите завршни пречник и очекивани век трајања."
@@ -320,7 +320,7 @@
       "Opišite problem koji želite riješiti",
       "Ulazni valjak može proklizavati iako još ima dovoljno obloge. Drugi može dobro povlačiti materijal, ali se brzo trošiti uz rubove uske trake. U prvom slučaju opišite dodirnu površinu i moguća onečišćenja. U drugom se raspitajte o poliuretanima otpornima na abraziju i provjerite raspodjelu opterećenja.",
       "Usporedite smjese u radnim uvjetima",
-      "Gumene smjese nude širok izbor kemijskih i elastičnih svojstava. Na liniji za lakiranje valjak dolazi u dodir s lakom i sredstvom za pranje. Za svaku predloženu smjesu provjerite kompatibilnost s objema tekućinama na odgovarajućim temperaturama rada i pranja.",
+      "Gumene smjese razlikuju se po kemijskim svojstvima i elastičnosti. Na liniji za lakiranje valjak dolazi u dodir s lakom i sredstvom za pranje. Za svaku predloženu smjesu provjerite kompatibilnost s objema tekućinama na odgovarajućim temperaturama rada i pranja.",
       "Navedite brzinu linije, opterećenje i materijal u dodiru s valjkom.",
       "Navedite trgovačke nazive sredstava za pranje i premaza.",
       "Odredite mjerljiv cilj, primjerice manje proklizavanja po smjeni ili manji gubitak promjera."
@@ -331,29 +331,29 @@
       "Das eigentliche Problem eingrenzen",
       "Eine Einzugswalze kann trotz ausreichender Bezugsdicke durchrutschen. Eine andere greift gut, verschleißt aber an den Rändern einer schmalen Bahn besonders schnell. Beschreiben Sie im ersten Fall die Kontaktfläche und mögliche Verunreinigungen. Fragen Sie im zweiten Fall nach abriebfesten Polyurethanen und prüfen Sie die Lastverteilung.",
       "Mischungen unter Einsatzbedingungen vergleichen",
-      "Gummimischungen bieten eine große Bandbreite an chemischen und elastischen Eigenschaften. In einer Lackieranlage kommt die Walze mit Lack und Waschmittel in Berührung. Prüfen Sie bei jeder Mischung die Verträglichkeit mit beiden Medien bei den jeweiligen Betriebs- und Reinigungstemperaturen.",
-      "Geben Sie Bahngeschwindigkeit, Belastung und Kontaktmaterial an.",
+      "Je nach Rezeptur unterscheiden sich Gummimischungen in ihren chemischen Eigenschaften und ihrer Elastizität. In einer Lackieranlage kann die Walze mit Lack und Reinigungsmittel in Berührung kommen. Prüfen Sie bei jeder Mischung die Verträglichkeit mit beiden Medien bei den jeweiligen Betriebs- und Reinigungstemperaturen.",
+      "Geben Sie die Liniengeschwindigkeit, die Belastung und das Material an, mit dem die Walze in Berührung kommt.",
       "Nennen Sie die Handelsnamen von Reinigern und Beschichtungsmitteln.",
-      "Legen Sie ein messbares Ziel fest, etwa weniger Schlupfereignisse pro Schicht oder geringeren Durchmesserverlust."
+      "Legen Sie ein messbares Ziel fest, etwa eine geringere Anzahl von Schlupfereignissen pro Schicht oder einen geringeren Durchmesserverlust."
     ],
     "it": [
       "Rivestimenti per rulli in gomma o poliuretano?",
-      "Partite dalla funzione del rullo. Due rivestimenti con la stessa durezza Shore A possono differire per aderenza, usura e sensibilità ai detergenti.",
+      "Parti dalla funzione del rullo. Due rivestimenti con la stessa durezza Shore A possono differire per aderenza, usura e sensibilità ai detergenti.",
       "Individuare il problema da risolvere",
-      "Un rullo di traino può slittare anche quando il rivestimento è ancora spesso. Un altro può mantenere una buona presa, ma usurarsi rapidamente in corrispondenza dei bordi di un nastro stretto. Nel primo caso descrivete la superficie di contatto e le eventuali contaminazioni. Nel secondo valutate poliuretani resistenti all’abrasione e verificate la distribuzione del carico.",
+      "Un rullo di traino può slittare anche quando il rivestimento è ancora spesso. Un altro può mantenere una buona presa, ma usurarsi rapidamente in corrispondenza dei bordi di un nastro stretto. Nel primo caso descrivi la superficie di contatto e le eventuali contaminazioni. Nel secondo valuta i poliuretani resistenti all’abrasione e verifica la distribuzione del carico.",
       "Confrontare le mescole nelle condizioni di lavoro",
-      "Le mescole di gomma offrono un’ampia scelta di proprietà chimiche ed elastiche. Su una linea di verniciatura il rullo può entrare in contatto sia con la vernice sia con il detergente. Verificate la compatibilità di ogni mescola con entrambi i liquidi alle rispettive temperature di esercizio e di lavaggio.",
-      "Indicate velocità della linea, carico e materiale a contatto.",
-      "Elencate i nomi commerciali di detergenti e vernici.",
-      "Fissate un obiettivo misurabile, come meno slittamenti per turno o una minore perdita di diametro."
+      "Le mescole di gomma offrono un’ampia scelta di proprietà chimiche ed elastiche. Su una linea di verniciatura il rullo può entrare in contatto sia con la vernice sia con il detergente. Verifica la compatibilità di ogni mescola con entrambi i liquidi alle rispettive temperature di esercizio e di lavaggio.",
+      "Indica la velocità della linea, il carico e il materiale a contatto.",
+      "Elenca i nomi commerciali di detergenti e vernici.",
+      "Fissa un obiettivo misurabile, come ridurre il numero di slittamenti per turno o limitare la perdita di diametro."
     ],
     "zh": [
       "辊筒包胶选橡胶还是聚氨酯？",
-      "先确定辊筒的用途。即使邵氏 A 硬度相同，两种包胶材料的抓附力、耐磨性和对清洗液的耐受性也可能不同。",
+      "先确定辊筒的用途。即使邵氏 A 硬度相同，两种包胶材料的抓附力、耐磨性和耐清洗剂性能也可能不同。",
       "明确要解决的问题",
       "送料辊的包胶还很厚，却已开始打滑。另一根辊可能牵引良好，但在窄幅料带两侧边缘处磨损很快。前者应重点描述接触面和可能存在的污染物，后者则可考虑耐磨聚氨酯配方，并检查载荷分布是否均匀。",
       "按实际工况比较配方",
-      "橡胶配方可满足多种耐化学性和弹性要求。涂布线上的辊筒可能先后接触光油和清洗液。评估每种候选配方时，都应按生产和清洗时各自的温度核对这两种液体的相容性。",
+      "橡胶配方可满足多种耐化学性和弹性要求。涂布线上的辊筒可能先后接触光油和清洗液。评估每种候选配方时，请分别核对胶料在生产温度下与光油的相容性，以及在清洗温度下与清洗液的相容性。",
       "提供线速度、载荷和接触材料。",
       "列出清洗剂和涂料的商品名称。",
       "确定可量化的目标，例如减少每班打滑次数或减缓外径损耗。"
@@ -373,7 +373,7 @@
       "¿Recubrimientos de caucho o de poliuretano?",
       "Empiece por la función del rodillo. Dos recubrimientos con la misma dureza Shore A pueden diferir en agarre, desgaste y reacción a los productos de limpieza.",
       "Identificar el problema",
-      "Un rodillo de arrastre puede patinar aunque conserve un buen espesor de recubrimiento. Otro puede mantener el agarre, pero desgastarse rápidamente en los bordes de una banda estrecha. En el primer caso, describa la superficie de contacto y la posible contaminación. En el segundo, consulte los poliuretanos resistentes a la abrasión y compruebe el reparto de la carga.",
+      "Un rodillo de arrastre puede patinar aunque conserve un buen espesor de recubrimiento. Otro puede mantener el agarre, pero desgastarse rápidamente en los bordes de una banda estrecha. En el primer caso, describa la superficie de contacto y la posible contaminación. En el segundo, consulte las opciones de poliuretano resistente a la abrasión y compruebe el reparto de la carga.",
       "Comparar los compuestos en servicio",
       "Las formulaciones de caucho ofrecen distintas propiedades químicas y elásticas. En una línea de barnizado, el rodillo puede estar expuesto tanto al barniz como al limpiador. Compruebe la compatibilidad de cada compuesto con los dos líquidos a sus respectivas temperaturas de uso.",
       "Indique la velocidad de línea, la carga y el material en contacto.",
@@ -382,7 +382,7 @@
     ],
     "pl": [
       "Okładzina wałka z gumy czy poliuretanu?",
-      "Zacznij od funkcji wałka. Dwie okładziny o tej samej twardości Shore A mogą różnić się przyczepnością, zużyciem i odpornością na środki myjące.",
+      "Zacznij od funkcji wałka. Dwie okładziny o tej samej twardości w skali Shore’a A mogą różnić się przyczepnością, tempem zużycia i odpornością na środki myjące.",
       "Określ problem do rozwiązania",
       "Wałek podający może się ślizgać mimo dużej grubości okładziny. Inny zachowuje dobrą przyczepność, ale szybko zużywa się wzdłuż krawędzi wąskiej wstęgi. W pierwszym przypadku opisz powierzchnię styku i możliwe zanieczyszczenia. W drugim zapytaj o poliuretany odporne na ścieranie i sprawdź rozkład obciążenia.",
       "Porównaj mieszanki w warunkach pracy",
@@ -397,7 +397,7 @@
       "Опишите проблем који желите да решите",
       "Улазни ваљак може проклизавати иако још има довољно облоге. Други може добро повлачити материјал, али се брзо трошити уз ивице уске траке. У првом случају опишите додирну површину и могуће нечистоће. У другом се распитајте о полиуретанима отпорним на абразију и проверите расподелу оптерећења.",
       "Упоредите смеше у радним условима",
-      "Гумене смеше нуде широк избор хемијских и еластичних својстава. На линији за лакирање ваљак долази у додир с лаком и средством за прање. За сваку предложену смешу проверите компатибилност с обема течностима на одговарајућим температурама рада и прања.",
+      "Гумене смеше се разликују по хемијским својствима и еластичности. На линији за лакирање ваљак долази у додир с лаком и средством за прање. За сваку предложену смешу проверите компатибилност с обема течностима на одговарајућим температурама рада и прања.",
       "Наведите брзину линије, оптерећење и материјал у додиру с ваљком.",
       "Наведите трговачке називе средстава за прање и премаза.",
       "Одредите мерљив циљ, рецимо мање проклизавања по смени или мањи губитак пречника."
@@ -419,9 +419,9 @@
       "EPDM ili NBR za gumeni valjak?",
       "Tekućina koja je u dodiru s valjkom samo nekoliko minuta tijekom pranja može odrediti izbor materijala za cijelu proizvodnu seriju.",
       "Usporedite dvije vrste gume",
-      "EPDM se obično dobro odupire ozonu i vremenskim utjecajima. Mineralno ulje uglavnom isključuje standardni EPDM. Nitrilna guma, poznata i kao NBR, čest je prvi izbor za dodir s mineralnim uljem. Otpornost ovisi o formulaciji pa i smjesa otporna na ulje može biti osjetljiva na određeno otapalo.",
+      "EPDM se obično dobro odupire ozonu i vremenskim utjecajima. Standardni EPDM uglavnom nije prikladan za dodir s mineralnim uljem. Nitrilna guma, poznata i kao NBR, čest je prvi izbor za dodir s mineralnim uljem. Otpornost ovisi o formulaciji pa i smjesa otporna na ulje može biti osjetljiva na određeno otapalo.",
       "Opišite cijelu smjenu",
-      "Uzmimo valjak koji nanosi premaz na bazi vode, a pere se sredstvom na bazi ugljikovodika. Pošaljite nazive i sigurnosno-tehničke listove za oba proizvoda. Navedite i ulje koje se može prenijeti iz prethodne faze procesa. Prije odobrenja zamjene zatražite od dobavljača procjenu svih kontakata sa smjesom.",
+      "Uzmimo valjak koji nanosi premaz na bazi vode, a pere se sredstvom na bazi ugljikovodika. Pošaljite nazive i sigurnosno-tehničke listove za oba proizvoda. Navedite i ulje koje se može prenijeti iz prethodne faze procesa. Prije odobrenja zamjene zatražite od dobavljača provjeru kompatibilnosti smjese sa svim tvarima s kojima dolazi u dodir.",
       "Navedite koncentraciju i temperaturu svake tekućine.",
       "Razlikujte povremeno prskanje od dugotrajnog dodira.",
       "Zabilježite promjene promjera, ljepljivosti ili tvrdoće nakon pranja."
@@ -429,10 +429,10 @@
     "de": [
       "EPDM oder NBR für Gummiwalzen?",
       "Schon wenige Minuten Kontakt mit einem Reinigungsmittel können darüber entscheiden, welcher Werkstoff für den gesamten Produktionslauf infrage kommt.",
-      "Beide Kautschuktypen vorauswählen",
+      "Eignung beider Kautschuktypen prüfen",
       "EPDM ist in der Regel sehr ozon- und witterungsbeständig. Mineralöl schließt Standard-EPDM meist aus. Nitrilkautschuk, kurz NBR, ist bei Mineralölkontakt häufig die erste Wahl. Die Beständigkeit hängt von der Rezeptur ab. Auch eine ölbeständige Mischung kann auf bestimmte Lösemittel empfindlich reagieren.",
       "Eine ganze Schicht betrachten",
-      "Eine Auftragswalze verarbeitet beispielsweise einen wasserbasierten Lack und wird mit einem kohlenwasserstoffhaltigen Reiniger gewaschen. Senden Sie die Produktnamen und Sicherheitsdatenblätter beider Medien. Berücksichtigen Sie auch verschlepptes Öl aus dem vorherigen Prozessschritt. Lassen Sie den Lieferanten vor der Freigabe alle Kontakte bewerten.",
+      "Eine Auftragswalze trägt beispielsweise einen wasserbasierten Lack auf und wird mit einem kohlenwasserstoffhaltigen Reiniger gereinigt. Senden Sie die Produktnamen und Sicherheitsdatenblätter beider Medien. Berücksichtigen Sie auch verschlepptes Öl aus dem vorherigen Prozessschritt. Lassen Sie vor der Freigabe einer Ersatzmischung deren Verträglichkeit mit allen Medien vom Lieferanten beurteilen.",
       "Geben Sie Konzentration und Temperatur jeder Flüssigkeit an.",
       "Unterscheiden Sie gelegentliche Spritzer von längerem Kontakt.",
       "Dokumentieren Sie Änderungen von Durchmesser, Klebrigkeit oder Härte nach dem Waschen."
@@ -443,10 +443,10 @@
       "Valutare le due famiglie di gomma",
       "L’EPDM resiste in genere bene all’ozono e agli agenti atmosferici. La presenza di oli minerali esclude di solito l’EPDM standard. La gomma nitrilica, chiamata anche NBR, è spesso una prima scelta a contatto con oli minerali. La resistenza dipende dalla formulazione e anche una mescola resistente agli oli può essere sensibile a un particolare solvente.",
       "Ricostruire un turno completo",
-      "Pensate a un rullo che applica una vernice all’acqua e viene lavato con un detergente a base di idrocarburi. Inviate i nomi e le schede di sicurezza di entrambi i prodotti. Segnalate anche eventuali tracce d’olio provenienti dalla fase precedente. Prima di approvare il ricambio, chiedete al fornitore di valutare l’intero ciclo.",
-      "Indicate concentrazione e temperatura di ogni liquido.",
-      "Distinguete gli schizzi occasionali dal contatto prolungato.",
-      "Segnalate variazioni di diametro, appiccicosità o durezza dopo il lavaggio."
+      "Pensa a un rullo che applica una vernice all’acqua e viene lavato con un detergente a base di idrocarburi. Invia i nomi e le schede di sicurezza di entrambi i prodotti. Segnala anche eventuali tracce d’olio provenienti dalla fase precedente. Prima di approvare il ricambio, chiedi al fornitore di valutare l’intero ciclo.",
+      "Indica la concentrazione e la temperatura di ogni liquido.",
+      "Distingui gli schizzi occasionali dal contatto prolungato.",
+      "Segnala variazioni di diametro, appiccicosità o durezza dopo il lavaggio."
     ],
     "zh": [
       "胶辊选用三元乙丙橡胶还是丁腈橡胶？",
@@ -463,7 +463,7 @@
       "EPDM ou NBR pour un rouleau en caoutchouc ?",
       "Quelques minutes de contact avec un liquide pendant le lavage peuvent déterminer le choix du matériau pour toute une série de production.",
       "Présélectionner la famille de caoutchouc",
-      "L’EPDM résiste généralement bien à l’ozone et aux intempéries. La présence d’huile minérale écarte en général l’EPDM standard. Le caoutchouc nitrile, ou NBR, est souvent le premier candidat au contact des huiles minérales. La résistance dépend de la formulation. Un mélange résistant à l’huile peut rester sensible à un solvant particulier.",
+      "L’EPDM résiste généralement bien à l’ozone et aux intempéries. En présence d’huile minérale, l’EPDM standard est généralement à écarter. Le caoutchouc nitrile, ou NBR, est souvent envisagé en premier en cas de contact avec des huiles minérales. La résistance dépend de la formulation. Un mélange résistant à l’huile peut rester sensible à un solvant particulier.",
       "Reconstituer un poste complet",
       "Prenez un rouleau qui applique un vernis à l’eau et que l’on lave avec un nettoyant à base d’hydrocarbures. Transmettez les noms et les fiches de données de sécurité des deux produits. Signalez aussi toute huile entraînée depuis l’étape précédente. Avant validation, demandez au fournisseur d’évaluer toutes ces expositions.",
       "Précisez la concentration et la température de chaque liquide.",
@@ -472,22 +472,22 @@
     ],
     "es": [
       "¿EPDM o NBR para un rodillo de caucho?",
-      "Un líquido que toca el rodillo unos minutos durante la limpieza puede determinar la elección del material para toda una tirada.",
+      "Un líquido que entra en contacto con el rodillo durante unos minutos durante la limpieza puede determinar la elección del material para toda una tirada.",
       "Evaluar las dos familias de caucho",
-      "El EPDM suele resistir bien el ozono y la intemperie. El aceite mineral suele descartar el EPDM estándar. El caucho de nitrilo, también llamado NBR, es una opción inicial habitual para el contacto con aceites minerales. La resistencia depende de la formulación y un compuesto resistente al aceite puede ser sensible a un disolvente concreto.",
+      "El EPDM suele resistir bien el ozono y la intemperie. En presencia de aceites minerales suele descartarse el EPDM estándar. El caucho de nitrilo, también llamado NBR, es una opción inicial habitual para el contacto con aceites minerales. La resistencia depende de la formulación y un compuesto resistente al aceite puede ser sensible a un disolvente concreto.",
       "Revisar un turno completo",
-      "Piense en un rodillo que aplica un barniz al agua y se lava con un limpiador a base de hidrocarburos. Envíe los nombres y las fichas de datos de seguridad de ambos productos. Incluya también los restos de aceite de la etapa anterior. Antes de aprobar el recambio, pida al proveedor que evalúe todas las exposiciones.",
-      "Indique concentración y temperatura de cada líquido.",
+      "Piense en un rodillo que aplica un barniz al agua y se lava con un limpiador a base de hidrocarburos. Envíe los nombres y las fichas de datos de seguridad de ambos productos. Indique también si quedan restos de aceite de la etapa anterior. Antes de aprobar el recambio, pida al proveedor que evalúe todas las exposiciones.",
+      "Indique la concentración y la temperatura de cada líquido.",
       "Distinga las salpicaduras ocasionales del contacto prolongado.",
       "Señale cambios de diámetro, pegajosidad o dureza tras la limpieza."
     ],
     "pl": [
-      "EPDM czy NBR na wałek gumowany?",
+      "EPDM czy NBR do gumowania wałka?",
       "Ciecz, która styka się z wałkiem przez kilka minut podczas mycia, może zadecydować o wyborze materiału na całą serię produkcyjną.",
       "Wstępnie porównaj rodzaje gumy",
       "EPDM zwykle dobrze znosi działanie ozonu i warunków atmosferycznych. Olej mineralny zazwyczaj wyklucza standardowy EPDM. W kontakcie z takim olejem często w pierwszej kolejności rozważa się kauczuk nitrylowy, czyli NBR. Odporność zależy od receptury. Nawet mieszanka olejoodporna może być wrażliwa na konkretny rozpuszczalnik.",
       "Prześledź całą zmianę",
-      "Przykładem jest wałek nakładający lakier wodny, myty środkiem na bazie węglowodorów. Prześlij nazwy i karty charakterystyki obu produktów. Uwzględnij też olej przenoszony z poprzedniej operacji. Przed zatwierdzeniem zamiennika poproś dostawcę o ocenę wszystkich kontaktów chemicznych.",
+      "Przykładem jest wałek nakładający lakier wodny, myty środkiem na bazie węglowodorów. Prześlij nazwy i karty charakterystyki obu produktów. Uwzględnij też olej przenoszony z poprzedniej operacji. Przed zatwierdzeniem zamiennika poproś dostawcę mieszanki o ocenę jej odporności na wszystkie te substancje.",
       "Podaj stężenie i temperaturę każdej cieczy.",
       "Rozróżnij sporadyczne zachlapanie i długotrwały kontakt.",
       "Zgłoś zmiany średnicy, lepkości powierzchni lub twardości po myciu."
@@ -496,9 +496,9 @@
       "EPDM или NBR за гумени ваљак?",
       "Течност која је у додиру с ваљком само неколико минута током прања може одредити избор материјала за целу производну серију.",
       "Упоредите две врсте гуме",
-      "EPDM се обично добро одупире озону и временским утицајима. Минерално уље углавном искључује стандардни EPDM. Нитрилна гума, позната и као NBR, чест је први избор за додир с минералним уљем. Отпорност зависи од формулације па и смеша отпорна на уље може бити осетљива на одређени растварач.",
+      "EPDM се обично добро одупире озону и временским утицајима. Стандардни EPDM углавном није погодан за контакт са минералним уљем. Нитрилна гума, позната и као NBR, чест је први избор за додир с минералним уљем. Отпорност зависи од формулације па и смеша отпорна на уље може бити осетљива на одређени растварач.",
       "Опишите целу смену",
-      "Узмимо ваљак који наноси премаз на бази воде, а пере се средством на бази угљоводоника. Пошаљите називе и безбедносне листове за оба производа. Наведите и уље које се може пренети из претходне фазе процеса. Пре одобрења замене затражите од добављача процену свих контаката са смешом.",
+      "Узмимо ваљак који наноси премаз на бази воде, а пере се средством на бази угљоводоника. Пошаљите називе и безбедносне листове за оба производа. Наведите и уље које се може пренети из претходне фазе процеса. Пре одобрења замене затражите од добављача проверу компатибилности смеше са свим супстанцама са којима долази у додир.",
       "Наведите концентрацију и температуру сваке течности.",
       "Разликујте повремено прскање од дуготрајног додира.",
       "Забележите промене пречника, лепљивости или тврдоће након прања."
@@ -520,10 +520,10 @@
       "Zašto gumeni valjci pucaju ili bubre?",
       "Raspored oštećenja pomaže suziti krug mogućih uzroka. Najprije zabilježite mjesto, oblik i vrijeme pojave prve vidljive promjene.",
       "Označite područje oštećenja",
-      "Skupina kratkih pukotina na jednom mjestu može nastati kad nabor materijala prođe između valjaka. Ako se nakon pranja pojavi pojas nabubrene gume, provjerite sredstvo za pranje i gdje se zadržavalo. Obje pretpostavke treba potvrditi. Pregled prepustite osposobljenom osoblju nakon sigurnog odvajanja stroja od izvora energije.",
+      "Skupina kratkih pukotina na jednom mjestu može nastati kad nabor materijala prođe između valjaka. Ako se nakon pranja pojavi pojas nabubrene gume, provjerite koje je sredstvo za pranje upotrijebljeno i gdje se zadržavalo. Obje pretpostavke treba potvrditi. Pregled prepustite osposobljenom osoblju nakon sigurnog odvajanja stroja od izvora energije.",
       "Pratite promjene u procesu",
       "Usporedite posljednju seriju bez problema s prvom u kojoj su se pojavile smetnje. Drugo sredstvo za pranje, dulje vrijeme dodira ili promjena širine trake mogu objasniti zašto se već poznata smjesa ponaša drukčije. Priložite radne zapise za obje serije.",
-      "Označite prati li oštećenje rub, cijeli pojas ili samo jednu točku.",
+      "Označite je li oštećenje uz rub, po cijeloj širini ili samo na jednom mjestu.",
       "Navedite promjene u pranju, brzini linije i opterećenju.",
       "Priložite datume i promjere izmjerene na istim mjestima."
     ],
@@ -535,19 +535,19 @@
       "Prozessänderungen nachvollziehen",
       "Vergleichen Sie den letzten störungsfreien Lauf mit dem ersten betroffenen. Ein anderes Waschmittel, längere Einwirkzeiten oder eine veränderte Bahnbreite können erklären, warum sich eine bewährte Mischung anders verhält. Legen Sie die Betriebsprotokolle beider Läufe bei.",
       "Markieren Sie Schäden an der Bahnkante, umlaufende Streifen oder einzelne Stellen.",
-      "Nennen Sie Änderungen bei Reinigung, Bahngeschwindigkeit und Belastung.",
-      "Fügen Sie Durchmessermessungen mit Datum und identischen Messstellen bei."
+      "Nennen Sie Änderungen bei Reinigung, Liniengeschwindigkeit und Belastung.",
+      "Fügen Sie die an denselben Stellen gemessenen Durchmesser mit dem jeweiligen Messdatum bei."
     ],
     "it": [
       "Perché i rulli in gomma si fessurano o si gonfiano",
-      "La distribuzione dei danni aiuta a restringere le possibili cause. Annotate posizione, forma e momento della prima alterazione visibile.",
+      "La distribuzione dei danni aiuta a restringere le possibili cause. Annota dove, come e quando si è manifestata la prima alterazione visibile.",
       "Localizzare il danno",
-      "Un gruppo di brevi fessure in un punto può comparire dopo il passaggio di una piega del materiale tra i rulli. Una fascia di gomma rigonfia dopo il lavaggio suggerisce di verificare il detergente e gli eventuali ristagni. Entrambe le ipotesi richiedono conferma. Affidate l’ispezione a personale qualificato dopo aver isolato in sicurezza la macchina dalle fonti di energia.",
+      "Un gruppo di brevi fessure in un punto può comparire dopo il passaggio di una piega del materiale tra i rulli. Una fascia di gomma rigonfia dopo il lavaggio suggerisce di verificare il detergente e gli eventuali ristagni. Entrambe le ipotesi richiedono conferma. Affida l’ispezione a personale qualificato dopo aver isolato in sicurezza la macchina dalle fonti di energia.",
       "Ricostruire le variazioni di processo",
-      "Confrontate l’ultima produzione regolare con la prima interessata dal difetto. Un detergente diverso, un contatto prolungato o un cambio di larghezza del nastro possono spiegare il comportamento inatteso di una mescola collaudata. Allegate i registri di entrambe le produzioni.",
-      "Precisate se il danno segue un bordo, una fascia intera o un singolo punto.",
-      "Segnalate variazioni del lavaggio, della velocità di linea e del carico.",
-      "Allegate le misure dei diametri con le date e gli stessi punti di rilevamento."
+      "Confronta l’ultima produzione regolare con la prima interessata dal difetto. Un detergente diverso, un contatto prolungato o un cambio di larghezza del nastro possono spiegare il comportamento inatteso di una mescola collaudata. Allega i registri di entrambe le produzioni.",
+      "Precisa se il danno segue un bordo, una fascia intera o un singolo punto.",
+      "Segnala variazioni del lavaggio, della velocità di linea e del carico.",
+      "Allega le misure dei diametri rilevate negli stessi punti, indicando la data di ogni rilevamento."
     ],
     "zh": [
       "胶辊为什么会开裂或溶胀？",
@@ -561,7 +561,7 @@
       "提供相同测量位置的历次外径记录和日期。"
     ],
     "fr": [
-      "Pourquoi les rouleaux en caoutchouc se fissurent ou gonflent",
+      "Pourquoi les rouleaux en caoutchouc se fissurent-ils ou gonflent-ils ?",
       "La répartition des dommages aide à cibler les causes possibles. Relevez l’emplacement, la forme et la date de la première altération visible.",
       "Localiser les dommages",
       "Un groupe de petites fissures localisées peut apparaître après le passage d’un pli de matière dans la zone de pincement. Une bande gonflée après lavage invite à examiner le produit de nettoyage et ses éventuelles zones d’accumulation. Ces deux hypothèses demandent confirmation. Confiez l’inspection à du personnel formé après consignation de la machine.",
@@ -569,35 +569,35 @@
       "Comparez la dernière série sans incident à la première série affectée. Un nouveau nettoyant, un contact plus long ou un changement de largeur de bande peuvent expliquer la réaction inattendue d’un mélange éprouvé. Joignez les relevés des deux séries.",
       "Précisez si le défaut suit un bord, une bande entière ou un seul point.",
       "Listez les modifications du lavage, de la vitesse de ligne et de la charge.",
-      "Joignez les relevés de diamètre datés aux mêmes points de mesure."
+      "Joignez les diamètres relevés aux mêmes points, avec la date de chaque mesure."
     ],
     "es": [
       "Por qué se agrietan o hinchan los rodillos de caucho",
       "La distribución del daño ayuda a acotar sus posibles causas. Anote dónde, cómo y cuándo apareció el primer cambio visible.",
       "Localizar el daño",
-      "Un grupo de grietas cortas en un punto puede aparecer tras el paso de un pliegue de material entre los rodillos. Una franja hinchada después del lavado merece revisar el limpiador y las zonas donde se acumuló. Ambas hipótesis requieren confirmación. Encargue la inspección a personal formado una vez aislada la máquina de las fuentes de energía de forma segura.",
+      "Un grupo de grietas cortas en un punto puede aparecer tras el paso de un pliegue de material entre los rodillos. Si aparece una franja hinchada después del lavado, conviene revisar el limpiador y las zonas donde pudo acumularse. Ambas hipótesis requieren confirmación. Encargue la inspección a personal formado una vez aislada la máquina de las fuentes de energía de forma segura.",
       "Rastrear cambios en el proceso",
-      "Compare la última tirada sin problemas con la primera afectada. Un cambio de limpiador, un contacto más largo o una variación del ancho de banda pueden explicar por qué un compuesto habitual se comporta de otra forma. Incluya los registros de ambas tiradas.",
+      "Compare la última tirada sin problemas con la primera afectada. Un cambio de limpiador, un contacto más largo o una variación del ancho de la banda pueden explicar por qué un compuesto habitual se comporta de otra forma. Incluya los registros de ambas tiradas.",
       "Indique si el daño sigue un borde, una franja completa o un solo punto.",
       "Detalle cambios de limpieza, velocidad de línea y carga.",
       "Adjunte medidas de diámetro fechadas y tomadas en los mismos puntos."
     ],
     "pl": [
-      "Dlaczego wałki gumowe pękają lub pęcznieją",
+      "Dlaczego wałki gumowane pękają lub pęcznieją?",
       "Rozmieszczenie uszkodzeń pomaga zawęzić listę możliwych przyczyn. Zanotuj miejsce, kształt i czas pojawienia się pierwszej widocznej zmiany.",
       "Zaznacz obszar uszkodzeń",
       "Skupisko krótkich pęknięć w jednym miejscu może powstać po przejściu fałdy materiału między wałkami. Jeśli po myciu pojawia się pas spęczniałej gumy, sprawdź środek myjący i miejsca jego gromadzenia. Obie hipotezy wymagają potwierdzenia. Oględziny powierz przeszkolonym pracownikom po bezpiecznym odłączeniu maszyny od źródeł energii i zabezpieczeniu przed uruchomieniem.",
       "Prześledź zmiany procesu",
-      "Porównaj ostatnią prawidłową serię z pierwszą wadliwą. Inny preparat myjący, dłuższy kontakt lub zmiana szerokości wstęgi mogą wyjaśniać nowe zachowanie sprawdzonej mieszanki. Dołącz zapisy z obu serii.",
+      "Porównaj ostatnią serię bez zakłóceń z pierwszą, w której pojawił się problem. Inny środek myjący, dłuższy czas kontaktu lub zmiana szerokości wstęgi mogą wyjaśnić, dlaczego sprawdzona mieszanka zachowuje się inaczej. Dołącz zapisy z obu serii.",
       "Określ, czy uszkodzenie występuje wzdłuż krawędzi, na całym obwodzie czy punktowo.",
-      "Wymień zmiany mycia, prędkości linii i obciążenia.",
+      "Wymień zmiany w sposobie mycia, prędkości linii i obciążeniu.",
       "Załącz datowane pomiary średnicy z tych samych miejsc."
     ],
     "sr": [
       "Зашто гумени ваљци пуцају или бубре?",
       "Распоред оштећења помаже да сузите круг могућих узрока. Најпре забележите место, облик и време појаве прве видљиве промене.",
       "Означите подручје оштећења",
-      "Група кратких пукотина на једном месту може настати кад набор материјала прође између ваљака. Ако се након прања појави појас набубрене гуме, проверите средство за прање и где се задржавало. Обе претпоставке треба потврдити. Преглед препустите оспособљеном особљу након безбедног одвајања машине од извора енергије.",
+      "Група кратких пукотина на једном месту може настати кад набор материјала прође између ваљака. Ако се након прања појави појас набубрене гуме, проверите које је средство за прање коришћено и где се задржавало. Обе претпоставке треба потврдити. Преглед препустите оспособљеном особљу након безбедног одвајања машине од извора енергије.",
       "Пратите промене у процесу",
       "Упоредите последњу серију без проблема с првом у којој су се појавиле сметње. Друго средство за прање, дуже време додира или промена ширине траке могу објаснити зашто се већ позната смеша понаша другачије. Приложите радне записе за обе серије.",
       "Означите да ли је оштећење дуж ивице, по целој ширини или само у једној тачки.",
@@ -621,7 +621,7 @@
       "Kako spriječiti odvajanje obloge valjka",
       "Podignut rub, lokalno ispupčenje ili neuobičajeno topao pojas mogu upućivati na odvajanje slojeva. Mjesto popuštanja spoja utvrđuje se stručnim pregledom.",
       "Sačuvajte tragove oštećenja",
-      "Ako sumnjate na odvajanje obloge, organizirajte sigurno zaustavljanje prema postupku pogona. Valjak ostavite izvan uporabe do procjene. Nakon sigurnog odvajanja stroja od izvora energije osposobljeno osoblje treba dokumentirati oštećenje prije brušenja ili skidanja obloge. Posebno je korisna fotografija koja pokazuje položaj oštećenja u odnosu na pogonsku stranu.",
+      "Ako sumnjate na odvajanje obloge, organizirajte sigurno zaustavljanje stroja prema propisanom postupku u pogonu. Valjak ostavite izvan uporabe do procjene. Nakon sigurnog odvajanja stroja od izvora energije osposobljeno osoblje treba dokumentirati oštećenje prije brušenja ili skidanja obloge. Posebno je korisna fotografija koja pokazuje položaj oštećenja u odnosu na pogonsku stranu.",
       "Istražite uzrok prije ugradnje zamjenskog valjka",
       "Lokalno preopterećenje može uzrokovati zagrijavanje i oslabiti spoj. Zatražite pregled površine jezgre i mjesta odvajanja slojeva. S osobljem pogona provjerite raspodjelu opterećenja, širinu trake i zapise o temperaturi kako se problem ne bi ponovio.",
       "Označite gdje je oštećenje počelo i kako se širilo.",
@@ -643,20 +643,20 @@
       "Prevenire il distacco del rivestimento dei rulli",
       "Un bordo sollevato, una bolla o una fascia insolitamente calda possono segnalare un distacco tra strati. Per localizzarlo occorre una verifica specialistica.",
       "Conservare le tracce del danno",
-      "Se sospettate un distacco, fate arrestare la macchina in sicurezza secondo le procedure aziendali. Tenete il rullo fuori servizio fino alla valutazione. Dopo l’isolamento in sicurezza dalle fonti di energia, il personale qualificato dovrà documentare il difetto prima di qualsiasi rettifica o rimozione del rivestimento. È utile una foto che mostri la posizione rispetto al lato comando.",
+      "Se sospetti un distacco, fai arrestare la macchina in sicurezza secondo le procedure aziendali. Tieni il rullo fuori servizio fino alla valutazione. Dopo l’isolamento in sicurezza dalle fonti di energia, il personale qualificato dovrà documentare il difetto prima di qualsiasi rettifica o rimozione del rivestimento. È utile una foto che mostri la posizione rispetto al lato comando.",
       "Indagare prima di montare il ricambio",
-      "Un sovraccarico localizzato può generare calore e indebolire l’adesione. Chiedete all’officina di esaminare la superficie dell’anima e il piano di distacco. Con il personale di macchina, riesaminate distribuzione del carico, larghezza del nastro e andamento delle temperature per evitare recidive.",
-      "Indicate dove è iniziato il danno e come si è esteso.",
-      "Allegate i registri di inceppamenti, urti o modifiche alle impostazioni.",
-      "Chiedete quali controlli servono prima della rimessa in servizio."
+      "Un sovraccarico localizzato può generare calore e indebolire l’adesione. Chiedi all’officina di esaminare la superficie dell’anima e il piano di distacco. Con il personale di macchina, riesamina la distribuzione del carico, la larghezza del nastro e l’andamento delle temperature per evitare che il problema si ripresenti.",
+      "Indica dove è iniziato il danno e come si è esteso.",
+      "Allega i registri di inceppamenti, urti o modifiche alle impostazioni.",
+      "Chiedi quali controlli servono prima della rimessa in servizio."
     ],
     "zh": [
       "如何预防辊筒包胶脱层",
-      "边缘翘起、局部鼓包或异常高温带可能提示层间分离。具体在哪一层界面失效，需要专业检查才能确定。",
+      "包胶边缘翘起、局部鼓包或出现异常高温带，都可能是脱层的迹象。具体在哪两层之间发生剥离，需由专业人员检查确认。",
       "保留损伤现场信息",
       "怀疑包胶脱层时，应按厂内规程安排安全停机。完成评估前，请勿继续使用该辊筒。设备完成安全能量隔离后，应由受过培训的人员在磨削或剥胶前记录缺陷。能显示受损位置与传动端相对关系的照片尤其有用。",
       "安装替换辊前查明原因",
-      "局部过载可能引起发热并削弱黏合强度。请维修方检查辊芯表面和发生分离的界面。与设备人员一起核对载荷分布、料带宽度和历史温度记录，避免替换辊再次遇到同样的工况。",
+      "局部过载可能导致发热，降低黏合强度。请维修人员检查辊芯表面和剥离面，并与设备操作人员一起核对载荷分布、料带宽度和历史温度记录，避免新辊在相同工况下再次受损。",
       "注明损伤起点和扩展方向。",
       "附上卡料、冲击或生产线设置变化的记录。",
       "确认重新投入运行前必须完成哪些检查。"
@@ -678,14 +678,14 @@
       "Conservar las señales del daño",
       "Si sospecha un desprendimiento, organice una parada segura según los procedimientos de la planta. Mantenga el rodillo fuera de servicio hasta su evaluación. Tras el aislamiento seguro del equipo, pida a personal formado que documente el defecto antes de rectificar o retirar el recubrimiento. Resulta útil una foto que sitúe el daño respecto al lado de accionamiento.",
       "Investigar antes de instalar el recambio",
-      "Una sobrecarga localizada puede generar calor y debilitar la unión. Pida al taller que examine la superficie del núcleo y el plano de separación. Revise con el equipo de producción la distribución de la carga, el ancho de banda y el historial de temperaturas para evitar que se repita el problema.",
+      "Una sobrecarga localizada puede generar calor y debilitar la unión. Pida al taller que examine la superficie del núcleo y el plano de separación. Revise con el equipo de producción la distribución de la carga, el ancho de la banda y el historial de temperaturas para evitar que se repita el problema.",
       "Identifique el origen y la propagación del daño.",
       "Incluya registros de atascos, impactos o cambios de ajustes.",
       "Consulte qué controles se requieren antes de reanudar la actividad."
     ],
     "pl": [
       "Jak zapobiegać odspajaniu okładziny wałka",
-      "Odstająca krawędź, miejscowe wybrzuszenie lub nietypowo gorący pas mogą wskazywać na rozwarstwienie. Specjalista powinien określić, na którym styku doszło do uszkodzenia.",
+      "Odstająca krawędź, miejscowe wybrzuszenie lub pas o wyjątkowo wysokiej temperaturze mogą wskazywać na rozwarstwienie. Specjalista powinien określić, między którymi warstwami doszło do rozdzielenia.",
       "Zachowaj ślady uszkodzenia",
       "W razie podejrzenia odspojenia zorganizuj bezpieczne zatrzymanie maszyny zgodnie z procedurami zakładu. Wałek powinien pozostać wyłączony z użytkowania do czasu oceny. Po odłączeniu maszyny od źródeł energii i zabezpieczeniu przed uruchomieniem przeszkolony personel powinien udokumentować wadę przed szlifowaniem lub zdjęciem okładziny. Przydaje się zdjęcie pokazujące położenie względem strony napędowej.",
       "Ustal przyczynę przed montażem zamiennika",
@@ -720,20 +720,20 @@
     ],
     "hr": [
       "Kako produljiti vijek tiskarskih sleeveova",
-      "Kratka evidencija za svaki sleeve olakšava razlikovanje uobičajenog trošenja od oštećenja tijekom montaže, čišćenja ili skladištenja. Uz kvalitetu otiska pratite radne sate i izmjene.",
+      "Kratka evidencija za svaki sleeve olakšava razlikovanje uobičajenog trošenja od oštećenja tijekom montaže, čišćenja ili skladištenja. Uz kvalitetu otiska pratite broj radnih sati i svaku izmjenu sleevea.",
       "Zaštitite površine za pozicioniranje",
-      "Prije ponovne uporabe osposobljeno osoblje treba prema uputama proizvođača pregledati provrt, utor za registar i pripadajući zatik. Oštećeni utor zaslužuje pozornost čak i kad je vanjska površina čista. Ako montaža postane teža, prekinite je i s tehničarom provjerite dovod zraka prema specifikaciji te stanje trna.",
+      "Prije ponovne uporabe osposobljeno osoblje treba prema uputama proizvođača pregledati provrt, utor za registar i pripadajući zatik. Provjerite ima li oštećenja na utoru čak i kada je vanjska površina čista. Ako montaža postane teža, prekinite je i s tehničarom provjerite dovod zraka prema specifikaciji te stanje trna.",
       "Kontrolirajte postupke između naklada",
-      "Upotrebljavajte samo sredstva za čišćenje odobrena za tu konstrukciju sleevea. Zaštitite krajeve od tekućine i spriječite zadržavanje otapala ispod montažne trake. Slijedite upute dobavljača za sušenje i skladištenje. Bilježite prati li ponavljajući nedostatak otiska određeni sleeve ili ostaje na istoj tiskovnoj jedinici.",
+      "Upotrebljavajte samo sredstva za čišćenje odobrena za tu konstrukciju sleevea. Zaštitite krajeve od tekućine i spriječite zadržavanje otapala ispod montažne trake. Slijedite upute dobavljača za sušenje i skladištenje. Bilježite ponavlja li se greška u otisku uvijek s istim sleeveom ili na istoj tiskovnoj jedinici.",
       "Svakom sleeveu dodijelite jedinstvenu oznaku i zapišite duljinu raporta.",
       "Zabilježite vrstu trake, sredstvo za čišćenje i datum svake izmjene.",
       "Oštećene sleeveove izdvojite za pregled prije ponovne uporabe."
     ],
     "de": [
       "So verlängern Sie die Lebensdauer von Drucksleeves",
-      "Ein Protokoll je Sleeve hilft, normalen Verschleiß von Montage-, Reinigungs- und Lagerschäden zu unterscheiden. Erfassen Sie neben der Druckqualität auch Laufstunden und Wechsel.",
+      "Ein kurzes Protokoll für jeden Sleeve hilft, normalen Verschleiß von Schäden bei der Montage, Reinigung oder Lagerung zu unterscheiden. Erfassen Sie neben der Druckqualität auch Betriebsstunden und Auftragswechsel.",
       "Passflächen schützen",
-      "Lassen Sie vor dem nächsten Einsatz Innenfläche, Passernut und zugehörigen Stift nach Herstellervorgabe von geschultem Personal auf Schäden prüfen. Eine beschädigte Nut verdient auch bei sauberer Außenfläche Beachtung. Wird die Montage schwergängig, brechen Sie ab und prüfen Sie mit einer Fachkraft die vorgeschriebene Luftversorgung und den Dornzustand.",
+      "Lassen Sie vor dem nächsten Einsatz die Innenfläche, die Registernut und den zugehörigen Stift nach Herstellervorgabe von geschultem Personal auf Schäden prüfen. Eine beschädigte Nut verdient auch bei sauberer Außenfläche Beachtung. Wird die Montage schwergängig, brechen Sie sie ab und prüfen Sie mit einer Fachkraft die vorgeschriebene Luftversorgung und den Zustand des Dorns.",
       "Die Zeit zwischen den Aufträgen nutzen",
       "Verwenden Sie nur für die jeweilige Bauart zugelassene Reiniger. Schützen Sie offene Stirnseiten vor Flüssigkeit und vermeiden Sie Lösemittelreste unter dem Montageband. Beachten Sie die Trocknungs- und Lagervorgaben des Lieferanten. Halten Sie fest, ob ein wiederkehrender Druckfehler mit dem Sleeve wandert oder am selben Druckwerk bleibt.",
       "Vergeben Sie eine eindeutige Sleeve-Nummer und erfassen Sie die Rapportlänge.",
@@ -742,21 +742,21 @@
     ],
     "it": [
       "Come prolungare la vita delle maniche da stampa",
-      "Una scheda per ogni manica aiuta a distinguere l’usura dai danni di montaggio, pulizia o stoccaggio. Registrate ore di lavoro, cambi e qualità di stampa.",
+      "Una scheda per ogni manica aiuta a distinguere l’usura dai danni di montaggio, pulizia o stoccaggio. Registra le ore di lavoro, i cambi e la qualità di stampa.",
       "Proteggere le superfici di posizionamento",
-      "Prima del riutilizzo fate controllare il foro interno, la tacca di registro e il relativo perno da personale formato secondo le istruzioni del produttore. Una tacca danneggiata richiede attenzione anche se l’esterno appare pulito. Se il montaggio diventa difficoltoso, interrompetelo e verificate con un tecnico l’alimentazione d’aria prescritta e lo stato del mandrino.",
+      "Prima del riutilizzo, fai controllare il foro interno, la tacca di registro e il relativo perno da personale formato secondo le istruzioni del produttore. Una tacca danneggiata richiede attenzione anche se l’esterno appare pulito. Se il montaggio diventa difficoltoso, interrompilo e verifica con un tecnico l’alimentazione d’aria prescritta e lo stato del mandrino.",
       "Gestire gli intervalli tra le tirature",
-      "Usate solo detergenti approvati per la struttura della manica. Proteggete le estremità dai liquidi ed evitate residui di solvente sotto il biadesivo di montaggio. Seguite le indicazioni del fornitore per asciugatura e stoccaggio. Annotate se un difetto ricorrente segue la manica o resta sullo stesso gruppo stampa.",
-      "Assegnate un codice univoco a ogni manica e annotate lo sviluppo di stampa.",
-      "Registrate biadesivo, detergente e data di ogni cambio.",
-      "Tenete da parte le maniche danneggiate per un controllo prima del riutilizzo."
+      "Usa solo detergenti approvati per la struttura della manica. Proteggi le estremità dai liquidi ed evita residui di solvente sotto il biadesivo di montaggio. Segui le indicazioni del fornitore per asciugatura e stoccaggio. Annota se un difetto ricorrente segue la manica o resta sullo stesso gruppo stampa.",
+      "Assegna un codice univoco a ogni manica e annota lo sviluppo di stampa.",
+      "Registra il biadesivo, il detergente e la data di ogni cambio.",
+      "Tieni da parte le maniche danneggiate per un controllo prima del riutilizzo."
     ],
     "zh": [
       "如何延长印刷套筒的使用寿命",
       "为每支套筒建立简短档案，有助于区分正常磨损与装卸、清洗或存放造成的损伤。除印刷质量外，还要记录运行时数和换装次数。",
       "保护定位面",
-      "再次使用前，请经过培训的人员按制造商规程检查内孔、套准槽和配套定位销。即使外表面干净，也应重视套准槽损伤。如果安装阻力增大，请暂停操作，与技术人员一起对照规定检查供气情况和芯轴状态。",
-      "管好两次印刷任务之间的环节",
+      "再次使用前，请安排受过培训的人员按制造商规程检查内孔、定位槽和配套定位销有无损伤。即使外表面干净，也不能忽视定位槽的损伤。如果安装阻力增大，请暂停操作，与技术人员一起核对供气参数是否符合要求，并检查芯轴状态。",
+      "在两次印刷作业之间妥善保养套筒",
       "仅使用获准用于该套筒结构的清洗剂。保护外露端面，避免液体进入，防止溶剂残留在贴版胶带下方。按供应商要求干燥和存放。记录反复出现的印刷缺陷是随套筒转移，还是始终出现在同一印刷机组。",
       "给每支套筒分配唯一编号，注明印刷重复长度。",
       "每次换装时记录胶带、清洗剂和日期。",
@@ -764,9 +764,9 @@
     ],
     "fr": [
       "Prolonger la durée de vie des manchons d’impression",
-      "Une fiche par manchon permet de distinguer l’usure habituelle des dommages liés au montage, au nettoyage ou au stockage. Suivez les heures, les changements et la qualité d’impression.",
+      "Une fiche par manchon permet de distinguer l’usure habituelle des dommages liés au montage, au nettoyage ou au stockage. Consignez les heures de fonctionnement, les changements de manchon et la qualité d’impression.",
       "Préserver les surfaces de positionnement",
-      "Avant réemploi, faites contrôler par du personnel formé l’alésage, l’encoche de repérage et son pion selon les consignes du fabricant. Une encoche abîmée mérite attention même si l’extérieur est propre. Si le montage devient difficile, interrompez-le et vérifiez avec un technicien l’alimentation en air prescrite et l’état du mandrin.",
+      "Avant réemploi, faites contrôler par du personnel formé l’alésage, l’encoche de repérage et son pion selon les consignes du fabricant. Une encoche abîmée mérite une attention particulière même si l’extérieur est propre. Si le montage devient difficile, interrompez-le et vérifiez avec un technicien l’alimentation en air prescrite et l’état du mandrin.",
       "Gérer les intervalles entre tirages",
       "Utilisez uniquement des nettoyants approuvés pour ce type de manchon. Protégez les extrémités des liquides et évitez de piéger du solvant sous l’adhésif de montage. Suivez les consignes de séchage et de stockage du fournisseur. Notez si un défaut récurrent suit le manchon ou reste sur le même groupe d’impression.",
       "Attribuez un identifiant à chaque manchon et notez son développement.",
@@ -774,22 +774,22 @@
       "Écartez les manchons endommagés pour contrôle avant réemploi."
     ],
     "es": [
-      "Cómo alargar la vida de las camisas de impresión",
+      "Cómo prolongar la vida útil de las camisas de impresión",
       "Una ficha por camisa ayuda a distinguir el desgaste normal de los daños de montaje, limpieza o almacenamiento. Registre horas de uso, cambios y calidad de impresión.",
       "Proteger las superficies de posicionamiento",
       "Antes de reutilizar la camisa, encargue a personal formado que revise el interior, la muesca de registro y el pasador según las instrucciones del fabricante. Una muesca dañada merece atención incluso si el exterior parece limpio. Si el montaje ofrece más resistencia, interrúmpalo y verifique con un técnico el suministro de aire especificado y el estado del mandril.",
       "Cuidar las camisas entre tiradas",
-      "Utilice solo limpiadores aprobados para esa construcción. Proteja los extremos de los líquidos y evite que quede disolvente bajo la cinta de montaje. Siga las instrucciones de secado y almacenamiento del proveedor. Anote si un defecto recurrente sigue a una camisa concreta o permanece en el mismo cuerpo de impresión.",
+      "Utilice solo limpiadores aprobados para ese tipo de camisa. Proteja los extremos de los líquidos y evite que quede disolvente bajo la cinta de montaje. Siga las instrucciones de secado y almacenamiento del proveedor. Anote si un defecto recurrente sigue a una camisa concreta o permanece en el mismo cuerpo de impresión.",
       "Asigne a cada camisa un código único y anote su desarrollo de impresión.",
       "Registre la cinta, el limpiador y la fecha de cada cambio.",
       "Aparte las camisas dañadas para su inspección antes de reutilizarlas."
     ],
     "pl": [
-      "Jak wydłużyć żywotność tulei drukowych",
-      "Karta każdej tulei pomaga odróżnić typowe zużycie od uszkodzeń podczas montażu, mycia lub przechowywania. Obok jakości druku zapisuj godziny pracy i przezbrojenia.",
+      "Jak wydłużyć żywotność tulei drukarskich",
+      "Krótka karta każdej tulei pomaga odróżnić typowe zużycie od uszkodzeń powstałych podczas montażu, mycia lub przechowywania. Oprócz jakości druku zapisuj liczbę godzin pracy i terminy przezbrojeń.",
       "Chroń powierzchnie ustalające",
-      "Przed kolejnym użyciem zleć przeszkolonym pracownikom sprawdzenie powierzchni wewnętrznej, wycięcia pasującego i odpowiadającego mu kołka zgodnie z instrukcją producenta. Uszkodzone wycięcie wymaga uwagi nawet przy czystej powierzchni zewnętrznej. Jeśli montaż stawia większy opór, przerwij pracę i sprawdź z technikiem wymagane zasilanie powietrzem oraz stan trzpienia.",
-      "Zadbaj o tuleje między nakładami",
+      "Przed ponownym użyciem tulei zleć przeszkolonym pracownikom sprawdzenie, czy powierzchnia wewnętrzna, wycięcie pozycjonujące i współpracujący z nim kołek nie są uszkodzone. Kontrolę należy przeprowadzić zgodnie z instrukcją producenta. Uszkodzone wycięcie wymaga uwagi nawet wtedy, gdy powierzchnia zewnętrzna jest czysta. Jeśli opór podczas montażu wzrośnie, przerwij pracę. Razem z technikiem sprawdź stan trzpienia i zgodność parametrów zasilania sprężonym powietrzem z wymaganiami producenta.",
+      "Zadbaj o tuleje między zleceniami",
       "Stosuj wyłącznie środki dopuszczone do danej konstrukcji tulei. Chroń końce przed cieczami i unikaj pozostawiania rozpuszczalnika pod taśmą montażową. Przestrzegaj zaleceń dostawcy dotyczących suszenia i przechowywania. Zapisuj, czy powtarzająca się wada druku podąża za tuleją, czy pozostaje na tym samym zespole drukującym.",
       "Nadaj każdej tulei indywidualny numer i zapisz długość raportu.",
       "Odnotuj taśmę, środek myjący i datę każdego przezbrojenia.",
@@ -797,11 +797,11 @@
     ],
     "sr": [
       "Како продужити век штампарских навлака",
-      "Кратка евиденција за сваку навлаку олакшава разликовање уобичајеног трошења од оштећења током монтаже, чишћења или складиштења. Уз квалитет отиска пратите радне сате и измене.",
+      "Кратка евиденција за сваку навлаку олакшава разликовање уобичајеног трошења од оштећења током монтаже, чишћења или складиштења. Уз квалитет отиска пратите број радних сати и сваку замену навлаке.",
       "Заштитите површине за позиционирање",
-      "Пре поновне употребе оспособљено особље треба да према упутствима произвођача прегледа проврт, жлеб за регистар и припадајући затик. Оштећени жлеб заслужује пажњу чак и кад је спољашња површина чиста. Ако монтажа постане тежа, прекините је и са техничаром проверите довод ваздуха према спецификацији и стање трна.",
+      "Пре поновне употребе оспособљено особље треба да према упутствима произвођача прегледа проврт, жлеб за регистар и припадајући затик. Проверите да ли је жлеб оштећен чак и када је спољашња површина чиста. Ако монтажа постане тежа, прекините је и са техничаром проверите довод ваздуха према спецификацији и стање трна.",
       "Контролишите поступке између два тиража",
-      "Употребљавајте само средства за чишћење одобрена за ту конструкцију навлаке. Заштитите крајеве од течности и спречите задржавање растварача испод монтажне траке. Пратите упутства добављача за сушење и складиштење. Бележите да ли се недостатак отиска понавља увек уз одређену навлаку или увек на истој штампарској јединици.",
+      "Употребљавајте само средства за чишћење одобрена за ту конструкцију навлаке. Заштитите крајеве од течности и спречите задржавање растварача испод монтажне траке. Пратите упутства добављача за сушење и складиштење. Бележите да ли се грешка у отиску понавља увек са истом навлаком или на истој штампарској јединици.",
       "Свакој навлаци доделите јединствену ознаку и запишите дужину рапорта.",
       "Забележите врсту траке, средство за чишћење и датум сваке измене.",
       "Оштећене навлаке издвојите за преглед пре поновне употребе."

@@ -5,15 +5,15 @@ from bs4 import BeautifulSoup
 # The service directory describes the operations. Start with the information
 # needed to distinguish a new core enquiry from a repair.
 INTRO = {
-    'en': 'For a new core, send a drawing showing journal and bearing seat dimensions. For a repair, include a photo of the worn area and the finish you need.',
-    'hr': 'Za novu jezgru pošaljite nacrt s mjerama rukavaca i dosjeda ležajeva. Za popravak priložite fotografiju oštećenja i navedite željenu završnu obradu.',
+    'en': 'For a new core, send a drawing showing the dimensions of the journals and bearing seats. For a repair, include a photo of the worn area and the finish you need.',
+    'hr': 'Za novu jezgru pošaljite nacrt s mjerama rukavaca i dosjeda ležajeva. Za popravak priložite fotografiju istrošenog dijela i navedite željenu završnu obradu.',
     'it': 'Per una nuova anima, inviaci un disegno con le quote dei perni e delle sedi dei cuscinetti. Per una riparazione, allega una foto della zona usurata e indica la finitura desiderata.',
-    'de': 'Für einen neuen Kern benötigen wir eine Zeichnung mit den Maßen der Zapfen und Lagersitze. Bei einer Reparatur senden Sie uns ein Foto der verschlissenen Stelle und Angaben zur gewünschten Oberfläche.',
-    'zh': '订制新辊芯时，请提供标有轴颈和轴承安装位尺寸的图纸。如需维修，请附上磨损部位的照片，并说明表面加工要求。',
-    'fr': 'Pour un noyau neuf, envoyez un plan coté des tourillons et des portées de roulement. Pour une réparation, joignez une photo de la zone usée et précisez la finition souhaitée.',
+    'de': 'Für einen neuen Walzenkern benötigen wir eine Zeichnung mit den Maßen der Zapfen und Lagersitze. Bei einer Reparatur senden Sie uns ein Foto der verschlissenen Stelle und Angaben zur gewünschten Oberfläche.',
+    'zh': '订购新辊芯时，请提供标有轴颈和轴承安装位尺寸的图纸。如需维修，请附上磨损部位的照片，并说明表面加工要求。',
+    'fr': 'Pour un noyau neuf, envoyez un plan indiquant les dimensions des tourillons et des portées de roulement. Pour une réparation, joignez une photo de la zone usée et précisez la finition souhaitée.',
     'es': 'Para un núcleo nuevo, envíenos un plano con las medidas de los muñones y los asientos de los rodamientos. Para una reparación, adjunte una foto de la zona desgastada e indique el acabado deseado.',
     'pl': 'Jeśli potrzebujesz nowego rdzenia, prześlij rysunek z wymiarami czopów i osadzeń łożysk. W przypadku naprawy dołącz zdjęcie zużytego miejsca i podaj wymagane wykończenie powierzchni.',
-    'sr': 'За ново језгро пошаљите цртеж са димензијама рукаваца и седишта лежајева. За поправку приложите фотографију оштећења и наведите жељену завршну обраду.',
+    'sr': 'За ново језгро пошаљите цртеж са димензијама рукаваца и седишта лежајева. За поправку приложите фотографију истрошеног дела и наведите жељену завршну обраду.',
 }
 
 # These symbols also appear on the drawing. They represent dimensions, not
@@ -21,7 +21,7 @@ INTRO = {
 DIMENSIONS = {
     'en': ('Overall length', 'Face length', 'Core diameter'),
     'hr': ('Ukupna duljina', 'Radna duljina', 'Promjer jezgre'),
-    'it': ('Lunghezza totale', 'Lunghezza utile', 'Diametro anima'),
+    'it': ('Lunghezza totale', 'Lunghezza utile', 'Diametro dell’anima'),
     'de': ('Gesamtlänge', 'Ballenlänge', 'Kerndurchmesser'),
     'zh': ('总长', '辊面长度', '辊芯直径'),
     'fr': ('Longueur totale', 'Longueur utile', 'Diamètre du noyau'),

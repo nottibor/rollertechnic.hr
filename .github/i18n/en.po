@@ -1,0 +1,834 @@
+# Editorial overrides for English Webflow copy. Keep original msgids stable for all nine editions.
+msgid ""
+msgstr ""
+"Project-Id-Version: Roller Technic\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Discuss your feeder, gluing or flexo inking roller, or a no-crush wheel requirement. Include dimensions, adhesive or coating details and the required hardness."
+msgstr "For feeder rollers, gluing rollers, flexographic inking rollers or no-crush wheels, send the dimensions, details of the adhesive or coating and the required hardness."
+
+msgid "Use the information below to help us assess your application and prepare a relevant quotation."
+msgstr "Send the following details so we can assess your application and prepare a quote."
+
+msgid "Machine model, roller position and the material, ink, adhesive or process medium in contact."
+msgstr "Machine model, roller position and the material, ink, adhesive or process fluid that touches the roller."
+
+msgid "Published compound and sleeve data are reference information. Confirm the final specification, compatibility and any required compliance documentation for your application before ordering."
+msgstr "Published compound and sleeve data are for reference. Before ordering, confirm the final specification, compatibility and any compliance documents your application requires."
+
+msgid "SPREADERS – CONVEYORS – SEPARATORS – WINDINGS"
+msgstr "SPREADING – CONVEYING – SEPARATING – WINDING"
+
+msgid "- Good resistance to diluted acid and alkaline solutions"
+msgstr "- Good resistance to dilute acids and alkaline solutions"
+
+msgid "SEPARATORS – WINDINGS – SPREADERS"
+msgstr "SEPARATING – WINDING – SPREADING"
+
+msgid "- Veri good cutting resistance"
+msgstr "- Very good cut resistance"
+
+msgid "- Conductiv compound"
+msgstr "- Conductive compound"
+
+msgid "Covering tube made in fluoro polymer"
+msgstr "Fluoropolymer sleeve"
+
+msgid "- Very high non-sticking properties"
+msgstr "- Excellent non-stick properties"
+
+msgid "- Very high chemical resistance even against acids vapour (pvc extrusion)"
+msgstr "- Very high chemical resistance, including resistance to acid vapours during PVC extrusion"
+
+msgid "FLEXO INKING – ROTOGRAVURE INCKING – ROTOGRAVURE PRESS – COATING – VARNICHING"
+msgstr "FLEXOGRAPHIC INKING – GRAVURE INKING – GRAVURE IMPRESSION – COATING – VARNISHING"
+
+msgid "Excellent chemical resistance to ink and varnish (uv and solvent)"
+msgstr "Excellent chemical resistance to UV and solvent-based inks and varnishes"
+
+msgid "- Excellent chemical resistance to flexo water based ink and varnish"
+msgstr "- Excellent chemical resistance to water-based flexographic inks and varnishes"
+
+msgid "- Excellent chemical resistance to both solventless and solvent based glue"
+msgstr "- Excellent chemical resistance to both solvent-free and solvent-based adhesives"
+
+msgid "- High dimensional stabilityWorking temperature up to 120 °C"
+msgstr "- High dimensional stability. Operating temperature up to 120 °C"
+
+msgid "ROTOGRAVURE ESA PRESSURE ROLLERS"
+msgstr "GRAVURE IMPRESSION ROLLERS FOR ELECTROSTATIC ASSIST (ESA)"
+
+msgid "- Electrical properties uniform and guaranteed for esa printing"
+msgstr "- Uniform electrical properties for ESA printing"
+
+msgid "Excellent chemical resistance to solventless glue"
+msgstr "Excellent chemical resistance to solvent-free adhesives"
+
+msgid "- Very good abrasion cutting and tear resistance"
+msgstr "- Very good resistance to abrasion, cuts and tearing"
+
+msgid "High insulation"
+msgstr "High electrical insulation"
+
+msgid "- High non-sticking properties"
+msgstr "- Excellent non-stick properties"
+
+msgid "Rollers Available and Suitable for the Food industry"
+msgstr "Roller coverings for food processing"
+
+msgid "mechanical features"
+msgstr "mechanical properties"
+
+msgid "- Resistan"
+msgstr "- Heat resistance"
+
+msgid "t up to 95 °C"
+msgstr "up to 95 °C"
+
+msgid "mechanical characteristics"
+msgstr "mechanical properties"
+
+msgid "resistance to sterilization agents"
+msgstr "resistance to sterilising agents"
+
+msgid "Offset Industry"
+msgstr "Offset printing"
+
+msgid "finishing surface for perfect coating"
+msgstr "surface finish for an even coating"
+
+msgid "chemical resistance to uv inks, even in emulsion"
+msgstr "chemical resistance to UV inks, including emulsified inks"
+
+msgid "printing definition"
+msgstr "print definition"
+
+msgid "The compounds of the"
+msgstr "The"
+
+msgid "- Long time"
+msgstr "- Long-term"
+
+msgid "- High uniformity"
+msgstr "- Uniform"
+
+msgid "in the distribution of the ink"
+msgstr "ink distribution"
+
+msgid "compounds can be used with HYBRID inks, after technical verification by the laboratory."
+msgstr "compounds can also be used with hybrid inks following technical verification in the laboratory."
+
+msgid "Gray"
+msgstr "Grey"
+
+msgid "– low hardness ink and distributor rollers"
+msgstr "– low-hardness inking and distributor rollers"
+
+msgid "– ink and distributor rollers"
+msgstr "– inking and distributor rollers"
+
+msgid "– high performance ink and distributor rollers"
+msgstr "– high-performance inking and distributor rollers"
+
+msgid "compounds main features:"
+msgstr "compound properties"
+
+msgid "grinding capacity,"
+msgstr "grindability,"
+
+msgid "stability during the time,"
+msgstr "stability over time,"
+
+msgid "- Great"
+msgstr "- High"
+
+msgid "mechanical and aging resistance."
+msgstr "mechanical strength and resistance to ageing."
+
+msgid "All the compounds of the TECNOLAST V series are very sensitive to conventional inks and fatty solvents so much that they cannot be used with them even for very short periods"
+msgstr "Do not use TECNOLAST V compounds with conventional inks or fatty solvents, even for short periods."
+
+msgid "– special low hardness, inking and dampening rollers"
+msgstr "– low-hardness inking and dampening rollers"
+
+msgid "UV and conventional inks mixed use"
+msgstr "Switching between UV and conventional inks"
+
+msgid "The growing market demands for UV printed items have pushed more and more companies to combine this type of printing with the conventional one. Hence the need to have rollers capable of being used with both conventional and UV inks."
+msgstr "Presses that alternate between UV and conventional inks need rollers compatible with both ink systems."
+
+msgid "series meet the needs of printers who use U.V. inks or paints. alternately with conventional inks."
+msgstr "series is designed for presses that switch between UV inks or coatings and conventional inks."
+
+msgid "The new"
+msgstr "The"
+
+msgid "series guarantees:"
+msgstr "series offers the following properties"
+
+msgid "The SAK M coatings allow the continuous use of hybrid inks."
+msgstr "SAK M coverings can also be used continuously with hybrid inks."
+
+msgid "Black color"
+msgstr "Black"
+
+msgid "– inking and distributor rolelrs for UV LED printing"
+msgstr "– inking and distributor rollers for UV LED printing"
+
+msgid "Light gray"
+msgstr "Light grey"
+
+msgid "The most recent Offset machines are equipped with dampening systems that require the use of low or zero IPA; rubber rollers, metering or transfer, are therefore even more fundamental, they have evolved to guarantee the necessary water flow and the best spreading of the dampening solution."
+msgstr "Modern offset presses often use little or no isopropyl alcohol (IPA) in the dampening solution. Metering and transfer rollers must supply the right amount of solution and spread it evenly."
+
+msgid "The new coverings of series"
+msgstr "The"
+
+msgid ", successfully tested by prestigious printers, transport the dampening solution with great regularity and constancy, creating a uniform film both in the presence of low IPA and with ZERO IPA."
+msgstr " coverings deliver a uniform film of dampening solution in both low-IPA and IPA-free applications."
+
+msgid "The latest addition to the series deserves special mention: the"
+msgstr "This range also includes the"
+
+msgid "Born from a study on composite materials, the"
+msgstr "Developed using composite materials, the"
+
+msgid "roller is used as metering and guarantees an excellent water flow rate combined with an exceptional chemical inertia, a remarkable ease of cleaning and a stability and durability higher than the average of the other rollers."
+msgstr "metering roller combines consistent water transfer with high chemical resistance, easy cleaning and long service life."
+
+msgid "– Metering rollers for conventional inks with low Alcohol – IPA 5 to 8%"
+msgstr "– metering rollers for conventional inks at 5–8% IPA"
+
+msgid "Metering rollers for conventional inks with low or ZERO Alcohol – IPA <5%"
+msgstr "– metering rollers for conventional inks at less than 5% IPA, including IPA-free systems"
+
+msgid "Dampening rollers for conventional inks. Metering rollers for conventional and UV."
+msgstr "– dampening rollers for conventional inks and metering rollers for conventional and UV inks"
+
+msgid "High mechanical properties – Metering rollers for conventional and UV inks."
+msgstr "– high-strength metering rollers for conventional and UV inks"
+
+msgid "Special metering rollers specific for UV inks."
+msgstr "– metering rollers for UV inks"
+
+msgid "Metering rollers for conventional and UV inks. Ideal for mixed use. Specific for ZERO alcohol – IPA < 3%."
+msgstr "– metering rollers for conventional and UV inks, including mixed use and systems with less than 3% IPA"
+
+msgid "Roller Technic has always been present in the newspaper printing sector with the"
+msgstr "For newspaper presses, we manufacture the"
+
+msgid "coatings series."
+msgstr "range of roller coverings."
+
+msgid "This series was made to:"
+msgstr "These coverings are designed to"
+
+msgid "- Minimize"
+msgstr "- Reduce"
+
+msgid "the heat build-up at high rotation speedsIncrease mechanical resistance"
+msgstr "heat build-up at high speeds and improve mechanical strength"
+
+msgid "- Maximize"
+msgstr "- Maximise"
+
+msgid "BLACK"
+msgstr "Black"
+
+msgid "– inking and distributors rollers"
+msgstr "– inking and distributor rollers"
+
+msgid "After a long experience in web offset printing, Roller Technic R&D has developed the new"
+msgstr "We developed the"
+
+msgid "Series, designed especially for the extreme demands of heatset web presses."
+msgstr "series for the demanding operating conditions of heatset web offset presses."
+
+msgid "Roller Technic technicians have focused their attention on improving"
+msgstr "Our engineers refined the"
+
+msgid "compounds so as to produce millions of copies and reduce the roller’s maintenance."
+msgstr "compounds to support long print runs and reduce roller maintenance."
+
+msgid "The new SAK W coverings, offer excellent performance in machines working at very high speeds. The printers that use Roller Technic rollers have improved the quality of their printing and have minimized rollers replacement."
+msgstr "The coverings are designed to maintain print quality at high press speeds and reduce the need for roller replacement."
+
+msgid "The key point of SAK W compounds and printing rollers are:"
+msgstr "Key properties of SAK W coverings"
+
+msgid "mechanical features;"
+msgstr "mechanical strength"
+
+msgid "wear and resistance to ageing"
+msgstr "resistance to wear and ageing"
+
+msgid "Next are listed main compounds:"
+msgstr "Main compounds"
+
+msgid "– low hardness metering rollers."
+msgstr "– low-hardness metering rollers"
+
+msgid "Chemocoating"
+msgstr "Chemical coating"
+
+msgid "Color Coating"
+msgstr "Colour coating"
+
+msgid "resistance to oils and greas"
+msgstr "resistance to oils and greases"
+
+msgid "resistance to diluted acid and alkaline solutions"
+msgstr "resistance to dilute acids and alkaline solutions"
+
+msgid "till 100 °C"
+msgstr "up to 100 °C"
+
+msgid "resistance to diluted acid even oxidants and alkaline solutions"
+msgstr "resistance to dilute acids, including oxidising acids, and alkaline solutions"
+
+msgid "temperature till 120 °C"
+msgstr "temperature up to 120 °C"
+
+msgid "resistance to acid even oxidants and alkaline solutions"
+msgstr "resistance to acids, including oxidising acids, and alkaline solutions"
+
+msgid "temperature till 140 °C"
+msgstr "temperature up to 140 °C"
+
+msgid "abrasion and cutting resistance"
+msgstr "abrasion and cut resistance"
+
+msgid "resistance to diluted acids and alkaline solutions"
+msgstr "resistance to dilute acids and alkaline solutions"
+
+msgid "temperature till 100 °C"
+msgstr "temperature up to 100 °C"
+
+msgid "resistance to acids even oxidants"
+msgstr "resistance to acids, including oxidising acids"
+
+msgid "finishing surface"
+msgstr "surface finish"
+
+msgid "suitable for contact oils and greases"
+msgstr "suitable for contact with oils or greases"
+
+msgid "resistance to mineral oil (not aromatics)"
+msgstr "resistance to non-aromatic mineral oils"
+
+msgid "temperature till 80 °C"
+msgstr "temperature up to 80 °C"
+
+msgid "resistance to mineral oil even aromatics"
+msgstr "resistance to mineral oils, including aromatic oils"
+
+msgid "Superior mechanical characteristics. High resistance to abrasion, tearing and high loads. Good elasticity. Oil resistant. Thermal resistance up to 85 °C."
+msgstr "High mechanical strength and good elasticity. Resists abrasion, tearing, heavy loads and oils. Heat resistant up to 85 °C."
+
+msgid "The only material with medium and low hardness to offer great mechanical resistance to solvents, paints, enamels and oils. Great elasticity and great cut resistance. Ideal coatings for tin painting"
+msgstr "Low- and medium-hardness grades combine mechanical strength and elasticity with good cut resistance. They resist solvents, paints, enamels and oils."
+
+msgid "Medium / low hardness polyurethanes that have good mechanical and elastic properties compared to rubber of the same hardness; excellent resistance to mineral oils, including aromatic ones, very compact surface."
+msgstr "These low- and medium-hardness polyurethane grades combine a dense surface with good mechanical properties and elasticity. They offer excellent resistance to mineral oils, including aromatic oils."
+
+msgid "Available also in antistatic version"
+msgstr "Also available in an antistatic version"
+
+msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
+msgstr "TECNOSINT H polyurethane coverings are designed for heavy-duty rollers and cylinders. Hardness ranges from 60 to 95 Shore A."
+
+msgid "Tecnosint H adds to excellent mechanical characteristics (very high tensile strength, very high resistance to abrasion and tearing) and excellent resistance to mineral oils, also good elasticity both at medium temperature (80/85 °C) and at low temperature (-30 °C)."
+msgstr "TECNOSINT H combines high tensile strength with excellent resistance to abrasion, tearing and mineral oils. It retains good elasticity at −30 °C and at 80–85 °C."
+
+msgid "These coatings are characterized by high dimensional stability, surface homogeneity, high abrasion and cutting resistance, and finally, these coatings are easy to grind. Compounds available."
+msgstr "These coverings provide dimensional stability, a uniform surface and high resistance to abrasion and cuts. They are easy to regrind. Available compounds are listed below."
+
+msgid "Havana color, hardnesses 50, 55 and 60 Shore A. A series of very high-quality coatings for painting. Excellent mechanical characteristics, high elasticity and excellent grinding ability allow it to be used in high-quality paint."
+msgstr "Havana brown, available in 50, 55 and 60 Shore A. These coverings combine mechanical strength, high elasticity and good grindability for precision paint application."
+
+msgid "Good solvent resistance allows the use of MONKAL coatings on painters with reserves."
+msgstr "Check the solvent system before using MONKAL on a coating line."
+
+msgid "Excellent paint application and surface wettability characteristics also make it possible to apply thick and uniform coatings with complex paints or enamels."
+msgstr "The surface wets evenly, allowing thick, uniform layers of complex paints and enamels to be applied."
+
+msgid "Rigid plastic coating with very high chemical resistance. Good affinity towards oily and UV inks and paints. Low coating thickness"
+msgstr "Thin, rigid plastic covering with high chemical resistance. Suitable for oil-based and UV inks and paints."
+
+msgid "Good mechanical and elastic properties, fair resistance to oils and good resistance to aging. Heat resistance up to 115 °C. Antistatic versions available."
+msgstr "Good mechanical properties and elasticity, moderate oil resistance and good resistance to ageing. Heat resistant up to 115 °C. Antistatic versions are available."
+
+msgid "printing industry, paper converting, packaging, tanning, textile.."
+msgstr "printing, paper converting, packaging, tanning and textiles."
+
+msgid "Coatings with high chemical stability: ozone, atmospheric agents, bases, acids, even strong oxidants. Thermal resistance up to 130 °C, with peaks up to 150 °C. Good resistance to animal and vegetable fats, fair resistance to mineral oil."
+msgstr "These coverings resist ozone, weathering, alkalis, acids and even strong oxidising agents. They withstand temperatures up to 130 °C, with peaks up to 150 °C. They offer good resistance to animal and vegetable fats and moderate resistance to mineral oils."
+
+msgid "paper converting, packaging, tanning, textile, steel industry."
+msgstr "paper converting, packaging, tanning, textiles and steel processing."
+
+msgid "Rigid material with great chemical resistance towards solvents, acids and bases in general. Used as a corrosion-resistant coating in different kinds of aggressive baths."
+msgstr "This rigid material resists solvents, acids and alkalis. It protects equipment against corrosion in aggressive process baths."
+
+msgid "paper converting, packaging, tanning, textile, wood industry."
+msgstr "paper converting, packaging, tanning, textiles and wood processing."
+
+msgid "Coatings with high chemical stability: ozone, atmospheric agents, even strong acids and bases, polar solvents. Thermal resistance up to 130 °C. Not oil resistant. Antistatic versions available"
+msgstr "Resistant to ozone, weathering, strong acids and alkalis, and polar solvents. Heat resistant up to 130 °C. Not oil resistant. Antistatic versions are available."
+
+msgid "printing, paper converting, packaging, textile, wood, steel industry"
+msgstr "printing, paper converting, packaging, textiles, wood and steel processing."
+
+msgid "Excellent resistance to mineral oils, greases and non-polar based solvents. Good general mechanical properties. Versions with excellent elasticity. Also available food grade compounds."
+msgstr "Excellent resistance to mineral oils, greases and non-polar solvents. Good mechanical properties. High-elasticity and food-grade compounds are also available."
+
+msgid "printing, paper converting, packaging, tanning, wood, textile, food, steel industry."
+msgstr "printing, paper converting, packaging, tanning, wood processing, textiles, food processing and steel production."
+
+msgid "Excellent mechanical strength, good tear strength, high fatigue strength up to 80 °C. Excellent resistance to permanent deformation. Not resistant to oils. Versions for non-oil food applications."
+msgstr "High mechanical strength, good tear resistance and high fatigue resistance up to 80 °C. Excellent resistance to permanent deformation. Not oil resistant. Grades are available for food applications without oil contact."
+
+msgid "food, textile, paper converting, packaging, tanning, wood industry."
+msgstr "food processing, textiles, paper converting, packaging, tanning and wood processing."
+
+msgid "Excellent mechanical resistance to abrasion, fatigue even with high operating pressures. Antistatic versions and food grades available. Not oil resistant."
+msgstr "Excellent resistance to abrasion and fatigue, even under high operating pressures. Antistatic and food-grade compounds are available. Not oil resistant."
+
+msgid "food, tanning, paper converting, packaging, steel industry."
+msgstr "food processing, tanning, paper converting, packaging and steel processing."
+
+msgid "Anti-adhesive coatings, excellent heat resistance up to peaks of 250 °C. Excellent resistance to ozone and atmospheric agents, acids and bases in general"
+msgstr "Non-stick coverings that withstand brief temperature peaks of 250 °C. Excellent resistance to ozone, weathering, acids and alkalis."
+
+msgid "textile, paper converting, packaging industry."
+msgstr "textiles, paper converting and packaging."
+
+msgid "Excellent mechanical resistance to abrasion and fatigue. Good elasticity. Not oil resistant."
+msgstr "Excellent resistance to abrasion and fatigue. Good elasticity. Not oil resistant."
+
+msgid "Tanning, textile, paper converting, packaging, wood, steel industry."
+msgstr "tanning, textiles, paper converting, packaging, wood and steel processing."
+
+msgid "High chemical resistance coatings: ozone, atmospheric agents, acids and bases, polar solvents. Good elasticity. Not oil resistant."
+msgstr "High resistance to ozone, weathering, acids, alkalis and polar solvents. Good elasticity. Not oil resistant."
+
+msgid "Excellent resistance to mineral oils, greases and non-polar solvents. Excellent abrasion resistance and good mechanical properties. Excellent wear resistance and operating temperature up to 120 °C"
+msgstr "Excellent resistance to mineral oils, greases, non-polar solvents, abrasion and wear. Good mechanical properties at operating temperatures up to 120 °C."
+
+msgid "steel industry."
+msgstr "steel processing."
+
+msgid "Conductive plate sleeve (< 1 MOhm) with high stability in printing and reduced weight, thanks to the low-density PU foam used as filling material."
+msgstr "A conductive plate sleeve (< 1 MΩ) with a low-density PU foam core for stability during printing and reduced weight."
+
+msgid "The hydrophobic PU foam also prevents the sleeves from absorbing humidity on the sides and assures precise diameter tolerances.The top layer of hard polyurethane provides very good characteristics in combination with cushion-back tapes."
+msgstr "Hydrophobic PU foam limits moisture absorption at the edges and helps maintain tight diameter tolerances. The hard polyurethane outer layer works well with cushioned mounting tapes."
+
+msgid "Note: Premium choice of our OEM customers for plate sleeves!"
+msgstr "A popular choice for OEM plate sleeve applications."
+
+msgid "Available with PU slots or with optional PU ring"
+msgstr "Available with PU slots or an optional PU ring"
+
+msgid "Max Diameter:"
+msgstr "Maximum diameter:"
+
+msgid "700 [mm] // 27.559\""
+msgstr "700 mm"
+
+msgid "Min/Max Length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Length range (UNI ISO 2768 T1 m):"
+
+msgid "Min / Max Length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Length range (UNI ISO 2768 T1 m):"
+
+msgid "350 - 2.850 [mm] // 13.78\" - 112.205\""
+msgstr "350–2,850 mm"
+
+msgid "1,9 - 70 [mm] // 0.075\" - 2.756\""
+msgstr "1.9–70 mm"
+
+msgid "1,9 - 70 [mm] // 0.075\"- 2.756\""
+msgstr "1.9–70 mm"
+
+msgid "Surface hardness - Tolerance +/- 5 Shore D:"
+msgstr "Surface hardness (tolerance ±5 Shore D):"
+
+msgid "Surface hardness - Tolerance +/-5 Shore D:"
+msgstr "Surface hardness (tolerance ±5 Shore D):"
+
+msgid "<1 MOhm"
+msgstr "< 1 MΩ"
+
+msgid "< 1 MOhm"
+msgstr "< 1 MΩ"
+
+msgid "Compressed air for sleeve assembly:"
+msgstr "Compressed air for mounting:"
+
+msgid "Compressed air for sleeve assembly"
+msgstr "Compressed air for mounting"
+
+msgid "6 - 10 [bar] // 87 - 145 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
+msgstr "6–10 bar (87–145 psi). Minimum flow rate 700 L/min. The air inlet requires a clear diameter of at least 8 mm."
+
+msgid "18° - 40 °C // 64,4 - 104 °F"
+msgstr "18–40 °C (64.4–104 °F)"
+
+msgid "18 - 40 °C // 64,4 - 104 °F"
+msgstr "18–40 °C (64.4–104 °F)"
+
+msgid "PU-Lochzunge für Wandstärke ab 7,5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
+msgstr "PU register tab for wall thicknesses of 7.5 mm and above. Optional polyurethane protective ring with integrated notch."
+
+msgid "Standard reference guidelines:"
+msgstr "Reference lines:"
+
+msgid "Standard reference scribelines:"
+msgstr "Reference lines:"
+
+msgid "1 longitudinal corresponding to the register notch – 1 circumferential in centre"
+msgstr "One longitudinal line aligned with the register notch and one circumferential line at the centre"
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Precision-ground surface (Ra = 0.8). Total indicated runout (TIR) < 0.02 mm on a mandrel with TIR ≤ 0.005 mm."
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.02 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Precision-ground surface (Ra = 0.8). Total indicated runout (TIR) < 0.02 mm on a mandrel with TIR ≤ 0.005 mm."
+
+msgid "Cleaning and Storage:"
+msgstr "Cleaning and storage:"
+
+msgid "Use ethanol with an additional max 20% of ethyl acetate; store vertically"
+msgstr "Use ethanol with up to 20% ethyl acetate. Store vertically."
+
+msgid "Plate holder sleeve for use with double-sided adhesive cushion tapes. The special formulation in PU of the outer layer makes it ideal for flexographic printing applications with water based and solvent based inks."
+msgstr "Plate mounting sleeve for double-sided cushioned tape. The polyurethane outer layer is designed for flexographic printing with water-based and solvent-based inks."
+
+msgid "Fibreglass base sleeve covered with layers of ultralight hydrophobic polyurethane. The layer thickness varies according to the final sleeve diameter; external coating in non-conductive green PU."
+msgstr "A fibreglass base supports layers of lightweight, water-repellent polyurethane. The thickness depends on the finished diameter. The outer layer is green, non-conductive PU."
+
+msgid "PU Slot for wall thickness over 7.5 [mm]"
+msgstr "PU slot for wall thicknesses over 7.5 mm"
+
+msgid "Plate holder sleeve for use with double-sided adhesive cushion tapes. The fibreglass on the outer side surface guarantees good mechanical strength, complete resistance against all solvents and dimensional stability. Especially designed for “Label” and “Narrow Web” printing field."
+msgstr "Plate mounting sleeve for double-sided cushioned tape. The fibreglass outer surface provides strength, solvent resistance and dimensional stability, particularly for labels and narrow-web printing."
+
+msgid "PU Slot for wall thickness over 7.5 [mm] - Optional: Protection ring in polyurethane with integrated notch"
+msgstr "PU slot for wall thicknesses over 7.5 mm. Optional polyurethane protective ring with integrated notch."
+
+msgid "Plate mounting sleeve for use with double-sided adhesive. Lumina has a conductive outer surface with a special fibreglass and carbon fibres mix. It disperses the static charge through the use of carbon fibres and not through a conductive surface paint. Lumina has a guaranteed resistance value less than 1 [MOhm]."
+msgstr "Lumina is a plate mounting sleeve for double-sided adhesive tape. Its conductive surface combines glass and carbon fibres. The carbon fibres dissipate static charge without a conductive paint layer. Electrical resistance is below 1 MΩ."
+
+msgid "This plate mounting sleeve has numerous advantages:"
+msgstr "Key features:"
+
+msgid "High structural rigidity and long life thanks to the particular construction"
+msgstr "High rigidity and long service life"
+
+msgid "- Total dimensional stability and very high mechanical resistance"
+msgstr "- Dimensional stability and high mechanical strength"
+
+msgid "- Specification for High Definition and multiple image printing"
+msgstr "- Designed for high-definition printing and multiple images"
+
+msgid "Available with Notch or protection ring."
+msgstr "Available with a notch or protective ring."
+
+msgid "Dark Grey"
+msgstr "Dark grey"
+
+msgid "Protection ring in polyurethane with integrated notch. Milled notch up to a thickness of 7 [mm]"
+msgstr "Polyurethane protective ring with integrated notch. Milled notch for wall thicknesses up to 7 mm."
+
+msgid "1 horizontal scribeline in line with the notch and 1 circumferential line"
+msgstr "One horizontal line aligned with the notch and one circumferential line"
+
+msgid "Antistatic plate sleeve for use with cushioning double-sided adhesive tapes. The outer surface of this sleeve is coated in a special antistatic polyurethane with dissipation of the static charge obtained through the use of carbon fibre, and not by surface painting, ensuring resistivity values below 1 [M]."
+msgstr "Antistatic plate sleeve for double-sided cushioned tape. Carbon fibres in the antistatic polyurethane outer layer dissipate static charge without conductive surface paint. Confirm the electrical specification for the selected sleeve before ordering."
+
+msgid "Two unique sleeves offering many advantages:"
+msgstr "Key features of both sleeves:"
+
+msgid "High structural rigidity and long life thanks to its special construction"
+msgstr "High rigidity and long service life"
+
+msgid "- Created specifically for high definition and multiple image printing"
+msgstr "- Designed for high-definition printing and multiple images"
+
+msgid "- Absolute dimensional stability and superlative mechanical strength"
+msgstr "- Dimensional stability and high mechanical strength"
+
+msgid "Plate mounting sleeve for use with double-sided adhesive cushion tapes. Made of fiberglass for first printing repeat (on a press mandrel and/or carrier). It can also store mounted plates for repeat print jobs."
+msgstr "Fibreglass plate mounting sleeve for double-sided cushioned tape. Mount it on the press mandrel or carrier for the first print repeat. Plates can stay mounted for repeat jobs."
+
+msgid "0,7 [mm] - 1,9 [mm] // 0.028\" - 0.075\""
+msgstr "0.7–1.9 mm"
+
+msgid "The first and unique polyurethane gapless sleeve designed for roto-offset printing presses with sleeves configuration with superior print quality, longevity and product’s reliability."
+msgstr "A seamless polyurethane sleeve for web offset presses with a sleeve mounting system."
+
+msgid "New materials have been selected to compete to the highest levels of quality with final printed images in high definition thanks to a perfect dot gain and to achieve the best production efficiency."
+msgstr "The materials are designed to control dot gain and reproduce fine image detail efficiently."
+
+msgid "- Dot gain according OEM’s specs (no need of new and specific calibration of the machine)"
+msgstr "- Dot gain follows the press manufacturer’s specification without recalibration"
+
+msgid "- Rebound, interference gauge, printing pressure and mechanical properties fully matching Oem’s technical specs"
+msgstr "- Rebound, interference, printing pressure and mechanical properties match the manufacturer’s specifications"
+
+msgid "- Uniform web feed behavior (slightly positive) for excellent and fast press set-up with no need of specific selection of the sleeve for the different printing unit ( only one sleeve type available)"
+msgstr "- Consistent, slightly positive web feed simplifies setup. One sleeve type serves the different printing units."
+
+msgid "- The PU mechanical smash recovery guarantees longer life, less downtime, easier cleaning of the surface and more productivity"
+msgstr "- The polyurethane recovers after compression, helping to reduce downtime and simplify cleaning"
+
+msgid "- Proven product on several machinesProduct available for all the printing pressesof the roto-offset market."
+msgstr "- Tested on several web offset presses. Confirm compatibility with your press model."
+
+msgid "Max Printing:"
+msgstr "Maximum print size:"
+
+msgid "1240 [mm] - 48.8\""
+msgstr "1,240 mm"
+
+msgid "Max paper width:"
+msgstr "Maximum paper width:"
+
+msgid "2860 [mm] - 112.6\""
+msgstr "2,860 mm"
+
+msgid "Thickness OEM specifications:"
+msgstr "Thickness to OEM specification:"
+
+msgid "2 - 2,34 - 2,46 - 2,67 [mm] - 0.078\" - 0.092\" - 0.097\" - 0.105\""
+msgstr "2, 2.34, 2.46 or 2.67 mm"
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.025 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Precision-ground surface (Ra = 0.8). Total indicated runout (TIR) < 0.025 mm on a mandrel with TIR ≤ 0.005 mm."
+
+msgid "Tested for use of heatset solvents, Fogra approved – store original packaging or vertical position"
+msgstr "Tested with heatset solvents. Fogra approved. Store in the original packaging or upright."
+
+msgid "Max 6 [bar] - 87 PSI"
+msgstr "Maximum 6 bar (87 psi)"
+
+msgid "Plate mounting sleeve for use on roto-offset presses with variable format in the printing range 14” – 32” especially designed for label and narrow web printing."
+msgstr "Plate mounting sleeve for variable-format web offset presses, designed for label and narrow-web printing. Confirm the required print repeat for your press before ordering."
+
+msgid "The sleeves are totally encapsulated in fibreglass with an external layer of special polyurethane PU Everstat. The high thickness PU layer of the Lito Black Plate Sleeve has the special offset plate holding configuration to allow the installation of the aluminum offset plate."
+msgstr "A fibreglass shell encloses the sleeve. The thick PU Everstat outer layer holds the aluminium offset plate in position."
+
+msgid "The protection steel ring integrates the register notch."
+msgstr "The steel protective ring incorporates the register notch."
+
+msgid "Min/Max Printing repeat:"
+msgstr "Print repeat range:"
+
+msgid "400 - 1000 [mm] // 15.748\" - 39.37\""
+msgstr "400–1,000 mm"
+
+msgid "Protection steel ring with integrated register notch"
+msgstr "Steel protective ring with integrated register notch"
+
+msgid "Blanket mounting sleeve for use on roto-offset presses with variable printing (range 14\"- 32\"). The sleeve is totally encapsulated in fiberglass with an external layer of epoxy resin guaranteeing a perfect dimensional stability over time and excellent chemical resistance against solvents and humidity."
+msgstr "Blanket mounting sleeve for variable-format web offset presses (14–32 in). The sleeve is encapsulated in fibreglass. An outer layer of epoxy resin provides dimensional stability and resistance to solvents and moisture."
+
+msgid "Over the external surface is made an horizontal line as a reference for blanket mounting. The protection steel ring integrates the register notch."
+msgstr "A horizontal reference line helps align the blanket. The steel protective ring incorporates the register notch."
+
+msgid "Special elastomer for coating rubber impression rollers in rotogravure printing in presence of inks with acetate solvents base, alcool, MEK and max 20% toluene."
+msgstr "Elastomer for gravure impression rollers used with inks based on acetate solvents, alcohol, MEK and up to 20% toluene."
+
+msgid "The fiber glass conductive sleeve and the special compound make the product antistatic. Cleaning with 100% Ethyl Acetate."
+msgstr "The conductive fibreglass sleeve and the compound give the product its antistatic properties. Cleaning agent: 100% ethyl acetate."
+
+msgid "Rubber-coated roller - Min/Max diameter:"
+msgstr "Roller diameter range:"
+
+msgid "35 - 550 [mm] // 1.373\" - 21.569\""
+msgstr "35–550 mm"
+
+msgid "Rubber-coated roller - Min / Max length including pins:"
+msgstr "Roller length including journals:"
+
+msgid "Rubber-coated roller - Min/Max length including pins:"
+msgstr "Roller length including journals:"
+
+msgid "150 - 5.000 [mm] // 5.882\" - 196.078\""
+msgstr "150–5,000 mm"
+
+msgid "Sleeve - Min/Max diameter:"
+msgstr "Sleeve diameter range:"
+
+msgid "80 - 450 [mm] // 3.137 - 17.647\""
+msgstr "80–450 mm"
+
+msgid "80 - 450 [mm] // 3.137\" - 17.647\""
+msgstr "80–450 mm"
+
+msgid "Sleeve - Min/Max length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Sleeve length (UNI ISO 2768 T1 m):"
+
+msgid "Sleeve - Min / Max length - Tolerance UNI:ISO 2768T1m:"
+msgstr "Sleeve length (UNI ISO 2768 T1 m):"
+
+msgid "350 - 3500 [mm] // 13.725\" - 137.255\""
+msgstr "350–3,500 mm"
+
+msgid "5 - 35 [mm] // 0.197\" - 1.373\""
+msgstr "5–35 mm"
+
+msgid "Min coating thickness to guarantee after grinding:"
+msgstr "Minimum covering thickness after grinding:"
+
+msgid "5 [mm] // 0.197\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
+msgstr "5 mm. Specify the minimum finished thickness according to the adjustment range of your press."
+
+msgid "Surface hardness - Tolerance +/-3 Shore A:"
+msgstr "Surface hardness (tolerance ±3 Shore A):"
+
+msgid "Surface hardness - Tolerance +-3 Shore A:"
+msgstr "Surface hardness (tolerance ±3 Shore A):"
+
+msgid "Maximum resistance to pressure:"
+msgstr "Maximum pressure:"
+
+msgid "12 - 20 [bar] // 174 - 290 PSI Minimum capacity: 700 [l//min] with air input having a free passage with D => 8[mm]"
+msgstr "12–20 bar (174–290 psi). Minimum flow rate 700 L/min. The air inlet requires a clear diameter of at least 8 mm."
+
+msgid "Maximum temperature resistance:"
+msgstr "Maximum temperature:"
+
+msgid "External finishing with precision grinding (Ra=0.8) with T.I.R. < 0.03 [mm] when measured on a mandrel with T.I.R. <= 0.005 [mm]"
+msgstr "Precision-ground surface (Ra = 0.8). Total indicated runout (TIR) < 0.03 mm on a mandrel with TIR ≤ 0.005 mm."
+
+msgid "Resistance to chemicals:"
+msgstr "Chemical resistance:"
+
+msgid "Special elastomer for coating rubber impression rollers with aliphatic solvents based inks and high printing pressure (up to 50 [Kg/cm]) on paper, cardboard, laminated substrates and aluminum; highly resistant to the edge cuts."
+msgstr "Elastomer for impression rollers used with aliphatic solvent-based inks on paper, board, laminates and aluminium at printing pressures up to 50 kg/cm. Highly resistant to edge cuts."
+
+msgid "Cleaning with gasoline or with a blend of 100% Ethyl alcool."
+msgstr "The specified cleaning agents are petrol or 100% ethanol."
+
+msgid "Sleeve - Min / Max diameter:"
+msgstr "Sleeve diameter range:"
+
+msgid "Silicone elastomer particularly indicated where non-stick properties are required. Suitable for extrusion coating, hot melt, cold seal and wax coating. It can work up to 200 °C temperature. Cleaning with 100% Ethyl alcool."
+msgstr "A non-stick silicone elastomer for extrusion coating, hot-melt adhesives, cold seals and wax coatings. Operating temperatures up to 200 °C. The specified cleaning agent is 100% ethanol."
+
+msgid "White - Red"
+msgstr "White or red"
+
+msgid "12 [mm] // 4.72\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
+msgstr "12 mm. Specify the minimum finished thickness according to the adjustment range of your press."
+
+msgid "Surface hardness - Tolerance +/-5 Shore A:"
+msgstr "Surface hardness (tolerance ±5 Shore A):"
+
+msgid "Technopolymer designed to spread solventless glue and silicon (hardness 65 ShA) and available also in anti-static construction.Cleaning with gasoline or with a blend of 80% Ethyl alcool and 20% ethyl Acetate."
+msgstr "This technopolymer is used to apply solvent-free adhesives and silicone (65 Shore A). An antistatic version is available. The specified cleaning agents are petrol or a blend of 80% ethanol and 20% ethyl acetate."
+
+msgid "Surface hardness - Tolerance +/-3:"
+msgstr "Surface hardness (tolerance ±3 Shore A):"
+
+msgid "Gasolines - Oils - Water - Isocyanate - Ozone"
+msgstr "Petrol, oils, water, isocyanate and ozone"
+
+msgid "1. SAK S30 - 90 SHA:"
+msgstr "1. SAK S30 - 90 Shore A:"
+
+msgid "3. TECNOFLEX L40 - 60 SHA:"
+msgstr "3. TECNOFLEX L40 - 60 Shore A:"
+
+msgid "4. SAK S60 - 80 SHA:"
+msgstr "4. SAK S60 - 80 Shore A:"
+
+msgid "1. SAK S60 – 90 Shore A:"
+msgstr "1. SAK S 60 – 90 Shore A:"
+
+msgid "2. SNE C60 – 90 Shore A:"
+msgstr "2. SNE C 60 – 90 Shore A:"
+
+msgid "3. ELASTEC N60 – 70 Shore A:"
+msgstr "3. ELASTEC N 60 – 70 Shore A:"
+
+msgid "1. TPM T45 – 90 Shore A:"
+msgstr "1. TPM T 45 – 90 Shore A:"
+
+msgid "2. SNE CX65 – 90 Shore A:"
+msgstr "2. SNE CX 65 – 90 Shore A:"
+
+msgid "4. SINTEC Z60 – 90 Shore A:"
+msgstr "4. SINTEC Z 60 – 90 Shore A:"
+
+msgid "6. SILICONE60 – 90 Shore A:"
+msgstr "6. SILICONE 60 – 90 Shore A:"
+
+msgid "SAK S40 – 90 Shore A"
+msgstr "SAK S 40 – 90 Shore A"
+
+msgid "PARATEC P30 – 70 Shore A"
+msgstr "PARATEC P 30 – 70 Shore A"
+
+msgid "ELASTEC N60 – 70 Shore A"
+msgstr "ELASTEC N 60 – 70 Shore A"
+
+msgid "TECNOSINT H60 – 90 Shore A"
+msgstr "TECNOSINT H 60 – 90 Shore A"
+
+msgid "SILICONE O40 – 90 Shore A"
+msgstr "SILICONE O 40 – 90 Shore A"
+
+msgid "1. TPM T50 – 70 ShA:"
+msgstr "1. TPM T 50 – 70 Shore A:"
+
+msgid "2. TECNOLAST V30 – 45 ShA:"
+msgstr "2. TECNOLAST V 30 – 45 Shore A:"
+
+msgid "4. TECNOSINT H95 ShA:"
+msgstr "4. TECNOSINT H95 Shore A:"
+
+msgid "SAK S60 – 90 ShA:"
+msgstr "SAK S 60 – 90 Shore A:"
+
+msgid "SNE C65 – 90 ShA:"
+msgstr "SNE C 65 – 90 Shore A:"
+
+msgid "HYPATEC Y70 – 90 ShA:"
+msgstr "HYPATEC Y 70 – 90 Shore A:"
+
+msgid "SNE C65 – 90 ShA"
+msgstr "SNE C 65 – 90 Shore A"
+
+msgid "SINTEC Z60 – 90 ShA"
+msgstr "SINTEC Z 60 – 90 Shore A"
+
+msgid "TPM T60 – 90 ShA"
+msgstr "TPM T 60 – 90 Shore A"
+
+msgid "HYPATEC Y70 – 90 ShA"
+msgstr "HYPATEC Y 70 – 90 Shore A"
+
+msgid "TPM T45 – 80 ShA"
+msgstr "TPM T 45 – 80 Shore A"
+
+msgid "TECNOFLEX L40 – 60 ShA"
+msgstr "TECNOFLEX L 40 – 60 Shore A"
+
+msgid "TECNOFLEX LX40 – 60 ShA"
+msgstr "TECNOFLEX LX 40 – 60 Shore A"
+
+msgid "TECNOSINT H60 - 95 SHA"
+msgstr "TECNOSINT H60 - 95 Shore A"
+
+msgid "series are used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
+msgstr "series is used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
+
+msgid "PAST ROLLERS – WINDING"
+msgstr "WEB SPLICING ROLLERS – WINDING"
+
+msgid "14\" - 30\""
+msgstr "Confirm for your press"

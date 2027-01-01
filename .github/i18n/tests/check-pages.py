@@ -54,6 +54,15 @@ for url in urls:
     assert name.startswith(codes[lang]+'/')
     by_lang[lang].add(url)
     key=name[len(codes[lang]):]
+    if key.endswith('/sleeve-coverings.html'):
+        copy=d.get_text()
+        assert '[M]' not in copy and '14" - 30"' not in copy, url
+        red=d.select_one('tr[data-code="A-EU RED"]')
+        assert red and '60–90 ± 3 Shore A' in red.get_text(),url
+    if key.startswith('/industries/'):
+        copy=d.get_text()
+        for typo in ('rolelrs','INCKING','VARNICHING','speedsIncrease','IPAR HYDROFILMcoverings','stabilityWorking'):
+            assert typo not in copy,(url,typo)
     if key=='/':
         content=d.select_one('.rt-home-content')
         assert content and d.select_one('link[href^="/css/homebody.css?v="]'),url

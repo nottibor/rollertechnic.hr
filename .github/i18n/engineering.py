@@ -28,29 +28,29 @@ Explore a production line|Follow material through five machines. Select a roller
 Roller defect finder|Match repeating marks to possible roller diameters and investigate common signs of surface wear.
 Material selector|Compare rubber and polyurethane options for your operating conditions, cleaning fluids and production process.
 Roller downtime calculator|Compare the service life of two rollers or sleeves and estimate how many hours a year you spend changing each one.
-Multi-roller quote|Import a spreadsheet or add individual rollers, match drawings to each line and send one enquiry.
+Multi-roller quote|Import a spreadsheet or add individual rollers, match drawings to each item and send one enquiry.
 Digital roller passport|Sign in to save a new roller passport, check dimensions and service history or print a QR code for your roller.""",
 'hr': """Alati
-Inženjerski alati|Konfigurirajte valjak, istražite tragove koji se ponavljaju ili usporedite trajanje zastoja. Ispišite rezultate ili ih priložite upitu.
+Inženjerski alati|Konfigurirajte valjak, istražite tragove koji se ponavljaju ili usporedite vrijeme potrebno za zamjenu. Ispišite rezultate ili ih priložite upitu.
 3D konfigurator valjaka|Oblikujte utore na valjku, preuzmite crtež ili otvorite lokalni 3D model u formatu STEP, IGES ili STL.
-Istražite proizvodnu liniju|Pratite materijal kroz pet strojeva. Odaberite valjak i saznajte njegovu ulogu i moguće obloge.
+Istražite proizvodnu liniju|Pratite materijal kroz pet strojeva. Odaberite valjak i provjerite čemu služi i koje su obloge dostupne.
 Dijagnostika oštećenja|Povežite razmak tragova s mogućim promjerima valjaka i istražite česte znakove trošenja površine.
 Odabir materijala|Usporedite gumu i poliuretan prema uvjetima rada, sredstvima za čišćenje i proizvodnom procesu.
-Kalkulator zastoja|Usporedite vijek trajanja dvaju valjaka ili rukavaca i procijenite koliko sati godišnje odlazi na zamjene.
+Kalkulator zastoja|Usporedite vijek trajanja dvaju valjaka ili sleeveova i procijenite koliko sati godišnje traje zastoj zbog zamjena.
 Ponuda za više valjaka|Uvezite tablicu ili dodajte valjke, povežite nacrte sa stavkama i pošaljite jedan upit.
-Digitalna putovnica valjka|Prijavite se za spremanje nove putovnice valjka, pregled mjera i povijesti servisa te ispis QR koda.""",
+Digitalna putovnica valjka|Prijavite se kako biste spremili novu putovnicu valjka, provjerili dimenzije i povijest servisa ili ispisali QR kod.""",
 'it': """Strumenti
 Strumenti tecnici|Configura un rullo, analizza i segni ricorrenti o confronta i tempi di fermo. Stampa i risultati o allegali alla richiesta.
 Configuratore 3D per rulli|Progetta le scanalature, esporta un disegno o visualizza un modello STEP, IGES o STL dal dispositivo.
 Esplora la linea di produzione|Segui il materiale attraverso cinque macchine. Seleziona un rullo per scoprirne la funzione e i rivestimenti.
 Diagnosi dei difetti|Collega i segni ripetitivi ai possibili diametri dei rulli e analizza le tracce di usura superficiale.
 Selettore dei materiali|Confronta gomma e poliuretano in base a condizioni di lavoro, detergenti e processo di produzione.
-Calcolo dei tempi di fermo|Confronta la durata di due rulli o maniche e stima le ore di fermo annue per le sostituzioni.
+Calcolo dei tempi di fermo|Confronta la durata di due rulli o maniche e stima quante ore di fermo comportano le sostituzioni ogni anno.
 Preventivo per più rulli|Importa un foglio di calcolo o inserisci i rulli, abbina i disegni e invia una sola richiesta.
 Passaporto digitale del rullo|Accedi per salvare un nuovo passaporto, consultare le misure e lo storico degli interventi o stampare il codice QR del rullo.""",
-'de': """Tools
-Technische Werkzeuge|Konfigurieren Sie eine Walze, prüfen Sie wiederkehrende Abdrücke oder vergleichen Sie Stillstandszeiten. Ergebnisse lassen sich drucken oder anfragen.
-3D-Walzenkonfigurator|Rillen gestalten, eine Zeichnung exportieren oder ein lokales STEP-, IGES- oder STL-Modell ansehen.
+'de': """Werkzeuge
+Technische Werkzeuge|Konfigurieren Sie eine Walze, prüfen Sie wiederkehrende Abdrücke oder vergleichen Sie Stillstandszeiten. Drucken Sie die Ergebnisse aus oder fügen Sie sie Ihrer Anfrage bei.
+3D-Walzenkonfigurator|Gestalten Sie Nuten, exportieren Sie eine Zeichnung oder öffnen Sie ein lokales STEP-, IGES- oder STL-Modell.
 Produktionslinien erkunden|Verfolgen Sie die Bahn durch fünf Maschinen. Wählen Sie eine Walze und prüfen Sie Funktion und Bezugsoptionen.
 Walzenfehler erkennen|Vergleichen Sie den Abstand wiederkehrender Abdrücke mit Walzendurchmessern und prüfen Sie Verschleißbilder.
 Werkstoffauswahl|Vergleichen Sie Gummi und Polyurethan anhand von Betriebsbedingungen, Reinigungsmitteln und Produktionsverfahren.
@@ -60,48 +60,48 @@ Digitaler Walzenpass|Melden Sie sich an, um einen neuen Walzenpass zu speichern,
 'zh': """工具
 工程工具|配置辊筒、排查周期性印痕或比较停机时间。可打印结果或随询价单发送。
 辊筒三维配置器|设计辊面沟槽，导出图纸，或在本地查看 STEP、IGES 和 STL 模型。
-探索生产线|跟随材料了解五类设备。选择辊筒，查看其功能和可选包胶材料。
+探索生产线|了解材料在五类设备中的输送和加工过程。选择辊筒，查看其功能和可选包胶材料。
 辊面缺陷排查|根据周期性印痕的间距推算可能的辊径，了解常见的辊面磨损现象。
 包胶材料选择|根据工况、清洗剂及生产工艺比较橡胶与聚氨酯材料。
 换辊停机时间计算器|比较两种辊筒或套筒的使用寿命，估算每年因更换而停机的小时数。
-多辊筒询价|导入电子表格或逐个添加辊筒，为各项匹配图纸并统一询价。
+多辊筒询价|导入电子表格或逐个添加辊筒，为每项选择对应图纸并统一询价。
 辊筒数字档案|登录后可保存新的辊筒档案、查看尺寸和维修记录，或打印辊筒二维码。""",
 'fr': """Outils
 Outils techniques|Configurez un rouleau, analysez des marques répétitives ou comparez les temps d’arrêt. Imprimez les résultats ou joignez-les à votre demande.
 Configurateur 3D de rouleaux|Concevez les rainures, exportez un plan ou ouvrez un modèle STEP, IGES ou STL sur votre appareil.
 Explorer une ligne de production|Suivez la matière dans cinq machines. Sélectionnez un rouleau pour découvrir son rôle et les revêtements possibles.
-Diagnostic des défauts|Comparez les marques répétitives aux diamètres possibles et examinez les signes courants d’usure de surface.
-Sélection des matériaux|Comparez caoutchouc et polyuréthane selon les conditions de service, les nettoyants et le procédé.
+Diagnostic des défauts|Comparez l’espacement des marques aux diamètres possibles des rouleaux et examinez les signes courants d’usure de surface.
+Sélection des matériaux|Comparez le caoutchouc et le polyuréthane selon les conditions de service, les nettoyants et le procédé.
 Calcul des temps d’arrêt|Comparez la durée de vie de deux rouleaux ou manchons et estimez le nombre annuel d’heures d’arrêt pour les remplacer.
 Devis pour plusieurs rouleaux|Importez un tableau ou ajoutez des rouleaux, associez les plans aux lignes et envoyez une seule demande.
 Passeport numérique du rouleau|Connectez-vous pour enregistrer un passeport, consulter les cotes et les interventions ou imprimer le code QR du rouleau.""",
 'es': """Herramientas
 Herramientas de ingeniería|Configure un rodillo, investigue marcas repetitivas o compare tiempos de parada. Imprima los resultados o adjúntelos a su consulta.
-Configurador 3D de rodillos|Diseña ranuras, exporta un plano o visualiza un modelo STEP, IGES o STL de tu dispositivo.
+Configurador 3D de rodillos|Diseñe las ranuras, exporte un plano o abra un modelo STEP, IGES o STL en su dispositivo.
 Explore una línea de producción|Siga el material por cinco máquinas. Seleccione un rodillo para conocer su función y sus posibles recubrimientos.
-Diagnóstico de defectos|Compare las marcas repetitivas con posibles diámetros de rodillos y analice el desgaste de la superficie.
-Selector de materiales|Compare caucho y poliuretano según las condiciones de trabajo, los limpiadores y el proceso de producción.
+Diagnóstico de defectos|Compare la distancia entre marcas repetitivas con los posibles diámetros de los rodillos y analice el desgaste de la superficie.
+Selector de materiales|Compare el caucho y el poliuretano según las condiciones de trabajo, los limpiadores y el proceso de producción.
 Calculadora de tiempos de parada|Compare la vida útil de dos rodillos o camisas y estime las horas de parada al año por sustituciones.
 Presupuesto para varios rodillos|Importe una hoja de cálculo o añada rodillos, asigne los planos a cada línea y envíe una sola consulta.
 Pasaporte digital del rodillo|Inicie sesión para guardar un pasaporte, consultar las medidas y el historial de mantenimiento o imprimir el código QR del rodillo.""",
 'pl': """Narzędzia
 Narzędzia inżynierskie|Skonfiguruj wałek, zbadaj powtarzające się ślady lub porównaj czasy przestojów. Wydrukuj wyniki lub dodaj je do zapytania.
-Konfigurator wałków 3D|Zaprojektuj rowki, wyeksportuj rysunek lub otwórz lokalny model STEP, IGES albo STL.
-Poznaj linię produkcyjną|Prześledź drogę materiału przez pięć maszyn. Wybierz wałek, aby poznać jego zadanie i możliwe powłoki.
+Konfigurator 3D wałków|Zaprojektuj rowki, wyeksportuj rysunek lub otwórz lokalny model STEP, IGES albo STL.
+Poznaj linię produkcyjną|Prześledź drogę materiału przez pięć maszyn. Wybierz wałek, aby poznać jego funkcję i dostępne powłoki.
 Diagnostyka wad|Porównaj rozstaw śladów z możliwymi średnicami wałków i sprawdź typowe objawy zużycia powierzchni.
 Dobór materiału|Porównaj gumę i poliuretan z uwzględnieniem warunków pracy, środków czyszczących i procesu produkcji.
 Kalkulator przestojów|Porównaj trwałość dwóch wałków lub tulei i oszacuj liczbę godzin przestoju w roku spowodowanych ich wymianą.
 Wycena wielu wałków|Importuj arkusz lub dodaj wałki, przypisz rysunki do pozycji i wyślij jedno zapytanie.
 Cyfrowa karta wałka|Zaloguj się, aby zapisać nową kartę wałka, sprawdzić wymiary i historię serwisu lub wydrukować kod QR.""",
 "sr": """Алати
-Инжењерски алати|Конфигуришите ваљак, истражите трагове који се понављају или упоредите трајање застоја. Одштампајте резултате или их приложите упиту.
+Инжењерски алати|Конфигуришите ваљак, истражите трагове који се понављају или упоредите време потребно за замену. Одштампајте резултате или их приложите упиту.
 3D конфигуратор ваљака|Обликујте жлебове на ваљку, преузмите цртеж или отворите локални 3D модел у формату STEP, IGES или STL.
-Истражите производну линију|Пратите материјал кроз пет машина. Изаберите ваљак и сазнајте његову улогу и могуће облоге.
-Дијагностика оштећења|Повежите размак трагова с могућим пречницима ваљака и истражите честе знакове трошења површине.
+Истражите производну линију|Пратите материјал кроз пет машина. Изаберите ваљак и проверите чему служи и које су облоге доступне.
+Дијагностика оштећења|Упоредите размак између трагова са могућим пречницима ваљака и проверите уобичајене знаке хабања површине.
 Избор материјала|Упоредите гуму и полиуретан према условима рада, средствима за чишћење и производном процесу.
-Калкулатор застоја|Упоредите век трајања два ваљка или рукаваца и процените колико сати годишње одлази на замене.
-Понуда за више ваљака|Увезите табелу или додајте ваљке, повежите нацрте са ставкама и пошаљите један упит.
-Дигитални пасош ваљка|Пријавите се за чување новог пасоша ваљка, преглед мера и историје сервиса и штампање QR кода."""
+Калкулатор застоја|Упоредите век трајања два ваљка или две навлаке и процените колико сати годишње траје застој због замена.
+Понуда за више ваљака|Увезите табелу или додајте ваљке, повежите цртеже са ставкама и пошаљите један упит.
+Дигитални пасош ваљка|Пријавите се да бисте сачували нови пасош ваљка, проверили димензије и историју сервиса или одштампали QR код."""
 }
 def labels(lang):
     short,*rows=NAMES[lang].splitlines()
@@ -114,7 +114,7 @@ def strings(group,lang):
 
 GENERAL=[
 'quote print manual off back',
-'Use in quote request|Print / PDF|Copy these details into your enquiry|Enable JavaScript to use this tool or contact us.|Review quote',
+'Use in quote request|Print / PDF|Copy these details into your enquiry|Enable JavaScript to use this tool or contact us.|Review enquiry',
 'Dodaj u upit|Ispis / PDF|Kopirajte ove podatke u upit|Omogućite JavaScript za rad s alatom ili nam se javite.|Pregled upita',
 'Aggiungi alla richiesta|Stampa / PDF|Copia i dati nella richiesta|Attiva JavaScript per usare lo strumento o contattaci.|Rivedi la richiesta',
 'Zur Anfrage hinzufügen|Drucken / PDF|Angaben in die Anfrage kopieren|Aktivieren Sie JavaScript oder kontaktieren Sie uns.|Anfrage prüfen',

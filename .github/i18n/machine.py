@@ -7,7 +7,7 @@ COPY = {
 'en': """
 Process|Choose a numbered roller|Pause|Play|Position|What to check|Related service|Illustrative layout. Confirm the surface and material against your machine drawing and operating conditions.
 Flexographic printing|Aluminium varnishing|Lamination|Offset printing|Paper press
-Fountain roller|Lifts ink from the tray and feeds the anilox roll.|Check rubber compatibility with both the ink and the wash. Include the required hardness.
+Fountain roller|Lifts ink from the tray and feeds the anilox roll.|Check the rubber’s compatibility with both the ink and the cleaning agent. Include the required hardness.
 Anilox roll|Engraved cells meter ink onto the plate.|Record the cell volume, screen count and engraving. A rubber covering cannot replace these cells.
 Plate cylinder|Carries the printing plate and transfers the image to the web.|Check the print repeat, sleeve fit and combined plate and tape thickness.
 Impression cylinder|Supports the web against the printing plate.|Specify the substrate, cylinder finish and permitted runout. Check whether the design uses a hard surface.
@@ -16,7 +16,7 @@ Metering roll|Controls the amount of varnish passed to the applicator.|Include t
 Applicator roll|Transfers the varnish film onto aluminium.|Evaluate the elastomer against the varnish and cleaner. Include line speed and target film weight.
 Backup roll|Supports the strip at the coating nip.|Record the strip thickness, load and roll profile. Confirm whether a resilient cover is required.
 Adhesive applicator|Deposits adhesive on the first web.|Specify the adhesive, cleaning agent and application temperature before selecting a rubber compound.
-Pressure roller|Presses the second film onto the coated web.|Check the rubber cover against temperature and nip load. Include hardness and crown.
+Pressure roller|Presses the second film onto the coated web.|Check that the rubber covering can withstand the operating temperature and nip load. Include hardness and crown.
 Laminating cylinder|Provides a firm backing as the films bond.|Check the surface finish and any heating or cooling circuits. Include a drawing of the journals.
 Ink form roller|Applies a thin ink film to the plate.|Specify the ink system and wash chemistry. Check rubber hardness and the specified contact stripe.
 Dampening form roller|Transfers fountain solution to the plate.|Check wetting, solution chemistry and rubber condition. Include the roller setting specification.
@@ -29,18 +29,18 @@ Lower press roll|Supports the felt as water is pressed from the sheet.|Compare r
 Felt guide roll|Steers the returning felt around the press section.|Check the guiding system and wet traction. Include the original surface profile and felt speed.
 """,
 'hr': """
-Postupak|Odaberite označeni valjak|Pauza|Pokreni|Položaj|Što provjeriti|Povezana usluga|Prikaz je ilustrativan. Površinu i materijal provjerite prema nacrtu stroja i radnim uvjetima.
-Fleksotisak|Lakiranje aluminija|Kaširanje|Offsetni tisak|Prešanje papira
+Postupak|Odaberite valjak prema broju|Pauza|Pokreni|Položaj|Što provjeriti|Povezana usluga|Prikaz je ilustrativan. Površinu i materijal provjerite prema nacrtu stroja i radnim uvjetima.
+Fleksotisak|Lakiranje aluminija|Kaširanje|Ofsetni tisak|Prešanje papira
 Duktor za boju|Uzima boju iz korita i dovodi je do aniloks valjka.|Provjerite otpornost gume na boju i sredstvo za pranje. Navedite traženu tvrdoću.
 Aniloks valjak|Gravirane ćelije doziraju boju na tiskovnu formu.|Navedite volumen ćelija, linijaturu i vrstu gravure. Gumena obloga ne može zamijeniti ćelije.
-Temeljni cilindar|Nosi tiskovnu formu i prenosi sliku na traku.|Provjerite raport, dosjed rukavca i ukupnu debljinu forme i ljepljive trake.
+Temeljni cilindar|Nosi tiskovnu formu i prenosi sliku na traku.|Provjerite raport tiska, dosjed sleevea i ukupnu debljinu klišeja i montažne trake.
 Tiskovni cilindar|Pridržava traku uz tiskovnu formu.|Navedite podlogu, završnu obradu i dopušteno radijalno bacanje. Provjerite traži li se tvrda površina.
 Valjak za prihvat laka|Zahvaća lak iz korita i prenosi ga do dozirnog valjka.|Navedite lak, otapala i završnu obradu. Provjerite izvorni materijal valjka.
 Dozirni valjak|Određuje količinu laka na nanosnom valjku.|Navedite propisani zazor, obradu i smjer vrtnje. Zadržite propisanu tvrdu prevlaku.
 Nanosni valjak|Nanosi sloj laka na aluminij.|Provjerite otpornost elastomera na lak i sredstvo za čišćenje. Navedite brzinu linije i željenu gramaturu nanosa.
 Potporni valjak|Podupire traku na mjestu nanošenja laka.|Navedite debljinu trake, opterećenje i profil valjka. Provjerite treba li elastična obloga.
-Valjak za nanos ljepila|Nanosi ljepilo na prvu traku.|Prije odabira gumene smjese navedite ljepilo, sredstvo za čišćenje i temperaturu nanošenja.
-Pritisni valjak|Pritišće drugu foliju uz traku s ljepilom.|Provjerite gumenu oblogu prema temperaturi i opterećenju u dodiru. Navedite tvrdoću i bombiranje.
+Valjak za nanošenje ljepila|Nanosi ljepilo na prvu traku.|Prije odabira gumene smjese navedite ljepilo, sredstvo za čišćenje i temperaturu nanošenja.
+Pritisni valjak|Pritišće drugu foliju uz traku s ljepilom.|Provjerite odgovara li gumena obloga radnoj temperaturi i opterećenju u zoni dodira. Navedite tvrdoću i bombiranje.
 Cilindar za kaširanje|Daje čvrstu potporu pri spajanju folija.|Provjerite obradu površine te kanale za grijanje ili hlađenje. Priložite nacrt rukavaca osovine.
 Nanosni valjak za boju|Nanosi tanak sloj boje na ploču.|Navedite sustav boja i sastav sredstva za pranje. Provjerite tvrdoću gume i propisanu širinu dodira.
 Nanosni valjak za vlaženje|Prenosi otopinu za vlaženje na ploču.|Provjerite kvašenje, sastav otopine i stanje gume. Navedite propisane postavke valjka.
@@ -69,7 +69,7 @@ Kaschierzylinder|Stützt die Folien beim Verbinden ab.|Oberfläche sowie Heiz- o
 Farbauftragswalze|Trägt einen dünnen Farbfilm auf die Druckplatte auf.|Farbsystem und Waschmittel angeben. Gummihärte und Sollbreite des Kontaktstreifens prüfen.
 Feuchtauftragswalze|Überträgt Feuchtmittel auf die Druckplatte.|Benetzung, Feuchtmittelzusammensetzung und Gummizustand prüfen. Einstellvorgaben angeben.
 Plattenzylinder|Überträgt das eingefärbte Druckbild auf das Gummituch.|Plattenformat, Aufzug und Rundlauf prüfen. Schäden am Zylinderkörper benennen.
-Gummituchzylinder|Trägt das wechselbare Gummituch, das den Bedruckstoff bedruckt.|Tuchart und Unterlagenstärke prüfen. Wechselbares Gummituch und fest haftenden Bezug unterscheiden.
+Gummituchzylinder|Trägt das wechselbare Gummituch, das das Druckbild auf den Bedruckstoff überträgt.|Tuchart und Unterlagenstärke prüfen. Wechselbares Gummituch und fest haftenden Bezug unterscheiden.
 Gegendruckzylinder|Stützt den Bedruckstoff beim Kontakt mit dem Gummituch ab.|Bedruckstoff, Manteltyp, Oberflächenanforderungen und sichtbare Spuren angeben.
 Filzspannwalze|Hält den Pressfilz unter Spannung.|Spannung, Lagerzustand und Beständigkeit des Bezugs gegen Wasser und Reiniger prüfen.
 Obere Presswalze|Presst die Papierbahn gegen den Filz und unterstützt die Ablösung.|Papiersorte, Ablöseverhalten und Oberflächengüte angeben. Ursprüngliche Bezugsausführung prüfen.
@@ -78,7 +78,7 @@ Filzleitwalze|Führt den umlaufenden Filz in der Pressenpartie.|Bahnregelung und
 """,
 'it': """
 Processo|Seleziona un rullo numerato|Pausa|Avvia|Posizione|Dati da verificare|Servizio correlato|Schema indicativo. Verifica superficie e materiale in base al disegno della macchina e alle condizioni di esercizio.
-Stampa flexo|Verniciatura alluminio|Accoppiamento|Stampa offset|Pressa per carta
+Stampa flexo|Verniciatura dell’alluminio|Accoppiamento|Stampa offset|Pressa per carta
 Rullo pescante|Preleva l’inchiostro dalla vaschetta e alimenta il rullo anilox.|Verifica la resistenza della gomma a inchiostro e detergente. Indica la durezza richiesta.
 Rullo anilox|Le celle incise dosano l’inchiostro sul cliché.|Indica volume delle celle, lineatura e incisione. Un rivestimento in gomma non sostituisce le celle.
 Cilindro portacliché|Porta il cliché e trasferisce l’immagine sul nastro.|Verifica sviluppo di stampa, calettamento della manica e spessore totale di cliché e biadesivo.
@@ -95,7 +95,7 @@ Rullo bagnatore|Trasferisce la soluzione di bagnatura alla lastra.|Verifica bagn
 Cilindro portalastra|Trasferisce l’immagine inchiostrata sul caucciù.|Verifica formato lastra, sottolastra e oscillazione radiale. Segnala eventuali danni al corpo.
 Cilindro portacaucciù|Porta il telo gommato sostituibile che stampa sul supporto.|Verifica tipo di telo e spessore del sottocaucciù. Distingui il telo sostituibile dal rivestimento incollato.
 Cilindro di pressione|Sostiene il supporto a contatto con il telo gommato.|Indica supporto, tipo di camicia, finitura richiesta e tracce sulla superficie.
-Rullo tendi feltro|Mantiene la tensione del feltro della pressa.|Verifica tensione, cuscinetti e resistenza del rivestimento ad acqua e detergenti.
+Rullo tenditore del feltro|Mantiene la tensione del feltro della pressa.|Verifica tensione, cuscinetti e resistenza del rivestimento ad acqua e detergenti.
 Rullo superiore della pressa|Preme il foglio sul feltro e ne favorisce il distacco.|Indica tipo di carta, requisiti di distacco e finitura. Verifica il rivestimento originale.
 Rullo inferiore della pressa|Sostiene il feltro durante la disidratazione del foglio.|Confronta gomma e poliuretano in base a carico, geometria delle scanalature e drenaggio richiesto.
 Rullo guidafeltro|Guida il ritorno del feltro nella sezione presse.|Verifica il sistema di guida e l’aderenza sul bagnato. Indica profilo originale e velocità del feltro.
@@ -116,7 +116,7 @@ Rouleau presseur|Presse le second film contre la bande encollée.|Vérifiez le g
 Cylindre de complexage|Soutient les films pendant leur assemblage.|Vérifiez la finition et les circuits de chauffage ou de refroidissement. Joignez un plan des tourillons.
 Rouleau toucheur encreur|Dépose un mince film d’encre sur la plaque.|Indiquez le type d’encre et le produit de lavage. Vérifiez la dureté et la largeur de la bande de contact.
 Rouleau toucheur mouilleur|Transfère la solution de mouillage sur la plaque.|Vérifiez la mouillabilité, la composition de la solution et l’état du caoutchouc. Précisez les réglages requis.
-Cylindre porte-plaque|Transfère l’image encrée sur le blanchet.|Vérifiez le format de plaque, l’habillage et le faux-rond. Signalez les dommages sur le corps du cylindre.
+Cylindre porte-plaque|Transfère l’image encrée sur le blanchet.|Vérifiez le format de la plaque, l’habillage et le faux-rond. Signalez les dommages sur le corps du cylindre.
 Cylindre porte-blanchet|Porte le blanchet amovible qui imprime le support.|Vérifiez le type de blanchet et l’épaisseur de l’habillage. Distinguez le blanchet amovible du garnissage collé.
 Cylindre de pression|Soutient le support au contact du blanchet.|Précisez le support, le type de chemise, la finition requise et les marques visibles.
 Rouleau tendeur de feutre|Maintient le feutre de presse sous tension.|Vérifiez la tension, les roulements et la tenue du garnissage à l’eau et aux nettoyants.
@@ -128,15 +128,15 @@ Rouleau guide-feutre|Guide le retour du feutre dans la section des presses.|Vér
 Proceso|Seleccione un rodillo numerado|Pausa|Reproducir|Posición|Datos que verificar|Servicio relacionado|Esquema orientativo. Confirme la superficie y el material según el plano de la máquina y las condiciones de trabajo.
 Flexografía|Barnizado de aluminio|Laminación|Impresión offset|Prensa de papel
 Rodillo tintero|Recoge la tinta de la cubeta y alimenta el anilox.|Compruebe la resistencia del caucho a la tinta y al limpiador. Indique la dureza necesaria.
-Rodillo anilox|Las celdas grabadas dosifican la tinta sobre el cliché.|Indique volumen de celda, lineatura y grabado. Un recubrimiento de caucho no sustituye las celdas.
+Rodillo anilox|Las celdas grabadas dosifican la tinta sobre el cliché.|Indique el volumen de las celdas, la lineatura y el tipo de grabado. Un recubrimiento de caucho no sustituye las celdas.
 Cilindro portaclichés|Sujeta el cliché y transfiere la imagen a la banda.|Compruebe el desarrollo de impresión, el ajuste de la camisa y el espesor total del cliché y la cinta.
 Cilindro de contrapresión|Sostiene la banda contra el cliché.|Indique el sustrato, el acabado y la desviación radial admisible. Compruebe si se requiere una superficie dura.
 Rodillo pescador|Recoge el barniz de la cubeta y lo pasa al dosificador.|Identifique el barniz, los disolventes y el acabado. Compruebe el material original.
 Rodillo dosificador|Regula la cantidad de barniz que recibe el aplicador.|Indique la separación especificada, el acabado y el sentido de giro. Conserve el recubrimiento duro si se exige.
 Rodillo aplicador|Deposita la capa de barniz sobre el aluminio.|Compruebe la resistencia del elastómero al barniz y al limpiador. Indique velocidad de línea y gramaje objetivo.
-Rodillo de apoyo|Sostiene la banda en la zona de aplicación.|Indique espesor de banda, carga y perfil. Confirme si se necesita un recubrimiento elástico.
+Rodillo de apoyo|Sostiene la banda en la zona de aplicación.|Indique el espesor de la banda, la carga y el perfil del rodillo. Confirme si se necesita un recubrimiento elástico.
 Rodillo encolador|Aplica adhesivo sobre la primera banda.|Especifique adhesivo, limpiador y temperatura de aplicación antes de elegir la mezcla de caucho.
-Rodillo de presión|Presiona la segunda película contra la banda encolada.|Verifique la cubierta de caucho según la temperatura y la carga lineal. Indique dureza y bombeo.
+Rodillo de presión|Presiona la segunda película contra la banda encolada.|Verifique la cubierta de caucho según la temperatura y la carga lineal. Indique la dureza y el abombamiento.
 Cilindro laminador|Ofrece apoyo firme durante la unión de las películas.|Compruebe el acabado y los circuitos de calefacción o refrigeración. Adjunte el plano de las muñequillas.
 Rodillo dador de tinta|Aplica una fina capa de tinta sobre la plancha.|Especifique el sistema de tintas y el limpiador. Compruebe la dureza y el ancho de la franja de contacto.
 Rodillo dador de agua|Transfiere la solución de mojado a la plancha.|Compruebe la humectación, la composición de la solución y el estado del caucho. Indique el ajuste prescrito.
@@ -149,7 +149,7 @@ Rodillo inferior de prensa|Sostiene el fieltro al extraer agua de la hoja.|Compa
 Rodillo guía del fieltro|Guía el retorno del fieltro en la sección de prensas.|Compruebe el guiado y el agarre en húmedo. Indique el perfil original y la velocidad del fieltro.
 """,
 'pl': """
-Proces|Wybierz oznaczony wałek|Pauza|Uruchom|Pozycja|Co sprawdzić|Powiązana usługa|Schemat poglądowy. Potwierdź rodzaj powierzchni i materiał na podstawie rysunku maszyny oraz warunków pracy.
+Proces|Wybierz wałek oznaczony numerem|Pauza|Uruchom|Pozycja|Co sprawdzić|Powiązana usługa|Schemat poglądowy. Potwierdź rodzaj powierzchni i materiał na podstawie rysunku maszyny oraz warunków pracy.
 Fleksografia|Lakierowanie aluminium|Laminowanie|Druk offsetowy|Prasa papiernicza
 Wałek kałamarzowy|Pobiera farbę z kałamarza i przekazuje ją na aniloks.|Sprawdź odporność gumy na farbę i środek myjący. Podaj wymaganą twardość.
 Wałek rastrowy|Grawerowane komórki dozują farbę na formę drukową.|Podaj pojemność komórek, liniaturę i rodzaj graweru. Powłoka gumowa nie zastąpi komórek.
@@ -194,29 +194,29 @@ Wał prowadzący filc|Prowadzi filc na odcinku powrotnym w części prasowej.|Sp
 毛毯张紧辊|维持压榨毛毯的张力。|检查张力、轴承状态及包覆层对水和清洗剂的耐受性。
 上压榨辊|将纸幅压向毛毯，帮助纸幅脱离。|注明纸种、脱离要求和表面光洁度。核对原有包覆层结构。
 下压榨辊|在纸幅脱水时支撑毛毯。|结合载荷、沟槽设计和排水要求，比较橡胶与聚氨酯包覆层。
-毛毯导辊|引导压榨部回程毛毯运行。|检查导向系统和湿态抓力，注明原始辊面轮廓及毛毯速度。
+毛毯导辊|引导压榨部回程毛毯运行。|检查导向系统和湿态附着力，注明原始辊面轮廓及毛毯速度。
 """,
 "sr": """
-Поступак|Изаберите означени ваљак|Пауза|Покрени|Положај|Шта проверити|Повезана услуга|Приказ је илустративан. Површину и материјал проверите према нацрту машине и радним условима.
+Поступак|Изаберите ваљак према броју|Пауза|Покрени|Положај|Шта проверити|Повезана услуга|Приказ је илустративан. Површину и материјал проверите према цртежу машине и радним условима.
 Флексо штампа|Лакирање алуминијума|Каширање|Офсет штампа|Пресовање папира
 Дуктор за боју|Узима боју из корита и доводи је до анилокс ваљка.|Проверите отпорност гуме на боју и средство за прање. Наведите тражену тврдоћу.
-Анилокс ваљак|Гравиране ћелије дозирају боју на штампарску форму.|Наведите волумен ћелија, линијатуру и врсту гравуре. Гумена облога не може заменити ћелије.
-Темељни цилиндар|Носи штампарску форму и преноси слику на траку.|Проверите рапорт, налегање рукавца и укупну дебљину форме и лепљиве траке.
-Штампарски цилиндар|Придржава траку уз штампарску форму.|Наведите подлогу, завршну обраду и дозвољено радијално бацање. Проверите тражи ли се тврда површина.
-Ваљак за прихват лака|Захваћа лак из корита и преноси га до дозирног ваљка.|Наведите лак, раствараче и завршну обраду. Проверите оригинални материјал ваљка.
+Анилокс ваљак|Гравиране ћелије дозирају боју на штампарску форму.|Наведите запремину ћелија, линијатуру и врсту гравуре. Гумена облога не може заменити ћелије.
+Темељни цилиндар|Носи штампарску форму и преноси слику на траку.|Проверите рапорт штампе, налегање навлаке и укупну дебљину клишеа и монтажне траке.
+Штампарски цилиндар|Придржава траку уз штампарску форму.|Наведите подлогу, завршну обраду и дозвољено радијално бацање. Проверите да ли је потребна тврда површина.
+Ваљак за прихват лака|Захвата лак из корита и преноси га до дозирног ваљка.|Наведите лак, раствараче и завршну обраду. Проверите оригинални материјал ваљка.
 Дозирни ваљак|Одређује количину лака на наносном ваљку.|Наведите прописани зазор, обраду и смер обртања. Задржите прописану тврду превлаку.
 Наносни ваљак|Наноси слој лака на алуминијум.|Проверите отпорност еластомера на лак и средство за чишћење. Наведите брзину линије и жељену граматуру наноса.
-Потпорни ваљак|Подупире траку на месту наношења лака.|Наведите дебљину траке, оптерећење и профил ваљка. Проверите треба ли еластична облога.
-Ваљак за нанос лепка|Наноси лепак на прву траку.|Пре избора гумене смеше наведите лепак, средство за чишћење и температуру наношења.
-Притисни ваљак|Притишће другу фолију уз траку с лепком.|Проверите гумену облогу према температури и оптерећењу у додиру. Наведите тврдоћу и бомбирање.
-Цилиндар за каширање|Даје чврсту потпору при спајању фолија.|Проверите обраду површине те канале за гријање или хлађење. Приложите нацрт рукаваца осовине.
+Потпорни ваљак|Подупире траку на месту наношења лака.|Наведите дебљину траке, оптерећење и профил ваљка. Проверите да ли је потребна еластична облога.
+Ваљак за наношење лепка|Наноси лепак на прву траку.|Пре избора гумене смеше наведите лепак, средство за чишћење и температуру наношења.
+Притисни ваљак|Притиска другу фолију уз траку с лепком.|Проверите да ли гумена облога одговара радној температури и оптерећењу у зони контакта. Наведите тврдоћу и бомбирање.
+Цилиндар за каширање|Даје чврсту потпору при спајању фолија.|Проверите обраду површине и канале за грејање или хлађење. Приложите цртеж рукаваца осовине.
 Наносни ваљак за боју|Наноси танак слој боје на плочу.|Наведите систем боја и састав средства за прање. Проверите тврдоћу гуме и прописану ширину додира.
-Наносни ваљак за влажење|Преноси раствор за влажење на плочу.|Проверите квашење, састав раствора и стање гуме. Наведите прописане подешавања ваљка.
+Наносни ваљак за влажење|Преноси раствор за влажење на плочу.|Проверите квашење, састав раствора и стање гуме. Наведите прописана подешавања ваљка.
 Темељни цилиндар|Преноси обојену слику на гумену навлаку.|Проверите формат плоче, подлоге и радијално бацање. Опишите оштећења тела цилиндра.
 Офсетни цилиндар|Носи измењиву гумену навлаку која отискује слику на подлогу.|Проверите врсту навлаке и дебљину подлоге. Разликујте измењиву навлаку од везане гумене облоге.
 Штампарски цилиндар|Подупире штампарску подлогу у додиру с гуменом навлаком.|Наведите штампарску подлогу, врсту плашта, захтеве обраде и трагове на површини.
 Ваљак за напињање филца|Одржава напетост филца у преси.|Проверите напетост, стање лежајева и отпорност облоге на воду и средства за чишћење.
-Горњи ваљак пресе|Притишће папир уз филц и олакшава његово одвајање.|Наведите врсту папира, услове одвајања и обраду површине. Проверите оригиналну облогу.
+Горњи ваљак пресе|Притиска папир уз филц и олакшава његово одвајање.|Наведите врсту папира, услове одвајања и обраду површине. Проверите оригиналну облогу.
 Доњи ваљак пресе|Подупире филц при истискивању воде из папира.|Упоредите гуму и полиуретан према оптерећењу, жлебовима и захтевима за одводњу.
 Водећи ваљак филца|Усмерава повратни ход филца у преси.|Проверите систем вођења и приањање у мокрим условима. Наведите оригинални профил и брзину филца.
 """,

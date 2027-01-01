@@ -85,7 +85,7 @@ UI = {
 'Engineering library','Practical guides to roller dimensions, surface wear, elastomer selection and print quality. Start with the question that brought you here.',
 'Rollers by application','Find a covering or repair service for your production line and see which details to send with your enquiry.',
 'Roller specification builder','Select a dimension on the drawing. Add the measurements you know and print the sheet or include it in a quote request.',
-'What to include in your enquiry','What to check','Related resources','Build a specification','Request a quote','Roller engineering',
+'What to include in your enquiry','What to check','Related resources','Build a specification','Request a Quote','Roller engineering',
 'Which roller do you need?','Measure a roller, compare materials or find a service for your application.'],
 'hr': [
 'Tehnička knjižnica','Praktični vodiči za mjerenje valjaka, trošenje površine, odabir elastomera i kvalitetu tiska. Krenite od pitanja koje vas zanima.',
@@ -125,9 +125,9 @@ UI = {
 '¿Qué rodillo necesita?','Mida el rodillo, compare materiales o encuentre el servicio adecuado para su aplicación.'],
 'pl': [
 'Biblioteka techniczna','Praktyczne poradniki o wymiarach wałków, zużyciu powierzchni, doborze elastomerów i jakości druku. Wybierz interesujący Cię temat.',
-'Wałki według zastosowania','Znajdź odpowiednią powłokę lub usługę naprawy dla swojej linii i sprawdź, jakie dane podać w zapytaniu.',
+'Wałki według zastosowania','Znajdź odpowiednią okładzinę lub usługę naprawy dla swojej linii i sprawdź, jakie dane podać w zapytaniu.',
 'Specyfikacja wałka','Wybierz wymiar na rysunku. Wpisz znane wartości i wydrukuj kartę lub dołącz ją do zapytania ofertowego.',
-'Dane do zapytania','Co sprawdzić','Powiązane materiały','Utwórz specyfikację','Poproś o wycenę','Technika wałków',
+'Dane do zapytania','Co sprawdzić','Powiązane materiały','Utwórz specyfikację','Zapytaj o ofertę','Technika wałków',
 'Jakiego wałka potrzebujesz?','Zmierz wałek, porównaj materiały lub znajdź usługę odpowiednią dla swojego zastosowania.'],
 "sr": ["Техничка библиотека", "Практични водичи за мерење ваљака, трошење површине, избор еластомера и квалитет штампе. Крените од питања које вас занима.", "Ваљци по намени", "Пронађите облогу или услугу поправке за своју производну линију и проверите које податке послати уз упит.", "Израда спецификације ваљка", "Изаберите коту на цртежу. Унесите познате мере па одштампајте спецификацију или је приложите упиту.", "Шта навести у упиту", "Шта проверити", "Повезани садржаји", "Израдите спецификацију", "Затражите понуду", "Техника ваљака", "Који вам ваљак треба?", "Измерите ваљак, упоредите материјале или пронађите одговарајућу услугу."]
 }
@@ -263,7 +263,7 @@ class Resources:
                     'zh':'按硬度、材料和表面处理方式，对比适用于印刷、包装与工业输送的橡胶及聚氨酯辊筒包胶。',
                     'fr':'Comparez les revêtements en caoutchouc et en polyuréthane pour l’impression, l’emballage et la manutention selon la dureté, la matière et la finition.',
                     'es':'Compare los recubrimientos de caucho y poliuretano para impresión, embalaje y transporte industrial según su dureza, material y acabado.',
-                    'pl':'Porównaj powłoki gumowe i poliuretanowe do druku, produkcji opakowań i transportu pod kątem twardości, materiału i wykończenia.',
+                    'pl':'Porównaj gumowe i poliuretanowe okładziny wałków do druku, produkcji opakowań i transportu pod kątem twardości, materiału i wykończenia.',
                     "sr": "Упоредите гумене и полиуретанске облоге ваљака за штампу, амбалажу и транспорт према тврдоћи, материјалу и завршној обради."
                 }[self.lang]
         if file==CONTACT:

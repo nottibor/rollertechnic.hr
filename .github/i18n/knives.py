@@ -21,30 +21,30 @@ PDF = {
     **{lang: f"/documents/roller-technic-knives-{lang}.pdf" for lang in ("it", "de", "zh", "fr", "es", "pl", "sr")},
 }
 LABELS = {
-    "en": ("Knife types", "Specifications", "Steel comparison", "What to send with your enquiry"),
-    "hr": ("Vrste noževa", "Tehnički podaci", "Usporedba čelika", "Što priložiti upitu"),
-    "it": ("Tipi di coltelli", "Dati tecnici", "Confronto degli acciai", "Cosa allegare alla richiesta"),
+    "en": ("Knife types", "Specifications", "Steel grade comparison", "What to send with your enquiry"),
+    "hr": ("Vrste noževa", "Tehnički podaci", "Usporedba vrsta čelika", "Što priložiti uz upit"),
+    "it": ("Tipi di lame", "Dati tecnici", "Confronto tra tipi di acciaio", "Cosa allegare alla richiesta"),
     "de": ("Messertypen", "Technische Daten", "Stahlvergleich", "Angaben für Ihre Anfrage"),
     "zh": ("刀具类型", "技术参数", "钢材牌号对照", "询价所需资料"),
-    "fr": ("Types de couteaux", "Caractéristiques techniques", "Comparaison des aciers", "Éléments à joindre à votre demande"),
-    "es": ("Tipos de cuchillas", "Datos técnicos", "Comparación de aceros", "Qué incluir en la solicitud"),
+    "fr": ("Types de lames", "Caractéristiques techniques", "Comparaison des nuances d’acier", "Éléments à joindre à votre demande"),
+    "es": ("Tipos de cuchillas", "Datos técnicos", "Comparación de tipos de acero", "Qué incluir en la solicitud"),
     "pl": ("Rodzaje noży", "Dane techniczne", "Porównanie gatunków stali", "Co dołączyć do zapytania"),
-    "sr": ("Врсте ножева", "Технички подаци", "Поређење челика", "Шта приложити уз упит"),
+    "sr": ("Врсте ножева", "Технички подаци", "Поређење врста челика", "Шта приложити уз упит"),
 }
 
 
 # The catalogue numbers are shared by the illustrations, printed index and links.
 INDEX = ((1, 2, 3, 4, 5, 6, 15, 16), (7, 10, 12, 13), (8, 9, 11, 14))
 INDEX_LABELS = {
-    "en": ("Jump to a knife type", "Circular knives and sleeves", "Blades and shears", "Special tools"),
-    "hr": ("Odaberite vrstu noža", "Kružni noževi i tuljci", "Oštrice i škare", "Posebni alati"),
-    "it": ("Vai al tipo di lama", "Lame circolari e manicotti", "Lame e cesoie", "Utensili speciali"),
+    "en": ("Choose a knife type", "Circular knives and cutting sleeves", "Blades and shears", "Special tools"),
+    "hr": ("Odaberite vrstu noža", "Kružni noževi i rezni tuljci", "Oštrice i škare", "Posebni alati"),
+    "it": ("Scegli il tipo di lama", "Lame circolari e manicotti di taglio", "Lame e cesoie", "Utensili speciali"),
     "de": ("Messertyp auswählen", "Kreismesser und Schneidhülsen", "Klingen und Scheren", "Sonderwerkzeuge"),
-    "zh": ("按刀具类型查找", "圆刀与切割套筒", "刀片与剪切刀具", "专用工具"),
-    "fr": ("Choisir un type de lame", "Lames circulaires et manchons", "Lames et cisailles", "Outils spéciaux"),
-    "es": ("Elegir tipo de cuchilla", "Cuchillas circulares y manguitos", "Hojas y cizallas", "Herramientas especiales"),
-    "pl": ("Wybierz typ noża", "Noże krążkowe i tuleje", "Ostrza i nożyce", "Narzędzia specjalne"),
-    "sr": ("Изаберите врсту ножа", "Кружни ножеви и чауре", "Сечива и маказе", "Посебни алати"),
+    "zh": ("按刀具类型查找", "圆刀与切割刀套", "刀片与剪切刀具", "专用工具"),
+    "fr": ("Choisir un type de lame", "Lames circulaires et manchons de coupe", "Lames et cisailles", "Outils spéciaux"),
+    "es": ("Elegir un tipo de cuchilla", "Cuchillas circulares y manguitos de corte", "Cuchillas y cizallas", "Herramientas especiales"),
+    "pl": ("Wybierz typ noża", "Noże krążkowe i tuleje tnące", "Ostrza i nożyce", "Narzędzia specjalne"),
+    "sr": ("Изаберите врсту ножа", "Кружни ножеви и резне чауре", "Сечива и маказе", "Посебни алати"),
 }
 
 

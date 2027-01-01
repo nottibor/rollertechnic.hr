@@ -427,7 +427,7 @@
   const stage=el('div','bc-stage');
   const canvas=el('canvas');
   canvas.tabIndex=0;
-  canvas.setAttribute('aria-label',t.spin+'. '+t.drag);
+  canvas.setAttribute('aria-label',t.spin+(lang.startsWith('zh')?'。':'. ')+t.drag);
   const model=viewer(canvas,c);
   const help=el('small','bc-help',t.drag);
   const reset=button(t.reset,()=>model?.reset());
