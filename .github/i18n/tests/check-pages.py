@@ -224,7 +224,7 @@ for url in urls:
         assert labels==[a.select_one('h2,h3,strong').get_text(strip=True).replace('\u00ad','') for a in product_cards],url
         if lang=='hr':
             assert labels==['Industrijski valjci','Tiskarski sleeveovi','Industrijski noževi','Industrijske brtve','Servis i obnova'],url
-    portal='https://portal.rollertechnic.hr/'
+    portal='https://my.rollertechnic.hr/'
     login=d.select_one('.navbar .nav-menu-list > a.rr-login')
     footer=d.select_one('.uui-footer04_link-list > a.rr-login')
     floating=d.select('body > a.uui-button.is-button-large.white.reverse-colour.rr-login-float')

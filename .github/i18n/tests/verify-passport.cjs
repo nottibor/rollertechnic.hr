@@ -28,8 +28,8 @@ const password='private test passphrase';
 const legacyPassport=require('./legacy-passport.cjs');
 const sample={ref:'RT-test-私密',diameter:'120.50',cover:'EPDM',cert:'restricted certificate',log:'service-čšž Ć'};
 const fixture=legacyPassport(sample,password);
-const portalURL='https://portal.rollertechnic.hr/';
-for (const lang of ['en','hr','it','de','zh','fr','es','pl']) {
+const portalURL='https://my.rollertechnic.hr/';
+for (const lang of ['en','hr','it','de','zh','fr','es','pl','sr']) {
   test(lang+' · creation requires portal access and old QR links are read-only',async t=>{
     const token=await (await fixture).text();
     const {w,el}=page(t,lang,'#rt='+token);

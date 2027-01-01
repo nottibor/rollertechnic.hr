@@ -18,7 +18,7 @@
     notice.scrollIntoView({block:'center'});
   }
   document.addEventListener('click',event=>{
-    if(event.target.closest('[data-rt-actions] button.et-primary,a[href*="contact-and-quote.html"],a[href^="https://portal.rollertechnic.hr"]'))requireConnection(event);
+    if(event.target.closest('[data-rt-actions] button.et-primary,a[href*="contact-and-quote.html"],a[href^="https://my.rollertechnic.hr"]'))requireConnection(event);
   },true);
   main.querySelector('#rs-builder')?.addEventListener('submit',requireConnection,true);
   addEventListener('online',network);addEventListener('offline',network);

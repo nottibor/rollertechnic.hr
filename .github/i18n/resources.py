@@ -14,7 +14,7 @@ import engineering as et
 
 HERE = Path(__file__).parent
 BASE = 'https://rollertechnic.hr'
-PORTAL = 'https://portal.rollertechnic.hr/'
+PORTAL = 'https://my.rollertechnic.hr/'
 FOOTER_LABELS = {
     'en': ('Explore', 'Resources', 'Contact'),
     'hr': ('Ponuda', 'Resursi', 'Kontakt'),

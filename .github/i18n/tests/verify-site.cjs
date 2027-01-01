@@ -125,7 +125,7 @@ for(const [code,prefix] of Object.entries(locales))test(code+' language selector
   assert.equal(login.textContent.trim(),full[code]);
   assert.equal(login.getAttribute('aria-label'),full[code]);
   assert.equal($('.nav-menu-list > a.rr-login').textContent.trim(),full[code]);
-  assert.equal(login.href,'https://portal.rollertechnic.hr/');
+  assert.equal(login.href,'https://my.rollertechnic.hr/');
   assert.equal($('.rr-footer-contact a[href^="mailto:"]').href,'mailto:info@rollertechnic.hr');
   assert.equal($('.rr-footer-contact a[href^="tel:"]').href,'tel:+385993097267');
   assert.equal($('.email-button,.phone-button'),null);
@@ -743,7 +743,7 @@ test('A legacy yes needs fresh permission, a refusal is kept, public events excl
   assert.equal(events.length,0);
   $('#rt-consent button[value=yes]').click();
   w.dispatchEvent(new w.Event('pageshow'));
-  link('https://portal.rollertechnic.hr/');
+  link('https://my.rollertechnic.hr/');
   link('/hr/contact-and-quote.html?type=glasses');
   link('/hr/contact-and-quote.html#for-uvex-123');
   link('/hr/tools/roller-passport.html');
@@ -758,7 +758,7 @@ test('A legacy yes needs fresh permission, a refusal is kept, public events excl
   d.dispatchEvent(new w.Event('rt:spec-attached'));
   assert.deepEqual(events.map(e=>e.event),['$pageview','rt_tool_click','rt_tool_used','rt_tool_quote','rt_quote_click']);
   assert.equal(new Set(events.map(e=>e.distinct_id)).size,events.length);
-  assert.doesNotMatch(JSON.stringify(events),/redact|secret|uvex|glasses|passport|portal\./);
+  assert.doesNotMatch(JSON.stringify(events),/redact|secret|uvex|glasses|passport|(?:portal|my)\.rollertechnic\./);
 });
 
 test('Private pages and prescription forms never fire PostHog requests', t=>{
@@ -776,7 +776,7 @@ test('Private pages and prescription forms never fire PostHog requests', t=>{
 
 test('A successful quote can be attributed only to a known local source after opt-in', t=>{
   for (const [referrer,source] of [[host+'/hr/services/printing-roller-repeat-marks.html?redact=1#redact','/services/printing-roller-repeat-marks.html'],
-    [host+'/hr/uvex-safety-equipment/uvex.html'],[host+'/hr/secret'],['https://portal.rollertechnic.hr/redact'],[host+'/contact-and-quote.html?type=glasses']]) {
+    [host+'/hr/uvex-safety-equipment/uvex.html'],[host+'/hr/secret'],['https://my.rollertechnic.hr/redact'],[host+'/contact-and-quote.html?type=glasses']]) {
     const {d,w,run}=page(t,'/hr/contact-and-quote.html',[],'#for-redact');
     Object.defineProperty(d,'referrer',{value:referrer});
     d.cookie='rt_analytics_v1=counts2; Path=/; Secure';
@@ -786,7 +786,7 @@ test('A successful quote can be attributed only to a known local source after op
     d.dispatchEvent(new w.CustomEvent('rt:quote-sent',{detail:'redact'}));
     assert.deepEqual(events.map(e=>e.event),['$pageview','rt_quote_sent']);
     assert.equal(events[1].properties.source_page,source);
-    assert.doesNotMatch(JSON.stringify(events),/redact|secret|uvex|glasses|portal\./);
+    assert.doesNotMatch(JSON.stringify(events),/redact|secret|uvex|glasses|(?:portal|my)\.rollertechnic\./);
   }
 });
 
