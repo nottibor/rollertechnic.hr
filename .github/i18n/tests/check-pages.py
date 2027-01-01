@@ -61,6 +61,9 @@ for url in urls:
         assert red and '60–90 ± 3 Shore A' in red.get_text(),url
     if key.startswith('/industries/'):
         copy=d.get_text()
+        if lang == 'zh-Hans':
+            for p in d.select('p'):
+                assert not re.search(r'[一-鿿] +[一-鿿]',p.get_text()),url
         for typo in ('rolelrs','INCKING','VARNICHING','speedsIncrease','IPAR HYDROFILMcoverings','stabilityWorking'):
             assert typo not in copy,(url,typo)
     if key=='/':

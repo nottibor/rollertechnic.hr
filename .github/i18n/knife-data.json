@@ -118,7 +118,7 @@
         ]
       },
       {
-        "name": "Noževi za utiskivanje",
+        "name": "Noževi za rezanje pritiskom",
         "summary": "Rezni rub pritišće materijal uz podlogu. U upitu navedite treba li utisnuti liniju ili prerezati materijal.",
         "size": "Ø ≤ 320 mm",
         "features": [
@@ -4830,7 +4830,7 @@
         ]
       },
       {
-        "name": "Ножеви за утискивање",
+        "name": "Ножеви за сечење притиском",
         "summary": "Резна ивица притиска материјал уз подлогу. Наведите да ли треба утиснути линију или потпуно пресећи материјал.",
         "size": "Ø ≤ 320 mm",
         "features": [

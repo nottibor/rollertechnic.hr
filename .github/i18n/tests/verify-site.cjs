@@ -716,3 +716,29 @@ for (const [code,prefix] of Object.entries(locales)) test(code+' puts the brief 
   assert.equal(picked.d.querySelectorAll('.et-batch-link a').length,3);
   assert.ok(picked.$('#rt-enquiry').compareDocumentPosition(picked.$('.et-batch-link'))&w.Node.DOCUMENT_POSITION_FOLLOWING);
 });
+
+for (const [code,prefix] of Object.entries(locales)) test(code+' roller and sleeve use complete localized action labels after interaction',t=>{
+  const {d,$,run}=page(t,prefix,[code]);
+  const actions=[...d.querySelectorAll('.rt-explorer g[data-roller-layer]')];
+  const labels=()=>actions.map(el=>el.getAttribute('aria-label'));
+  const original=labels();
+  assert.equal(actions.length,6);
+  assert.equal(new Set(original).size,5); // Only the bonding layer has a shared name.
+  assert.ok(original.every(label=>label&&(code==='en'||!label.startsWith('Select '))));
+  run('roller-interactive');
+  for(const product of ['sleeve','roller']){
+    $('[data-roller-product="'+product+'"]').click();
+    for(const layer of ['core','bonding','covering']){
+      const button=$('button[data-roller-layer="'+layer+'"]');
+      button.click();
+      assert.equal(button.getAttribute('aria-pressed'),'true');
+      assert.deepEqual(labels(),original);
+      assert.equal($('.rt-layer-details h3').textContent,button.children[1].textContent);
+      if(code!=='en')assert.doesNotMatch($('.rt-layer-details p').textContent,/^(The |A |We |This )/);
+    }
+    $('.rt-explode-toggle').click();
+    assert.equal($('.rt-explode-toggle').getAttribute('aria-pressed'),'true');
+    if(code!=='en')assert.doesNotMatch($('.rt-explode-toggle').textContent,/Assemble /);
+    $('.rt-explode-toggle').click();
+  }
+});

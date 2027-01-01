@@ -72,13 +72,13 @@ msgid "A CLOSER LOOK"
 msgstr "结构详解"
 
 msgid "Precision,"
-msgstr "精密，"
+msgstr "精密"
 
 msgid "layer by layer."
 msgstr "体现在每一层"
 
 msgid "Choose a roller or sleeve, then select a layer to explore its construction."
-msgstr "先选择辊筒或套筒，再点选各层，了解其结构。"
+msgstr "请选择辊筒或套筒，再点选各层，了解其作用。"
 
 msgid "Covered roller"
 msgstr "包胶辊筒"
@@ -153,7 +153,7 @@ msgid "Industries we cover"
 msgstr "服务行业"
 
 msgid "See how rollers handle everything from thin packaging film to coated metal sheets and fresh produce."
-msgstr "从轻薄的包装膜到涂层金属板，再到新鲜果蔬，看看辊筒如何在不同生产线上发挥作用。"
+msgstr "从薄膜包装和金属板材涂装到新鲜果蔬加工，了解辊筒在各类生产线上的作用。"
 
 msgid "Flexible packaging"
 msgstr "软包装"
@@ -219,7 +219,7 @@ msgid "Accept analytics"
 msgstr "允许统计"
 
 msgid "Roller Technic manufactures and refurbishes industrial rollers with rubber or polyurethane coverings. We also supply printing sleeves and industrial seals."
-msgstr "Roller Technic 制造和翻新采用橡胶或聚氨酯包胶的工业辊筒，并提供印刷套筒和工业密封件。"
+msgstr "Roller Technic 制造和翻新工业用橡胶辊和聚氨酯辊，并供应印刷套筒和工业密封件。"
 
 msgid "Contact Roller Technic"
 msgstr "联系 Roller Technic"
@@ -315,7 +315,7 @@ msgid "Request a quote"
 msgstr "询价"
 
 msgid "Request a Roller Quote | Roller Technic Croatia"
-msgstr "辊筒询价 | Roller Technic 克罗地亚"
+msgstr "联系与询价 | Roller Technic 克罗地亚"
 
 msgid "Home"
 msgstr "首页"
@@ -363,7 +363,7 @@ msgid "Motovunska 9a, Poreč, Istria, 52440 Croatia"
 msgstr "Motovunska 9a, Poreč, Istria, 52440 Croatia"
 
 msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
-msgstr "向 Roller Technic 咨询工业辊筒制造和翻新、印刷套筒、刀具或密封件的报价。请随询价附上图纸或尺寸。"
+msgstr "向 Roller Technic 咨询工业辊筒、印刷套筒、工业刀具、密封件、防护眼镜及辊筒翻新服务的报价。"
 
 msgid "Breadcrumb"
 msgstr "面包屑导航"
@@ -396,7 +396,7 @@ msgid "Rollers we manufacture"
 msgstr "我们制造的辊筒"
 
 msgid "1. SAK S30 - 90 SHA:"
-msgstr "1. SAK S30 - 90 SHA："
+msgstr "1. SAK S 邵氏 A 30–90："
 
 msgid "FEEDER – CORRUGATED FORMATION – GLUING – WAXING/PARAFFIN COATING"
 msgstr "送纸、瓦楞成型、上胶、上蜡或涂石蜡"
@@ -423,13 +423,13 @@ msgid "WAXING / PARAFFIN COATING"
 msgstr "上蜡或涂石蜡"
 
 msgid "Excellent chemical resistance to wax and paraffins"
-msgstr "耐蜡和石蜡侵蚀的性能优异"
+msgstr "耐蜡及石蜡侵蚀性能优异"
 
 msgid "- Low friction"
 msgstr "- 摩擦系数低"
 
 msgid "3. TECNOFLEX L40 - 60 SHA:"
-msgstr "3. TECNOFLEX L40 - 60 SHA："
+msgstr "3. TECNOFLEX L 邵氏 A 40–60："
 
 msgid "NO CRUSH WHEELS"
 msgstr "防压溃轮"
@@ -447,7 +447,7 @@ msgid "- Working temperature up to 80 °C"
 msgstr "- 最高工作温度 80 °C"
 
 msgid "4. SAK S60 - 80 SHA:"
-msgstr "4. SAK S60 - 80 SHA："
+msgstr "4. SAK S 邵氏 A 60–80："
 
 msgid "FLEXO INKING"
 msgstr "柔印着墨"
@@ -459,13 +459,13 @@ msgid "- High dimensional stability"
 msgstr "- 尺寸稳定性高"
 
 msgid "Discuss your specification"
-msgstr "沟通技术要求"
+msgstr "讨论技术要求"
 
 msgid "Use the information below to help us assess your application and prepare a relevant quotation."
 msgstr "请参考以下清单提供信息，以便我们评估您的应用需求并准备报价。"
 
 msgid "Information for a roller, sleeve or seal quotation"
-msgstr "辊筒、套筒或密封件询价所需信息"
+msgstr "辊筒、印刷套筒或密封件询价所需信息"
 
 msgid "Specification"
 msgstr "规格项目"
@@ -534,7 +534,7 @@ msgid "Coatings"
 msgstr "涂布"
 
 msgid "1. SAK S60 – 90 Shore A:"
-msgstr "1. SAK S60 – 90 Shore A："
+msgstr "1. SAK S 邵氏 A 60–90："
 
 msgid "SPREADERS – CONVEYORS – SEPARATORS – WINDINGS"
 msgstr "展平、输送、分离、收卷"
@@ -546,7 +546,7 @@ msgid "- Antistatic compounds"
 msgstr "- 抗静电胶料"
 
 msgid "2. SNE C60 – 90 Shore A:"
-msgstr "2. SNE C60 – 90 Shore A："
+msgstr "2. SNE C 邵氏 A 60–90："
 
 msgid "TOWER NIP – DEFLECTORS – STRETCHING"
 msgstr "吹膜塔夹辊、导向、拉伸"
@@ -564,7 +564,7 @@ msgid "- Working temperature up to 120 °C"
 msgstr "- 最高工作温度 120 °C"
 
 msgid "3. ELASTEC N60 – 70 Shore A:"
-msgstr "3. ELASTEC N60 – 70 Shore A："
+msgstr "3. ELASTEC N 邵氏 A 60–70："
 
 msgid "SEPARATORS – WINDINGS – SPREADERS"
 msgstr "分离、收卷、展平"
@@ -597,7 +597,7 @@ msgid "- Very high chemical resistance even against acids vapour (pvc extrusion)
 msgstr "- 耐化学腐蚀性能极佳，可耐受 PVC 挤出过程中产生的酸性蒸气"
 
 msgid "1. TPM T45 – 90 Shore A:"
-msgstr "1. TPM T45 – 90 Shore A："
+msgstr "1. TPM T 邵氏 A 45–90："
 
 msgid "FLEXO INKING – ROTOGRAVURE INCKING – ROTOGRAVURE PRESS – COATING – VARNICHING"
 msgstr "柔印着墨、凹印着墨、凹印压印、涂布、上光"
@@ -618,13 +618,13 @@ msgid "- Antistatic version available"
 msgstr "- 可选抗静电型号"
 
 msgid "2. SNE CX65 – 90 Shore A:"
-msgstr "2. SNE CX65 – 90 Shore A："
+msgstr "2. SNE CX 邵氏 A 65–90："
 
 msgid "ROTOGRAVURE ESA PRESSURE ROLLERS"
 msgstr "凹印静电辅助压印辊（ESA）"
 
 msgid "- Electrical properties uniform and guaranteed for esa printing"
-msgstr "- 电气性能均匀一致，满足 ESA 印刷要求"
+msgstr "- 电气性能均匀一致，适用于静电辅助印刷（ESA）"
 
 msgid "- High electrical stability"
 msgstr "- 电气稳定性高"
@@ -651,7 +651,7 @@ msgid "- Working temperature up to 140 °C"
 msgstr "- 最高工作温度 140 °C"
 
 msgid "4. SINTEC Z60 – 90 Shore A:"
-msgstr "4. SINTEC Z60 – 90 Shore A："
+msgstr "4. SINTEC Z 邵氏 A 60–90："
 
 msgid "WINDING – PERFORATION – CUTTING – SEPARATION – COLD EMBOSSING"
 msgstr "收卷、打孔、分切、分离、冷压花"
@@ -666,7 +666,7 @@ msgid "5. MICROGRAF:"
 msgstr "5. MICROGRAF："
 
 msgid "PAST ROLLERS – WINDING"
-msgstr "接纸辊、收卷"
+msgstr "接料辊、收卷"
 
 msgid "Sponge covering"
 msgstr "海绵包胶"
@@ -681,7 +681,7 @@ msgid "- High cut resistance"
 msgstr "- 耐切割性强"
 
 msgid "6. SILICONE60 – 90 Shore A:"
-msgstr "6. SILICONE 60–90 Shore A："
+msgstr "6. SILICONE 邵氏 A 60–90："
 
 msgid "CORONA TREATMENT – WELDING – HOT EMBOSSING"
 msgstr "电晕处理、焊接、热压花"
@@ -723,7 +723,7 @@ msgid "Rollers Available and Suitable for the Food industry"
 msgstr "适用于食品行业的辊筒"
 
 msgid "SAK S40 – 90 Shore A"
-msgstr "SAK S40 – 90 Shore A"
+msgstr "SAK S 邵氏 A 40–90"
 
 msgid "- Excellent"
 msgstr "- 出色的"
@@ -747,7 +747,7 @@ msgid "t up to 95 °C"
 msgstr "95 °C"
 
 msgid "PARATEC P30 – 70 Shore A"
-msgstr "PARATEC P30 – 70 Shore A"
+msgstr "PARATEC P 邵氏 A 30–70"
 
 msgid "chemical resistance to aqueous foods and vegetable oils"
 msgstr "耐含水食品和植物油侵蚀性能"
@@ -768,7 +768,7 @@ msgid "up to 75 °C"
 msgstr "75 °C"
 
 msgid "ELASTEC N60 – 70 Shore A"
-msgstr "ELASTEC N60 – 70 Shore A"
+msgstr "ELASTEC N 邵氏 A 60–70"
 
 msgid "chemical resistance to aqueous food and vegetable oils"
 msgstr "耐含水食品和植物油侵蚀性能"
@@ -783,7 +783,7 @@ msgid "up to 70 °C"
 msgstr "70 °C"
 
 msgid "TECNOSINT H60 – 90 Shore A"
-msgstr "TECNOSINT H60 – 90 Shore A"
+msgstr "TECNOSINT H 邵氏 A 60–90"
 
 msgid "wear resistance"
 msgstr "耐磨性"
@@ -795,7 +795,7 @@ msgid "up to 80 °C"
 msgstr "80 °C"
 
 msgid "SILICONE O40 – 90 Shore A"
-msgstr "SILICONE O40 – 90 Shore A"
+msgstr "SILICONE O 邵氏 A 40–90"
 
 msgid "chemical resistance to aqueous food"
 msgstr "耐含水食品侵蚀性能"
@@ -897,7 +897,7 @@ msgid "Share your press model, roller function, ink system and surface-finish re
 msgstr "请告知印刷机型号、胶辊用途、油墨体系及表面光洁度要求，以便我们筛选合适的包胶材料和硬度。"
 
 msgid "1. TPM T50 – 70 ShA:"
-msgstr "1. TPM T50 – 70 ShA:"
+msgstr "1. TPM T 邵氏 A 50–70："
 
 msgid "COATING ROLLERS"
 msgstr "涂布辊"
@@ -930,7 +930,7 @@ msgid "finishing surface for perfect coating"
 msgstr "表面光洁度，确保涂布均匀"
 
 msgid "2. TECNOLAST V30 – 45 ShA:"
-msgstr "2. TECNOLAST V30 – 45 ShA:"
+msgstr "2. TECNOLAST V 邵氏 A 30–45："
 
 msgid "OFFSET INKING AND DAMPENING ROLLERS"
 msgstr "胶印着墨辊和着水辊"
@@ -957,7 +957,7 @@ msgid "transfer of the dampening solution"
 msgstr "润版液传递性能"
 
 msgid "4. TECNOSINT H95 ShA:"
-msgstr "4. TECNOSINT H95 ShA:"
+msgstr "4. TECNOSINT H 邵氏 A 95："
 
 msgid "PRINTING PRESSURE ROLLERS"
 msgstr "压印辊"
@@ -1278,16 +1278,16 @@ msgid "Coverings for dampening rollers"
 msgstr "润版系统胶辊包胶"
 
 msgid "The most recent Offset machines are equipped with dampening systems that require the use of low or zero IPA; rubber rollers, metering or transfer, are therefore even more fundamental, they have evolved to guarantee the necessary water flow and the best spreading of the dampening solution."
-msgstr "新型胶印机的润版系统仅需少量异丙醇（IPA），有些甚至完全无需添加。这使得橡胶计量辊和传水辊的作用更加关键。经持续改进，这些胶辊既能保证所需的供水量，又能使润版液均匀铺展。"
+msgstr "现代胶印机使用的润版液通常只含少量异丙醇（IPA），有时完全不含异丙醇。计量辊和传水辊需要输送适量的润版液并将其均匀铺开。"
 
 msgid "The new coverings of series"
-msgstr "新一代辊筒包胶系列"
+msgstr "采用"
 
 msgid "IPAR HYDROFILM"
 msgstr "IPAR HYDROFILM"
 
 msgid ", successfully tested by prestigious printers, transport the dampening solution with great regularity and constancy, creating a uniform film both in the presence of low IPA and with ZERO IPA."
-msgstr "已通过多家知名印刷企业的测试。无论采用低 IPA 还是零 IPA 润版工艺，都能持续、稳定地输送润版液，形成均匀的液膜。"
+msgstr " 系列包胶，无论润版液中 IPA 含量较低还是不含 IPA，都能形成均匀的液膜。"
 
 msgid "The latest addition to the series deserves special mention: the"
 msgstr "该系列的最新产品是"
@@ -1299,10 +1299,10 @@ msgid "coating."
 msgstr "包胶。"
 
 msgid "Born from a study on composite materials, the"
-msgstr "基于复合材料研究开发的"
+msgstr "采用"
 
 msgid "roller is used as metering and guarantees an excellent water flow rate combined with an exceptional chemical inertia, a remarkable ease of cleaning and a stability and durability higher than the average of the other rollers."
-msgstr "计量辊供水性能出色，化学惰性强，易于清洗，稳定性和耐用性也高于一般胶辊。"
+msgstr "计量辊可均匀传水。该辊耐化学腐蚀，易于清洁，使用寿命长。"
 
 msgid "- IPARI1028ShA:"
 msgstr "- IPARI1028ShA:"
@@ -1347,7 +1347,7 @@ msgid "Black"
 msgstr "黑色"
 
 msgid "Metering rollers for conventional and UV inks. Ideal for mixed use. Specific for ZERO alcohol – IPA < 3%."
-msgstr "– 常规和 UV 油墨用计量辊，尤其适合两种油墨交替使用，专为无醇润版设计（IPA 含量 < 3%）"
+msgstr "– 常规油墨和 UV 油墨用计量辊，也适用于两种油墨交替使用的工况及 IPA 含量低于 3% 的润版系统"
 
 msgid "Newspaper web printing"
 msgstr "报纸轮转印刷"
@@ -1407,22 +1407,22 @@ msgid "Commercial web printing"
 msgstr "商业轮转印刷"
 
 msgid "After a long experience in web offset printing, Roller Technic R&D has developed the new"
-msgstr "凭借在卷筒纸胶印领域积累的丰富经验，Roller Technic 研发团队推出了全新的"
+msgstr "我们开发的"
 
 msgid "Series, designed especially for the extreme demands of heatset web presses."
-msgstr "系列，专为热固型轮转胶印机的严苛工况而设计。"
+msgstr "系列专为热固型轮转胶印机的严苛工况而设计。"
 
 msgid "Roller Technic technicians have focused their attention on improving"
-msgstr "Roller Technic 的技术人员着重改进"
+msgstr "我们的工程师改进了"
 
 msgid "compounds so as to produce millions of copies and reduce the roller’s maintenance."
-msgstr "胶料配方，使胶辊能够满足数百万印次的生产需求，同时减少维护工作。"
+msgstr "胶料的配方，以满足长版印刷的需求并减少胶辊维护工作。"
 
 msgid "The new SAK W coverings, offer excellent performance in machines working at very high speeds. The printers that use Roller Technic rollers have improved the quality of their printing and have minimized rollers replacement."
-msgstr "新一代 SAK W 系列包胶在超高速印刷机上表现出色。采用 Roller Technic 胶辊的印刷企业提高了印刷质量，也大幅降低了胶辊的更换频率。"
+msgstr "该系列包胶旨在保持高速印刷时的印刷质量，减少胶辊更换次数。"
 
 msgid "The key point of SAK W compounds and printing rollers are:"
-msgstr "SAK W 系列胶料和印刷胶辊的主要特点："
+msgstr "SAK W 系列包胶的主要特点："
 
 msgid "mechanical features;"
 msgstr "机械性能"
@@ -1509,7 +1509,7 @@ msgid "Color Coating"
 msgstr "彩涂"
 
 msgid "SAK S60 – 90 ShA:"
-msgstr "SAK S60 – 90 ShA:"
+msgstr "SAK S 邵氏 A 60–90："
 
 msgid "resistance to oils and greas"
 msgstr "耐油和油脂性能"
@@ -1524,7 +1524,7 @@ msgid "till 100 °C"
 msgstr "最高可达 100 °C"
 
 msgid "SNE C65 – 90 ShA:"
-msgstr "SNE C65 – 90 ShA:"
+msgstr "SNE C 邵氏 A 65–90："
 
 msgid "resistance to diluted acid even oxidants and alkaline solutions"
 msgstr "耐稀酸（包括氧化性稀酸）和碱溶液性能"
@@ -1539,10 +1539,10 @@ msgid "temperature till 120 °C"
 msgstr "最高可达 120 °C"
 
 msgid "HYPATEC Y70 – 90 ShA:"
-msgstr "HYPATEC Y70 – 90 ShA:"
+msgstr "HYPATEC Y 邵氏 A 70–90："
 
 msgid "resistance to oil and grease"
-msgstr "耐油和油脂性能"
+msgstr "耐油和润滑脂性能"
 
 msgid "resistance to acid even oxidants and alkaline solutions"
 msgstr "耐酸（包括氧化性酸）和碱溶液性能"
@@ -1554,13 +1554,13 @@ msgid "temperature till 140 °C"
 msgstr "最高可达 140 °C"
 
 msgid "SNE C65 – 90 ShA"
-msgstr "SNE C65 – 90 ShA"
+msgstr "SNE C 邵氏 A 65–90"
 
 msgid "resistance to oils and grease"
-msgstr "耐油和油脂性能"
+msgstr "耐油和润滑脂性能"
 
 msgid "SINTEC Z60 – 90 ShA"
-msgstr "SINTEC Z60 – 90 ShA"
+msgstr "SINTEC Z 邵氏 A 60–90"
 
 msgid "abrasion and cutting resistance"
 msgstr "耐磨性和耐切割性"
@@ -1578,13 +1578,13 @@ msgid "for oil and grease"
 msgstr "油和油脂"
 
 msgid "TPM T60 – 90 ShA"
-msgstr "TPM T60 – 90 ShA"
+msgstr "TPM T 邵氏 A 60–90"
 
 msgid "resistance to acid and alkaline solutions"
 msgstr "耐酸碱溶液性能"
 
 msgid "HYPATEC Y70 – 90 ShA"
-msgstr "HYPATEC Y70 – 90 ShA"
+msgstr "HYPATEC Y 邵氏 A 70–90"
 
 msgid "resistance to acids even oxidants"
 msgstr "耐酸性（包括氧化性酸）"
@@ -1596,7 +1596,7 @@ msgid "good weather resistance"
 msgstr "耐候性"
 
 msgid "TPM T45 – 80 ShA"
-msgstr "TPM T45 – 80 ShA"
+msgstr "TPM T 邵氏 A 45–80"
 
 msgid "resistance to polar solvents"
 msgstr "耐极性溶剂性能"
@@ -1611,7 +1611,7 @@ msgid "suitable for contact oils and greases"
 msgstr "油和油脂"
 
 msgid "TECNOFLEX L40 – 60 ShA"
-msgstr "TECNOFLEX L40 – 60 ShA"
+msgstr "TECNOFLEX L 邵氏 A 40–60"
 
 msgid "resistance to mineral oil (not aromatics)"
 msgstr "耐矿物油性能（芳香基矿物油除外）"
@@ -1620,7 +1620,7 @@ msgid "temperature till 80 °C"
 msgstr "最高可达 80 °C"
 
 msgid "TECNOFLEX LX40 – 60 ShA"
-msgstr "TECNOFLEX LX40 – 60 ShA"
+msgstr "TECNOFLEX LX 邵氏 A 40–60"
 
 msgid "resistance to mineral oil even aromatics"
 msgstr "耐矿物油性能（包括芳香基矿物油）"
@@ -1806,7 +1806,7 @@ msgid "TECNOFLEX L- LX35 -. 60 SHA"
 msgstr "TECNOFLEX L、LX　邵氏 A 35–60"
 
 msgid "The only material with medium and low hardness to offer great mechanical resistance to solvents, paints, enamels and oils. Great elasticity and great cut resistance. Ideal coatings for tin painting"
-msgstr "这款中低硬度材料的独特之处在于，即使接触溶剂、涂料、瓷漆和油类，也能保持优异的机械强度。弹性和抗切割性能出色，尤其适合马口铁涂装辊包胶。"
+msgstr "中低硬度胶料兼具机械强度和弹性，抗切割性能良好，耐溶剂、涂料、瓷漆和油类。"
 
 msgid "SERIES TECNOFLEX L, LX"
 msgstr "TECNOFLEX L、LX 系列"
@@ -1830,7 +1830,7 @@ msgid "SERIES TECNOSINT H"
 msgstr "TECNOSINT H 系列"
 
 msgid "Tecnosint H polyurethane compounds are designed for the coating of rollers and cylinders in heavy mechanical applications; hardness range is from 60 ° ShA to 95 ° ShA."
-msgstr "Tecnosint H 系列聚氨酯胶料专为重载机械的辊筒和滚筒包覆而设计，硬度范围为邵氏 A 60–95。"
+msgstr "Tecnosint H 系列聚氨酯胶料专用于承受高机械负荷的辊筒和滚筒包胶，硬度范围为邵氏 A 60–95。"
 
 msgid "We select the covering hardness to suit the load, operating temperature and materials in contact with the roller."
 msgstr "我们根据负载、工作温度以及与辊筒接触的材料选择包覆层硬度。"
@@ -1869,7 +1869,7 @@ msgid "Havana color, hardnesses 50, 55 and 60 Shore A. A series of very high-qua
 msgstr "哈瓦那棕色，硬度可选邵氏 A 50、55 或 60。该系列专为高品质涂装而设计，力学性能优异，弹性高，磨削性能出色，可满足精细涂装要求。"
 
 msgid "Good solvent resistance allows the use of MONKAL coatings on painters with reserves."
-msgstr "MONKAL 具有良好的耐溶剂性，可用于需要局部留白的涂装设备。"
+msgstr "在涂装线上使用 MONKAL 包胶前，请确认其与所用溶剂体系的相容性。"
 
 msgid "Excellent paint application and surface wettability characteristics also make it possible to apply thick and uniform coatings with complex paints or enamels."
 msgstr "该系列包胶的涂布性能和表面润湿性良好，即使使用配方复杂的涂料或瓷漆，也能形成较厚且均匀的涂层。"
@@ -1878,7 +1878,7 @@ msgid "RILSAN R75 SHD"
 msgstr "RILSAN R　邵氏 D 75"
 
 msgid "Rigid plastic coating with very high chemical resistance. Good affinity towards oily and UV inks and paints. Low coating thickness"
-msgstr "硬质塑料包覆层，耐化学腐蚀性极高，与油性及 UV 油墨和涂料有良好的亲和性，包覆层薄。"
+msgstr "薄型硬质塑料包覆层，耐化学腐蚀性极高，与油性及 UV 油墨和涂料有良好的亲和性。"
 
 msgid "SNE C SERIES"
 msgstr "SNE C 系列"
@@ -2070,7 +2070,7 @@ msgid "Industrial roller products & services"
 msgstr "工业辊筒产品与服务"
 
 msgid "Roller Coverings, Sleeves & Seals | Roller Technic"
-msgstr "辊筒包胶、套筒与密封件 | Roller Technic"
+msgstr "辊筒包胶、印刷套筒与密封件 | Roller Technic"
 
 msgid "New roller cores, core repairs, balancing, grooving and regrinding. Discuss your drawing, tolerances and required surface finish."
 msgstr "新辊芯制造、辊芯修复、动平衡校正、开槽及重磨。欢迎与我们讨论图纸、公差和表面光洁度要求。"
@@ -2163,7 +2163,7 @@ msgid "The hydrophobic PU foam also prevents the sleeves from absorbing humidity
 msgstr "疏水性 PU 泡沫能防止套筒从两端吸湿，使直径公差保持在规定范围内。硬质聚氨酯表层与缓冲型贴版胶带配合使用时表现出色。"
 
 msgid "Note: Premium choice of our OEM customers for plate sleeves!"
-msgstr "这是我们的原始设备制造商（OEM）客户优先选用的印版套筒。"
+msgstr "这款印版套筒深受原始设备制造商（OEM）客户青睐。"
 
 msgid "Available with PU slots or with optional PU ring"
 msgstr "可选 PU 定位槽或 PU 保护环。"
@@ -2178,7 +2178,7 @@ msgid "700 [mm] // 27.559\""
 msgstr "700 mm / 27.559 英寸"
 
 msgid "Min/Max Length - Tolerance UNI:ISO 2768T1m:"
-msgstr "最小/最大长度（公差按 UNI:ISO 2768T1m）："
+msgstr "长度范围（公差按 UNI ISO 2768 T1 m）："
 
 msgid "350 - 2.850 [mm] // 13.78\" - 112.205\""
 msgstr "350–2850 mm / 13.78–112.205 英寸"
@@ -2250,7 +2250,7 @@ msgid "Green"
 msgstr "绿色"
 
 msgid "Min / Max Length - Tolerance UNI:ISO 2768T1m:"
-msgstr "最小/最大长度（公差按 UNI:ISO 2768T1m）："
+msgstr "长度范围（公差按 UNI ISO 2768 T1 m）："
 
 msgid "PU Slot for wall thickness over 7.5 [mm]"
 msgstr "壁厚超过 7.5 mm 时采用 PU 定位槽"
@@ -2277,7 +2277,7 @@ msgid "PU Slot for wall thickness over 7.5 [mm] - Optional: Protection ring in p
 msgstr "壁厚超过 7.5 mm 时采用 PU 定位槽，可选带定位槽的聚氨酯保护环。"
 
 msgid "Plate mounting sleeve for use with double-sided adhesive. Lumina has a conductive outer surface with a special fibreglass and carbon fibres mix. It disperses the static charge through the use of carbon fibres and not through a conductive surface paint. Lumina has a guaranteed resistance value less than 1 [MOhm]."
-msgstr "Lumina 印版套筒搭配双面贴版胶带使用。导电外层由玻璃纤维和碳纤维按特定比例混合制成，通过碳纤维消散静电，无需涂覆导电漆，保证电阻低于 1 MΩ。"
+msgstr "Lumina 印版套筒适用于双面贴版胶带。导电表层由玻璃纤维和碳纤维组成，碳纤维可消散静电，无需另涂导电漆。电阻低于 1 MΩ。"
 
 msgid "This plate mounting sleeve has numerous advantages:"
 msgstr "这款印版套筒具有以下优势："
@@ -2289,7 +2289,7 @@ msgid "- Excellent resistance to humidity and solvents commonly used in flexogra
 msgstr "· 耐潮湿，对柔版印刷常用溶剂的耐受性优异"
 
 msgid "- Total dimensional stability and very high mechanical resistance"
-msgstr "· 尺寸稳定，机械强度极高"
+msgstr "· 尺寸稳定，机械强度高"
 
 msgid "- Specification for High Definition and multiple image printing"
 msgstr "· 适用于高清印刷和多图案印刷"
@@ -2316,7 +2316,7 @@ msgid "Antistatic plate sleeve for use with cushioning double-sided adhesive tap
 msgstr "这款防静电印版套筒适用于双面缓冲贴版胶带。聚氨酯外层中的碳纤维可消散静电，无需另涂导电涂层。订购前，请与我们确认所选套筒的电气参数。"
 
 msgid "Two unique sleeves offering many advantages:"
-msgstr "这两款独特的套筒具有以下优势："
+msgstr "主要特点："
 
 msgid "High structural rigidity and long life thanks to its special construction"
 msgstr "特殊结构使套筒刚性高、使用寿命长"
@@ -2328,7 +2328,7 @@ msgid "- Excellent resistance to moisture and solvents"
 msgstr "· 耐潮湿，耐溶剂性能优异"
 
 msgid "- Absolute dimensional stability and superlative mechanical strength"
-msgstr "· 尺寸稳定，机械强度出色"
+msgstr "· 尺寸稳定，机械强度高"
 
 msgid "Thin Sleeve"
 msgstr "薄壁套筒"
@@ -2349,10 +2349,10 @@ msgid "AMS 87 PSI"
 msgstr "AMS 87 PSI"
 
 msgid "The first and unique polyurethane gapless sleeve designed for roto-offset printing presses with sleeves configuration with superior print quality, longevity and product’s reliability."
-msgstr "首款专为套筒式轮转胶印机设计的无缝聚氨酯套筒，印刷品质出色，经久耐用，运行可靠。"
+msgstr "无缝聚氨酯套筒，适用于配备套筒安装系统的轮转胶印机。"
 
 msgid "New materials have been selected to compete to the highest levels of quality with final printed images in high definition thanks to a perfect dot gain and to achieve the best production efficiency."
-msgstr "精选新材料，准确控制网点扩大，使印刷图像清晰细腻，同时提高生产效率。"
+msgstr "所选材料有助于控制网点扩大，高效还原图像细节。"
 
 msgid "- Dot gain according OEM’s specs (no need of new and specific calibration of the machine)"
 msgstr "· 网点扩大值符合原厂规格，无需对印刷机进行额外校准"
@@ -2361,13 +2361,13 @@ msgid "- Rebound, interference gauge, printing pressure and mechanical propertie
 msgstr "· 回弹性、过盈量、印刷压力和力学性能均符合原厂技术要求"
 
 msgid "- Uniform web feed behavior (slightly positive) for excellent and fast press set-up with no need of specific selection of the sleeve for the different printing unit ( only one sleeve type available)"
-msgstr "· 走纸均匀，略带正向牵引，便于快速调机。各印刷机组可使用同一型号的套筒，无需单独选配"
+msgstr "· 走纸均匀，略带正向牵引，便于调机。不同印刷机组可使用同一型号的套筒。"
 
 msgid "- The PU mechanical smash recovery guarantees longer life, less downtime, easier cleaning of the surface and more productivity"
-msgstr "· 聚氨酯受压后可恢复原状，有助于延长使用寿命、减少停机时间、简化表面清洁并提高生产效率"
+msgstr "· 聚氨酯受压后可恢复原状，有助于缩短停机时间，方便清洁。"
 
 msgid "- Proven product on several machinesProduct available for all the printing pressesof the roto-offset market."
-msgstr "· 已在多款设备上验证，适用于市场上各类轮转胶印机。"
+msgstr "· 已在多台轮转胶印机上测试。请与我们确认该套筒是否适用于您的机型。"
 
 msgid "Grey"
 msgstr "灰色"
@@ -2415,7 +2415,7 @@ msgid "The protection steel ring integrates the register notch."
 msgstr "钢制保护环自带套准定位槽。"
 
 msgid "Min/Max Printing repeat:"
-msgstr "最小/最大印刷周长："
+msgstr "印刷周长范围："
 
 msgid "400 - 1000 [mm] // 15.748\" - 39.37\""
 msgstr "400–1000 mm / 15.748–39.37 英寸"
@@ -2454,25 +2454,25 @@ msgid "The fiber glass conductive sleeve and the special compound make the produ
 msgstr "导电玻璃纤维套筒与特种胶料相结合，赋予产品防静电性能。请使用 100% 乙酸乙酯清洁。"
 
 msgid "Rubber-coated roller - Min/Max diameter:"
-msgstr "胶辊最小/最大直径："
+msgstr "胶辊直径范围："
 
 msgid "35 - 550 [mm] // 1.373\" - 21.569\""
 msgstr "35–550 mm"
 
 msgid "Rubber-coated roller - Min / Max length including pins:"
-msgstr "胶辊最小/最大总长（含轴头）："
+msgstr "胶辊总长范围（含轴颈）："
 
 msgid "150 - 5.000 [mm] // 5.882\" - 196.078\""
 msgstr "150–5000 mm"
 
 msgid "Sleeve - Min/Max diameter:"
-msgstr "套筒最小/最大直径："
+msgstr "套筒直径范围："
 
 msgid "80 - 450 [mm] // 3.137 - 17.647\""
 msgstr "80–450 mm"
 
 msgid "Sleeve - Min/Max length - Tolerance UNI:ISO 2768T1m:"
-msgstr "套筒最小/最大长度（公差按 UNI:ISO 2768T1m）："
+msgstr "套筒长度范围（公差按 UNI ISO 2768 T1 m）："
 
 msgid "350 - 3500 [mm] // 13.725\" - 137.255\""
 msgstr "350–3500 mm"
@@ -2535,13 +2535,13 @@ msgid "Red"
 msgstr "红色"
 
 msgid "Sleeve - Min / Max diameter:"
-msgstr "套筒最小/最大直径："
+msgstr "套筒直径范围："
 
 msgid "80 - 450 [mm] // 3.137\" - 17.647\""
 msgstr "80–450 mm"
 
 msgid "Sleeve - Min / Max length - Tolerance UNI:ISO 2768T1m:"
-msgstr "套筒最小/最大长度（公差按 UNI:ISO 2768T1m）："
+msgstr "套筒长度范围（公差按 UNI ISO 2768 T1 m）："
 
 msgid "Surface hardness - Tolerance +-3 Shore A:"
 msgstr "表面硬度（公差 ±3 邵氏 A）："
@@ -2568,7 +2568,7 @@ msgid "White - Red"
 msgstr "白色、红色"
 
 msgid "Rubber-coated roller - Min/Max length including pins:"
-msgstr "胶辊最小/最大总长（含轴头）："
+msgstr "胶辊总长范围（含轴颈）："
 
 msgid "12 [mm] // 4.72\" - Grinding value at a minimum must be supplied by the client based on the possible adjustment of the printing press"
 msgstr "12 mm。客户须根据印刷机的可调范围指定磨削后的最小胶层厚度。"
@@ -2928,7 +2928,7 @@ msgid "Explore sleeve coverings"
 msgstr "了解套筒包胶"
 
 msgid "Enter"
-msgstr "Enter"
+msgstr "回车键"
 
 msgid "Assemble roller"
 msgstr "组装辊筒"

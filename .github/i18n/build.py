@@ -149,6 +149,26 @@ def translate(d, T, *, rebuild_headings=True):
             mark.append(svg)
 
 
+def chinese_inline_spacing(d):
+    # English whitespace can survive at a change of emphasis within a Chinese word.
+    # Never join across <br>, product identifiers, measurements or Latin words.
+    for bold in d.select('p > strong'):
+        if not bold.contents:
+            continue
+        for before in (True, False):
+            left, right = (bold.previous_sibling, bold.contents[0]) if before else (bold.contents[-1], bold.next_sibling)
+            if not isinstance(left, str) or not isinstance(right, str):
+                continue
+            if re.search('[一-鿿]$', left.rstrip()) and re.match('[一-鿿]', right.lstrip()):
+                if left != left.rstrip():
+                    left.replace_with(left.rstrip())
+                if right != right.lstrip():
+                    right.replace_with(right.lstrip())
+        tail = bold.next_sibling
+        if isinstance(tail, str) and tail.strip() == '.' and re.search('[一-鿿]$', bold.get_text()):
+            tail.replace_with('。')
+
+
 def links(d, lang, file, T):
     for tag in d.find_all(True):
         for a in ["href", "src", "poster"]:
@@ -177,7 +197,8 @@ def links(d, lang, file, T):
                 item["caption"] = T(item["caption"])
         sc.string = json.dumps(info, ensure_ascii=False)
     for tag in d.select('script[src*="roller-interactive.js"]'):
-        tag["src"] = prefix[lang] + "/js/roller-interactive.js?v=locale1"
+        script = prefix[lang] + "/js/roller-interactive.js"
+        tag["src"] = script + "?v=" + sha256(Path(script.lstrip("/")).read_bytes()).hexdigest()[:12]
 
 
 def metadata(d, lang, file, T):
@@ -327,9 +348,6 @@ def footer_settings(d, script_url):
 
 
 def explorer(source, lang, T):
-    if lang == "en":
-        return
-
     # Translate only human-readable strings. Leave SVG IDs, selectors and data keys intact.
     def repl(m):
         s = m[1]
@@ -348,10 +366,7 @@ def explorer(source, lang, T):
         + json.dumps(T("Assemble sleeve") + " ")
         + ")",
     )
-    source = source.replace("label.toLowerCase()", "label")
-    if lang == "de":
-        source = source.replace('"Auswahl "+label', 'label+" auswählen"')
-    out = Path(lang) / "js/roller-interactive.js"
+    out = Path(prefix[lang].lstrip("/")) / "js/roller-interactive.js"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(source)
 
@@ -392,6 +407,8 @@ def build():
             for legacy in d.select("body > .sticky-button.email-button, body > .sticky-button.phone-button"):
                 legacy.decompose()
             translate(d, T, rebuild_headings=lang != "en")
+            if lang == 'zh' and page.parent.name == 'industries':
+                chinese_inline_spacing(d)
             footer_settings(d, script_url)
             consent.label(d, lang, page.stem == "privacy-policy")
             if page.stem == "food-industry":

@@ -64,9 +64,8 @@
   controls.forEach(el=>{
    const selected=el.dataset.rollerLayer===key;
    el.classList.toggle('is-active',selected);el.setAttribute('aria-pressed',String(selected));
-   const label=descriptions[product][el.dataset.rollerLayer].title;
-   if(el.tagName.toLowerCase()==='button')el.children[1].textContent=label;
-   else el.setAttribute('aria-label','Select '+label.toLowerCase());
+   // Each drawing has its own translated action, with the correct grammatical case.
+   if(el.tagName.toLowerCase()==='button')el.children[1].textContent=descriptions[product][el.dataset.rollerLayer].title;
   });
   explorer.querySelector('.rt-detail-kicker').textContent=item.kicker;
   explorer.querySelector('.rt-layer-details h3').textContent=item.title;

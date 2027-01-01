@@ -549,7 +549,7 @@ msgid "Antistatic plate sleeve for use with cushioning double-sided adhesive tap
 msgstr "Antistatic plate sleeve for double-sided cushioned tape. Carbon fibres in the antistatic polyurethane outer layer dissipate static charge without conductive surface paint. Confirm the electrical specification for the selected sleeve before ordering."
 
 msgid "Two unique sleeves offering many advantages:"
-msgstr "Key features of both sleeves:"
+msgstr "Key features:"
 
 msgid "High structural rigidity and long life thanks to its special construction"
 msgstr "High rigidity and long service life"
@@ -738,13 +738,13 @@ msgid "Gasolines - Oils - Water - Isocyanate - Ozone"
 msgstr "Petrol, oils, water, isocyanate and ozone"
 
 msgid "1. SAK S30 - 90 SHA:"
-msgstr "1. SAK S30 - 90 Shore A:"
+msgstr "1. SAK S 30–90 Shore A:"
 
 msgid "3. TECNOFLEX L40 - 60 SHA:"
-msgstr "3. TECNOFLEX L40 - 60 Shore A:"
+msgstr "3. TECNOFLEX L 40–60 Shore A:"
 
 msgid "4. SAK S60 - 80 SHA:"
-msgstr "4. SAK S60 - 80 Shore A:"
+msgstr "4. SAK S 60–80 Shore A:"
 
 msgid "1. SAK S60 – 90 Shore A:"
 msgstr "1. SAK S 60 – 90 Shore A:"
@@ -822,7 +822,7 @@ msgid "TECNOFLEX LX40 – 60 ShA"
 msgstr "TECNOFLEX LX 40 – 60 Shore A"
 
 msgid "TECNOSINT H60 - 95 SHA"
-msgstr "TECNOSINT H60 - 95 Shore A"
+msgstr "TECNOSINT H 60–95 Shore A"
 
 msgid "series are used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
 msgstr "series is used on inking and distributor rollers for conventional inks. We select the grade to suit the roller position, the ink and the wash used on the press."
@@ -832,3 +832,75 @@ msgstr "WEB SPLICING ROLLERS – WINDING"
 
 msgid "14\" - 30\""
 msgstr "Confirm for your press"
+
+msgid "Request a Roller Quote | Roller Technic Croatia"
+msgstr "Request a Quote | Roller Technic Croatia"
+
+msgid "Request a quote from Roller Technic for new or refurbished industrial rollers, printing sleeves, knives or seals. Send a drawing or dimensions with your enquiry."
+msgstr "Request a quote for industrial rollers, printing sleeves, knives, seals or safety glasses. Tell us what you need and how many."
+
+msgid "Illustrative steel core, bonding layer and outer covering. Use the numbered buttons below or select a layer in the drawing."
+msgstr "Steel core, bonding layer and outer covering. Select a layer in the drawing or use the numbered buttons below."
+
+msgid "Illustrative construction, not to scale. Bonding is shown thicker for clarity; materials and dimensions depend on the application."
+msgstr "Schematic view, not to scale. The bonding layer is enlarged for clarity. Materials and dimensions depend on the application."
+
+msgid "The layer that meets your material. Rubber or polyurethane is selected around the application, operating conditions and required surface characteristics."
+msgstr "The outer covering comes into contact with your material. We choose rubber or polyurethane to suit the process, operating conditions and surface finish you need."
+
+msgid "From fruit handling to bakery lines, coverings are selected for the food and cleaning process."
+msgstr "From fruit handling to bakery lines, we select coverings to suit the food being processed and the cleaning method."
+
+msgid "a selection of stock flexible packages"
+msgstr "Examples of flexible packaging"
+
+msgid "a variety of food demonstrating food industry products"
+msgstr "Food products handled on processing lines"
+
+msgid "The connection between the prepared core and its covering. The bonding system is chosen to suit the core, covering material and manufacturing process."
+msgstr "The bonding layer joins the prepared core to the covering. We choose the bonding system to suit both materials and the way the covering is applied."
+
+msgid "The structural foundation of the roller. Its dimensions, journals and condition are part of the specification for a new covering or refurbishment."
+msgstr "The steel core supports the roller. We check its dimensions, journals and condition before specifying a new or replacement covering."
+
+msgid "The outer working surface of a covered sleeve. The covering material, finished diameter and surface finish are specified for the printing or coating application."
+msgstr "The covering forms the working surface of the sleeve. We specify the material, finished diameter and surface finish to suit your printing or coating process."
+
+msgid "The interface between the sleeve body and its covering. The bonding system must suit the sleeve construction and the covering process; the illustrated arrangement is an example."
+msgstr "The bonding layer joins the sleeve body to its covering. The choice of bonding system depends on the sleeve construction and how the covering is applied."
+
+msgid "A hollow carrier that fits a compatible mandrel. Its bore, construction and dimensions must match the machine and application. Unlike the illustrated roller, the sleeve has no integral journals."
+msgstr "The hollow sleeve body fits onto a mandrel. Its bore and dimensions must match the mandrel and the machine. The sleeve shown has no built-in journals."
+
+msgid "Explore a covered sleeve: a hollow body, bonding interface and working surface."
+msgstr "Select a layer to explore the sleeve body, bonding layer and working surface."
+
+msgid "Explore a covered roller: a steel core, bonding layer and working surface."
+msgstr "Select a layer to explore the steel core, bonding layer and working surface."
+
+msgid "Illustrative hollow sleeve body, bonding layer and outer covering. Select a layer using the drawing or numbered controls."
+msgstr "Hollow sleeve body, bonding layer and outer covering. Select a layer in the drawing or use the numbered buttons."
+
+msgid "Illustrative steel core, bonding layer and outer covering. Select a layer using the drawing or numbered controls."
+msgstr "Steel core, bonding layer and outer covering. Select a layer in the drawing or use the numbered buttons."
+
+msgid "Non-conductive polyurethane outer layer; published surface hardness 75 Shore D."
+msgstr "Non-conductive polyurethane outer layer with a specified surface hardness of 75 Shore D."
+
+msgid "Fibreglass outer surface for label and narrow-web applications; published surface hardness 80 Shore D."
+msgstr "Fibreglass outer surface for label and narrow-web printing, with a specified surface hardness of 80 Shore D."
+
+msgid "Conductive fibreglass/carbon outer surface; published surface hardness 80 Shore D."
+msgstr "Conductive fibreglass and carbon outer surface with a specified hardness of 80 Shore D."
+
+msgid "50 - 90 Shore A"
+msgstr "50–90 Shore A"
+
+msgid "60 - 90 Shore A"
+msgstr "60–90 Shore A"
+
+msgid "40 - 90 Shore A"
+msgstr "40–90 Shore A"
+
+msgid "50 - 95 Shore A"
+msgstr "50–95 Shore A"
