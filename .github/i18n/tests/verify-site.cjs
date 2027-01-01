@@ -390,6 +390,55 @@ test('Collapsing the menu retains the exact product, knife or glasses quote dest
   }
 });
 
+test('Eyewear comparison retains separate articles, sizes and quote links across filtered searches',t=>{
+  const {w,d,$,run}=page(t,'/hr/uvex-safety-equipment/uvex.html');
+  for(const dialog of d.querySelectorAll('.eyewear dialog')){
+    dialog.showModal=()=>dialog.setAttribute('open','');
+    dialog.close=()=>{dialog.removeAttribute('open');dialog.dispatchEvent(new w.Event('close'))};
+  }
+  $('video').play=async()=>{};
+  $('video').pause=()=>{};
+  run('eyewear');
+  const count=()=>d.querySelectorAll('.eye-card:not([hidden])').length;
+  assert.equal(count(),12);
+  $('.eye-more').click();
+  assert.equal(count(),34);
+  const search=$('.eye-find input');
+  const select=value=>{
+    search.value=value;
+    search.dispatchEvent(new w.Event('input'));
+    assert.equal(count(),1);
+    $('.eye-item:not([hidden]) .eye-compare-add').click();
+  };
+  select('6109.209 + 6118.001');
+  select('6109.264');
+  const check=(left,right)=>{
+    const sections=d.querySelectorAll('#eye-compare .eye-detail');
+    assert.equal(sections.length,2);
+    for(const [i,[article,size]] of [left,right].entries()){
+      const panel=sections[i];
+      assert.equal(panel.querySelector('.is-selected').dataset.code,article);
+      assert.equal(panel.querySelector('.eye-scale text').textContent,size+' mm');
+      const links=panel.querySelectorAll('.eye-quote:not([hidden])');
+      assert.equal(links.length,1);
+      assert.equal(links[0].hash,'#for-uvex-'+article.replace('+','-'));
+    }
+  };
+  $('.eye-compare-open').click();
+  check(['6109209+6118001',57],['6109264',57]);
+  $('#eye-compare [data-code="6109208"] button').click();
+  check(['6109208',55],['6109264',57]);
+  $('#eye-compare .eye-back').click();
+  $('.eye-compare-open').click();
+  check(['6109208',55],['6109264',57]);
+  $('#eye-compare .eye-close').click();
+  $('.eye-picks button').click();
+  assert.equal($('.eye-compare-open').hidden,true);
+  assert.equal(d.querySelectorAll('.eye-compare-add[aria-pressed=true]').length,1);
+  $('.eye-clear').click();
+  assert.equal($('.eye-tray').hidden,true);
+});
+
 test('Reopening an eyewear model keeps the active variant and quote destination in sync',t=>{
   const {w,d,$,run}=page(t,'/hr/uvex-safety-equipment/uvex.html');
   const dialog=$('#eye-modal');
