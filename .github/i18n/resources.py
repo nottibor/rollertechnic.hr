@@ -344,11 +344,9 @@ class Resources:
         reach=d.new_tag('div',attrs={'class':'rr-reach'})
         reach.append(heading(contact))
         reach.append(address)
-        social=top.select_one('.uui-footer04_social-list').extract()
-        linkedin=social.select_one('a')
-        linkedin['rel']='noopener noreferrer'
-        linkedin.append('LinkedIn')
-        reach.append(social)
+        # Older Webflow exports include the retired LinkedIn profile.
+        for social in top.select('.uui-footer04_social-list'):
+            social.decompose()
         brand.append(reach)
         dial=dom('''<div class="rr-dial">
           <button type="button" class="rr-to-top" hidden>

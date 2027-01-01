@@ -269,7 +269,7 @@ for url in urls:
     up=d.select_one('.rt-site-footer button.rr-to-top[type=button][hidden]')
     assert up and up['title']==up['aria-label'] and up['title'],url
     assert (lang=='en')==(up['title']=='Back to top'),url
-    assert d.select_one('.rt-site-footer .rr-reach .uui-footer04_social-link').get_text(strip=True)=='LinkedIn',url
+    assert not d.select_one('.rt-site-footer .uui-footer04_social-list, a[href*="linkedin.com" i]'),url
     contacts=d.select('.rt-site-footer .uui-footer04_top-wrapper .rr-footer-contact')
     assert len(contacts)==1,url
     assert [(a['href'],a.get_text(strip=True)) for a in contacts[0].select('a')]==[
