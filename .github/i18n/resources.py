@@ -26,6 +26,11 @@ FOOTER_LABELS = {
     'pl': ('Oferta', 'Zasoby', 'Kontakt'),
     'sr': ('Понуда', 'Ресурси', 'Контакт'),
 }
+BACK_TO_TOP = {
+    'en': 'Back to top', 'hr': 'Na vrh stranice', 'it': 'Torna in alto',
+    'de': 'Nach oben', 'zh': '返回顶部', 'fr': 'Haut de page',
+    'es': 'Volver arriba', 'pl': 'Wróć na górę strony', 'sr': 'На врх странице',
+}
 PORTAL_LABELS = {
     'en': 'Client login',
     'hr': 'Prijava za kupce',
@@ -305,22 +310,24 @@ class Resources:
             tag=d.new_tag('h2',attrs={'class':'rr-footer-heading'})
             tag.string=title
             return tag
-        explore=top.select_one('.uui-footer04_link-list')
-        explore.insert(0,heading(intro))
-        link=d.new_tag('a',href=self.url(about.FILE),attrs={'class':'uui-footer04_link rt-about-link'})
-        link.string=about.labels(self.lang)[0]
-        explore.append(link)
+        def group(links, title):
+            section=d.new_tag('nav',attrs={'class':'rr-footer-group','aria-label':title})
+            links.wrap(section)
+            links.insert_before(heading(title))
+        # The knife category joins the other three product links in knives.navigation.
+        group(top.select_one('.uui-footer04_link-list'),intro)
         tools=d.new_tag('div',attrs={'class':'uui-footer04_link-list'})
-        tools.append(heading(library))
-        for url,label in [(self.url(et.HUB),self.pages[et.HUB][0]),
-                          (self.url(INDEX),self.ui[0]),(PORTAL,PORTAL_LABELS[self.lang])]:
-            a=d.new_tag('a',href=url,attrs={'class':['uui-footer04_link','rr-footer']})
+        for url,label,kind in [(self.url(et.HUB),self.pages[et.HUB][0],'rr-footer'),
+                               (self.url(INDEX),self.ui[0],'rr-footer'),
+                               (self.url(about.FILE),about.labels(self.lang)[0],'rt-about-link'),
+                               (PORTAL,PORTAL_LABELS[self.lang],'rr-login')]:
+            a=d.new_tag('a',href=url,attrs={'class':['uui-footer04_link',kind]})
             if url==PORTAL:
-                a['class'].append('rr-login')
                 a['referrerpolicy']='no-referrer'
             a.string=label
             tools.append(a)
         top.append(tools)
+        group(tools,library)
         address=dom('''
           <address class="rr-footer-contact">
             <a class="uui-footer04_link" href="mailto:info@rollertechnic.hr">
@@ -342,7 +349,16 @@ class Resources:
         linkedin['rel']='noopener noreferrer'
         linkedin.append('LinkedIn')
         reach.append(social)
-        top.append(reach)
+        brand.append(reach)
+        dial=dom('''<div class="rr-dial">
+          <button type="button" class="rr-to-top" hidden>
+            <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"
+              fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+          </button>
+        </div>''').div
+        dial.button['aria-label']=dial.button['title']=BACK_TO_TOP[self.lang]
+        top.append(dial)
 
     def listing(self,keys):
         cards=[]

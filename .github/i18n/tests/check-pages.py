@@ -263,7 +263,12 @@ for url in urls:
     assert any(x.get('@type')=='Organization' and x.get('description')==maker for x in graph),url
     if key.startswith(('/industries/','/services/')):
         assert not re.search(r'tecnorulli|production partners?|proizvodn\w* partner|partner in der fertigung|fertigungspartner|partner produttiv|partenaires? de (?:fabrication|production)|socios? de (?:fabricación|producción)|partner\w* produkcyjn|производн\w* партнер|生产伙伴|生产合作伙伴',d.get_text(' ',strip=True),re.I),url
-    assert len(d.select('.rt-site-footer .uui-footer04_link-list > a'))==8,url
+    groups=d.select('.rt-site-footer nav.rr-footer-group')
+    assert len(groups)==2 and all(g['aria-label']==g.h2.get_text(strip=True) for g in groups),url
+    assert [len(g.select('.uui-footer04_link-list > a')) for g in groups]==[4,4],url
+    up=d.select_one('.rt-site-footer button.rr-to-top[type=button][hidden]')
+    assert up and up['title']==up['aria-label'] and up['title'],url
+    assert (lang=='en')==(up['title']=='Back to top'),url
     assert d.select_one('.rt-site-footer .rr-reach .uui-footer04_social-link').get_text(strip=True)=='LinkedIn',url
     contacts=d.select('.rt-site-footer .uui-footer04_top-wrapper .rr-footer-contact')
     assert len(contacts)==1,url

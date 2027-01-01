@@ -218,6 +218,40 @@
   window.addEventListener('pageshow',refresh);
   refresh();
 })();
+// Keep the full footer usable without JavaScript. Only phones need disclosures.
+(() => {
+  const footer = document.querySelector('.rt-site-footer');
+  if (!footer) return;
+  const phone = matchMedia('(max-width: 700px)');
+  for (const group of footer.querySelectorAll('.rr-footer-group')) {
+    const heading = group.querySelector('h2');
+    const links = group.querySelector('.uui-footer04_link-list');
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    const arrange = () => {
+      const focused = document.activeElement;
+      if (phone.matches) {
+        details.open = links.contains(focused);
+        summary.append(heading);
+        details.append(summary, links);
+        group.append(details);
+      } else {
+        group.replaceChildren(heading, links);
+      }
+      if (links.contains(focused)) focused.focus({preventScroll:true});
+      else if (focused === summary) links.querySelector('a').focus({preventScroll:true});
+    };
+    arrange();
+    phone.addEventListener('change', arrange);
+  }
+  // Keep the current hash, including any active tool or quote selections.
+  const up = footer.querySelector('.rr-to-top');
+  up.hidden = false;
+  up.addEventListener('click', () => {
+    document.querySelector('.navbar .w-nav-brand')?.focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+})();
 // Webflow creates the lightbox controls on demand.
 (() => {
   const gallery = document.querySelector('.gallery8_component[data-labels]');

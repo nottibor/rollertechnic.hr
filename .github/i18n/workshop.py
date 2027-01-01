@@ -64,6 +64,8 @@ def publish(prefix):
     routes=[*et.ROUTES,INDEX,*(article(key) for key in GUIDES)]
     packs={}
     assets={'/fonts/rt-flags.woff','/fonts/inter-cyrillic-wght-normal.woff2','/fonts/inter-latin-wght-normal.woff2','/fonts/inter-latin-ext-wght-normal.woff2','/images/rt-app-192.png','/images/rt-app-512.png'}
+    # The footer drawing is referenced by CSS, outside the HTML asset scan.
+    assets.add('/images/rt-roller-end.svg')
     for lang,pre in prefix.items():
         packs[lang]=[pre+'/'+file.removesuffix('index.html') for file in routes]
         assets.add('/rt-'+lang+'.webmanifest')

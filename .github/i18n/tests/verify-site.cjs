@@ -255,6 +255,38 @@ for(const [code,prefix] of Object.entries(locales))test(code+' offline quote, va
   assert.deepEqual(receipts,[undefined,undefined]);
 });
 
+test('Footer keeps links and keyboard focus on resize and preserves the active quote when returning to the top',t=>{
+  const {w,d,$,run,toggle}=page(t,'/hr/contact-and-quote.html',['hr'],'?ref=test#for-sleeve-coverings');
+  const footer=$('.rt-site-footer'), up=$('.rr-to-top');
+  const links=[...footer.querySelectorAll('a')];
+  assert.ok(up.hidden && !footer.querySelector('details'));
+  run('preferences');
+  const narrow='(max-width: 700px)';
+  toggle(narrow,true);
+  assert.equal(footer.querySelectorAll('details:not([open])').length,2);
+  const summary=footer.querySelector('summary');
+  summary.click();
+  const first=footer.querySelector('details[open] a');
+  first.focus();
+  toggle(narrow,false);
+  assert.equal(footer.querySelector('details'),null);
+  assert.equal(d.activeElement,first);
+  toggle(narrow,true);
+  assert.ok(first.closest('details').open);
+  assert.deepEqual([...footer.querySelectorAll('a')],links);
+  assert.equal(up.title,'Na vrh stranice');
+  assert.ok(!up.hidden);
+  const original=w.location.href;
+  let scroll;
+  w.scrollTo=options=>{scroll=options};
+  toggle('(prefers-reduced-motion: reduce)',true);
+  up.click();
+  assert.equal(scroll.top,0);
+  assert.equal(scroll.behavior,'instant');
+  assert.equal(w.location.href,original);
+  assert.equal(d.activeElement,$('.navbar .w-nav-brand'));
+});
+
 test('Footer consent controls reopen and withdraw without tracking before opt-in or moving initial focus to the footer',t=>{
   for (const path of ['/','/hr/tools/roller-defects.html','/de/','/it/services/replacement-roller-from-sample.html']) {
     const {w,d,$,run}=page(t,path);
