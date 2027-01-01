@@ -96,6 +96,14 @@ def rows(source, key, lang):
                 serial = choice.b.get_text(strip=True) if code else ''
                 variant = ' · '.join(filter(None,[serial, choice.small.get_text(strip=True), kind]))
                 yield [key + '#' + model['id'], 15, name, variant, code, dest[len(pre):]]
+    elif key == '/services/rubber-seals.html':
+        doc = BeautifulSoup(source, 'html.parser')
+        for item in doc.select('.seal-item[id]'):
+            product = item.select_one('.seal-name').get_text(strip=True)
+            details = item.select_one('.seal-overview').get_text(strip=True)
+            dest = item.select_one('.seal-quote')['href']
+            assert dest.startswith(pre + CONTACT + '#for-rubber-seals-')
+            yield [key + '#' + item['id'], kind, product, details, title, dest[len(pre):]]
     elif key in MATERIALS:
         doc = BeautifulSoup(source, 'html.parser')
         for item in doc.select('.faq-item'):
@@ -119,7 +127,7 @@ def publish(urls, version):
     for lang, key, file in pages:
         for row in rows(file.read_text(), key, lang):
             docs[lang].append(row)
-            if '#' not in row[0] or '#material-' in row[0] or row[0].endswith('#blade-config'):
+            if '#' not in row[0] or '#material-' in row[0] or '#seal-' in row[0] or row[0].endswith('#blade-config'):
                 aliases[row[0]].add(row[2])
     includes = {}
     targets = {key for _, key, _ in pages}

@@ -14,6 +14,8 @@ import families
 import technical
 import finder
 import cores
+import seals
+import navigation
 import eyewear
 from hashlib import sha256
 from bs4 import BeautifulSoup, Comment, Doctype
@@ -373,7 +375,7 @@ def explorer(source, lang, T):
 
 def build():
     enquiry.publish_logo()
-    for asset in ("about.css", "technical.css", "technical.js", "finder.css", "finder.js", "families.css", "bladeconfig.css", "bladeconfig.js", "knives.css", "eye-form.css", "eye-form.js", "cores.css", "eyewear.css", "eyewear.js", "reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
+    for asset in ("about.css", "technical.css", "technical.js", "finder.css", "finder.js", "families.css", "bladeconfig.css", "bladeconfig.js", "knives.css", "eye-form.css", "eye-form.js", "cores.css", "seals.css", "navigation.css", "eyewear.css", "eyewear.js", "reference.css", "reference.js", "motion.css", "motion.js", "homebody.css", "workshop.js", "workshop.css", "quotes.css", "quotes.js", "resources.css", "spec.css", "spec.js", *resources.et.ASSETS):
         shutil.copyfile(base / asset, asset.split(".")[-1] + "/" + resources.et.public_asset(asset))
     shutil.copyfile(base / "theme.css", "css/site-preferences.css")
     shutil.copyfile(base / "preferences.js", "js/preferences.js")
@@ -482,11 +484,14 @@ def build():
             editions[lang].augment(d, file)
             families.navigation(d, lang, prefix[lang]+"/")
             eyewear.navigation(d, lang, file)
+            navigation.style(d, version)
             if file == eyewear.FILE:
                 eyewear.render(d, lang, editions[lang], version)
             editions[lang].quote_links(d, file)
             if page.stem == "new-cores-service":
                 cores.render(d, lang, path(lang, file), version)
+            if file == "services/rubber-seals.html":
+                seals.render(d, lang, editions[lang], version)
             if file == "index.html":
                 hero=d.select_one('.header-section-s')
                 hero['data-rt-hero']=''

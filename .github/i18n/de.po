@@ -2051,7 +2051,7 @@ msgid "Sheet gaskets in Klingerit or Tesnit materials, cut to the required profi
 msgstr "Flachdichtungen aus Klingerit oder Tesnit, zugeschnitten nach Ihrem Profil. Nennen Sie Flanschmaße, Medium, Druck und Temperatur. Die Werkstoffsorte muss für die Anwendung bestätigt werden."
 
 msgid "Polyurethane seals"
-msgstr "Polyurethandichtungen"
+msgstr "Dichtungen aus Polyurethan"
 
 msgid "Polyurethane seals made to the required profile and dimensions. Discuss the movement, load, operating medium and temperature before selecting the material."
 msgstr "Polyurethandichtungen nach vorgegebenem Profil und Maß. Klären Sie vor der Werkstoffauswahl Bewegungsablauf, Belastung, Betriebsmedium und Temperatur mit uns."

@@ -64,6 +64,18 @@
   };
   document.addEventListener('click', closeOutside);
   document.addEventListener('focusin', closeOutside);
+  // Webflow also listens on the outer header. A key already handled by a
+  // product or tool disclosure must not move focus a second time.
+  list.addEventListener('keydown', event => {
+    if (event.defaultPrevented && event.target.closest('.w-dropdown'))
+      event.stopPropagation();
+  });
+  // Restore the page when Tab moves beyond the open mobile navigation.
+  nav.addEventListener('focusout', event => {
+    const next = event.relatedTarget;
+    if (next instanceof Element && !nav.contains(next) && !next.closest('dialog') &&
+        hamburger.classList.contains('w--open')) hamburger.click();
+  });
 
   // Webflow moves the entire navigation list into its overlay on small screens.
   function layout() {
