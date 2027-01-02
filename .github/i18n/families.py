@@ -140,7 +140,134 @@ def overview(d, t, lang, prefix):
     section.append(contact)
 
 
+
+# Inline artwork keeps all eight application links usable without scripts.
+SECTOR_ART = {
+    'offset-industry': """
+      <g transform="translate(4 0) rotate(-10 80 65)">
+        <path d="M20 47h102l19 61H39Z" fill="#98aac8"/>
+        <path d="M20 42h102l19 61H39Z" fill="white"/>
+        <path d="M40 84h39v12H44Z" fill="#e44739"/>
+        <path d="M85 84h41m-40 5h41m-39 5h29" stroke="#8b9cc0" stroke-width="2"/>
+        <rect x="24" y="26" width="100" height="26" rx="12" fill="url(#blue)"/>
+        <rect x="20" y="52" width="100" height="26" rx="12" fill="url(#metal)"/>
+        <g fill="#162d66" stroke="#ecf4ff" stroke-width="2">
+        <circle cx="112" cy="39" r="12"/><circle cx="108" cy="65" r="12"/></g>
+        <path d="M112 39h15m-19 26h15" stroke="#8497b8" stroke-width="7"/>
+        <path d="M29 33h67M26 59h67" stroke="#fff" opacity=".55" stroke-width="2"/>
+      </g>""",
+    'flexible-packaging': """
+      <g transform="rotate(-9 80 64)">
+        <path d="M41 15h77l-3 17q-6 30 5 65l-3 14H39l-2-13q11-37 7-66Z" fill="url(#foil)"/>
+        <path d="M44 32h71m-76 65h80M42 21h75m-77 83h77" stroke="white" opacity=".64"/>
+        <path d="M45 38Q53 60 39 95L55 84Z" fill="white" opacity=".2"/>
+        <path d="M113 37Q104 53 117 94l-17-12Z" fill="#071739" opacity=".28"/>
+        <path d="M42 76Q70 84 114 45l1 17Q73 92 41 87" fill="white"/>
+        <path d="M41 87Q75 91 115 62l1 11Q82 95 40 92" fill="#ed473d"/>
+        <circle cx="78" cy="49" r="11" fill="none" stroke="white" stroke-width="3"/>
+      </g>""",
+    'board-packaging': """
+      <path d="M27 40 79 16l54 24-54 26Z" fill="#efcca1"/>
+      <path d="M27 40v49l52 26V66Z" fill="#d89b65"/>
+      <path d="M79 66v49l54-26V40Z" fill="#a96b40"/>
+      <path d="M47 31 61 25l54 24-15 7Z" fill="#4267c9"/>
+      <path d="M100 56v21l15-7V49Z" fill="#163c91"/>
+      <path d="M39 63 64 75v17L39 80Z" fill="#fff5eb"/>
+      <path d="M43 69l16 8m-16-4 10 5" stroke="#72422d" stroke-width="2"/>
+      <path d="M114 88l11-5m-11 1 11-5" stroke="#ffdbb0" stroke-width="2"/>""",
+    'metal-packaging': """
+      <g id="can"><path d="M33 24Q29 30 29 37v61c0 15 56 15 56 0V37q0-7-4-13Z" fill="url(#steel)"/>
+      <ellipse cx="57" cy="24" rx="24" ry="7.5" fill="#7887a2" stroke="#fafcff" stroke-width="2.4"/>
+      <ellipse cx="57" cy="24" rx="18" ry="5" fill="#cbd5e5"/>
+      <ellipse cx="61" cy="24" rx="6" ry="2.5" stroke="#74859e" stroke-width="2" fill="none"/>
+      <path d="M29 42q26 12 56 0v38q-26 12-56 0Z" fill="url(#foil)"/>
+      <path d="M29 72q25 7 56-23v12Q52 83 29 78Z" fill="#fff"/>
+      <path d="M32 97q21 10 50 0" stroke="white" fill="none"/></g>
+      <use href="#can" transform="translate(70 35) scale(.72)"/>""",
+    'food-industry': """
+      <g transform="rotate(9 80 90)">
+      <g id="belt"><rect x="17" y="68" width="116" height="19" rx="9" fill="url(#metal)"/><circle cx="126" cy="77.5" r="9" fill="#243c78" stroke="#dce6fc" stroke-width="2"/><circle cx="126" cy="77.5" r="3" fill="#bbcbe6"/></g>
+      <use href="#belt" x="9" y="19"/></g>
+      <path d="M77 32C35 10 40 65 60 77Q69 83 78 78C104 95 128 14 86 30Z" fill="url(#fruit)"/>
+      <path d="M76 36Q74 21 69 16" stroke="#764226" stroke-width="4" fill="none"/>
+      <path d="M77 27Q81 5 105 12Q98 29 77 27" fill="#509357"/>
+      <path d="M55 48q0-10 8-10" fill="none" stroke="#ffbbb3" stroke-width="4" stroke-linecap="round"/>""",
+    'label-printing-industry': """
+      <path d="M24 56 85 33l58 46-56 32Z" fill="#c2cde2"/>
+      <path d="M23 52 85 30l58 46-56 32Z" fill="white"/>
+      <path d="M50 76q26 31 67-13l15 11-44 25Z" fill="#2b54b7"/>
+      <path d="M18 60C12 3 74 1 98 52l-45 32Z" fill="url(#foil)"/>
+      <ellipse cx="52" cy="63" rx="31" ry="34" fill="#fff" stroke="#94a8ce" stroke-width="2"/>
+      <ellipse cx="52" cy="63" rx="17" ry="19" fill="#ac7958"/>
+      <ellipse cx="49" cy="63" rx="13" ry="16" fill="#4f392c"/>
+      <ellipse cx="98" cy="71" rx="15" ry="9" transform="rotate(-25 98 71)" fill="#e64435" stroke="white" stroke-width="2"/>""",
+    'steel-industry': """
+      <path d="M18 68 67 48l83 34-53 27Z" fill="url(#steel)"/>
+      <path d="M97 109l53-27" stroke="#52627a" stroke-width="3"/>
+      <path d="M51 29 91 12C139 1 145 70 115 85L69 104Z" fill="url(#steel)"/>
+      <ellipse cx="58" cy="66" rx="37" ry="40" fill="url(#metal)" stroke="#697d9f" stroke-width="2"/>
+      <g stroke="#4d617d" opacity=".45" fill="none"><ellipse cx="58" cy="66" rx="33" ry="36"/><ellipse cx="58" cy="66" rx="29" ry="32"/><ellipse cx="58" cy="66" rx="25" ry="28"/></g>
+      <ellipse cx="58" cy="66" rx="19" ry="22" fill="#243752" stroke="#e8f2ff" stroke-width="2"/>
+      <path d="M69 22Q120 11 112 85" stroke="#254ea4" stroke-width="8" fill="none"/>""",
+    'other-industries': """
+      <g transform="rotate(-23 80 60)">
+        <g id="roll"><rect x="13" y="36" width="134" height="10" rx="3" fill="url(#metal)"/>
+        <rect x="32" y="23" width="94" height="36" rx="10" fill="url(#blue)"/>
+        <ellipse cx="119" cy="41" rx="11" ry="18" fill="#102761"/>
+        <ellipse cx="119" cy="41" rx="8" ry="13" fill="url(#metal)"/>
+        <rect x="119" y="36" width="28" height="10" rx="3" fill="url(#metal)"/></g>
+        <use href="#roll" y="39"/><rect x="32" y="62" width="84" height="36" rx="9" fill="url(#fruit)"/>
+        <path d="M58 63v34m9-34v34m9-34v34m9-34v34m9-34v34" stroke="#90201f" stroke-width="2"/>
+      </g>"""
+}
+
+def sector_picture(key):
+    stops = {
+        'blue': '#0b2267 #668ee8 #254caa #092265 #153e8b',
+        'metal': '#6b7b98 #fff #b0bdd1 #516078 #dde7f6',
+        'foil': '#112c72 #3869d4 #234ab1 #173582 #071b55',
+        'steel': '#657692 #eff6ff #acbed5 #56657c #d9e3ef',
+        'fruit': '#aa211b #fa6955 #e03832 #b31f22 #851521'
+    }
+    art = SECTOR_ART[key]
+    defs = ''
+    for name, colors in stops.items():
+        if f'#{name})' not in art:
+            continue
+        direction = 'x2="0" y2="1"' if name in ('blue', 'metal', 'fruit') else ''
+        points = ''.join(f'<stop offset="{i*25}%" stop-color="{v}"/>' for i,v in enumerate(colors.split()))
+        defs += f'<linearGradient id="{key}-{name}" {direction}>{points}</linearGradient>'
+        art = art.replace(f'#{name})', f'#{key}-{name})')
+    return f'<svg class="id-art" viewBox="0 0 160 128" width="160" height="128" aria-hidden="true" focusable="false"><defs>{defs}</defs>{art}</svg>'
+
+
+def directory(d, lang):
+    intro = localized('Choose your industry to see which rollers we manufacture and refurbish for your production line.|Odaberite industriju i pogledajte koje valjke proizvodimo i obnavljamo za vašu proizvodnu liniju.|Seleziona il tuo settore per scoprire quali rulli produciamo e ricondizioniamo per la tua linea.|Wählen Sie Ihre Branche und erfahren Sie, welche Walzen wir für Ihre Anlagen fertigen und aufarbeiten.|选择您所在的行业，了解我们可为您的生产线制造和翻新的辊筒。|Sélectionnez votre secteur pour découvrir les rouleaux que nous fabriquons et rénovons pour votre ligne de production.|Seleccione su sector para conocer los rodillos que fabricamos y reacondicionamos para su línea de producción.|Wybierz branżę i sprawdź, jakie wałki produkujemy i regenerujemy do Twojej linii produkcyjnej.|Изаберите индустрију и погледајте које ваљке производимо и обнављамо за вашу производну линију.',lang)
+    area = d.select_one('.products-section-main')
+    heading = area.h1.extract()
+    contact = area.select_one('.nav-footer').extract()
+    tiles = []
+    for item in area.select('.feature-outline-s'):
+        url = item.a['href']
+        key = url.split('/')[-1].removesuffix('.html')
+        title = item.h2.get_text(strip=True)
+        if lang == 'en':
+            title = title.capitalize()
+        copy = item.select_one('.text-color-gray-500').get_text(strip=True)
+        tiles.append(f'<a class="id-tile" href="{escape(url)}" aria-labelledby="id-{key}">'
+                     f'<div class="id-visual">{sector_picture(key)}</div>'
+                     f'<div class="id-copy"><h2 id="id-{key}">{escape(title)}</h2>'
+                     f'<p>{escape(copy)}</p></div><span class="id-go">{ARROW}</span></a>')
+    assert len(tiles)==len(SECTOR_ART)
+    area.clear()
+    area['class']=['id-overview']
+    area.append(dom(f'<header>{heading}<p>{escape(intro)}</p></header><div class="id-grid">{"".join(tiles)}</div>'))
+    area.append(contact)
+
+
 def industry(d, t, lang, prefix, key):
+    if key == 'industries':
+        directory(d, lang)
     first, second, sleeves, process = APPLICATIONS[key]
     def link(label, path):
         return f'<a href="{prefix}{path}">{escape(label)}{ARROW}</a>'
