@@ -130,17 +130,78 @@ def overview(d, t, lang, prefix):
     # Resources uses this wrapper as its replacement point when generating other pages.
     contact = section.select_one('.nav-footer').extract()
     section.clear()
-    section['class'].append('rt-families')
-    section.append(dom(f'''<div class="rf-range">
-          <h1>{underline(title, lang)}</h1>
-          {cards(t, prefix, False)}
-          {service(t, prefix)}
-          <a class="rf-glasses" href="{prefix}{eyewear.FILE}">{escape(t["eye"])}{ARROW}</a>
-        </div>'''))
+    section['class'] = ['products-section-main', 'rt-families']
+    entries = [(k, v[0], t[k+'_info'], 'rf-card') for k,v in PRODUCTS.items()]
+    entries.append(('service', SERVICE, t['work'], 'rf-repair'))
+    glasses = localized('Prescription safety glasses for individual wearers and teams.|Zaštitne naočale s dioptrijom za pojedince i timove.|Occhiali di protezione graduati per singoli lavoratori e gruppi.|Korrektionsschutzbrillen für Einzelpersonen und Teams.|为个人和团队定制的带度数安全眼镜。|Lunettes de protection correctrices pour les particuliers et les équipes.|Gafas de protección graduadas para personas y equipos de trabajo.|Korekcyjne okulary ochronne dla osób indywidualnych i zespołów.|Заштитне наочаре са диоптријом за појединце и тимове.', lang)
+    entries.append(('eye', eyewear.FILE, glasses, 'rf-eyewear'))
+    items = []
+    for key, path, desc, cls in entries:
+        if key == 'knife':
+            cls += ' rt-knife-tile'
+        label = escape(t[key]).replace('Industrie', 'Industrie&shy;', 1) if lang == 'de' else escape(t[key])
+        items.append(f'''<a class="id-tile {cls}" href="{prefix}{path}" aria-labelledby="product-{key}">
+           <div class="id-visual">{sector_picture(key, PRODUCT_ART)}</div>
+           <div class="id-copy"><h2 id="product-{key}">{label}</h2><p>{escape(desc)}</p></div>
+           <span class="id-go">{ARROW}</span></a>''')
+    section.append(dom(f'''<div class="id-overview">
+        <header><h1>{underline(title, lang)}</h1><p>{escape(t['description'])}</p></header>
+        <div class="id-grid">{''.join(items)}</div></div>'''))
     section.append(contact)
 
 
-
+PRODUCT_ART = {
+    'roll': """
+      <g transform="rotate(15 80 64)">
+        <rect x="4" y="57" width="152" height="14" rx="4" fill="url(#metal)"/>
+        <rect x="21" y="32" width="102" height="64" rx="15" fill="url(#blue)"/>
+        <ellipse cx="118" cy="64" rx="16" ry="32" fill="#0b2566" stroke="#718fd8"/>
+        <ellipse cx="118" cy="64" rx="12" ry="25" fill="url(#steel)"/>
+        <rect x="117" y="51" width="15" height="26" rx="6" fill="url(#metal)"/>
+        <rect x="127" y="57" width="28" height="14" rx="3" fill="url(#metal)"/>
+        <ellipse cx="154" cy="64" rx="3" ry="7" fill="#56637b"/>
+        <path d="M30 45h72" stroke="#fff" opacity=".65"/></g>""",
+    'print': """
+      <g transform="rotate(-14 80 64)">
+        <rect x="34" y="17" width="109" height="44" rx="12" fill="url(#fruit)"/>
+        <ellipse cx="131" cy="39" rx="13" ry="22" fill="#ec6256"/>
+        <ellipse cx="131" cy="39" rx="9" ry="17" fill="#611621" stroke="#ffc7bf" stroke-width="3"/>
+        <rect x="11" y="56" width="119" height="56" rx="15" fill="url(#blue)"/>
+        <ellipse cx="114" cy="84" rx="17" ry="28" fill="#345eb4"/>
+        <ellipse cx="114" cy="84" rx="12" ry="22" fill="#0c1940" stroke="url(#metal)" stroke-width="5"/></g>""",
+    'knife': """
+      <g transform="rotate(12 78 68)">
+        <path fill="url(#steel)" d="M18 32h119l-15 36H3Z"/>
+        <path fill="white" d="M6 61h119l-3 7H3Z"/>
+        <path d="M29 46h12m18 0h12" stroke="#27375a" stroke-width="6" stroke-linecap="round"/></g>
+      <g transform="rotate(30 99 68)">
+        <ellipse cx="101" cy="69" rx="40" ry="52" fill="#53627a"/>
+        <ellipse cx="98" cy="67" rx="40" ry="52" fill="url(#steel)" stroke="#f1f5ff" stroke-width="2"/>
+        <ellipse cx="98" cy="67" rx="32" ry="43" fill="url(#metal)" stroke="#8a98ab"/>
+        <ellipse cx="98" cy="67" rx="13" ry="17" fill="#2b3a56" stroke="white" stroke-width="3"/></g>""",
+    'seal': """
+      <g transform="rotate(-19 80 64)" fill="none">
+        <ellipse cx="65" cy="51" rx="46" ry="29" stroke="#172343" stroke-width="17"/>
+        <ellipse cx="65" cy="47" rx="46" ry="29" stroke="url(#foil)" stroke-width="14"/>
+        <ellipse cx="95" cy="83" rx="44" ry="25" stroke="#7c1514" stroke-width="10"/>
+        <ellipse cx="95" cy="80" rx="44" ry="25" stroke="url(#fruit)" stroke-width="9"/>
+        <ellipse cx="107" cy="81" rx="20" ry="12" stroke="#192538" stroke-width="6"/></g>""",
+    'service': """
+      <g transform="rotate(18 80 64)">
+        <rect x="7" y="55" width="146" height="18" rx="4" fill="url(#metal)"/>
+        <rect x="24" y="39" width="107" height="50" rx="12" fill="url(#metal)"/>
+        <ellipse cx="122" cy="64" rx="11" ry="25" fill="url(#steel)"/>
+        <rect x="120" y="55" width="33" height="18" rx="4" fill="url(#metal)"/></g>
+      <path fill="url(#foil)" stroke="#8ba7de" d="M112 10a23 23 0 0 0-29 29L29 94a12 12 0 0 0 17 17l54-56a23 23 0 0 0 28-30l-17 17-13-3-3-13Z"/>
+      <circle cx="38" cy="102" r="5" fill="#edf3ff"/>""",
+    'eye': """
+      <g transform="rotate(-8 80 64)" stroke-linejoin="round">
+        <path d="M14 57L49 29Q53 26 60 27L124 38M146 57L121 30Q118 26 109 27L47 39" stroke="#253968" stroke-width="7" fill="none"/>
+        <path d="M50 29l23 3m41-3-24 3" stroke="#ee4534" stroke-width="8"/>
+        <path d="M13 54Q40 47 75 56L67 87Q64 99 32 94Q20 93 17 80ZM147 54Q120 47 85 56L93 87Q96 99 128 94Q140 93 143 80Z" fill="url(#steel)" stroke="#0c275b" stroke-width="5"/>
+        <path d="M10 56Q40 49 73 58H87Q120 49 150 56" fill="none" stroke="#153c97" stroke-width="9"/>
+        <path d="M28 81L45 64M104 82L121 65" stroke="white" stroke-width="5" opacity=".75"/></g>"""
+}
 # Inline artwork keeps all eight application links usable without scripts.
 SECTOR_ART = {
     'offset-industry': """
@@ -221,7 +282,7 @@ SECTOR_ART = {
       </g>"""
 }
 
-def sector_picture(key):
+def sector_picture(key, artwork=SECTOR_ART):
     stops = {
         'blue': '#0b2267 #668ee8 #254caa #092265 #153e8b',
         'metal': '#6b7b98 #fff #b0bdd1 #516078 #dde7f6',
@@ -229,7 +290,7 @@ def sector_picture(key):
         'steel': '#657692 #eff6ff #acbed5 #56657c #d9e3ef',
         'fruit': '#aa211b #fa6955 #e03832 #b31f22 #851521'
     }
-    art = SECTOR_ART[key]
+    art = artwork[key]
     defs = ''
     for name, colors in stops.items():
         if f'#{name})' not in art:

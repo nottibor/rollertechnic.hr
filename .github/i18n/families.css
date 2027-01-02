@@ -30,7 +30,7 @@ body .rt-home-content .rf-head h2 {
 .rt-families .rf-grid {
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.35vw,18px)
 }
-body .rt-families .rf-grid .rf-card.content-link-card {
+body .rt-families .rf-grid .rf-card:where(:not(.id-tile)).content-link-card {
   display:flex;flex-flow:column;align-items:stretch;justify-content:start;
   gap:0;grid-column:auto;padding:0;min-width:0;overflow:hidden;text-align:left;
   color:var(--pref-ink);background:var(--pref-bg);box-shadow:var(--rf-shadow);
@@ -50,28 +50,28 @@ body .rt-families .rf-studio img {
   flex:auto;display:grid;align-items:center;grid-template-columns:auto 1fr auto;
   gap:12px;padding:clamp(15px,1.4vw,21px);min-width:0
 }
-body .rt-families .rf-card :is(h2,h3) {
+body .rt-families .rf-card:where(:not(.id-tile)) :is(h2,h3) {
   margin:0;color:inherit;font:710 clamp(17px,1.45vw,21px)/1.2 var(--rf-type);
   letter-spacing:-.03em;min-width:0;text-wrap:balance;hyphens:auto
 }
-.rf-card .rf-count {
+.rf-card:where(:not(.id-tile)) .rf-count {
   display:inline-flex;align-items:center;gap:8px;font:italic 630 14px/1 var(--rf-type);
   padding-right:2px;color:var(--pref-sub);font-variant-numeric:tabular-nums
 }
-.rf-card .rf-count::after {
+.rf-card:where(:not(.id-tile)) .rf-count::after {
   content:"";width:3px;height:16px;background:var(--pref-accent);transform:skew(-13deg)
 }
-.rf-card .rf-arrow {
+.rf-card:where(:not(.id-tile)) .rf-arrow {
   width:30px;height:30px;padding:6px;border-radius:8px;background:var(--pref-on)
 }
-.rt-families .rf-repair {
+.rt-families .rf-repair:where(:not(.id-tile)) {
   display:flex;align-items:center;gap:12px 16px;margin-top:16px;padding:18px clamp(14px,2vw,24px);
   border-radius:13px;background:var(--pref-bg);border:var(--rf-edge);color:var(--pref-ink);
   font:500 15px/1.45 var(--rf-type);text-decoration:none;box-shadow:var(--rf-shadow)
 }
-.rf-repair strong {font:680 clamp(16px,1.42vw,19px)/1.3 var(--rf-type);letter-spacing:-.02em}
-.rf-repair span {margin-left:auto;color:var(--pref-sub);text-align:right}
-.rf-repair .rf-arrow {color:var(--pref-accent)}
+.rf-repair:where(:not(.id-tile)) strong {font:680 clamp(16px,1.42vw,19px)/1.3 var(--rf-type);letter-spacing:-.02em}
+.rf-repair:where(:not(.id-tile)) span {margin-left:auto;color:var(--pref-sub);text-align:right}
+.rf-repair:where(:not(.id-tile)) .rf-arrow {color:var(--pref-accent)}
 body .products-section-main.rt-families {padding-block:clamp(28px,4.4vw,58px) 8px}
 .rf-range,.rt-families .nav-footer.product-info {width:min(100%,1150px);margin-inline:auto}
 body .rf-range h1 {margin-bottom:clamp(32px,4vw,52px)}
@@ -117,23 +117,23 @@ html:lang(zh) body :is(.rt-families,.rf-line) :is(h2,h3,strong) {letter-spacing:
 :is(.rt-families,.rf-history,.rf-line) a:focus-visible {
   outline:3px solid var(--pref-ink);outline-offset:4px
 }
-body .rt-families .rf-grid .rf-card.content-link-card:is(:hover,:focus-visible),
-body .rt-families .rf-repair:is(:hover,:focus-visible) {border-color:var(--pref-ink)}
-.rf-card:is(:hover,:focus-visible) .rf-arrow {color:var(--pref-bg);background:var(--pref-ink)}
+body .rt-families .rf-grid .rf-card:where(:not(.id-tile)).content-link-card:is(:hover,:focus-visible),
+body .rt-families .rf-repair:where(:not(.id-tile)):is(:hover,:focus-visible) {border-color:var(--pref-ink)}
+.rf-card:where(:not(.id-tile)):is(:hover,:focus-visible) .rf-arrow {color:var(--pref-bg);background:var(--pref-ink)}
 body :is(.rf-line a,.rf-head a,.rf-about,.rf-glasses):is(:hover,:focus-visible) {
   text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--pref-accent)
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .rf-studio img {transition:transform .55s cubic-bezier(.2,.7,.2,1)}
-  .rf-card:hover img {transform:scale(1.045)}
+  .rf-card:where(:not(.id-tile)):hover img {transform:scale(1.045)}
   .rf-arrow {transition:color .18s,background-color .18s,transform .18s}
-  .rf-line a:hover svg,.rf-repair:hover .rf-arrow {transform:translate(2px,-2px)}
+  .rf-line a:hover svg,.rf-repair:where(:not(.id-tile)):hover .rf-arrow {transform:translate(2px,-2px)}
 }
 @media(max-width:1050px) {
   .rt-home-content .rf-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rf-repair {flex-wrap:wrap}
-  .rt-families .rf-repair span {display:none}
-  .rt-families .rf-repair .rf-arrow {margin-left:auto}
+  .rf-repair:where(:not(.id-tile)) {flex-wrap:wrap}
+  .rt-families .rf-repair:where(:not(.id-tile)) span {display:none}
+  .rt-families .rf-repair:where(:not(.id-tile)) .rf-arrow {margin-left:auto}
 }
 @media(max-width:767px) {
   .rf-history {flex:auto;text-align:center}
@@ -141,7 +141,7 @@ body :is(.rf-line a,.rf-head a,.rf-about,.rf-glasses):is(:hover,:focus-visible) 
   .rt-families .rf-head {align-items:start;flex-direction:column;gap:0;margin-bottom:9px}
   .rt-families .rf-head h2 {gap:11px}
   .rf-head h2::before {width:23px;height:5px}
-  .rt-families .rf-repair {gap:12px;padding:14px 16px;margin-top:12px;flex-wrap:nowrap}
+  .rt-families .rf-repair:where(:not(.id-tile)) {gap:12px;padding:14px 16px;margin-top:12px;flex-wrap:nowrap}
   .rf-wrench {width:22px}
   .rf-line {grid-template-columns:100%;gap:22px}
   .rf-line a {gap:10px;font-size:15px}
@@ -151,14 +151,14 @@ body :is(.rf-line a,.rf-head a,.rf-about,.rf-glasses):is(:hover,:focus-visible) 
 }
 @media(max-width:580px) {
   .rt-home-content .rf-grid {gap:10px}
-  .rt-home-content .rf-card .rf-copy {grid-template-columns:1fr auto;gap:8px;padding:13px}
-  .rt-home-content .rf-card .rf-count {display:none}
-  body .rt-home-content .rf-card h3 {font-size:clamp(15px,4vw,18px)}
-  .rt-home-content .rf-card .rf-arrow {width:18px;height:18px;padding:1px;background:none;color:var(--pref-accent)}
+  .rt-home-content .rf-card:where(:not(.id-tile)) .rf-copy {grid-template-columns:1fr auto;gap:8px;padding:13px}
+  .rt-home-content .rf-card:where(:not(.id-tile)) .rf-count {display:none}
+  body .rt-home-content .rf-card:where(:not(.id-tile)) h3 {font-size:clamp(15px,4vw,18px)}
+  .rt-home-content .rf-card:where(:not(.id-tile)) .rf-arrow {width:18px;height:18px;padding:1px;background:none;color:var(--pref-accent)}
 }
 @media(max-width:365px) {
-  .rt-home-content .rf-card .rf-copy {display:block;padding:12px 9px}
-  .rt-home-content .rf-card .rf-arrow {display:none}
+  .rt-home-content .rf-card:where(:not(.id-tile)) .rf-copy {display:block;padding:12px 9px}
+  .rt-home-content .rf-card:where(:not(.id-tile)) .rf-arrow {display:none}
 }
 
 /* Keep the Webflow gallery together beneath the full product range. */
@@ -178,7 +178,7 @@ body .rt-families .rt-photo-intro p {
   .section_gallery8 .gallery8_lightbox-link img {scale:var(--rt-lens,1)}
 }
 
-/* Industry directory */
+/* Industry and service directories */
 body .id-overview {
   width:min(92%,1150px);margin:clamp(36px,5vw,74px) auto 0;
   font-family:Inter,Arial,sans-serif; color:var(--pref-ink)
@@ -235,3 +235,5 @@ body .id-overview .nav-footer{margin:26px 0 0;width:100%}
  body .id-tile{grid-template-columns:57px minmax(0,1fr) 28px;padding:13px;gap:10px}
  body .id-copy h2{font-size:18px}
 }
+body .products-section-main.rt-families:has(.id-overview){padding:0;width:100%;max-width:none;display:block}
+body .rt-families .id-overview ~ .nav-footer.product-info{width:min(92%,1150px);margin-inline:auto}
